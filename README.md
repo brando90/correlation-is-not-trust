@@ -1,32 +1,15 @@
 # Correlation Is Not Trust: LLM Judges That Match Human Ratings Still Fail Axiomatic Properties (as of 2026-11-29)
 
-> **Original repository question:** *Do AI judges that correlate highly with humans still fail trustworthy judge properties?*
+**Main question being de-risked:** Do judge LLMs and judge agents that match or outperform human raters on rank correlation or strictly proper scoring rules (`RPS`, `CE`, `TVD`) still fail foundational axiomatic trust properties—and are human rater pools themselves consistent enough to serve as the sole validation target?
 
-**Takeaway:** Across 10 preregistered experiments spanning DICES-350, `MATH-500`, retrospective Lean 4 formalization suites (`56` logged configs), and a zero-exposure prospective Lean 4 audit (`513` probes, `603` judgments per complete lab), **high human correlation and calibrated strictly proper-score superiority (`RPS`, `CE`, `TVD`) do not certify axiomatic trustworthiness**: `22/22` high-correlation configs (`ρ >= 0.70`, `Exp 03`), `29/29` `CONST_train`-beating calibrated configs (`24/24` matching/beating human `LORO` `RPS`, `Exp 07`), and `2/2` zero-exposure frontier judge LLMs (`Exp 10`) still violate theorem weakening, overconstraint, bug sensitivity, or repeat/order/verbosity stability, while human rater pools themselves carry large cross-rater and rubric/strictness noise (`H2`, `Exps 01, 03, 07`). Switching only the evaluation target from statement-only checklists (`P4_CHECKLIST`) to implementation-equivalence rubrics (`RUBRIC_I`) causally cuts bug acceptance `V_bug` from `56.8%` to `10.8% [0.0%, 25.9%]` (`Exp 06` Condition I).
+**TLDR:** No—human alignment does not certify axiomatic trust (`$0` extra spend across 10 preregistered studies). All `22/22` high-correlation configs (`ρ ≥ 0.70`, `Exp 03`), all `29/29` calibrated `RPS`-beating configs (`24/24` matching human `LORO`, `Exp 07`), and `2/2` zero-exposure frontier judge LLMs (`Exp 10`) still violate theorem weakening, overconstraint, bug rejection, or repeat/order/verbosity stability, while human exact agreement averages `29.4%` (`Exp 03`) with `88.6%` non-ceiling disagreement (`Exp 07`). Switching from statement-only checklists (`P4_CHECKLIST`) to implementation-equivalence rubrics (`RUBRIC_I`) cuts `V_bug` from `56.8%` to `10.8%` (`Exp 06`), motivating dual evaluation with `RPS`/`CE`/`TVD` plus hard axiomatic gates (`Gate_all` / `ATI_min`).
 
----
+**Quick Links:** [AAAI-27 Venue PDF (10p)](paper_latex_and_notes/AAAI_2027_CorrelationIsNotTrust/00_main_aaai_2027.pdf) · [arXiv Preprint + Supp (12p)](paper_latex_and_notes/AAAI_2027_CorrelationIsNotTrust/00_main_arxiv.pdf) · [Mega Tech Report (12p)](paper_latex_and_notes/mega_tech_report/mega_tech_report.pdf) · [Live Google Slides (19p)](https://docs.google.com/presentation/d/1s5kxKWdi0_FUkuVxSDAvWBG2ewaepplvvLGjMSdCGCs/edit) · [Slides Repo Exports](slides/aaai27_phd_defense_style/) · [Evidence Ledger](docs/STATE_OF_EVIDENCE.md) · [Google Drive PDFs](https://drive.google.com/drive/folders/10IuFZUAcPmzNGjixCH0nomuxR6I9Hb2F)
 
-## Manuscript, Slides, Tech Report & Evidence Links (11-29-2026)
-
-| Artifact | Purpose | Path / Link |
-|---|---|---|
-| **Evidence Ledger** | Canonical verified metrics, 95% CIs, `Gate_all`, fixed `ATI` weights, and verdicts (`Exps 01–10`) | [docs/STATE_OF_EVIDENCE.md](docs/STATE_OF_EVIDENCE.md) |
-| **AAAI-27 Paper (Venue PDF)** | Anonymized double-blind AAAI-27 submission build (`10` pages) | [paper_latex_and_notes/AAAI_2027_CorrelationIsNotTrust/00_main_aaai_2027.pdf](paper_latex_and_notes/AAAI_2027_CorrelationIsNotTrust/00_main_aaai_2027.pdf) |
-| **arXiv Preprint (Full PDF)** | Named authors + toggleable supplementary appendix (`11` pages) | [paper_latex_and_notes/AAAI_2027_CorrelationIsNotTrust/00_main_arxiv.pdf](paper_latex_and_notes/AAAI_2027_CorrelationIsNotTrust/00_main_arxiv.pdf) |
-| **Mega Tech Report (PDF)** | Chronological record (`Exps 01–10` ordered by `git log --follow` landing date, `12` pages) | [paper_latex_and_notes/mega_tech_report/mega_tech_report.pdf](paper_latex_and_notes/mega_tech_report/mega_tech_report.pdf) |
-| **PhD-Defense Slides (Live)** | Stanford crimson 19-slide deck (`14` main + `5` executive backup `BACKUP · 1/5`–`5/5`) | [Google Slides Deck](https://docs.google.com/presentation/d/1s5kxKWdi0_FUkuVxSDAvWBG2ewaepplvvLGjMSdCGCs/edit) |
-| **Slides Repo Mirror** | Deterministic exports (`.pptx`, `.pdf`, `.txt`, `.sha256.json`) | [slides/aaai27_phd_defense_style/](slides/aaai27_phd_defense_style/) |
-| **Google Drive PDF Mirror** | Human-readable dated PDFs (`Agent Sync (human-readable)/correlation-is-not-trust`) | [Google Drive Folder](https://drive.google.com/drive/folders/10IuFZUAcPmzNGjixCH0nomuxR6I9Hb2F) |
-
----
-
-## What This Repo Is (and How It Differs From Its Siblings)
-
-- **`brando90/correlation-is-not-trust` (this repo):** Tests whether a judge LLM or judge agent that **correlates highly with humans—or beats humans on strictly proper scoring rules (`RPS`, `CE`, `TVD`)—still fails foundational axiomatic trust properties** (renaming invariance, theorem weakening, vacuity, overconstraint, equivalence, repeat/order/verbosity stability, and bug rejection), and whether humans themselves fail consistency properties (`H2`).
-- **[`brando90/judges-dont-need-psychometrics-or-corr`](https://github.com/brando90/judges-dont-need-psychometrics-or-corr):** Separate question—correlation vs. cross-entropy (`CE`) as the training/selection objective for judges.
-- **[`brando90/judge-reference-anchoring`](https://github.com/brando90/judge-reference-anchoring):** Separate question—reference-anchoring bias when judge LLMs penalize valid alternative solutions differing from a reference.
-
-Never mix experiments across these repositories.
+**Sibling Repo Boundary (never mix experiments):**
+- `brando90/correlation-is-not-trust` (this repo): axiomatic failures & human ceiling despite high human alignment.
+- [`brando90/judges-dont-need-psychometrics-or-corr`](https://github.com/brando90/judges-dont-need-psychometrics-or-corr): `CE`/`RPS` vs. correlation as training/selection objective.
+- [`brando90/judge-reference-anchoring`](https://github.com/brando90/judge-reference-anchoring): reference-anchoring bias against valid non-matching solutions.
 
 ---
 
@@ -46,6 +29,20 @@ Full numbers, 95% intervals, harnesses, models, and negative controls live in [`
 | **08** | Leave-one-task-out (`24 -> 1`) ordinal calibration on `Exp 05` (`A`, `A2`, `B`) | `CAL - CONST` `RPS`: `+0.0007` (`A`), `+0.0020` (`A2`), `-0.0066` (`B`) | `H1-cal` **untestable** |
 | **09** | Within-family selection gap (`56` `Exp 03` configs across `6` base-weight families) | `argmax rho` vs `argmax ATI_equal` differ in `3/6` (gap `0.167 < 0.50`); both fail in `6/6`; ridge fail gap `0.000` | `H-gap` **mixed**; `H-gap-fitted` **falsified**; `H-pred` **supported** |
 | **10** | Prospective zero-exposure `0–5` audit (`513` probes, `603` judgments): `gpt-6-astra` (`Codex CLI`, `vals-codex`, `603/603`), `claude-opus-5-5` (`Claude Code CLI`, `stanford-claude`, `585/603`), `grok-4.7` (`22.4%` excluded) | Both complete labs beat `CONST_train` & match/beat `LORO` (`RPS = 0.1334`, `0.1324`), yet fail orthogonal axioms (`gpt-6-astra` `V_weak = 0.632`, `V_overc = 0.541`; `opus-5-5` `V_rep_crit = 0.200`, `V_ord = 0.244`, `V_verb_crit = 0.200`); fixed `ATI_cal_rps` `MAE = 0.0067` (`>=`) | `H10-proper` **supported**; `H10-order`/`verb` **mixed**; `H10-ati` `>` **supported** / `>=` **mixed** |
+
+---
+
+## Manuscript, Slides, Tech Report & Evidence Artifacts (11-29-2026)
+
+| Artifact | Purpose | Path / Link |
+|---|---|---|
+| **Evidence Ledger** | Canonical verified metrics, 95% CIs, `Gate_all`, fixed `ATI` weights, and verdicts (`Exps 01–10`) | [docs/STATE_OF_EVIDENCE.md](docs/STATE_OF_EVIDENCE.md) |
+| **AAAI-27 Paper (Venue PDF)** | Anonymized double-blind AAAI-27 submission build (`10` pages) | [paper_latex_and_notes/AAAI_2027_CorrelationIsNotTrust/00_main_aaai_2027.pdf](paper_latex_and_notes/AAAI_2027_CorrelationIsNotTrust/00_main_aaai_2027.pdf) |
+| **arXiv Preprint (Full PDF)** | Named authors + toggleable supplementary appendix (`12` pages) | [paper_latex_and_notes/AAAI_2027_CorrelationIsNotTrust/00_main_arxiv.pdf](paper_latex_and_notes/AAAI_2027_CorrelationIsNotTrust/00_main_arxiv.pdf) |
+| **Mega Tech Report (PDF)** | Chronological record (`Exps 01–10` ordered by `git log --follow` landing date, `12` pages) | [paper_latex_and_notes/mega_tech_report/mega_tech_report.pdf](paper_latex_and_notes/mega_tech_report/mega_tech_report.pdf) |
+| **PhD-Defense Slides (Live)** | Stanford crimson 19-slide deck (`14` main + `5` executive backup `BACKUP · 1/5`–`5/5`) | [Google Slides Deck](https://docs.google.com/presentation/d/1s5kxKWdi0_FUkuVxSDAvWBG2ewaepplvvLGjMSdCGCs/edit) |
+| **Slides Repo Mirror** | Deterministic exports (`.pptx`, `.pdf`, `.txt`, `.sha256.json`) | [slides/aaai27_phd_defense_style/](slides/aaai27_phd_defense_style/) |
+| **Google Drive PDF Mirror** | Human-readable dated PDFs (`Agent Sync (human-readable)/correlation-is-not-trust`) | [Google Drive Folder](https://drive.google.com/drive/folders/10IuFZUAcPmzNGjixCH0nomuxR6I9Hb2F) |
 
 ---
 
