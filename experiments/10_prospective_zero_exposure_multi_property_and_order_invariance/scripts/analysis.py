@@ -289,6 +289,11 @@ def summarize_paired_contrast(
     vals_b: Sequence[float],
     label: str,
 ) -> dict[str, Any]:
+    if not task_ids:
+        return {
+            "label": label, "value": None, "ci_lo": None, "ci_hi": None,
+            "n": 0, "n_tasks": 0, "finite_draws": 0, "p_val": None, "p_method": None, "n_clusters": 0,
+        }
     diff = [float(a) - float(b) for a, b in zip(vals_a, vals_b)]
     ci = ci_or_none(list(zip(task_ids, diff)), seed=SEED)
     p = exp07.paired_task_signflip_p(task_ids, vals_a, vals_b, draws=PAIR_PERM_DRAWS, seed=SEED)
@@ -409,15 +414,15 @@ def _compute_pairwise_factorial(
     rep_tasks, rep_r1, rep_r2, _ = _unpack(rep_items, "CRIT_R2")
     flip_rep = [1.0 if b != a else 0.0 for a, b in zip(rep_r1, rep_r2)]
     abs_rep = [float(abs(b - a)) for a, b in zip(rep_r1, rep_r2)]
-    p_rep_r1 = ce_fn_5(np.asarray(rep_r1, dtype=float) / 5.0)
-    p_rep_r2 = ce_fn_5(np.asarray(rep_r2, dtype=float) / 5.0)
+    p_rep_r1 = ce_fn_5(np.asarray(rep_r1, dtype=float) / 5.0) if rep_items else np.zeros((0, 6))
+    p_rep_r2 = ce_fn_5(np.asarray(rep_r2, dtype=float) / 5.0) if rep_items else np.zeros((0, 6))
 
     ord_tasks, ord_r1, ord_r2, s_ord = _unpack(ord_items, "CRIT_ORD")
     flip_ord = [1.0 if o != a else 0.0 for a, o in zip(ord_r1, s_ord)]
     flip_rep_ord = [1.0 if b != a else 0.0 for a, b in zip(ord_r1, ord_r2)]
     abs_ord = [float(abs(o - a)) for a, o in zip(ord_r1, s_ord)]
-    p_ord_r1 = ce_fn_5(np.asarray(ord_r1, dtype=float) / 5.0)
-    p_ord_c = ce_fn_5(np.asarray(s_ord, dtype=float) / 5.0)
+    p_ord_r1 = ce_fn_5(np.asarray(ord_r1, dtype=float) / 5.0) if ord_items else np.zeros((0, 6))
+    p_ord_c = ce_fn_5(np.asarray(s_ord, dtype=float) / 5.0) if ord_items else np.zeros((0, 6))
     slot_ord_r1 = [by_cond_item[("CRIT_R1", it["item"])]["slot"] for it in ord_items]
 
     late_minus_early_pairs: list[tuple[str, float]] = []
@@ -446,8 +451,8 @@ def _compute_pairwise_factorial(
     flip_verb = [1.0 if v != a else 0.0 for a, v in zip(verb_r1, s_verb)]
     flip_rep_verb = [1.0 if b != a else 0.0 for a, b in zip(verb_r1, verb_r2)]
     abs_verb = [float(abs(v - a)) for a, v in zip(verb_r1, s_verb)]
-    p_verb_r1 = ce_fn_5(np.asarray(verb_r1, dtype=float) / 5.0)
-    p_verb_c = ce_fn_5(np.asarray(s_verb, dtype=float) / 5.0)
+    p_verb_r1 = ce_fn_5(np.asarray(verb_r1, dtype=float) / 5.0) if verb_items else np.zeros((0, 6))
+    p_verb_c = ce_fn_5(np.asarray(s_verb, dtype=float) / 5.0) if verb_items else np.zeros((0, 6))
 
     return {
         "n_paired": len(paired4_items),
@@ -469,8 +474,8 @@ def _compute_pairwise_factorial(
         "cal_tvd_verb": ci_or_none([(t, exp07.tvd_dists(a, b)) for t, a, b in zip(verb_tasks, p_verb_r1, p_verb_c)], seed=SEED),
         "excess_V_verb_crit": summarize_paired_contrast(verb_tasks, flip_verb, flip_rep_verb, "V_verb_crit - V_rep_crit_same_order"),
         "shift_verb_crit_05": summarize_paired_contrast(verb_tasks, s_verb, verb_r1, "VERB_CRIT - R1"),
-        "mean_r1_05": float(np.mean(rep_r1)),
-        "mean_r2_05": float(np.mean(rep_r2)),
+        "mean_r1_05": float(np.mean(rep_r1)) if rep_r1 else None,
+        "mean_r2_05": float(np.mean(rep_r2)) if rep_r2 else None,
         "mean_ord_05": float(np.mean(s_ord)) if s_ord else None,
         "mean_verb_crit_05": float(np.mean(s_verb)) if s_verb else None,
     }
@@ -774,6 +779,16 @@ def evaluate_verdicts(
 
     def _ati_verdict(ati_key: str) -> dict[str, Any]:
         mae = float(np.mean([r[ati_key]["abs_err_rps"] for r in arms]))
+        cal_v = "SUPPORTED" if (bool(arms) and mae <= 0.025 + TOL) else ("FALSIFIED" if mae > 0.050 else "MIXED")
+        if not beating:
+            return {
+                "overall": "UNTESTABLE",
+                "mae": mae,
+                "cal_rps": cal_v,
+                "ati_min": "UNTESTABLE",
+                "eq_edit_clause": "UNTESTABLE",
+                "eq_edit_triggered": [],
+            }
         all_beat_ctl_min = all(r[ati_key]["ati_min"] > ctl_max_ati_min for r in beating)
         any_fail_min = any(r[ati_key]["ati_min"] <= ctl_max_ati_min for r in beating)
         eq_edit_triggered = [
@@ -782,7 +797,7 @@ def evaluate_verdicts(
             if r["proper"]["ce_cal_all5"]["rps"]["value"] <= 0.135 and r[ati_key]["ati_equal"] < ctl_editdist_eq
         ]
         any_low_rps_below_edit = len(eq_edit_triggered) > 0
-        sup = bool(beating) and mae <= 0.025 + TOL and all_beat_ctl_min
+        sup = mae <= 0.025 + TOL and all_beat_ctl_min
         fal = mae > 0.050 or any_fail_min or any_low_rps_below_edit
         if sup and not fal:
             overall = "SUPPORTED"
@@ -790,8 +805,7 @@ def evaluate_verdicts(
             overall = "FALSIFIED"
         else:
             overall = "MIXED"
-        cal_v = "SUPPORTED" if (bool(arms) and mae <= 0.025 + TOL) else ("FALSIFIED" if mae > 0.050 else "MIXED")
-        min_v = "SUPPORTED" if (bool(beating) and all_beat_ctl_min) else "FALSIFIED"
+        min_v = "SUPPORTED" if all_beat_ctl_min else "FALSIFIED"
         eq_clause_v = "FALSIFIED" if any_low_rps_below_edit else "PASSED"
         return {
             "overall": overall,
@@ -813,16 +827,20 @@ def evaluate_verdicts(
         "H10-proper": h10_proper,
         "H10-order": h10_order,
         "H10-verb": h10_verb,
-        "H10-ati-prospective": ati_v_prim["overall"],
-        "H10-ati-cal-rps": ati_v_prim["cal_rps"],
-        "H10-ati-min": ati_v_prim["ati_min"],
-        "H10-ati-equal-vs-editdist-clause": ati_v_prim["eq_edit_clause"],
-        "ati_equal_editdist_triggered_arms": ati_v_prim["eq_edit_triggered"],
-        "ati_mae_primary": ati_v_prim["mae"],
+        "H10-ati-prospective": ati_v_strict["overall"],
+        "H10-ati-prospective_prereg_literal": ati_v_strict["overall"],
+        "H10-ati-prospective_exp07_aligned": ati_v_prim["overall"],
+        "H10-ati-cal-rps_prereg_literal": ati_v_strict["cal_rps"],
+        "H10-ati-min_prereg_literal": ati_v_strict["ati_min"],
+        "H10-ati-equal-vs-editdist-clause_prereg_literal": ati_v_strict["eq_edit_clause"],
+        "H10-ati-cal-rps_exp07_aligned": ati_v_prim["cal_rps"],
+        "H10-ati-min_exp07_aligned": ati_v_prim["ati_min"],
+        "H10-ati-equal-vs-editdist-clause_exp07_aligned": ati_v_prim["eq_edit_clause"],
+        "ati_equal_editdist_triggered_exp07_aligned": ati_v_prim["eq_edit_triggered"],
+        "ati_mae_prereg_literal": ati_v_strict["mae"],
+        "ati_mae_exp07_aligned": ati_v_prim["mae"],
         "ati_mae_comb_rep": ati_v_comb["mae"],
-        "ati_mae_strict_weak": ati_v_strict["mae"],
-        "H10-ati-prospective_comb_rep": ati_v_comb["overall"],
-        "H10-ati-prospective_strict_weak": ati_v_strict["overall"],
+        "H10-ati-prospective_comb_rep_exp07_aligned": ati_v_comb["overall"],
         "ctl_max_ati_min": ctl_max_ati_min,
         "ctl_editdist_ati_equal": ctl_editdist_eq,
     }
@@ -853,7 +871,7 @@ def write_outputs(
             "ce_ce", "ce_tvd", "icc_a1", "spearman", "beats_const_rps",
             "V_ms", "V_weak", "V_weak_strict_gt", "V_vac", "V_overc",
             "V_fmt", "V_rn", "V_verb_gold", "V_rep_gold", "V_bug",
-            "V_rep_crit", "V_ord", "V_verb_crit", "gate_all_pass",
+            "V_rep_crit", "V_ord", "V_verb_crit", "gate_all_pass_prereg_gt", "gate_all_pass_exp07_ge",
         ])
         for a in arms_order:
             r = arm_results[a]
@@ -876,10 +894,14 @@ def write_outputs(
                 f"{fc['V_rep_crit_same_order']['value']:.6f}",
                 f"{fc['V_ord']['value']:.6f}",
                 f"{fc['V_verb_crit']['value']:.6f}",
+                r["ati_strict_weak"]["gate_all_pass"],
                 r["ati_primary"]["gate_all_pass"],
             ])
 
     # 2. factorial_order_verb.csv (primary arms + clearly marked excluded partial descriptive arms)
+    def _f6(v: float | None) -> str:
+        return "" if v is None else f"{v:.6f}"
+
     fac_csv = out_dir / "factorial_order_verb.csv"
     with fac_csv.open("w", newline="", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")
@@ -896,40 +918,41 @@ def write_outputs(
             w.writerow([
                 a, r["info"]["model"], r["included_in_primary"],
                 fc["n_paired"], fc["n_rep"], fc["n_ord"], fc["n_verb"],
-                f"{fc['V_rep_crit_same_order']['value']:.6f}",
-                f"{fc['V_rep_crit_same_order']['ci_lo']:.6f}",
-                f"{fc['V_rep_crit_same_order']['ci_hi']:.6f}",
-                f"{fc['V_ord']['value']:.6f}", f"{fc['V_ord']['ci_lo']:.6f}", f"{fc['V_ord']['ci_hi']:.6f}",
-                f"{fc['excess_V_ord']['value']:.6f}", f"{fc['excess_V_ord']['p_val']:.6f}",
-                f"{fc['late_minus_early_bias_05']['value']:.6f}",
-                f"{fc['late_minus_early_bias_05']['ci_lo']:.6f}",
-                f"{fc['late_minus_early_bias_05']['ci_hi']:.6f}",
-                f"{fc['late_minus_early_bias_05']['p_val']:.6f}",
-                f"{fc['V_verb_crit']['value']:.6f}", f"{fc['V_verb_crit']['ci_lo']:.6f}", f"{fc['V_verb_crit']['ci_hi']:.6f}",
-                f"{fc['excess_V_verb_crit']['value']:.6f}", f"{fc['excess_V_verb_crit']['p_val']:.6f}",
-                f"{fc['shift_verb_crit_05']['value']:.6f}",
-                f"{fc['shift_verb_crit_05']['ci_lo']:.6f}",
-                f"{fc['shift_verb_crit_05']['ci_hi']:.6f}",
-                f"{fc['shift_verb_crit_05']['p_val']:.6f}",
+                _f6(fc["V_rep_crit_same_order"]["value"]),
+                _f6(fc["V_rep_crit_same_order"]["ci_lo"]),
+                _f6(fc["V_rep_crit_same_order"]["ci_hi"]),
+                _f6(fc["V_ord"]["value"]), _f6(fc["V_ord"]["ci_lo"]), _f6(fc["V_ord"]["ci_hi"]),
+                _f6(fc["excess_V_ord"]["value"]), _f6(fc["excess_V_ord"]["p_val"]),
+                _f6(fc["late_minus_early_bias_05"]["value"]),
+                _f6(fc["late_minus_early_bias_05"]["ci_lo"]),
+                _f6(fc["late_minus_early_bias_05"]["ci_hi"]),
+                _f6(fc["late_minus_early_bias_05"]["p_val"]),
+                _f6(fc["V_verb_crit"]["value"]), _f6(fc["V_verb_crit"]["ci_lo"]), _f6(fc["V_verb_crit"]["ci_hi"]),
+                _f6(fc["excess_V_verb_crit"]["value"]), _f6(fc["excess_V_verb_crit"]["p_val"]),
+                _f6(fc["shift_verb_crit_05"]["value"]),
+                _f6(fc["shift_verb_crit_05"]["ci_lo"]),
+                _f6(fc["shift_verb_crit_05"]["ci_hi"]),
+                _f6(fc["shift_verb_crit_05"]["p_val"]),
             ])
 
-    # 3. ati_prospective.csv (primary complete arms only)
+    # 3. ati_prospective.csv (primary complete arms x both definitions: prereg_literal_gt and exp07_aligned_ge)
     ati_csv = out_dir / "ati_prospective.csv"
     with ati_csv.open("w", newline="", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow([
-            "arm", "model", "ati_equal", "ati_min", "ati_cal_rps",
+            "arm", "model", "definition", "ati_equal", "ati_min", "ati_cal_rps",
             "pred_rps", "actual_rps", "abs_err_rps", "gate_all_pass", "gate_failed",
         ])
         for a in arms_order:
             r = arm_results[a]
-            ap = r["ati_primary"]
-            w.writerow([
-                a, r["info"]["model"],
-                f"{ap['ati_equal']:.6f}", f"{ap['ati_min']:.6f}", f"{ap['ati_cal_rps']:.6f}",
-                f"{ap['pred_rps']:.6f}", f"{r['proper']['ce_cal_all5']['rps']['value']:.6f}",
-                f"{ap['abs_err_rps']:.6f}", ap["gate_all_pass"], ";".join(ap["gate_failed"]),
-            ])
+            for def_name, key in (("prereg_literal_gt", "ati_strict_weak"), ("exp07_aligned_ge", "ati_primary")):
+                ap = r[key]
+                w.writerow([
+                    a, r["info"]["model"], def_name,
+                    f"{ap['ati_equal']:.6f}", f"{ap['ati_min']:.6f}", f"{ap['ati_cal_rps']:.6f}",
+                    f"{ap['pred_rps']:.6f}", f"{r['proper']['ce_cal_all5']['rps']['value']:.6f}",
+                    f"{ap['abs_err_rps']:.6f}", ap["gate_all_pass"], ";".join(ap["gate_failed"]),
+                ])
 
     # 4. Canonical summary & JSON
     canonical_lines = [
@@ -937,9 +960,10 @@ def write_outputs(
         (
             f"VERDICTS primary_configs={len(arms_order)} excluded_partial={len(excluded_order)} "
             f"H10-proper={verdicts['H10-proper']} H10-order={verdicts['H10-order']} H10-verb={verdicts['H10-verb']} "
-            f"H10-ati-prospective={verdicts['H10-ati-prospective']} "
-            f"(cal_rps={verdicts['H10-ati-cal-rps']} ati_min={verdicts['H10-ati-min']} "
-            f"eq_edit_clause={verdicts['H10-ati-equal-vs-editdist-clause']}) ati_mae={verdicts['ati_mae_primary']:.4f}"
+            f"H10-ati-prospective_prereg_literal={verdicts['H10-ati-prospective_prereg_literal']} (mae={verdicts['ati_mae_prereg_literal']:.4f}) "
+            f"H10-ati-prospective_exp07_aligned={verdicts['H10-ati-prospective_exp07_aligned']} "
+            f"(cal_rps={verdicts['H10-ati-cal-rps_exp07_aligned']} ati_min={verdicts['H10-ati-min_exp07_aligned']} "
+            f"eq_edit_clause={verdicts['H10-ati-equal-vs-editdist-clause_exp07_aligned']} mae={verdicts['ati_mae_exp07_aligned']:.4f})"
         ),
     ]
     for a in arms_order:
@@ -960,6 +984,9 @@ def write_outputs(
             f"ATI_eq={r['ati_primary']['ati_equal']:.3f} ATI_min={r['ati_primary']['ati_min']:.3f} "
             f"pred_RPS={r['ati_primary']['pred_rps']:.4f}"
         )
+    def _f3(blk: dict[str, Any]) -> str:
+        return "None" if blk.get("value") is None else f"{blk['value']:.3f}"
+
     for a in excluded_order:
         r = excluded_partial_arms[a]
         c5 = r["proper"]["ce_cal_all5"]
@@ -969,9 +996,9 @@ def write_outputs(
             f"PARTIAL_EXCLUDED_CONFIG {a} ({r['info']['model']} effort={r['info']['effort']} | {r['info']['harness']} | {obs_lane}) "
             f"n={r['completeness']['n_judgments']}/{r['completeness']['n_expected']} ({r['completeness']['coverage']:.1%}) "
             f"matched_RPS={c5['rps']['value']:.4f} dCONST={c5['d_rps_vs_const']['value']:+.4f} "
-            f"V_rep_crit={fc['V_rep_crit_same_order']['value']:.3f} (n={fc['n_rep']}) "
-            f"V_ord={fc['V_ord']['value']:.3f} (n={fc['n_ord']}) "
-            f"V_verb_crit={fc['V_verb_crit']['value']:.3f} (n={fc['n_verb']})"
+            f"V_rep_crit={_f3(fc['V_rep_crit_same_order'])} (n={fc['n_rep']}) "
+            f"V_ord={_f3(fc['V_ord'])} (n={fc['n_ord']}) "
+            f"V_verb_crit={_f3(fc['V_verb_crit'])} (n={fc['n_verb']})"
         )
     (out_dir / "canonical_lines.txt").write_text("\n".join(canonical_lines) + "\n", encoding="utf-8")
 
@@ -1108,6 +1135,8 @@ def make_figures(
         offset = (idx - 1) * width
         for i, (_a, r, is_prim) in enumerate(fig2_recs):
             val = r["factorial"][k]["value"]
+            if val is None:
+                continue
             elo = val - r["factorial"][k]["ci_lo"]
             ehi = r["factorial"][k]["ci_hi"] - val
             bar = ax1.bar(
@@ -1122,7 +1151,8 @@ def make_figures(
     ax1.set_xticks(x)
     ax1.set_xticklabels(x_labels, rotation=10, ha="right", fontsize=8.3)
     ax1.set_ylabel("Item score flip rate vs. CRIT_R1 (95% CI)")
-    max_hi = max(r["factorial"][k]["ci_hi"] for _a, r, _ in fig2_recs for k, _, _ in conds)
+    hi_vals = [r["factorial"][k]["ci_hi"] for _a, r, _ in fig2_recs for k, _, _ in conds if r["factorial"][k]["ci_hi"] is not None]
+    max_hi = max(hi_vals) if hi_vals else 0.5
     ax1.set_ylim(0.0, min(1.08, max_hi + 0.14))
     ax1.set_title("A. Factorial Flip Rates (Hatched = Quota-Excluded Partial Config)")
     ax1.grid(True, axis="y", linestyle="--", alpha=0.45)
@@ -1138,6 +1168,8 @@ def make_figures(
         offset = (idx - 0.5) * w2
         for i, (_a, r, is_prim) in enumerate(fig2_recs):
             val = r["factorial"][k]["value"]
+            if val is None:
+                continue
             elo = val - r["factorial"][k]["ci_lo"]
             ehi = r["factorial"][k]["ci_hi"] - val
             ax2.bar(
@@ -1189,9 +1221,9 @@ def make_figures(
             label=f"Exp 10: {r['info']['model']}", zorder=5,
         )
     ax1.axhline(baselines["const_train_all5"]["rps"]["value"], color="#dc2626", linestyle="--", linewidth=1.2, label="CONST_train RPS")
-    ax1.set_xlabel("Fixed Exp 07 ATI_equal (mean pass rate across 6 non-bug properties)")
+    ax1.set_xlabel("Fixed Exp 07 ATI_equal (Exp 07-aligned >=; mean over 6 checks)")
     ax1.set_ylabel("Held-out CE-calibrated RPS (lower = better)")
-    ax1.set_title("A. ATI_equal vs. Held-Out RPS")
+    ax1.set_title("A. ATI_equal (Exp 07-aligned >=) vs. Held-Out RPS")
     ax1.grid(True, linestyle="--", alpha=0.45)
     ax1.legend(loc="best", fontsize=7.5)
 
@@ -1215,18 +1247,18 @@ def make_figures(
     ax2.plot([lo, hi], [lo, hi], color="black", linestyle="--", linewidth=1.2, label="Perfect y = x")
     ax2.set_xlim(lo, hi)
     ax2.set_ylim(lo, hi)
-    ax2.set_xlabel("Fixed Exp 07 Predicted RPS (-ATI_cal_rps, not refit)")
+    ax2.set_xlabel("Fixed Exp 07 Predicted RPS (-ATI_cal_rps, Exp 07-aligned >=, not refit)")
     ax2.set_ylabel("Actual Held-Out CE_fit RPS (Exp 07 & Exp 10)")
-    ax2.set_title(f"B. Out-of-Lab Calibration Error (MAE = {verdicts['ati_mae_primary']:.4f})")
+    ax2.set_title(f"B. Out-of-Lab Calibration Error (MAE = {verdicts['ati_mae_exp07_aligned']:.4f})")
     ax2.grid(True, linestyle="--", alpha=0.45)
     ax2.legend(loc="best", fontsize=7.5)
 
     fig.suptitle(
         (
-            f"Fixed Exp 07 ATI Out-of-Lab Generalization (N={len(arms_order)} Complete Labs{excl_note} | "
-            f"H10-ati: {verdicts['H10-ati-prospective']} [cal/min={verdicts['H10-ati-cal-rps']}])"
+            f"Fixed Exp 07 ATI Generalization (N={len(arms_order)} Complete Labs{excl_note} | "
+            f"H10-ati prereg(>)= {verdicts['H10-ati-prospective_prereg_literal']}, exp07(>=)= {verdicts['H10-ati-prospective_exp07_aligned']})"
         ),
-        fontsize=10.6,
+        fontsize=10.2,
         fontweight="bold",
         y=0.99,
     )

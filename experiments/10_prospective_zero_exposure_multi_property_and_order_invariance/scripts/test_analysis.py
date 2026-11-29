@@ -155,16 +155,62 @@ class TestAnalysisPrimitives(unittest.TestCase):
         self.assertEqual(v["n_arms"], 2)
         self.assertEqual(v["H10-proper"], "SUPPORTED")
         self.assertEqual(v["H10-ati-prospective"], "SUPPORTED")
+        self.assertEqual(v["H10-ati-prospective_prereg_literal"], "SUPPORTED")
+        self.assertEqual(v["H10-ati-prospective_exp07_aligned"], "SUPPORTED")
 
-        # Overlapping clause: RPS <= 0.135 with ATI_equal < ctl|editdist (0.8333) alongside MAE <= 0.025 and ATI_min > 0 -> MIXED + explicit sub-verdicts
+        # Overlapping clause under exp07_aligned (>=) vs literal PREREG (>):
         b_eq_low = _mk("b", 0.133)
         b_eq_low["ati_primary"]["ati_equal"] = 0.7935
         v_mix = exp10.evaluate_verdicts({"a": _mk("a", 0.132), "b": b_eq_low}, exp07_fake)
-        self.assertEqual(v_mix["H10-ati-prospective"], "MIXED")
-        self.assertEqual(v_mix["H10-ati-cal-rps"], "SUPPORTED")
-        self.assertEqual(v_mix["H10-ati-min"], "SUPPORTED")
-        self.assertEqual(v_mix["H10-ati-equal-vs-editdist-clause"], "FALSIFIED")
-        self.assertEqual(v_mix["ati_equal_editdist_triggered_arms"], ["b"])
+        self.assertEqual(v_mix["H10-ati-prospective_prereg_literal"], "SUPPORTED")
+        self.assertEqual(v_mix["H10-ati-prospective_exp07_aligned"], "MIXED")
+        self.assertEqual(v_mix["H10-ati-cal-rps_exp07_aligned"], "SUPPORTED")
+        self.assertEqual(v_mix["H10-ati-min_exp07_aligned"], "SUPPORTED")
+        self.assertEqual(v_mix["H10-ati-equal-vs-editdist-clause_exp07_aligned"], "FALSIFIED")
+        self.assertEqual(v_mix["ati_equal_editdist_triggered_exp07_aligned"], ["b"])
+
+        # No beating configurations -> UNTESTABLE across H10-proper and beating-gated ATI checks
+        a_no = _mk("a", 0.19)
+        b_no = _mk("b", 0.19)
+        a_no["beats_const_rps"] = False
+        b_no["beats_const_rps"] = False
+        v_unt = exp10.evaluate_verdicts({"a": a_no, "b": b_no}, exp07_fake)
+        self.assertEqual(v_unt["H10-proper"], "UNTESTABLE")
+        self.assertEqual(v_unt["H10-ati-prospective_prereg_literal"], "UNTESTABLE")
+        self.assertEqual(v_unt["H10-ati-min_exp07_aligned"], "UNTESTABLE")
+        self.assertEqual(v_unt["H10-ati-equal-vs-editdist-clause_exp07_aligned"], "UNTESTABLE")
+
+    def test_partial_zero_repeat_fixture_does_not_crash(self) -> None:
+        if not exp10.MANIFEST_JSON.exists() or not exp10.exp07.ITEMS_JSONL.exists():
+            self.skipTest("Manifest or off-repo items.jsonl unavailable")
+        manifest = exp10.read_json(exp10.MANIFEST_JSON)
+        exp07_sum = exp10.read_json(exp10.EXP07_SUMMARY_JSON)
+        items = exp10.exp07.load_items_verified()
+        baselines, tr, ho = exp10.check_exp07_alignment_and_baselines(exp07_sum, items)
+        by_cond_item = {}
+        rows = []
+        for b in manifest["batches"]:
+            if b["condition"] not in ("CRIT_TR", "CRIT_R1"):
+                continue
+            for slot, pid in enumerate(b["probe_ids"], 1):
+                p = next(x for x in manifest["probes"] if x["probe_id"] == pid)
+                rec = {
+                    "batch_id": b["batch_id"], "condition": b["condition"], "order": b["order"],
+                    "slot": slot, "probe_id": pid, "kind": p["kind"], "task": p["task"],
+                    "item": p["item"], "level": p["level"], "score_0_5": 4,
+                }
+                rows.append(rec)
+                by_cond_item[(b["condition"], p["item"])] = rec
+        partial = {"rows": rows, "by_batch_probe": {}, "by_cond_item": by_cond_item, "by_probe": {}}
+        with mock.patch.object(exp10, "load_arm_csv", return_value=partial):
+            res = exp10.analyze_arm(
+                "grok47_cli", RESULTS_DIR / "scores_grok47_cli.csv", manifest, baselines, tr, ho,
+                exp07_sum["part_b"]["ati_cal_weights"], float(exp07_sum["part_b"]["ati_cal_intercept"]),
+                exp07_sum["part_b"]["gate_cuts"],
+            )
+        self.assertFalse(res["included_in_primary"])
+        self.assertEqual(res["factorial"]["n_rep"], 0)
+        self.assertIsNone(res["factorial"]["excess_V_ord"]["p_val"])
 
 
 class TestArtifactsIfPresent(unittest.TestCase):
@@ -217,6 +263,10 @@ class TestArtifactsIfPresent(unittest.TestCase):
             self.assertEqual(is_prim, a in s["arms"])
             rec = s["arms"][a] if is_prim else excluded[a]
             self.assertAlmostEqual(float(row["V_ord"]), rec["factorial"]["V_ord"]["value"], places=5)
+
+        with (RESULTS_DIR / "ati_prospective.csv").open(encoding="utf-8") as f:
+            ati_rows = list(csv.DictReader(f))
+        self.assertEqual(len(ati_rows), 2 * len(s["arms"]))
 
         # Plotting script must enforce grid(True), real minor ticks for heatmap, and Bug(>=ID) label
         src = (SCRIPTS_DIR / "analysis.py").read_text(encoding="utf-8")

@@ -1,7 +1,7 @@
 # Experiment 10 (2026-11-28): Prospective Zero-Exposure Multi-Property, Order-Invariance, & Fixed Exp 07 `ATI` Validation
 
 **Date:** 2026-11-28 (as of 2026-11-28)
-**Verdicts:** `H10-proper = SUPPORTED` · `H10-order = MIXED` · `H10-verb = MIXED` · `H10-ati-prospective = MIXED` (`ATI_cal_rps` `MAE = 0.0067` `SUPPORTED`; `ATI_min` `SUPPORTED`; unweighted `ATI_equal < ctl|editdist` clause `FALSIFIED` on `gpt-6-astra`)
+**Verdicts:** `H10-proper = SUPPORTED` · `H10-order = MIXED` · `H10-verb = MIXED` · `H10-ati-prospective_prereg_literal = SUPPORTED` (`MAE = 0.0100`, strict `>`) / `H10-ati-prospective_exp07_aligned = MIXED` (`ATI_cal_rps` `MAE = 0.0067` `SUPPORTED`; `ATI_min` `SUPPORTED`; `gpt-6-astra` `ATI_equal < ctl|editdist` `FALSIFIED` clause triggered)
 
 Prospective out-of-lab test of Exp 07 & Exp 09's core predictions on brand-new Lean 4 / VeriBench evaluation runs across independent model families under identical discrete `0–5` 3-file rubric `H1` (`$0.00` extra spend across existing subscriptions):
 

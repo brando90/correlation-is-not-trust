@@ -1,3 +1,5 @@
-arm,model,ati_equal,ati_min,ati_cal_rps,pred_rps,actual_rps,abs_err_rps,gate_all_pass,gate_failed
-astra_codex,gpt-6-astra,0.793536,0.368421,-0.145407,0.145407,0.133386,0.012022,False,V_weak;V_overc
-opus55_claude,claude-opus-5-5,0.927104,0.800000,-0.131105,0.131105,0.132405,0.001300,False,V_weak
+arm,model,definition,ati_equal,ati_min,ati_cal_rps,pred_rps,actual_rps,abs_err_rps,gate_all_pass,gate_failed
+astra_codex,gpt-6-astra,prereg_literal_gt,0.898799,0.459459,-0.121533,0.121533,0.133386,0.011852,False,V_overc
+astra_codex,gpt-6-astra,exp07_aligned_ge,0.793536,0.368421,-0.145407,0.145407,0.133386,0.012022,False,V_weak;V_overc
+opus55_claude,claude-opus-5-5,prereg_literal_gt,0.957407,0.800000,-0.124232,0.124232,0.132405,0.008173,True,
+opus55_claude,claude-opus-5-5,exp07_aligned_ge,0.927104,0.800000,-0.131105,0.131105,0.132405,0.001300,False,V_weak
