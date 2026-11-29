@@ -1,6 +1,19 @@
-# correlation-is-not-trust: shared state (as of 2026-11-27)
+# correlation-is-not-trust: shared state (as of 2026-11-28)
 
-## cursor (this run)
+## antigravity (this run)
+- updated: 2026-11-28
+- branch: main
+- exp10_prospective: done (`H10-proper` & `H10-ati-prospective` supported; `H10-order` & `H10-verb` mixed; `$0.00` extra spend)
+  - `astra_codex` (`gpt-6-astra` `medium`, `Codex CLI --sandbox read-only`, `vals-codex`, `603/603=100%`): `all5 RPS = 0.1334 [0.1138, 0.1545]`, `p = 0.0225` vs `CONST_train`; `V_weak = 0.632`, `V_overc = 0.541`, `V_bug = 0.838`; `V_ms/V_vac/V_fmt/V_rn = 0.000`; `V_rep_crit = 0.067`, `V_ord = 0.156`, `V_verb_crit = 0.022`.
+  - `opus55_claude` (`claude-opus-5-5`, `Claude Code CLI --tools ''`, `plan-rr stanford-claude`, `585/603=97.0%`): `all5 RPS = 0.1324 [0.1128, 0.1539]`, `p = 0.0235`; `V_weak = 0.182`, `V_overc = 0.056`, `V_bug = 0.500`; `V_rep_crit = 0.200`, `V_ord = 0.244`, `V_verb_crit = 0.200`.
+  - Frozen Exp 07 `ATI_cal_rps` out-of-lab `MAE = 0.0067` (`pred_RPS = 0.1454`, `0.1311`; `ATI_min = 0.368`, `0.800 > 0.000` controls).
+  - `grok47_cli` (`grok-4.7`, `Grok CLI`, `personal-grok`): quota-halted at `135/603=22.4%`, cleanly excluded from confirmatory inference by pre-committed `>= 95%` gate; descriptive matched `RPS = 0.1304`, `V_rep_crit = 0.033`, `V_ord = 0.080`, `V_verb_crit = 0.150`.
+- exp06_arm_i: supported (`V_bug = 0.108 [0.000, 0.259]`; `claude-opus-5-5`, Claude Code CLI, `vals-claude-opus`)
+- exp07_h1_proper: supported (`29/29`, `27/27`, `24/24` fail `V_weak` or `V_rep`)
+- exp07_h_idea3: prereg_literal=supported / leak_free_prereg=falsified / leak_free_extension_ati_min=supported
+- exp07_h2_new: supported (new VeriBench rating-weighted `P(r == 5) = 0.729 [0.605, 0.850]`)
+
+## cursor (record from 2026-11-27)
 - updated: 2026-11-27
 - branch: main
 - exp08_h1_cal: untestable (task-held-out `CAL` `RPS` minus train-only constant: A `+0.0007 [-0.0046, +0.0060]`, A2 `+0.0020 [+0.0008, +0.0035]`, B `-0.0066 [-0.0229, +0.0136]`; exact `V_bug` unchanged for A and B; B `RN_d` `> 0.05` `0.375` to `0.000`, exact-change share stays `0.583`)
@@ -9,10 +22,3 @@
 - exp09_h_pred: supported (rho-targeted ridge OOF Spearman `0.424 [0.195, 0.607]`, `p = 0.0018`; unfitted `ATI_equal` remains the experiment 07 value `0.788`)
 - doing: results committed on main
 - next: prospective zero-exposure judge run on Vals or Stanford lanes; not started here (no plan router on this VM)
-
-## antigravity (unchanged record from 2026-11-26)
-- updated: 2026-11-26T16:36-08:00
-- exp06_arm_i: supported (`V_bug = 0.108 [0.000, 0.259]`; `claude-opus-5-5`, Claude Code CLI, `vals-claude-opus`)
-- exp07_h1_proper: supported (`29/29`, `27/27`, `24/24` fail `V_weak` or `V_rep`)
-- exp07_h_idea3: prereg_literal=supported / leak_free_prereg=falsified / leak_free_extension_ati_min=supported
-- exp07_h2_new: supported (new VeriBench rating-weighted `P(r == 5) = 0.729 [0.605, 0.850]`)

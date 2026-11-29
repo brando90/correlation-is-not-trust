@@ -1,0 +1,73 @@
+{
+  "date": "2026-11-28",
+  "extra_spend_usd": 0.0,
+  "arms": {
+    "astra_codex": {
+      "batches_completed": 121,
+      "scores_completed": 603,
+      "coverage": 1.0,
+      "lanes_observed": [
+        "vals-codex"
+      ],
+      "models_observed": [
+        "gpt-6-astra"
+      ],
+      "attempt_histogram": {
+        "1": 121
+      },
+      "rubric_sha256": "5781b0e34b3c77fdd9db0233d741c5d6516ff8117e045ef2210b5478d67d298d",
+      "tokens_total": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 2026496,
+        "input_tokens": 5536827,
+        "output_tokens": 33548,
+        "reasoning_output_tokens": 14007
+      },
+      "halt_reason": null,
+      "cli_note": "Uniform medium reasoning effort on Codex CLI --sandbox read-only."
+    },
+    "opus55_claude": {
+      "batches_completed": 117,
+      "scores_completed": 585,
+      "coverage": 0.970149,
+      "lanes_observed": [
+        "stanford-claude"
+      ],
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "attempt_histogram": {
+        "1": 117
+      },
+      "rubric_sha256": "5781b0e34b3c77fdd9db0233d741c5d6516ff8117e045ef2210b5478d67d298d",
+      "tokens_total": {
+        "cache_creation_input_tokens": 5001232,
+        "cache_read_input_tokens": 1904833,
+        "input_tokens": 234,
+        "output_tokens": 80863
+      },
+      "halt_reason": "plan-rr paused stanford-claude at five_hour 80% utilization cap after batch 117/121 (585/603 = 97.01%, passing prereg >=95% gate); vals-claude-opus lacked fresh non-overage entitlement reading so router cleanly stopped.",
+      "cli_note": "Ran via plan-rr --experiment --skip <all non-claude-opus lanes>."
+    },
+    "grok47_cli": {
+      "batches_completed": 27,
+      "scores_completed": 135,
+      "coverage": 0.223881,
+      "lanes_observed": [
+        "personal-grok"
+      ],
+      "models_observed": [
+        "grok-4.7"
+      ],
+      "attempt_histogram": {
+        "1": 24,
+        "2": 2,
+        "3": 1
+      },
+      "rubric_sha256": "5781b0e34b3c77fdd9db0233d741c5d6516ff8117e045ef2210b5478d67d298d",
+      "tokens_total": {},
+      "halt_reason": "personal-grok free Grok Build usage limit reached after 27/121 batches (135/603 = 22.39%); excluded from confirmatory primary inference under prereg >=95% completeness gate.",
+      "cli_note": "Uniform flags: --reasoning-effort medium --max-turns 1 --tools '' --no-plan --disable-web-search --no-memory --no-subagents across 1 pilot + 6 parallel shards."
+    }
+  }
+}
