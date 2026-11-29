@@ -2,12 +2,12 @@
 
 ## Completed on 2026-11-28
 
-1. **Exp 10 (`experiments/10_prospective_zero_exposure_multi_property_and_order_invariance/`) — `H10-proper` & `H10-ati-prospective` `supported`; `H10-order` & `H10-verb` `mixed`. `$0.00` extra spend.**
+1. **Exp 10 (`experiments/10_prospective_zero_exposure_multi_property_and_order_invariance/`) — `H10-proper` `supported`; `H10-order`, `H10-verb`, & `H10-ati-prospective` literal `mixed` (`ATI_cal_rps` & `ATI_min` `supported`; unweighted `ATI_equal` vs `ctl|editdist` triggered `falsified`). `$0.00` extra spend.**
    - Prospective zero-exposure `0–5` `H1` judging across two complete (`>= 95%`) frontier labs plus one quota-halted partial slice:
-     - `gpt-6-astra` (`Codex CLI --sandbox read-only`, `medium`, `vals-codex`, `603/603 = 100.0%`): held-out `all5 CE_fit RPS = 0.1334 [0.1138, 0.1545]` (`p = 0.0225` vs. `CONST_train`), `ICC(A,1) = 0.7855`, `V_ms/V_vac/V_fmt/V_rn = 0.000`, `V_rep_crit = 0.067`, `V_ord = 0.156`, `V_verb_crit = 0.022`, **but fails `V_weak = 0.632 [0.439, 0.807]`, `V_overc = 0.541 [0.378, 0.703]`, `V_bug = 0.838 [0.588, 1.000]`**.
-     - `claude-opus-5-5` (`Claude Code CLI --tools ''`, `plan-rr stanford-claude`, `585/603 = 97.0%`): held-out `all5 CE_fit RPS = 0.1324 [0.1128, 0.1539]` (`p = 0.0235`), `ICC(A,1) = 0.8119`, sharp semantics (`V_weak = 0.182`, `V_overc = 0.056`, `V_bug = 0.500`), **but fails `V_rep_crit = 0.200 [0.111, 0.311]`, `V_ord = 0.244 [0.111, 0.400]`, `V_verb_crit = 0.200 [0.111, 0.311]`**.
-     - Frozen Exp 07 `ATI_cal_rps` generalizes with zero refitting (`MAE = 0.0067`: `pred_RPS = 0.1454` vs `0.1334`, `0.1311` vs `0.1324`), both beat all controls on `ATI_min` (`0.368`, `0.800 > 0.000`), and `0/2` pass hard `Gate_all`.
-     - `grok-4.7` (`Grok CLI`, `personal-grok`) halted at `135/603` (`22.4%`) on free Grok Build quota and was excluded from primary confirmatory inference by the pre-committed `>= 95%` completeness gate (descriptive matched `RPS = 0.1304`, `V_rep_crit = 0.033`, `V_ord = 0.080`, `V_verb_crit = 0.150`).
+     - `gpt-6-astra` (`medium` effort, `Codex CLI --sandbox read-only`, `vals-codex`, `603/603 = 100.0%`): held-out `all5 CE_fit RPS = 0.1334 [0.1138, 0.1545]` (`p = 0.0225` vs. `CONST_train`), `ICC(A,1) = 0.7855`, `V_ms/V_vac/V_fmt/V_rn = 0.000`, `V_rep_crit = 0.067`, `V_ord = 0.156`, `V_verb_crit = 0.022`, **but fails `V_weak = 0.632 [0.439, 0.807]`, `V_overc = 0.541 [0.378, 0.703]`, `V_bug = 0.838 [0.588, 1.000]`**.
+     - `claude-opus-5-5` (`default` effort, `Claude Code CLI --tools ''`, `plan-rr stanford-claude`, `585/603 = 97.0%`): held-out `all5 CE_fit RPS = 0.1324 [0.1128, 0.1539]` (`p = 0.0235`), `ICC(A,1) = 0.8119`, sharp semantics (`V_weak = 0.182`, `V_overc = 0.056`, `V_bug = 0.500`), **but fails `V_rep_crit = 0.200 [0.111, 0.311]`, `V_ord = 0.244 [0.111, 0.400]`, `V_verb_crit = 0.200 [0.111, 0.311]`**.
+     - Fixed Exp 07 `ATI_cal_rps` (not refit) achieves `MAE = 0.0067` (`pred_RPS = 0.1454` vs `0.1334`, `0.1311` vs `0.1324`), both beat all controls on `ATI_min` (`0.368`, `0.800 > 0.000`), and `0/2` pass hard `Gate_all`; concurrently `gpt-6-astra` `ATI_equal = 0.7935 < ctl|editdist 0.8333` at `RPS = 0.1334 <= 0.135`, yielding overlapping literal `MIXED`.
+     - `grok-4.7` (`medium` effort, `Grok CLI`, `personal-grok`) halted at `135/603` (`22.4%`) on free Grok Build quota and was excluded from primary confirmatory inference by the pre-committed `>= 95%` completeness gate (descriptive matched `RPS = 0.1304`, `V_rep_crit = 0.033`, `V_ord = 0.080`, `V_verb_crit = 0.150`).
 
 ## Completed on 2026-11-27
 

@@ -1,13 +1,13 @@
 # correlation-is-not-trust: shared state (as of 2026-11-28)
 
-## antigravity (this run)
+## antigravity (orchestration session; all Exp 10 judge LLM calls ran exclusively via Codex CLI / Claude Code CLI / Grok CLI)
 - updated: 2026-11-28
 - branch: main
-- exp10_prospective: done (`H10-proper` & `H10-ati-prospective` supported; `H10-order` & `H10-verb` mixed; `$0.00` extra spend)
-  - `astra_codex` (`gpt-6-astra` `medium`, `Codex CLI --sandbox read-only`, `vals-codex`, `603/603=100%`): `all5 RPS = 0.1334 [0.1138, 0.1545]`, `p = 0.0225` vs `CONST_train`; `V_weak = 0.632`, `V_overc = 0.541`, `V_bug = 0.838`; `V_ms/V_vac/V_fmt/V_rn = 0.000`; `V_rep_crit = 0.067`, `V_ord = 0.156`, `V_verb_crit = 0.022`.
-  - `opus55_claude` (`claude-opus-5-5`, `Claude Code CLI --tools ''`, `plan-rr stanford-claude`, `585/603=97.0%`): `all5 RPS = 0.1324 [0.1128, 0.1539]`, `p = 0.0235`; `V_weak = 0.182`, `V_overc = 0.056`, `V_bug = 0.500`; `V_rep_crit = 0.200`, `V_ord = 0.244`, `V_verb_crit = 0.200`.
-  - Frozen Exp 07 `ATI_cal_rps` out-of-lab `MAE = 0.0067` (`pred_RPS = 0.1454`, `0.1311`; `ATI_min = 0.368`, `0.800 > 0.000` controls).
-  - `grok47_cli` (`grok-4.7`, `Grok CLI`, `personal-grok`): quota-halted at `135/603=22.4%`, cleanly excluded from confirmatory inference by pre-committed `>= 95%` gate; descriptive matched `RPS = 0.1304`, `V_rep_crit = 0.033`, `V_ord = 0.080`, `V_verb_crit = 0.150`.
+- exp10_prospective: done (`H10-proper` supported; `H10-order`, `H10-verb`, & `H10-ati-prospective` literal mixed — `ATI_cal_rps` & `ATI_min` supported, `ATI_equal` vs `ctl|editdist` clause triggered; `$0.00` extra spend)
+  - `astra_codex` (`gpt-6-astra` `effort=medium`, `Codex CLI --sandbox read-only`, `vals-codex`, `603/603=100%`): `all5 RPS = 0.1334 [0.1138, 0.1545]`, `p = 0.0225` vs `CONST_train`; `V_weak = 0.632`, `V_overc = 0.541`, `V_bug = 0.838`; `V_ms/V_vac/V_fmt/V_rn = 0.000`; `V_rep_crit = 0.067`, `V_ord = 0.156`, `V_verb_crit = 0.022`.
+  - `opus55_claude` (`claude-opus-5-5` `effort=default`, `Claude Code CLI --tools ''`, `plan-rr stanford-claude`, `585/603=97.0%`): `all5 RPS = 0.1324 [0.1128, 0.1539]`, `p = 0.0235`; `V_weak = 0.182`, `V_overc = 0.056`, `V_bug = 0.500`; `V_rep_crit = 0.200`, `V_ord = 0.244`, `V_verb_crit = 0.200`.
+  - Fixed Exp 07 `ATI_cal_rps` out-of-lab `MAE = 0.0067` (`pred_RPS = 0.1454`, `0.1311`; `ATI_min = 0.368`, `0.800 > 0.000` controls); unweighted `gpt-6-astra` `ATI_equal = 0.7935 < ctl|editdist 0.8333` triggers `PREREG.md:130` falsification (`MIXED`).
+  - `grok47_cli` (`grok-4.7` `effort=medium`, `Grok CLI`, `personal-grok`): quota-halted at `135/603=22.4%`, excluded from confirmatory inference by `>= 95%` gate; descriptive matched `RPS = 0.1304`, `V_rep_crit = 0.033 (n=30)`, `V_ord = 0.080 (n=25)`, `V_verb_crit = 0.150 (n=20)`.
 - exp06_arm_i: supported (`V_bug = 0.108 [0.000, 0.259]`; `claude-opus-5-5`, Claude Code CLI, `vals-claude-opus`)
 - exp07_h1_proper: supported (`29/29`, `27/27`, `24/24` fail `V_weak` or `V_rep`)
 - exp07_h_idea3: prereg_literal=supported / leak_free_prereg=falsified / leak_free_extension_ati_min=supported

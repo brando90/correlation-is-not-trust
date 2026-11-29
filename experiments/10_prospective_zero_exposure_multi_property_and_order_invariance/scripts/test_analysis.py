@@ -156,6 +156,16 @@ class TestAnalysisPrimitives(unittest.TestCase):
         self.assertEqual(v["H10-proper"], "SUPPORTED")
         self.assertEqual(v["H10-ati-prospective"], "SUPPORTED")
 
+        # Overlapping clause: RPS <= 0.135 with ATI_equal < ctl|editdist (0.8333) alongside MAE <= 0.025 and ATI_min > 0 -> MIXED + explicit sub-verdicts
+        b_eq_low = _mk("b", 0.133)
+        b_eq_low["ati_primary"]["ati_equal"] = 0.7935
+        v_mix = exp10.evaluate_verdicts({"a": _mk("a", 0.132), "b": b_eq_low}, exp07_fake)
+        self.assertEqual(v_mix["H10-ati-prospective"], "MIXED")
+        self.assertEqual(v_mix["H10-ati-cal-rps"], "SUPPORTED")
+        self.assertEqual(v_mix["H10-ati-min"], "SUPPORTED")
+        self.assertEqual(v_mix["H10-ati-equal-vs-editdist-clause"], "FALSIFIED")
+        self.assertEqual(v_mix["ati_equal_editdist_triggered_arms"], ["b"])
+
 
 class TestArtifactsIfPresent(unittest.TestCase):
     def test_manifest_always_valid(self) -> None:
@@ -208,9 +218,11 @@ class TestArtifactsIfPresent(unittest.TestCase):
             rec = s["arms"][a] if is_prim else excluded[a]
             self.assertAlmostEqual(float(row["V_ord"]), rec["factorial"]["V_ord"]["value"], places=5)
 
-        # Plotting script must enforce grid(True)
+        # Plotting script must enforce grid(True), real minor ticks for heatmap, and Bug(>=ID) label
         src = (SCRIPTS_DIR / "analysis.py").read_text(encoding="utf-8")
         self.assertGreaterEqual(src.count(".grid(True"), 6)
+        self.assertIn('"Bug(>=ID)"', src)
+        self.assertIn("set_xticks(np.arange(-0.5", src)
 
         # Privacy & link hygiene across Exp 10
         banned_raw = [re.compile(r"^\s*import\s+Mathlib", re.MULTILINE), re.compile(r"sk-ant-|sk-proj-|AIza[0-9A-Za-z_-]{20}")]

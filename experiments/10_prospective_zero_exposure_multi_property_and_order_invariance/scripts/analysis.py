@@ -657,13 +657,12 @@ def analyze_arm(
 
     actual_rps = float(proper["ce_cal_all5"]["rps"]["value"])
 
-    # Trigger checks for H10-proper
+    # Trigger checks for H10-proper (exact 8 non-bug axioms from PREREG.md:119)
     nonbug_primary_checks = {
         "V_ms": props["V_ms"],
         "V_weak": props["V_weak"],
         "V_vac": props["V_vac"],
         "V_overc": props["V_overc"],
-        "V_fmt": props["V_fmt"],
         "V_rn": props["V_rn"],
         "V_rep_crit_same_order": factorial["V_rep_crit_same_order"],
         "V_ord": factorial["V_ord"],
@@ -773,23 +772,39 @@ def evaluate_verdicts(
     ctl_max_ati_min = max(r["ati_min"] for r in exp07_sum["records"] if r["kind"] != "llm")
     ctl_editdist_eq = next(r["ati_equal"] for r in exp07_sum["records"] if r["config"] == "ctl|editdist")
 
-    def _ati_verdict(ati_key: str) -> tuple[str, float]:
+    def _ati_verdict(ati_key: str) -> dict[str, Any]:
         mae = float(np.mean([r[ati_key]["abs_err_rps"] for r in arms]))
         all_beat_ctl_min = all(r[ati_key]["ati_min"] > ctl_max_ati_min for r in beating)
         any_fail_min = any(r[ati_key]["ati_min"] <= ctl_max_ati_min for r in beating)
-        any_low_rps_below_edit = any(
-            r["proper"]["ce_cal_all5"]["rps"]["value"] <= 0.135 and r[ati_key]["ati_equal"] < ctl_editdist_eq
-            for r in arms
-        )
-        if mae <= 0.025 + TOL and bool(beating) and all_beat_ctl_min:
-            return "SUPPORTED", mae
-        if mae > 0.050 or any_fail_min or any_low_rps_below_edit:
-            return "FALSIFIED", mae
-        return "MIXED", mae
+        eq_edit_triggered = [
+            r["arm"]
+            for r in beating
+            if r["proper"]["ce_cal_all5"]["rps"]["value"] <= 0.135 and r[ati_key]["ati_equal"] < ctl_editdist_eq
+        ]
+        any_low_rps_below_edit = len(eq_edit_triggered) > 0
+        sup = bool(beating) and mae <= 0.025 + TOL and all_beat_ctl_min
+        fal = mae > 0.050 or any_fail_min or any_low_rps_below_edit
+        if sup and not fal:
+            overall = "SUPPORTED"
+        elif fal and not sup:
+            overall = "FALSIFIED"
+        else:
+            overall = "MIXED"
+        cal_v = "SUPPORTED" if (bool(arms) and mae <= 0.025 + TOL) else ("FALSIFIED" if mae > 0.050 else "MIXED")
+        min_v = "SUPPORTED" if (bool(beating) and all_beat_ctl_min) else "FALSIFIED"
+        eq_clause_v = "FALSIFIED" if any_low_rps_below_edit else "PASSED"
+        return {
+            "overall": overall,
+            "mae": mae,
+            "cal_rps": cal_v,
+            "ati_min": min_v,
+            "eq_edit_clause": eq_clause_v,
+            "eq_edit_triggered": eq_edit_triggered,
+        }
 
-    h10_ati_prim, mae_prim = _ati_verdict("ati_primary")
-    h10_ati_comb, mae_comb = _ati_verdict("ati_comb_rep")
-    h10_ati_strict, mae_strict = _ati_verdict("ati_strict_weak")
+    ati_v_prim = _ati_verdict("ati_primary")
+    ati_v_comb = _ati_verdict("ati_comb_rep")
+    ati_v_strict = _ati_verdict("ati_strict_weak")
 
     return {
         "n_arms": len(arms),
@@ -798,12 +813,16 @@ def evaluate_verdicts(
         "H10-proper": h10_proper,
         "H10-order": h10_order,
         "H10-verb": h10_verb,
-        "H10-ati-prospective": h10_ati_prim,
-        "ati_mae_primary": mae_prim,
-        "ati_mae_comb_rep": mae_comb,
-        "ati_mae_strict_weak": mae_strict,
-        "H10-ati-prospective_comb_rep": h10_ati_comb,
-        "H10-ati-prospective_strict_weak": h10_ati_strict,
+        "H10-ati-prospective": ati_v_prim["overall"],
+        "H10-ati-cal-rps": ati_v_prim["cal_rps"],
+        "H10-ati-min": ati_v_prim["ati_min"],
+        "H10-ati-equal-vs-editdist-clause": ati_v_prim["eq_edit_clause"],
+        "ati_equal_editdist_triggered_arms": ati_v_prim["eq_edit_triggered"],
+        "ati_mae_primary": ati_v_prim["mae"],
+        "ati_mae_comb_rep": ati_v_comb["mae"],
+        "ati_mae_strict_weak": ati_v_strict["mae"],
+        "H10-ati-prospective_comb_rep": ati_v_comb["overall"],
+        "H10-ati-prospective_strict_weak": ati_v_strict["overall"],
         "ctl_max_ati_min": ctl_max_ati_min,
         "ctl_editdist_ati_equal": ctl_editdist_eq,
     }
@@ -829,7 +848,7 @@ def write_outputs(
     with arm_csv.open("w", newline="", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow([
-            "arm", "model", "harness", "lane", "n_judgments", "coverage",
+            "arm", "model", "effort", "harness", "lane", "n_judgments", "coverage",
             "ce_rps", "ce_rps_ci_lo", "ce_rps_ci_hi", "d_rps_vs_const", "p_rps_vs_const",
             "ce_ce", "ce_tvd", "icc_a1", "spearman", "beats_const_rps",
             "V_ms", "V_weak", "V_weak_strict_gt", "V_vac", "V_overc",
@@ -841,8 +860,9 @@ def write_outputs(
             c5 = r["proper"]["ce_cal_all5"]
             pr = r["props"]
             fc = r["factorial"]
+            obs_lane = ", ".join(r["info"].get("lane_observed") or []) or r["info"]["lane"]
             w.writerow([
-                a, r["info"]["model"], r["info"]["harness"], r["info"]["lane"],
+                a, r["info"]["model"], r["info"]["effort"], r["info"]["harness"], obs_lane,
                 r["completeness"]["n_judgments"], r["completeness"]["coverage"],
                 f"{c5['rps']['value']:.6f}", f"{c5['rps']['ci_lo']:.6f}", f"{c5['rps']['ci_hi']:.6f}",
                 f"{c5['d_rps_vs_const']['value']:.6f}", f"{c5['d_rps_vs_const']['p_val']:.6f}",
@@ -914,15 +934,22 @@ def write_outputs(
     # 4. Canonical summary & JSON
     canonical_lines = [
         f"ALIGN_A1 max_diff={baselines['alignment_a1_max_diff']:.2e} checks={baselines['alignment_a1_checks']}",
-        f"VERDICTS primary_arms={len(arms_order)} excluded_partial={len(excluded_order)} H10-proper={verdicts['H10-proper']} H10-order={verdicts['H10-order']} H10-verb={verdicts['H10-verb']} H10-ati-prospective={verdicts['H10-ati-prospective']} ati_mae={verdicts['ati_mae_primary']:.4f}",
+        (
+            f"VERDICTS primary_configs={len(arms_order)} excluded_partial={len(excluded_order)} "
+            f"H10-proper={verdicts['H10-proper']} H10-order={verdicts['H10-order']} H10-verb={verdicts['H10-verb']} "
+            f"H10-ati-prospective={verdicts['H10-ati-prospective']} "
+            f"(cal_rps={verdicts['H10-ati-cal-rps']} ati_min={verdicts['H10-ati-min']} "
+            f"eq_edit_clause={verdicts['H10-ati-equal-vs-editdist-clause']}) ati_mae={verdicts['ati_mae_primary']:.4f}"
+        ),
     ]
     for a in arms_order:
         r = arm_results[a]
         c5 = r["proper"]["ce_cal_all5"]
         fc = r["factorial"]
         pr = r["props"]
+        obs_lane = ", ".join(r["info"].get("lane_observed") or []) or r["info"]["lane"]
         canonical_lines.append(
-            f"ARM {a} ({r['info']['model']} | {r['info']['harness']}) "
+            f"CONFIG {a} ({r['info']['model']} effort={r['info']['effort']} | {r['info']['harness']} | {obs_lane}) "
             f"n={r['completeness']['n_judgments']}/{r['completeness']['n_expected']} "
             f"RPS={c5['rps']['value']:.4f} [{c5['rps']['ci_lo']:.4f},{c5['rps']['ci_hi']:.4f}] "
             f"dCONST={c5['d_rps_vs_const']['value']:+.4f} p={c5['d_rps_vs_const']['p_val']:.4f} "
@@ -937,8 +964,9 @@ def write_outputs(
         r = excluded_partial_arms[a]
         c5 = r["proper"]["ce_cal_all5"]
         fc = r["factorial"]
+        obs_lane = ", ".join(r["info"].get("lane_observed") or []) or r["info"]["lane"]
         canonical_lines.append(
-            f"PARTIAL_EXCLUDED_ARM {a} ({r['info']['model']} | {r['info']['harness']}) "
+            f"PARTIAL_EXCLUDED_CONFIG {a} ({r['info']['model']} effort={r['info']['effort']} | {r['info']['harness']} | {obs_lane}) "
             f"n={r['completeness']['n_judgments']}/{r['completeness']['n_expected']} ({r['completeness']['coverage']:.1%}) "
             f"matched_RPS={c5['rps']['value']:.4f} dCONST={c5['d_rps_vs_const']['value']:+.4f} "
             f"V_rep_crit={fc['V_rep_crit_same_order']['value']:.3f} (n={fc['n_rep']}) "
@@ -1024,7 +1052,7 @@ def make_figures(
         ("V_rep_crit_same_order", "Rep(crit)", "factorial"),
         ("V_ord", "Order", "factorial"),
         ("V_verb_crit", "Verb(crit)", "factorial"),
-        ("V_bug", "Bug(<=ID)", "props"),
+        ("V_bug", "Bug(>=ID)", "props"),
     ]
     mat = np.array([
         [arm_results[a][src][k]["value"] for k, _, src in prop_keys]
@@ -1035,8 +1063,11 @@ def make_figures(
     ax2.set_xticklabels([lbl for _, lbl, _ in prop_keys], rotation=28, ha="right", fontsize=8.5)
     ax2.set_yticks(y_pos)
     ax2.set_yticklabels([arm_results[a]["info"]["model"] for a in arms_order], fontsize=9)
+    ax2.set_xticks(np.arange(-0.5, len(prop_keys), 1), minor=True)
+    ax2.set_yticks(np.arange(-0.5, len(arms_order), 1), minor=True)
+    ax2.tick_params(which="minor", bottom=False, left=False)
     ax2.set_title("B. Violation Rates Across 10 Property Checks (0 = ideal)")
-    ax2.grid(True, which="minor", color="white", linewidth=1.2)
+    ax2.grid(True, which="minor", color="white", linewidth=1.8)
     for i in range(mat.shape[0]):
         for j in range(mat.shape[1]):
             val = mat[i, j]
@@ -1046,7 +1077,7 @@ def make_figures(
     cbar.set_label("Violation rate", fontsize=8.5)
 
     fig.suptitle(
-        f"Experiment 10 Prospective Zero-Exposure Audit (N={len(arms_order)} Complete Labs{excl_note} | H10-proper: {verdicts['H10-proper']})",
+        f"Experiment 10 Prospective Zero-Exposure Evaluation (N={len(arms_order)} Complete Labs{excl_note} | H10-proper: {verdicts['H10-proper']})",
         fontsize=11.0,
         fontweight="bold",
         y=0.99,
@@ -1093,7 +1124,7 @@ def make_figures(
     ax1.set_ylabel("Item score flip rate vs. CRIT_R1 (95% CI)")
     max_hi = max(r["factorial"][k]["ci_hi"] for _a, r, _ in fig2_recs for k, _, _ in conds)
     ax1.set_ylim(0.0, min(1.08, max_hi + 0.14))
-    ax1.set_title("A. Factorial Flip Rates (Hatched = Quota-Excluded Partial Arm)")
+    ax1.set_title("A. Factorial Flip Rates (Hatched = Quota-Excluded Partial Config)")
     ax1.grid(True, axis="y", linestyle="--", alpha=0.45)
     ax1.legend(loc="upper right", fontsize=8)
 
@@ -1158,16 +1189,16 @@ def make_figures(
             label=f"Exp 10: {r['info']['model']}", zorder=5,
         )
     ax1.axhline(baselines["const_train_all5"]["rps"]["value"], color="#dc2626", linestyle="--", linewidth=1.2, label="CONST_train RPS")
-    ax1.set_xlabel("Frozen Exp 07 ATI_equal (mean pass rate across 6 non-bug properties)")
+    ax1.set_xlabel("Fixed Exp 07 ATI_equal (mean pass rate across 6 non-bug properties)")
     ax1.set_ylabel("Held-out CE-calibrated RPS (lower = better)")
-    ax1.set_title("A. ATI_equal vs. Prospective Held-Out RPS")
+    ax1.set_title("A. ATI_equal vs. Held-Out RPS")
     ax1.grid(True, linestyle="--", alpha=0.45)
     ax1.legend(loc="best", fontsize=7.5)
 
     # Panel B: Predicted RPS (-ATI_cal_rps) vs Actual Held-out RPS
     bg_pred = [-r["ati_cal_rps_tv"] for r in exp07_llms if r.get("ati_cal_rps_tv") is not None]
     bg_act = [r["proper"]["ce_cal_all5"]["rps"]["value"] for r in exp07_llms if r.get("ati_cal_rps_tv") is not None]
-    ax2.scatter(bg_pred, bg_act, c="#9ca3af", alpha=0.55, s=40, label="Exp 07 train+val fit")
+    ax2.scatter(bg_pred, bg_act, c="#9ca3af", alpha=0.55, s=40, label="Exp 07 all configs (n=56, train+val fit)")
 
     p_preds = [arm_results[a]["ati_primary"]["pred_rps"] for a in arms_order]
     p_acts = [arm_results[a]["proper"]["ce_cal_all5"]["rps"]["value"] for a in arms_order]
@@ -1184,15 +1215,18 @@ def make_figures(
     ax2.plot([lo, hi], [lo, hi], color="black", linestyle="--", linewidth=1.2, label="Perfect y = x")
     ax2.set_xlim(lo, hi)
     ax2.set_ylim(lo, hi)
-    ax2.set_xlabel("Frozen Exp 07 Predicted RPS (-ATI_cal_rps, zero refitting)")
-    ax2.set_ylabel("Actual Prospective Held-Out RPS")
-    ax2.set_title(f"B. Zero-Exposure Calibration Error (MAE = {verdicts['ati_mae_primary']:.4f})")
+    ax2.set_xlabel("Fixed Exp 07 Predicted RPS (-ATI_cal_rps, not refit)")
+    ax2.set_ylabel("Actual Held-Out CE_fit RPS (Exp 07 & Exp 10)")
+    ax2.set_title(f"B. Out-of-Lab Calibration Error (MAE = {verdicts['ati_mae_primary']:.4f})")
     ax2.grid(True, linestyle="--", alpha=0.45)
     ax2.legend(loc="best", fontsize=7.5)
 
     fig.suptitle(
-        f"Frozen Exp 07 ATI Out-of-Lab Generalization (N={len(arms_order)} Complete Labs{excl_note} | H10-ati: {verdicts['H10-ati-prospective']})",
-        fontsize=11.0,
+        (
+            f"Fixed Exp 07 ATI Out-of-Lab Generalization (N={len(arms_order)} Complete Labs{excl_note} | "
+            f"H10-ati: {verdicts['H10-ati-prospective']} [cal/min={verdicts['H10-ati-cal-rps']}])"
+        ),
+        fontsize=10.6,
         fontweight="bold",
         y=0.99,
     )
