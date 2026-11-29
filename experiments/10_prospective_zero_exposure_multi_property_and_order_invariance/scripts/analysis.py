@@ -63,8 +63,8 @@ ARM_META = {
     "grok47_cli": {
         "label": "grok-4.7 (Grok CLI)",
         "model": "grok-4.7",
-        "effort": "default",
-        "harness": "Grok CLI (--no-plan --disable-web-search)",
+        "effort": "medium",
+        "harness": "Grok CLI (--no-plan --disable-web-search --tools '' --max-turns 1 --reasoning-effort medium)",
         "lane": "personal-grok",
         "color": "#059669",
     },
