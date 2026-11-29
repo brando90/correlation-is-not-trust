@@ -1,23 +1,20 @@
 {
   "presentation_id": "1s5kxKWdi0_FUkuVxSDAvWBG2ewaepplvvLGjMSdCGCs",
-  "live_url": "https://docs.google.com/presentation/d/1s5kxKWdi0_FUkuVxSDAvWBG2ewaepplvvLGjMSdCGCs/edit",
-  "title": "Correlation Is Not Trust: LLM Judges That Match Human Ratings Still Fail Axiomatic Properties",
   "slide_count": 19,
-  "populated_speaker_notes": 19,
-  "base_commit": "f87cdefcd1847e7e82da9bd1f93ad7222f6af6f3",
-  "exported_at_utc": "2026-11-29T21:29:58Z",
+  "main_slides": 14,
+  "backup_slides": 5,
   "files": {
     "correlation-is-not-trust-slides.pptx": {
-      "sha256": "6835ba3d1641aac77a3e3921bddd759ae52f8aafda3ded18377cffaa93a5b604",
-      "bytes": 1424102
+      "sha256": "843780c3d12c3f8ff9317ff4189aa5d0f1abe486b86403a97535b2637776b7f7",
+      "bytes": 1441410
     },
     "correlation-is-not-trust-slides.pdf": {
-      "sha256": "90399275296bf2f2c636cb2efb258f04f7ea4916ccec48436e35c78773a43153",
-      "bytes": 1341007
+      "sha256": "7bc166e6c5764ef5cea44667375a1c619a66981b799f210f779007a885958bf3",
+      "bytes": 1350035
     },
     "correlation-is-not-trust-slides.txt": {
-      "sha256": "94024aa640e33777d92e267607ff6473c407ff9d0d7aebb7cbb950663a052532",
-      "bytes": 38861
+      "sha256": "1ca4267ff0a0850f65b45a6376c1ea2c0c0f8657cff98b2b143e2b1e75a06379",
+      "bytes": 48799
     }
   }
 }

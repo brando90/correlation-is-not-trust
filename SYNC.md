@@ -6,7 +6,7 @@
 - docs_ledger: done (`docs/STATE_OF_EVIDENCE.md`, Exps 01–10 verbatim numbers, 95% CIs, `Gate_all`, fixed `ATI` weights)
 - paper_aaai27: done (`paper_latex_and_notes/AAAI_2027_CorrelationIsNotTrust/` dual build `00_main_aaai_2027.pdf` anonymized + `00_main_arxiv.pdf` preprint + supplementary; improved title *Correlation Is Not Trust: LLM Judges That Match Human Ratings Still Fail Axiomatic Properties*)
 - mega_tech_report: done (`paper_latex_and_notes/mega_tech_report/mega_tech_report.pdf`, chronological Exps 01–10 by `git log --follow`)
-- slides_phd_defense: done (live deck `1s5kxKWdi0_FUkuVxSDAvWBG2ewaepplvvLGjMSdCGCs`, 14 main + 5 executive backup `BACKUP · 1/5`–`5/5`; repo artifacts `slides/aaai27_phd_defense_style/`)
+- slides_phd_defense: done (live deck `1s5kxKWdi0_FUkuVxSDAvWBG2ewaepplvvLGjMSdCGCs`, 14 main + 5 executive backup `BACKUP · 1/5`–`5/5` = `19` slides; Drive PDF `1UXyhE9uVv1SXj48340YlKGwAa1O89lQZ`; repo artifacts `slides/aaai27_phd_defense_style/`; Mid QA `2` stages + Mega QA `3` stages closed `11-29-2026`; `.slide-sync.json` omitted on Mac: `soffice` absent, Keynote `-1700`)
 - repo_parity: done (`README.md`, `CITATION.cff`, `.gitignore`, byte-identical `AGENTS.md`/`CLAUDE.md`, `.cursor/rules/repo-rules.mdc`, `NEXT.md`, `SYNC.md`, Drive PDF sync)
 
 ## antigravity (orchestration session; all Exp 10 judge LLM calls ran exclusively via Codex CLI / Claude Code CLI / Grok CLI)
