@@ -1,0 +1,26 @@
+% !TEX root = 00_main_aaai_2027.tex
+\section{Related Work, Negative Controls, and Practical Recommendations}
+\label{sec:discussion}
+
+% Provenance: Verified citations from 00_main.bib; negative/untestable caveats from Exps 02, 05, 08, 09, 10 RESULTS.md.
+\paragraph{Related Work.}
+Four lines of work frame our study:
+\begin{enumerate}
+\item \emph{LLM-as-a-judge benchmarks and correlation validation:} Standard suites validate judge LLMs via human rank correlation, pairwise accuracy, Cohen's kappa, or Krippendorff's alpha~\citep{zheng2023judging,liu2023geval,kim2024prometheus,kim2024prometheus2,tan2025judgebench,cohen1960coefficient,krippendorff1970estimating,zhuge2025agent}, whereas we show across retrospective and zero-exposure audits that top human-correlating judges routinely fail formal axioms.
+\item \emph{Distributional scoring and calibration:} Decision-theoretic work advocates strictly proper scoring rules such as Brier score~\citep{brier1950verification}, cross-entropy~\citep{good1952rational,gneiting2007strictly}, and RPS~\citep{epstein1969scoring}, recently adopted for LLM evaluation by~\citet{elangovan2025beyond}, \citet{lyu2026humanresidual}, and~\citet{li2026judging}; orthogonal companion work asks which training objective best fits human distributions, whereas we show that even calibrated judges beating humans on RPS/CE/TVD fail axiomatic checks.
+\item \emph{Judge biases and perturbation vulnerabilities:} Prior audits expose verbosity, position, self-enhancement, and rubric-sensitivity biases~\citep{dubois2024lengthcontrolled,saito2023verbosity,wang2024fair,ye2025justice,li2026scoringbias,subasic2026promptlottery}; we extend perturbation auditing to formal Lean~4 semantics, compiler-verified equivalence, and adversarial specification gaming.
+\item \emph{Human label variation:} Work on inherent human disagreement~\citep{pavlick2019inherent,plank2022problem,uma2021learning,aroyo2023dices,nie2020chaosnli,guerdan2025validating} shows that annotators diverge on subjective items; we quantify both cross-rater ceilings and ceiling-saturation artifacts in Lean~4 verification.
+\end{enumerate}
+
+\paragraph{Negative, Untestable, and Censored Controls.}
+Transparent accounting of non-supporting controls bounds our conclusions:
+\begin{itemize}
+\item \textbf{Same-criterion gold overlap (\texttt{Exp~02}, \textsc{MATH-500}):} Across eight \texttt{Qwen2.5-Instruct} (\texttt{1.5B}--\texttt{14B}) \texttt{ref}/\texttt{noref} judges on $176 \times 64$ solutions~\citep{hendrycks2021math}, correlation with gold correctness correlated oppositely with wrong-over-right violations ($\rho = -0.98$) and wording flips ($\rho = -0.93$, $n=8$), leaving \textbf{H1} mixed/unsettled because \texttt{P2} reused the same gold correctness bit as correlation and no human ratings existed.
+\item \textbf{Un-calibrated and task-held-out batch judges (\texttt{Exp~05} and \texttt{Exp~08}):} Six-item batch scoring on 75 Lean files yielded raw RPS worse than an in-sample constant ($0.395$, $0.390$, $0.282$ vs.\ $0.077$), making proper-score \textbf{H1} untestable in \texttt{Exp~05} (only \texttt{claude-opus-5-5} qualified on Spearman $\rho = 0.388$ $[0.006, 0.653]$ and failed \texttt{V\_bug = 0.568} and pooled renaming excess $+0.195$ $[+0.066, +0.343]$).
+Leave-one-task-out calibration in \texttt{Exp~08} brought \texttt{CAL} next to \texttt{CONST} (\texttt{A}: $+0.0007$, \texttt{A2}: $+0.0020$ [$p=0.0005$, neg.\ slope on $5/25$ tasks], \texttt{B}: $-0.0066$ $[-0.0229, +0.0136]$), keeping \texttt{H1-cal} untestable while preserving exact \texttt{V\_bug} ($0.676$, $0.568$) and exact-change declaration renames ($0.583$).
+\item \textbf{Unweighted \texttt{ATI\_equal} and quota censoring (\texttt{Exp~07/09/10}):} Parameter-free \texttt{ATI\_equal} can rank deterministic control \texttt{ctl|editdist} ($0.833$) above real configurations (0.7935 for \texttt{gpt-6-astra} under \texttt{\textgreater{}=} in \texttt{Exp~10}), whereas worst-case \texttt{ATI\_min} and \texttt{Gate\_all} never confuse controls with valid judges.
+Additionally, \texttt{grok-4.7} halted at $22.4\%$ due to subscription quota and was excluded from primary confirmatory inference.
+\end{itemize}
+
+\paragraph{Recommendations.}
+For deploying LLM judges in code verification and high-stakes grading, we recommend three practices: (1) report held-out strictly proper scores (\texttt{RPS}, \texttt{CE}) and distribution distance (\texttt{TVD}) alongside $\rho$ and $\mathrm{ICC}(A,1)$; (2) gate deployments with compiler checks, kernel axiom verification, format enforcement, and automated non-bug axiomatic tests (\texttt{Gate\_all} + \texttt{ATI\_min}), recognizing that statement-only rubrics require explicit implementation-equivalence criteria when bugs matter; and (3) monitor non-ceiling human subsets (\texttt{min r \textless{} 5}) so ceiling saturation does not disguise annotator disagreement.

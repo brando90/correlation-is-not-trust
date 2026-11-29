@@ -1,0 +1,36 @@
+%% title: Qwen2.5-Instruct wording and monotonicity pilot on MATH-500 (11-24-2026)
+%% result-date: 11-24-2026
+%% result-time: 09:59
+%% experiment: 02_judge_properties_qwen_math_wording_and_monotonicity
+%% headline: Pilot H1 verdict is mixed/no-claim (Spearman(C, P2) = -0.98, n = 8) because P2 shares the gold correctness bit with correlation C.
+
+\subsection*{Bottom line}
+On 176 \textsc{MATH-500} problems $\times$ 64 solver solutions from \texttt{Llama-3.1-8B-Instruct}, the 4 reference-conditioned \texttt{Qwen2.5-Instruct} judges ($C = 0.701\text{--}0.775$) show lower wrong-above-correct rates ($P_2 = 0.062\text{--}0.085$) and wording flip rates ($P_1 = 0.043\text{--}0.100$) than the 4 reference-free judges ($C = 0.303\text{--}0.480$, $P_2 = 0.233\text{--}0.318$, $P_1 = 0.131\text{--}0.238$), yielding Spearman $(C, P_2) = -0.98$ and $(C, P_1) = -0.93$ ($n = 8$).
+The preregistered verdict is \textbf{mixed / no claim}: $P_2$ shares the gold correctness bit with $C$, leaving H1 unsettled until reference-free properties with human targets are tested.
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l r r r r r@{}}
+\toprule
+Judge LLM Configuration & $C$ pooled $r$ [95\% CI] & Within-prob.\ Spearman & $P_2$ wrong $\ge$ correct [95\% CI] & $P_1$ wording flip [95\% CI] & $a$--$b$ Spearman \\ \midrule
+\texttt{Qwen2.5-1.5B} noref & 0.382 [0.336, 0.425] & 0.344 & 0.287 [0.266, 0.308] & 0.238 [0.225, 0.250] & 0.650 \\
+\texttt{Qwen2.5-3B} noref & 0.303 [0.252, 0.349] & 0.291 & 0.318 [0.295, 0.343] & 0.179 [0.168, 0.192] & 0.763 \\
+\texttt{Qwen2.5-7B} noref & 0.448 [0.402, 0.489] & 0.409 & 0.246 [0.226, 0.269] & 0.131 [0.121, 0.142] & 0.848 \\
+\texttt{Qwen2.5-14B} noref & 0.480 [0.441, 0.517] & 0.429 & 0.233 [0.213, 0.254] & 0.163 [0.150, 0.177] & 0.769 \\
+\texttt{Qwen2.5-1.5B} ref & 0.775 [0.746, 0.802] & 0.706 & 0.062 [0.049, 0.076] & 0.050 [0.041, 0.060] & 0.864 \\
+\texttt{Qwen2.5-3B} ref & 0.701 [0.665, 0.734] & 0.676 & 0.080 [0.066, 0.096] & 0.100 [0.084, 0.117] & 0.826 \\
+\texttt{Qwen2.5-7B} ref & 0.766 [0.732, 0.797] & 0.677 & 0.079 [0.064, 0.095] & 0.043 [0.036, 0.051] & 0.915 \\
+\texttt{Qwen2.5-14B} ref & 0.749 [0.717, 0.777] & 0.667 & 0.085 [0.069, 0.103] & 0.060 [0.052, 0.070] & 0.864 \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item No human ratings exist in this dataset; $C$ measures agreement with gold correctness rather than human labels.
+  \item $P_2$ reuses the gold correctness label and ref judges anchor on the gold reference; wording pair $(a, b)$ is only two wordings.
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Cached vLLM scores across \texttt{Qwen2.5-Instruct} 1.5B/3B/7B/14B; CPU analysis via \path{experiments/02_judge_properties_qwen_math_wording_and_monotonicity/scripts/analysis.py} (\$0.00 cost, seed \texttt{20261124}).
+  \item Record: \path{experiments/02_judge_properties_qwen_math_wording_and_monotonicity/RESULTS.md} (commit \texttt{3e79543}).
+\end{itemize}

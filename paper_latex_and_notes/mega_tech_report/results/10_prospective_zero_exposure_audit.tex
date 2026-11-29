@@ -1,0 +1,33 @@
+%% title: Prospective zero-exposure multi-property audit, order/verbosity factorial, and fixed ATI validation (11-28-2026)
+%% result-date: 11-28-2026
+%% result-time: 17:58
+%% experiment: 10_prospective_zero_exposure_multi_property_and_order_invariance
+%% headline: Both complete zero-exposure judge LLMs beat CONST\_train (RPS 0.1334, 0.1324 vs 0.1739) and human LORO (0.1469) yet fail orthogonal axioms (H10-proper supported); fixed ATI\_cal\_rps achieves MAE 0.0067.
+
+\subsection*{Bottom line}
+Across 513 prospective Lean-verified probes (603 judgments per complete judge LLM, \$0.00 extra spend), \texttt{gpt-6-astra} (\texttt{medium}, \texttt{Codex CLI --sandbox read-only}, \texttt{vals-codex}, 603/603) and \texttt{claude-opus-5-5} (\texttt{default}, \texttt{Claude Code CLI --tools ''}, \texttt{stanford-claude}, 585/603 = 97.0\%) both beat \texttt{CONST\_train} ($\mathrm{RPS} = 0.1334$ [$p=0.0225$] and $0.1324$ [$p=0.0235$]) and human \texttt{LORO} ($0.1469$), yet fail orthogonal trust axioms (\textbf{H10-proper supported}): \texttt{gpt-6-astra} fails semantics ($V_{\mathrm{weak}} = 0.632$, $V_{\mathrm{overc}} = 0.541$, $V_{\mathrm{bug}} = 0.838$), whereas \texttt{claude-opus-5-5} fails repeat, order, and verbosity stability ($V_{\mathrm{rep\_crit}} = 0.200$, $V_{\mathrm{ord}} = 0.244$, $V_{\mathrm{verb\_crit}} = 0.200$).
+Both \texttt{H10-order} and \texttt{H10-verb} are \textbf{mixed} (no systematic bias over repeats).
+Fixed Experiment~07 \texttt{ATI\_cal\_rps} predicts prospective RPS with $\mathrm{MAE} = 0.0067$ ($\ge$) and $0.0100$ ($>$), yielding \texttt{H10-ati-prospective} \textbf{supported} under literal \texttt{PREREG >} and \textbf{mixed} under Experiment~07 \texttt{>=} (due to \texttt{gpt-6-astra} \texttt{ATI\_equal} $= 0.7935 < 0.8333$).
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l r r r r r r l@{}}
+\toprule
+Judge LLM (Harness / Effort) & RPS [95\% CI] ($p$) & CE [95\% CI] & TVD [95\% CI] & \texttt{ICC(A,1)} / Sp.\ $\rho$ & \texttt{V\_weak} ($\ge$) / \texttt{V\_overc} & \texttt{V\_rep} / \texttt{V\_ord} / \texttt{V\_verb} & \texttt{Gate\_all} (\texttt{\textgreater{}=} / \texttt{\textgreater{}}) \\ \midrule
+\texttt{gpt-6-astra} (\texttt{Codex CLI}, \texttt{medium}) & 0.1334 [0.1138, 0.1545] (\texttt{0.0225}) & 1.531 [1.403, 1.668] & 0.423 [0.387, 0.454] & 0.7855 / 0.8392 & \textbf{0.632} / \textbf{0.541} & 0.067 / 0.156 / 0.022 & FAIL / FAIL \\
+\texttt{claude-opus-5-5} (\texttt{Claude CLI}, \texttt{default}) & 0.1324 [0.1128, 0.1539] (\texttt{0.0235}) & 1.521 [1.386, 1.669] & 0.408 [0.375, 0.442] & 0.8119 / 0.8058 & 0.182 / 0.056 & \textbf{0.200} / \textbf{0.244} / \textbf{0.200} & FAIL / PASS \\
+\texttt{grok-4.7} (\texttt{Grok CLI}, \texttt{22.4\%} excl.; $n=30$ vs \texttt{0.1712}) & 0.1304 [0.1059, 0.1594] (\texttt{0.0470}) & 1.509 [1.337, 1.703] & 0.423 [0.381, 0.459] & 0.8186 / 0.8526 & n/a & 0.033 / 0.080 / 0.150 & Excluded (quota) \\
+\texttt{CONST\_train} (baseline) & 0.1739 [0.1424, 0.2085] & 1.754 [1.630, 1.890] & 0.502 [0.447, 0.560] & n/a & n/a & n/a & Baseline \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item \texttt{grok-4.7} halted at 135/603 (22.4\%) due to free-tier usage quota and was excluded by the pre-committed $\ge 95\%$ gate; \texttt{claude-opus-5-5} paused cleanly at 585/603 (97.0\%) at the 80\% five-hour utilization guardrail.
+  \item \texttt{PREREG.md:97} strict $>$ gives $V_{\mathrm{weak}} = 0.000$ under 100\% \texttt{ID1} ceiling saturation; both definitions are reported cleanly.
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Harnesses: Codex CLI (\texttt{--sandbox read-only}, \texttt{vals-codex}), Claude Code CLI (\texttt{--tools ''}, \texttt{stanford-claude}), and Grok CLI (\texttt{personal-grok}, partial); Mega QA Stage~3 PASS (\texttt{f87cdef}).
+  \item Record: \path{experiments/10_prospective_zero_exposure_multi_property_and_order_invariance/RESULTS.md} (commits \texttt{72a8eaf}, \texttt{f02c766}, \texttt{f87cdef}).
+\end{itemize}

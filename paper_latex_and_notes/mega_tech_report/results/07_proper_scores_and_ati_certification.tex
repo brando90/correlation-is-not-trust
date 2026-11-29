@@ -1,0 +1,37 @@
+%% title: Proper scores are not trust and amortized ATI property certification (11-26-2026)
+%% result-date: 11-26-2026
+%% result-time: 15:59
+%% experiment: 07_proper_scores_are_not_trust_and_amortized_property_certification
+%% headline: 29/29 CONST\_train-beating (RPS = 0.1739) and 24/24 LORO-matching configs fail V\_weak/V\_rep; LOMFO ATI predicts -RPS at Spearman 0.721-0.750; New VeriBench P(r=5) = 0.729 masks 0.886 non-ceiling disagreement.
+
+\subsection*{Bottom line}
+After train-only ordinal calibration on 30 Lean~4 items (10 tasks), 29/56 logged configurations beat the training constant on RPS ($\mathrm{CONST\_train} = 0.1739$ $[0.1424, 0.2085]$), 27 beat it jointly on RPS, CE, and TVD, and 24 match or beat human LORO ($\mathrm{RPS} \le 0.1469$ $[0.1254, 0.1687]$) across up to 45 held-out items.
+Yet \textbf{100\% (29/29, 27/27, 24/24)} fail $V_{\mathrm{weak}}$ or $V_{\mathrm{rep}}$ (\textbf{H1-proper supported}), with $V_{\mathrm{weak\_cal}} = V_{\mathrm{weak}}$ on 29/29.
+For label-free certification (\textbf{H-Idea3}), \textsc{ATI} achieves held-out Spearman $-\mathrm{RPS}$ of $0.690$ $[0.318, 0.881]$ ($n=18$, regret $0.0022$) and $0.721\text{--}0.750$ on 6-fold \texttt{LOMFO-CV} ($n=56$); under leak-free \texttt{train+val} thresholds, continuous \texttt{ATI\_equal} and \texttt{ATI\_cal\_rps} reject 3/4 deterministic controls (\textbf{falsified}) because \texttt{ctl|editdist} scores $0.833$, whereas worst-case \texttt{ATI\_min} and hard \texttt{Gate\_all} reject 4/4 controls with zero leakage (\textbf{supported}).
+On New VeriBench, rating-weighted $P(r=5)$ jumps from $0.113$ to $0.729$ $[0.605, 0.850]$, yet human disagreement on the 44/100 non-ceiling items remains $0.886$ $[0.773, 0.977]$ (\textbf{H2-new supported}).
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l r r r r r l@{}}
+\toprule
+Top Held-Out Config ($n$) & \texttt{CE\_fit} RPS [95\% CI] & \texttt{CE\_fit} CE [95\% CI] & \texttt{CE\_fit} TVD [95\% CI] & \texttt{ICC(A,1)} / Sp.\ $\rho$ & $V_{\mathrm{weak}}$ / $V_{\mathrm{rep}}$ & \texttt{H1-proper} Trigger \\ \midrule
+\texttt{qwen36|H2} (45) & 0.1275 [0.1051, 0.1521] & 1.4944 [1.3200, 1.6686] & 0.3969 [0.3640, 0.4249] & 0.834 / 0.805 & 0.071 / \textbf{0.507} & $V_{\mathrm{rep}}$ \\
+\texttt{qwen36|R4} (45) & 0.1288 [0.1062, 0.1522] & 1.5062 [1.3300, 1.6753] & 0.4035 [0.3594, 0.4396] & 0.865 / 0.829 & 0.140 / \textbf{0.644} & $V_{\mathrm{rep}}$ \\
+\texttt{t2\_sonnet5|H2} (45) & 0.1288 [0.1077, 0.1521] & 1.5031 [1.3496, 1.6657] & 0.4020 [0.3665, 0.4308] & 0.828 / 0.850 & 0.000 / \textbf{0.333} & $V_{\mathrm{rep}}$ \\
+\texttt{gem31h|H2} (45) & 0.1296 [0.1094, 0.1515] & 1.5036 [1.3540, 1.6539] & 0.4047 [0.3601, 0.4408] & 0.840 / 0.904 & \textbf{0.386} / 0.187 & $V_{\mathrm{weak}}$ \\
+\texttt{opus55x|H2} (45) & 0.1297 [0.1083, 0.1528] & 1.5022 [1.3461, 1.6649] & 0.4006 [0.3620, 0.4304] & 0.834 / 0.848 & \textbf{0.228} / 0.080 & $V_{\mathrm{weak}}$ \\
+\texttt{CONST\_train} (45) & 0.1739 [0.1424, 0.2085] & 1.7537 [1.6305, 1.8895] & 0.5025 [0.4472, 0.5604] & n/a & n/a & Baseline \\
+\texttt{Human LORO} (45) & 0.1469 [0.1254, 0.1687] & 1.6667 [1.4768, 1.8660] & 0.7630 [0.7193, 0.8066] & n/a & n/a & Human ceiling \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item Uses cached Experiment~03 scores and pre-existing multiset human ratings (New VeriBench interim wave $n=247$ ratings without rater IDs).
+  \item Canonical \texttt{test} ($n=18$) includes 2 \texttt{t2\_sonnet5} agent configs sharing weights with \texttt{train}; \texttt{test\_unseen\_weights} ($n=16$) and 6-fold \texttt{LOMFO-CV} remove all base-weight overlap.
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item CPU analysis (\$0.00 cost) via \path{experiments/07_.../scripts/analysis.py}; 436/436 + 480/480 alignment checks passed ($\max\Delta = 3.33 \times 10^{-16}$).
+  \item Record: \path{experiments/07_proper_scores_are_not_trust_and_amortized_property_certification/RESULTS.md} (PREREG \texttt{f76703c}, results \texttt{edaebaa}).
+\end{itemize}

@@ -1,0 +1,35 @@
+% !TEX root = 00_main_aaai_2027.tex
+\section{Detailed Prospective Results and Control Analyses}
+\label{app:prospective_controls}
+
+% Provenance: experiments/10_.../RESULTS.md Tables 1-4; experiments/08_.../RESULTS.md; experiments/09_.../RESULTS.md.
+\paragraph{Prospective Zero-Exposure Breakdown (\texttt{Exp~10}).}
+Table~\ref{tab:exp10_full} details held-out proper scoring, axiomatic checks, and controlled batch-order / verbosity factorial metrics for both complete configurations (\texttt{gpt-6-astra} and \texttt{claude-opus-5-5}) alongside baselines and the quota-halted partial slice (\texttt{grok-4.7}, $135/603 = 22.4\%$, excluded from primary confirmatory inference).
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Configuration (\texttt{Harness}) & Held-Out RPS & \texttt{V\_weak} (\texttt{\textgreater{}=}) & \texttt{V\_overc} & \texttt{V\_rep\_crit} & \texttt{V\_ord} & \texttt{V\_verb\_crit} & \texttt{Gate\_all} (\texttt{\textgreater{}=} / \texttt{\textgreater{}}) \\
+\midrule
+\texttt{CONST\_train} (baseline) & 0.1739 [0.1424, 0.2085] & -- & -- & -- & -- & -- & -- \\
+\texttt{Human LORO} (smoothed) & 0.1469 [0.1254, 0.1687] & -- & -- & -- & -- & -- & -- \\
+\texttt{gpt-6-astra} (\texttt{Codex CLI}) & 0.1334 [0.1138, 0.1545] & \textbf{0.632} & \textbf{0.541} & 0.067 & 0.156 & 0.022 & FAIL (\texttt{weak, overc}) / FAIL (\texttt{overc}) \\
+\texttt{claude-opus-5-5} (\texttt{Claude CLI}) & 0.1324 [0.1128, 0.1539] & 0.182 & 0.056 & \textbf{0.200} & \textbf{0.244} & \textbf{0.200} & FAIL (\texttt{weak=0.182}) / \textbf{PASS} (0/6) \\
+\texttt{grok-4.7} (\texttt{Grok CLI}, 22.4\% excl.; $n=30$ vs \texttt{CONST} $0.1712$) & 0.1304 [0.1059, 0.1594] & -- & -- & 0.033 & 0.080 & 0.150 & Excluded (quota) \\
+\bottomrule
+\end{tabular}%
+} \caption{\textbf{Complete configurations in \texttt{Exp~10} fail orthogonal axioms despite matched proper-scoring accuracy.} \texttt{gpt-6-astra} runs at \texttt{medium} effort (\texttt{Codex CLI}, 603/603, \texttt{V\_bug=0.838}); \texttt{claude-opus-5-5} runs at \texttt{default} effort (\texttt{Claude Code CLI}, 585/603, \texttt{V\_bug=0.500})\ifdefined\isarxiv\ (via \texttt{vals-codex} and \texttt{stanford-claude} lanes)\fi.
+Both score $0.000$ on \texttt{V\_ms}, \texttt{V\_vac}, \texttt{V\_fmt}, and \texttt{V\_rn}.}
+\label{tab:exp10_full}
+\end{table*}
+
+\paragraph{Task-Held-Out Calibration of Six-Item Batch Judges (\texttt{Exp~08}).}
+On the 75 files from Experiment~05 (25 tasks), leave-one-task-out ordinal calibration \texttt{CAL} removes the in-sample constant advantage yet never beats the train-only smoothed \texttt{CONST} ($\mathrm{RPS} = 0.0825$ $[0.0573, 0.1114]$): \texttt{CAL - CONST} is $+0.0007$ $[-0.0046, +0.0060]$ (\texttt{p = 0.8056}) for \texttt{A}, $+0.0020$ $[+0.0008, +0.0035]$ (\texttt{p = 0.0005}, negative slope on $5/25$ tasks) for \texttt{A2}, and $-0.0066$ $[-0.0229, +0.0136]$ (\texttt{p = 0.5257}) for \texttt{B}.
+Where slope stays positive on $25/25$ tasks (\texttt{A} and \texttt{B}), exact \texttt{V\_bug} stays identical ($0.676$ and $0.568$), and \texttt{B}'s declaration-rename exact-change rate stays $0.583$ even though changes above the fixed $0.05$ band drop from $0.375$ $[0.167, 0.542]$ to $0.000$.
+
+\paragraph{Within-Family Selection Gap (\texttt{Exp~09}).}
+Evaluating the 56 logged configurations from Experiment~03 grouped by six base-weight families (\texttt{gem31h}, \texttt{luna}, \texttt{opus55x}, \texttt{qwen}, \texttt{sol6h}, \texttt{sonnet}; \texttt{terminus2} agents share their base-weight family), the within-family maximizer of $\rho_{\mathrm{heldout}}$ differs from the maximizer of \texttt{ATI\_equal} in 3/6 families (\texttt{gem31h}, \texttt{luna}, \texttt{sol6h}), yielding mean Spearman regret $0.158$ and failure gap $0.167$ ($< 0.50$ threshold).
+Both picks still trigger \texttt{V\_weak} or \texttt{V\_rep} failure gates in $6/6$ families, and a leave-one-family-out ridge fit to $\rho_{\mathrm{heldout}}$ yields $0.000$ failure gap (\texttt{H-gap-fitted = falsified}).

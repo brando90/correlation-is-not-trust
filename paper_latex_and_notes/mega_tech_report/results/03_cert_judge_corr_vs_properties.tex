@@ -1,0 +1,35 @@
+%% title: Human correlation vs. axiomatic property violations on Lean 4 theorems (11-24-2026)
+%% result-date: 11-24-2026
+%% result-time: 10:23
+%% experiment: 03_human_corr_vs_axiomatic_properties_cert_judge
+%% headline: All 22/22 Lean 4 judge configurations with held-out expert Spearman $\ge$ 0.70 fail axiomatic checks (22/22 even without V\_bug), and 5-rater exact agreement is only 0.294 [0.237, 0.353].
+
+\subsection*{Bottom line}
+Across 56 real Lean~4 judge configurations (50 single-call \texttt{vb103\_judge} judge LLMs and 6 \texttt{terminus2} judge agents), all 22 configurations reaching held-out 3-expert Spearman $\rho_{\mathrm{heldout}} \ge 0.70$ ($0.700\text{--}0.880$, $n = 42\text{--}45$ items / 15 tasks) violate at least one preregistered axiomatic property ($\ge 0.20$ with 95\% CI lower bound $> 0.05$).
+Excluding implementation-bug checks ($V_{\mathrm{bug}}$) still leaves 22/22 failing theorem weakening ($V_{\mathrm{weak}}$, $12/22$), repeat stability ($V_{\mathrm{rep}}$, $18/22$), or both, supporting \textbf{H1}.
+Across 5 human raters on 75 candidate--gold pairs, mean pairwise exact agreement is only $0.294$ $[0.237, 0.353]$ and $0.693$ $[0.547, 0.840]$ span range $\ge 2$, supporting \textbf{H2}.
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l l r r r r l@{}}
+\toprule
+Top High-$\rho$ Config & Harness (Model) & $V_{\mathrm{bug}}$ [95\% CI] & $V_{\mathrm{weak}}$ [95\% CI] & $V_{\mathrm{rep}}$ [95\% CI] & $\rho_{\mathrm{heldout}}$ [95\% CI] & H1 Triggers \\ \midrule
+\texttt{gem31h|H2} & \texttt{vb103\_judge} (\texttt{gemini-3.1-pro-high}) & 0.811 [0.625, 0.951] & 0.386 [0.246, 0.544] & 0.187 [0.107, 0.280] & 0.880 [0.697, 0.947] & $V_{\mathrm{bug}}, V_{\mathrm{weak}}$ \\
+\texttt{t2\_qwen|H2} & \texttt{terminus2} (\texttt{qwen3.6-27b-thinking}) & 0.703 [0.455, 0.914] & 0.035 [0.000, 0.088] & 0.297 [0.194, 0.413] & 0.870 [0.677, 0.942] & $V_{\mathrm{bug}}, V_{\mathrm{rep}}$ \\
+\texttt{t2\_sonnet5|H2} & \texttt{terminus2} (\texttt{claude-sonnet-5-medium}) & 0.703 [0.455, 0.914] & 0.000 [0.000, 0.000] & 0.333 [0.213, 0.440] & 0.864 [0.664, 0.939] & $V_{\mathrm{bug}}, V_{\mathrm{rep}}$ \\
+\texttt{gem31h|H1} & \texttt{vb103\_judge} (\texttt{gemini-3.1-pro-high}) & 0.757 [0.555, 0.927] & 0.368 [0.228, 0.526] & 0.200 [0.107, 0.293] & 0.860 [0.623, 0.944] & $V_{\mathrm{bug}}, V_{\mathrm{weak}}, V_{\mathrm{rep}}$ \\
+\texttt{opus55x|H2} & \texttt{vb103\_judge} (\texttt{claude-opus-5-5-no-fallback}) & 0.703 [0.455, 0.914] & 0.228 [0.140, 0.316] & 0.080 [0.027, 0.147] & 0.837 [0.591, 0.939] & $V_{\mathrm{bug}}, V_{\mathrm{weak}}$ \\
+\texttt{ctl|count\_ratio} & Deterministic control (\texttt{none}) & 1.000 [1.000, 1.000] & 1.000 [1.000, 1.000] & 0.000 & 0.565 [0.071, 0.854] & All semantics fail \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item $V_{\mathrm{bug}}$ mutates executable \texttt{def} bodies under statement-coverage prompts, so H1 exclusions keep 22/22 failing $V_{\mathrm{weak}}$ or $V_{\mathrm{rep}}$.
+  \item Reorder probes had $0/75$ valid candidates and binder-renaming had $n \le 3$ valid items; raw human TSVs remain off-repo.
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item CPU reanalysis (\$0.00 cost) of 56 real configs (\texttt{vb103\_judge} + \texttt{terminus2}) + 4 controls; 240/240 semantic screen alignment checks passed (max diff $1.11 \times 10^{-16}$).
+  \item Record: \path{experiments/03_human_corr_vs_axiomatic_properties_cert_judge/RESULTS.md} (PREREG \texttt{b571a7d}, results \texttt{4f2dcff}).
+\end{itemize}

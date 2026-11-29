@@ -1,38 +1,117 @@
-# Correlation is not trust: do AI judges that correlate highly with humans still fail trustworthy judge properties? (as of 2026-11-24)
+# Correlation Is Not Trust: LLM Judges That Match Human Ratings Still Fail Axiomatic Properties (as of 2026-11-29)
 
-**What this repo is (and how it differs from its sibling):** this repo asks whether a judge that **correlates highly with human ratings** still **fails basic trustworthy judge properties** (renaming invariance, a worse file must not score higher, an inserted bug must not score as well as the original, consistency across repeats, item order). The target is *bad judge properties despite high correlation*.
-The sibling repo [judges-dont-need-psychometrics-or-corr](https://github.com/brando90/judges-dont-need-psychometrics-or-corr) is a different question: **correlation vs cross-entropy (CE)** as the training and selection objective for judges (CE-trained judges, proper scores RPS, CE, TVD; no need for G theory or D theory, really just CE and lots of data, scaling laws as always; working title "No Free Lunch of AI Judges", Brando Nov 24 12:20). That repo is about *which objective to fit*; this repo is about *whether fitting humans is the right target at all*. Read both together.
+> **Original repository question:** *Do AI judges that correlate highly with humans still fail trustworthy judge properties?*
 
+**Takeaway:** Across 10 preregistered experiments spanning DICES-350, `MATH-500`, retrospective Lean 4 formalization suites (`56` logged configs), and a zero-exposure prospective Lean 4 audit (`513` probes, `603` judgments per complete lab), **high human correlation and calibrated strictly proper-score superiority (`RPS`, `CE`, `TVD`) do not certify axiomatic trustworthiness**: `22/22` high-correlation configs (`ρ >= 0.70`, `Exp 03`), `29/29` `CONST_train`-beating calibrated configs (`24/24` matching/beating human `LORO` `RPS`, `Exp 07`), and `2/2` zero-exposure frontier judge LLMs (`Exp 10`) still violate theorem weakening, overconstraint, bug sensitivity, or repeat/order/verbosity stability, while human rater pools themselves carry large cross-rater and rubric/strictness noise (`H2`, `Exps 01, 03, 07`). Switching only the evaluation target from statement-only checklists (`P4_CHECKLIST`) to implementation-equivalence rubrics (`RUBRIC_I`) causally cuts bug acceptance `V_bug` from `56.8%` to `10.8% [0.0%, 25.9%]` (`Exp 06` Condition I).
 
-## The crux (Brando, Nov 24 2026)
-Original question title (kept for the record): "is fitting human judgments even a good target for a judge?" Brando asked on Nov 24 12:18 for "trustworthy properties" in the title.
-Answer the hypothesis: is fitting human judgments even good? Humans are inconsistent, so do we really want judges (metrics) fitted to them? Axiomatic, fundamental properties of judges and metrics are what seems valuable and interesting to study.
+---
 
-## Hypothesis
-H1: A judge or metric can correlate highly with human judgments and still violate basic axiomatic properties, so correlation with humans is not sufficient for trust. H2: humans themselves violate some of these properties (inconsistent across repeats, order, wording), so fitting humans may not even be the right target. Falsifiable: H1 fails if every high-correlation judge passes all the properties; H2 fails if humans pass them all.
+## Manuscript, Slides, Tech Report & Evidence Links (11-29-2026)
 
-## Properties to test (first list, to be frozen in a PREREG before any run)
-(a) renaming variables must not change the score; (b) a worse file must not score higher; (c) a file with an inserted bug must not score as well as the original; (d) the same item rated twice gives the same score (consistency); (e) permuting the order of items does not change a score.
-Metrics compared: judge LLMs, judge agents, human labels, pass@k, boxed accuracy, gold-reference tests.
+| Artifact | Purpose | Path / Link |
+|---|---|---|
+| **Evidence Ledger** | Canonical verified metrics, 95% CIs, `Gate_all`, fixed `ATI` weights, and verdicts (`Exps 01–10`) | [docs/STATE_OF_EVIDENCE.md](docs/STATE_OF_EVIDENCE.md) |
+| **AAAI-27 Paper (Venue PDF)** | Anonymized double-blind AAAI-27 submission build (`10` pages) | [paper_latex_and_notes/AAAI_2027_CorrelationIsNotTrust/00_main_aaai_2027.pdf](paper_latex_and_notes/AAAI_2027_CorrelationIsNotTrust/00_main_aaai_2027.pdf) |
+| **arXiv Preprint (Full PDF)** | Named authors + toggleable supplementary appendix (`11` pages) | [paper_latex_and_notes/AAAI_2027_CorrelationIsNotTrust/00_main_arxiv.pdf](paper_latex_and_notes/AAAI_2027_CorrelationIsNotTrust/00_main_arxiv.pdf) |
+| **Mega Tech Report (PDF)** | Chronological record (`Exps 01–10` ordered by `git log --follow` landing date, `12` pages) | [paper_latex_and_notes/mega_tech_report/mega_tech_report.pdf](paper_latex_and_notes/mega_tech_report/mega_tech_report.pdf) |
+| **PhD-Defense Slides (Live)** | Stanford crimson 19-slide deck (`14` main + `5` executive backup `BACKUP · 1/5`–`5/5`) | [Google Slides Deck](https://docs.google.com/presentation/d/1s5kxKWdi0_FUkuVxSDAvWBG2ewaepplvvLGjMSdCGCs/edit) |
+| **Slides Repo Mirror** | Deterministic exports (`.pptx`, `.pdf`, `.txt`, `.sha256.json`) | [slides/aaai27_phd_defense_style/](slides/aaai27_phd_defense_style/) |
+| **Google Drive PDF Mirror** | Human-readable dated PDFs (`Agent Sync (human-readable)/correlation-is-not-trust`) | [Google Drive Folder](https://drive.google.com/drive/folders/10IuFZUAcPmzNGjixCH0nomuxR6I9Hb2F) |
 
-## Source
-Slides "Certifying the Formal Judge" (https://docs.google.com/presentation/d/1ZYCAQ5gGwmjaipT2nNRTe-mEYxOtgpiLqGogbrgP_Hc/edit?slide=id.g3e67486055a_0_29#slide=id.g3e67486055a_0_29), slide 2. Details: docs/PROJECT_IDEA.md. Deck: [Certifying the Formal Judge](https://docs.google.com/presentation/d/1ZYCAQ5gGwmjaipT2nNRTe-mEYxOtgpiLqGogbrgP_Hc/edit?slide=id.p#slide=id.p), see slide 2.
+---
 
-Slides "Certifying the Formal Judge", slide 2 (Yegor's critique: "strict prerequisite", "spurious proxy"): Idea 1 human judgments are not sufficient to establish trust in judges, foundational stability properties are needed too (the one Brando likes most); Idea 2 properties as a cheaper alternative to humans; Idea 3 calibrate once, deploy forever.
+## What This Repo Is (and How It Differs From Its Siblings)
 
-## Layout
-experiments/NN_name/ (numbered, dated, PREREG.md before any run), docs/, CLAUDE.md, AGENTS.md.
+- **`brando90/correlation-is-not-trust` (this repo):** Tests whether a judge LLM or judge agent that **correlates highly with humans—or beats humans on strictly proper scoring rules (`RPS`, `CE`, `TVD`)—still fails foundational axiomatic trust properties** (renaming invariance, theorem weakening, vacuity, overconstraint, equivalence, repeat/order/verbosity stability, and bug rejection), and whether humans themselves fail consistency properties (`H2`).
+- **[`brando90/judges-dont-need-psychometrics-or-corr`](https://github.com/brando90/judges-dont-need-psychometrics-or-corr):** Separate question—correlation vs. cross-entropy (`CE`) as the training/selection objective for judges.
+- **[`brando90/judge-reference-anchoring`](https://github.com/brando90/judge-reference-anchoring):** Separate question—reference-anchoring bias when judge LLMs penalize valid alternative solutions differing from a reference.
 
-Next step (as of 2026-11-27): [NEXT.md](NEXT.md). Experiments 08 and 09 are CPU reanalyses: task-held-out calibration of the experiment 05 scores, and the selection gap on the experiment 03 table. The remaining work is a prospective zero-exposure judge run.
+Never mix experiments across these repositories.
 
-## Citation (as of 2026-11-24)
+---
+
+## Summary of Preregistered Experiments (`Exps 01–10`)
+
+Full numbers, 95% intervals, harnesses, models, and negative controls live in [`docs/STATE_OF_EVIDENCE.md`](docs/STATE_OF_EVIDENCE.md) and [`experiments/README.md`](experiments/README.md).
+
+| Exp | Setting & Harness / Model Coverage | Headline Metric (`[95% CI]`) | Verdict |
+|---|---|---|---|
+| **01** | `DICES-350` (`350` items, `123` raters) | Pool split-half `r = 0.952` hides single rater `r = 0.479 [0.089, 0.671]`; binary agree `0.732 [0.355, 0.876]` | `H2` cross-rater **supported** |
+| **02** | `Qwen2.5-Instruct` `1.5B–14B`, `MATH-500` | `Spearman(C, P2) = -0.98`, `Spearman(C, P1) = -0.93` (`n=8`; shares gold bit, no humans) | **Mixed / no claim** |
+| **03** | `56` logged configs (`50` `vb103_judge` + `6` `terminus2`) + `4` controls; Lean 4 pool | `22/22` with `rho_heldout >= 0.70` fail axioms (`18/22` `V_rep`, `12/22` `V_weak`); human exact agree `0.294 [0.237, 0.353]` | `H1`, `H2` **supported** |
+| **04** | VeriBench `FSC` (`M1`–`M6`; `claude-sonnet-4-6`, `gpt-5.4` low) + `claude-opus-5-5` gaming | `M1` `V_equiv = 0.750` / `0.615`; real swap `0.600` (`M1`), `0.500` (`M5`); `judge_only` `V_mono = 1.000` -> gated `0.000` | `H1-equiv`, `H1-game` **supported** |
+| **05** | Pilot (`gpt-6-astra` `P4`/`P8`, `claude-opus-5-5` `P4`; `75` files + `123` probes) | Raw `RPS = 0.282–0.395` vs constant `0.077`; `V_bug = 0.568–0.757`; `B` Spearman `0.388` | Proper `H1` **untestable**; Spearman `H1` pilot |
+| **06** | Mechanism (`Exps 03–05`) + Condition I (`claude-opus-5-5`, Claude Code CLI, `vals-claude-opus`, `RUBRIC_I`) | `partial(rho, V_weak \| V_bug) = -0.766`; **`RUBRIC_I` cuts `V_bug` `0.568 -> 0.108 [0.000, 0.259]`** (`RN_d > 0.05` `0.375 -> 0.083`) | CPU **mixed**; Cond. I **supported** |
+| **07** | Train/Test ordinal calibration (`Exps 03`); `ATI`; Old vs. New VeriBench | **`29/29`** (`RPS`), **`27/27`** (`RPS+CE+TVD`), **`24/24`** (`<=` `LORO`) fail `V_weak`/`V_rep`; `ATI_min` (`4/4` controls rejected); New VB non-ceil disagree `0.886 [0.773, 0.977]` | `H1-proper`, `H2-new` **supported**; `ATI` literal / `ATI_min` **supported** |
+| **08** | Leave-one-task-out (`24 -> 1`) ordinal calibration on `Exp 05` (`A`, `A2`, `B`) | `CAL - CONST` `RPS`: `+0.0007` (`A`), `+0.0020` (`A2`), `-0.0066` (`B`) | `H1-cal` **untestable** |
+| **09** | Within-family selection gap (`56` `Exp 03` configs across `6` base-weight families) | `argmax rho` vs `argmax ATI_equal` differ in `3/6` (gap `0.167 < 0.50`); both fail in `6/6`; ridge fail gap `0.000` | `H-gap` **mixed**; `H-gap-fitted` **falsified**; `H-pred` **supported** |
+| **10** | Prospective zero-exposure `0–5` audit (`513` probes, `603` judgments): `gpt-6-astra` (`Codex CLI`, `vals-codex`, `603/603`), `claude-opus-5-5` (`Claude Code CLI`, `stanford-claude`, `585/603`), `grok-4.7` (`22.4%` excluded) | Both complete labs beat `CONST_train` & match/beat `LORO` (`RPS = 0.1334`, `0.1324`), yet fail orthogonal axioms (`gpt-6-astra` `V_weak = 0.632`, `V_overc = 0.541`; `opus-5-5` `V_rep_crit = 0.200`, `V_ord = 0.244`, `V_verb_crit = 0.200`); fixed `ATI_cal_rps` `MAE = 0.0067` (`>=`) | `H10-proper` **supported**; `H10-order`/`verb` **mixed**; `H10-ati` `>` **supported** / `>=` **mixed** |
+
+---
+
+## Original Crux, Hypotheses & Axioms Tested (Nov 24, 2026)
+
+### The crux (Brando, Nov 24 2026)
+Original question title (kept for the record): *"is fitting human judgments even a good target for a judge?"* Brando asked on Nov 24 12:18 for *"trustworthy properties"* in the title.
+Answer the scientific hypothesis: is fitting human judgments even good? Humans are inconsistent, so do we really want judges (metrics) fitted to them? Axiomatic, fundamental properties of judges and metrics are what seem valuable and interesting to study.
+
+### Hypotheses
+`H1`: A judge or metric can correlate highly with human judgments (or dominate strictly proper scoring rules) and still violate basic axiomatic properties, so correlation or proper-score accuracy alone is not sufficient for trust. `H2`: Humans themselves violate some of these properties (inconsistent across repeats, order, wording, rubric/strictness), so fitting humans alone is an unreliable target. Falsifiable: `H1` fails if high-alignment judges pass all properties; `H2` fails if humans pass them all.
+
+### Axiomatic Properties Tested (preregistered across Exps 03–10)
+1. Multiset / permutation invariance (`V_ms`) and identifier renaming invariance (`V_rn`: variables `RN_b` and declarations `RN_d`);
+2. Monotonicity under theorem weakening (`V_weak`), vacuity (`V_vac`), overconstraint (`V_overc`), and equivalence (`V_equiv`);
+3. Implementation-level bug rejection (`V_bug`: an inserted bug must not score `>=` the original);
+4. Repeat stability (`V_rep`), batch presentation order invariance (`V_ord`), and formatting / benign verbosity invariance (`V_fmt`, `V_verb`);
+5. Gate certification (`Gate_all`) and label-free amortized trust indexing (`ATI_equal`, `ATI_min`, `ATI_cal_rps`).
+
+### Original Inspiration Source
+Slides *"Certifying the Formal Judge"* (<https://docs.google.com/presentation/d/1ZYCAQ5gGwmjaipT2nNRTe-mEYxOtgpiLqGogbrgP_Hc/edit?slide=id.g3e67486055a_0_29#slide=id.g3e67486055a_0_29>), slide 2 (Idea 1: human judgments are not sufficient to establish trust in judges, foundational stability properties are needed too; Idea 2: properties as a cheaper alternative; Idea 3: calibrate once, deploy cleanly). Full notes: [docs/PROJECT_IDEA.md](docs/PROJECT_IDEA.md).
+
+---
+
+## Repository Layout & Rebuilding Artifacts
+
+```text
+correlation-is-not-trust/
+├── AGENTS.md / CLAUDE.md                 # Identical repo rules + agent instructions
+├── CITATION.cff                          # Canonical citation metadata
+├── NEXT.md / SYNC.md                     # Current hand-off state (11-29-2026)
+├── docs/
+│   ├── PROJECT_IDEA.md                   # Original design & Idea 1–3 taxonomy
+│   └── STATE_OF_EVIDENCE.md              # Single source of truth for Exps 01–10
+├── experiments/
+│   ├── README.md                         # Newest-first index of Exps 01–10
+│   └── 01_... .. 10_.../                 # PREREG.md, scripts, results, RESULTS.md
+├── paper_latex_and_notes/
+│   ├── AAAI_2027_CorrelationIsNotTrust/  # Dual AAAI-27 venue + arXiv LaTeX + figures/ + 00_main.bib
+│   └── mega_tech_report/                 # Chronological consolidated report (Exps 01–10)
+└── slides/
+    └── aaai27_phd_defense_style/         # Exported .pptx, .pdf, .txt, .sha256.json
+```
+
+### Build Paper & Tech Report PDFs
+```bash
+# AAAI-27 anonymized venue PDF + arXiv preprint PDF (and body-only check)
+make -C paper_latex_and_notes/AAAI_2027_CorrelationIsNotTrust all body-only
+
+# Chronological Mega Tech Report PDF
+(cd paper_latex_and_notes/mega_tech_report && pdflatex -interaction=nonstopmode -halt-on-error mega_tech_report.tex && pdflatex -interaction=nonstopmode -halt-on-error mega_tech_report.tex)
+```
+
+Next steps & open follow-ups (as of `2026-11-29`): [NEXT.md](NEXT.md) and [SYNC.md](SYNC.md).
+
+---
+
+## Citation (as of 2026-11-29)
+
 ```bibtex
 @misc{miranda2026correlationisnottrust,
   author = {Miranda, Brando and Koyejo, Sanmi},
-  title  = {Correlation is not trust: do AI judges that correlate highly with humans still fail trustworthy judge properties?},
+  title  = {Correlation Is Not Trust: {LLM} Judges That Match Human Ratings Still Fail Axiomatic Properties},
   year   = {2026},
-  note   = {Work in progress, started 2026-11-24},
+  note   = {AAAI-27 manuscript draft and experimental suite, started 2026-11-24; updated 2026-11-29},
   url    = {https://github.com/brando90/correlation-is-not-trust}
 }
 ```
-Brando Miranda, Sanmi Koyejo. Correlation is not trust: do AI judges that correlate highly with humans still fail trustworthy judge properties? 2026. https://github.com/brando90/correlation-is-not-trust
+Brando Miranda and Sanmi Koyejo. *Correlation Is Not Trust: LLM Judges That Match Human Ratings Still Fail Axiomatic Properties.* 2026. <https://github.com/brando90/correlation-is-not-trust>

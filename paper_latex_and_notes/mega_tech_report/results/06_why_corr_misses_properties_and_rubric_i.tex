@@ -1,0 +1,35 @@
+%% title: Why human correlation misses formal properties and Condition I rubric intervention (11-25-2026)
+%% result-date: 11-25-2026
+%% result-time: 20:14
+%% experiment: 06_why_human_correlation_misses_formal_properties
+%% headline: CPU checks are mixed (partial(rho, V\_weak | V\_bug) = -0.766; partial(rho, V\_bug | V\_weak) = +0.302), while Condition I RUBRIC\_I cuts V\_bug from 0.568 to 0.108 [0.000, 0.259] (supported).
+
+\subsection*{Bottom line}
+Across logged outputs from Experiments~03--05 (zero new model calls for the CPU portion), high human correlation fails to constrain formal properties for three reasons: natural candidate files (\texttt{CRIT}) and property probes share $0$ item IDs across 11 shared tasks; median aggregation allows Spearman $1.0$ despite $V_{\mathrm{rep}} = 1.0$; and across 56 configurations, human correlation $\rho$ tracks weakening negatively ($r_{\mathrm{part}}(\rho, V_{\mathrm{weak}} \mid V_{\mathrm{bug}}) = -0.766$ $[-0.847, -0.650]$, $p = 0.0002$) while showing a positive partial correlation with bug ties ($+0.302$ $[+0.076, +0.478]$, $p = 0.0240$).
+The overall CPU verdict is \textbf{mixed} (\texttt{H-material} supported at drop $>0.20$ share $0.108$ for \texttt{B}, \texttt{H-range} mixed at median repeat range $0.097$, \texttt{H-split} mixed).
+
+\subsection*{Update (11-26-2026): Condition I (\texttt{RUBRIC\_I}) implementation-equivalence control}
+Running the same judge LLM (\texttt{claude-opus-5-5}, \texttt{Claude Code CLI --tools ''}, \texttt{vals-claude-opus}, \$0.00 extra) under implementation-equivalence rubric \texttt{RUBRIC\_I} across all 123 property probes yields \textbf{supported}: $V_{\mathrm{bug}}$ drops from $0.568$ $[0.405, 0.765]$ (\texttt{P4\_CHECKLIST}, 27/37 ceiling ties) to \textbf{$0.108$ $[0.000, 0.259]$} (5/37 ceiling ties, 32/37 penalized), \texttt{mean\_drop} rises from $0.096$ to \textbf{$0.492$ $[0.347, 0.620]$}, and declaration-rename downward drift ($>0.05$) falls from $0.375$ $[0.167, 0.583]$ to $0.083$ $[0.000, 0.208]$.
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l l r r r r@{}}
+\toprule
+Condition / Check & Set / Judge LLM & Primary Metric & Estimate [95\% CI] & Verdict & Source / Note \\ \midrule
+\texttt{H-material} & \texttt{B} (\texttt{opus55}, \texttt{P4\_CHECKLIST}) & Drop $>0.20$ ($n=37$) & 0.108 [0.000, 0.226] & supported & 27/37 ceiling ties \\
+\texttt{H-range} & 22 high-$\rho$ configs (Exp~03) & Median repeat range & 0.097 (9/22 $\ge 0.10$) & mixed & Census of 22 configs \\
+\texttt{H-split} & 56 real configs (Exp~03) & $r_{\mathrm{part}}(\rho, V_{\mathrm{weak}}\mid V_{\mathrm{bug}})$ & -0.766 [-0.847, -0.650] & mixed & $p=0.0002$ ($+0.302$ on $V_{\mathrm{bug}}$) \\
+\textbf{Condition I} (\texttt{RUBRIC\_I}) & \texttt{claude-opus-5-5} (\texttt{vals-claude-opus}) & $V_{\mathrm{bug}}$ ($n=37$) & \textbf{0.108 [0.000, 0.259]} & \textbf{supported} & \texttt{mean\_drop} $0.492$, \texttt{RN\_d} $0.083$ \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item Condition~I confirms the mechanism on one confirmatory judge LLM (\texttt{claude-opus-5-5}) across 11 tasks and does not include human bug-probe ratings.
+  \item Condition~S ran on \texttt{stanford-claude} whereas Condition~I ran on \texttt{vals-claude-opus} (same model and CLI flags).
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item CPU analysis (\path{experiments/06_.../scripts/analysis.py}) + \texttt{Claude Code CLI} (\texttt{claude-opus-5-5}, \texttt{vals-claude-opus}, 21/21 batches parsed).
+  \item Record: \path{experiments/06_why_human_correlation_misses_formal_properties/RESULTS.md} (commits \texttt{2bce2cc}, \texttt{f245fdc}).
+\end{itemize}

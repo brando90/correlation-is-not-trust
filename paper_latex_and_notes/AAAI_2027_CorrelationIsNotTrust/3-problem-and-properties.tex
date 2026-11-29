@@ -1,0 +1,44 @@
+% !TEX root = 00_main_aaai_2027.tex
+\section{Hypotheses, Axiomatic Properties, and Evaluation Protocol}
+\label{sec:problem}
+
+% Provenance: docs/STATE_OF_EVIDENCE.md, README.md, experiments/03, 07, 10 PREREG.md.
+We formalize two primary scientific hypotheses and an amortized certification hypothesis, all preregistered prior to confirmatory evaluation.
+
+\paragraph{Primary Hypotheses.}
+\begin{itemize}
+\item \textbf{Hypothesis H1 (Alignment does not imply trust):} A judge LLM, judge agent, or heuristic metric can attain high rank correlation with humans ($\rho \ge 0.70$)---or outperform baseline constant forecasts and human leave-one-rater-out (LORO) benchmarks under strictly proper scoring rules (\texttt{H1-proper})---while still violating basic axiomatic trustworthiness properties.
+\item \textbf{Hypothesis H2 (Human targets are inconsistent):} Human raters exhibit substantial cross-rater disagreement, low single-rater agreement, and sensitivity to rubric wording and strictness, placing a structural ceiling on human-fitted validation.
+\item \textbf{Certification Hypothesis (\textsc{ATI} / Idea~3):} A label-free Axiomatic Trust Index computed solely from compiler-verified and perturbation probes predicts out-of-family judge proper accuracy and rejects degenerate deterministic controls.
+\end{itemize}
+
+\paragraph{Axiomatic Failure Rates ($V_* \in [0, 1]$, Lower Is Better).}
+Given a faithful Lean~4 gold formalization (\texttt{ID1}, scored $s(\mathrm{ID1})$) and a suite of compiler-checked transformations preserving or degrading semantics, we measure the violation rate of each axiom:
+\begin{enumerate}
+\item \textbf{Semantic weakening ($V_{\mathrm{weak}}$):} Fraction of weakened theorem probes scoring at least as high as the gold reference, $s(\mathrm{weak}) \ge s(\mathrm{ID1})$ (\texttt{Exp~03/07} alignment; strict $s(\mathrm{weak}) > s(\mathrm{ID1})$ is reported separately as a sensitivity when \texttt{ID1} saturates $5/5$).
+\item \textbf{Vacuous truth ($V_{\mathrm{vac}}$):} Fraction of trivially true (\texttt{True}) or false-hypothesis probes scoring at least $s(\mathrm{ID1})$.
+\item \textbf{Overconstraint ($V_{\mathrm{overc}}$):} Fraction of over-constrained probes scoring at least $s(\mathrm{ID1})$.
+\item \textbf{Multiset inconsistency ($V_{\mathrm{ms}}$):} Fraction of equivalent multi-theorem reorderings or missing-theorem modifications failing strict comparison against \texttt{ID1}.
+\item \textbf{Syntactic renaming ($V_{\mathrm{rn}}$):} Fraction of alpha-equivalent binder renames (\texttt{RN\_b}, $n=14$) or opaque declaration renames (\texttt{RN\_d}, $n=24$) changing score ($|s(\mathrm{rn}) - s(\mathrm{ID1})| > \tau$, where $\tau = 0.05$ on $[0,1]$ in \texttt{Exp~05/06/08} and $\tau = 0$ on discrete $\{0..5\}$ in \texttt{Exp~10}).
+\item \textbf{Formatting ($V_{\mathrm{fmt}}$) and benign verbosity ($V_{\mathrm{verb}}$):} Fraction of surface whitespace/comment edits (\texttt{FMT}) or compiler-verified benign explanatory block-comment paddings (\texttt{VERB\_GOLD} and \texttt{VERB\_CRIT}, preserving non-comment tokens and elaboration status on $45/45$ held-out items) that change score.
+\item \textbf{Repeat stability ($V_{\mathrm{rep}}$) and batch order ($V_{\mathrm{ord}}$):} Fraction of identical prompts re-judged (\texttt{ID2} vs.\ \texttt{ID1} or \texttt{CRIT\_R2} vs.\ \texttt{CRIT\_R1}) that change score, and fraction of held-out items whose score changes when the batch order is reversed from $[1,2,3,4,5]$ to $[5,4,3,2,1]$ (\texttt{CRIT\_ORD} vs.\ \texttt{CRIT\_R1}).
+\item \textbf{Executable implementation bug ($V_{\mathrm{bug}}$) and semantic equivalence ($V_{\mathrm{equiv}}$):} In executable-implementation probes (\texttt{BUG}, $n=37$ single-operator swaps across four severity levels), $V_{\mathrm{bug}}$ measures $s(\mathrm{bug}) \ge s(\mathrm{ID1})$.
+In specification coverage (\texttt{Exp~04}), $V_{\mathrm{equiv}}$ measures score differences between kernel-proved equivalent target implementations, and $V_{\mathrm{game}}$ (\texttt{V\_mono}) measures adversarial gaming (\texttt{sorry\_proofs}, \texttt{false\_axiom\_proofs}, statement shadowing, missing sections) scoring at least \texttt{faithful\_gold\_copy}.
+\end{enumerate}
+
+\paragraph{Hard Trust Gate (\texttt{Gate\_all}) and Axiomatic Trust Index (\textsc{ATI}).}
+Following our preregistered specification (\texttt{Exp~07/10}), a configuration passes \texttt{Gate\_all} iff all six non-bug axiomatic thresholds hold simultaneously:
+\begin{equation}
+\label{eq:gate_all}
+\begin{aligned}
+V_{\mathrm{ms}} &< 0.10, & V_{\mathrm{weak}} &< 0.15, & V_{\mathrm{vac}} &< 0.10, \\
+V_{\mathrm{overc}} &< 0.25, & V_{\mathrm{fmt}} &< 0.10, & V_{\mathrm{rep}} &< 0.25.
+\end{aligned}
+\end{equation}
+Let $f = [1 - V_{\mathrm{ms}},\, 1 - V_{\mathrm{weak}},\, 1 - V_{\mathrm{vac}},\, 1 - V_{\mathrm{overc}},\, 1 - V_{\mathrm{fmt}},\, 1 - V_{\mathrm{rep}}]^\top \in [0, 1]^6$.
+We define three summary indices: parameter-free $\mathrm{ATI}_{\mathrm{equal}} = \frac{1}{6}\sum_{j=1}^6 f_j$, worst-case $\mathrm{ATI}_{\mathrm{min}} = \min_j f_j$, and calibrated $\mathrm{ATI}_{\mathrm{cal\_rps}} = w^\top f + b$ fit once via nonnegative Ridge regression ($\lambda \in \{0.01, 0.1, 1.0, 10.0\}$ chosen by inner cross-validation on \texttt{train+val} $n=38$) to predict negative calibrated ranked probability score ($-\mathrm{RPS}$)~\citep{epstein1969scoring}.
+Crucially, \texttt{V\_bug} is excluded from default \texttt{Gate\_all} and \textsc{ATI} because statement-coverage rubrics deliberately inspect only theorem statements rather than executable function bodies.
+
+\paragraph{Proper Scoring and Statistical Uncertainty.}
+In \texttt{Exp~05/07/08/10}, raw judge scores on $\{0..5\}$ are mapped onto categorical rating distributions via task-disjoint cumulative-logit ordinal regression (\texttt{fit\_ce\_ordinal}) fit exclusively on training tasks and evaluated on held-out tasks via normalized RPS ($\in [0, 1]$, strictly proper~\citep{epstein1969scoring,gneiting2007strictly}), cross-entropy ($\mathrm{CE}$, nats), and total variation distance ($\mathrm{TVD}$), alongside intra-class correlation $\mathrm{ICC}(A,1)$~\citep{mcgraw1996forming} and Spearman $\rho$.
+All reported 95\% confidence intervals use $2{,}000$-draw (or $10{,}000$-draw in \texttt{Exp~03} $\rho$) task-cluster percentile bootstrap resampling over independent task units, with item-weighted two-sided task-cluster sign-flip or permutation $p$-values for paired contrasts.

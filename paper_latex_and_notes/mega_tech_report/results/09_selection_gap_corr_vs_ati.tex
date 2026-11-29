@@ -1,0 +1,35 @@
+%% title: Within-family selection gap between human correlation and formal properties (11-27-2026)
+%% result-date: 11-27-2026
+%% result-time: 10:00
+%% experiment: 09_selection_gap_human_correlation_vs_formal_properties
+%% headline: H-gap is mixed (3/6 families disagree, fail gap 0.167 $<$ 0.50), H-gap-fitted is falsified (gap 0.000), and H-pred is supported (OOF Spearman 0.424 [0.195, 0.607], below unfitted ATI\_equal 0.788).
+
+\subsection*{Bottom line}
+Across the 56 Experiment~03 judge configurations grouped into six base-weight families (keeping \texttt{terminus2} agents with base model weights), maximizing held-out human correlation ($\rho_{\mathrm{heldout}}$) disagrees with maximizing label-free \texttt{ATI\_equal} in 3/6 families, with mean Spearman regret $0.158$ and mean extra gate failure gap $0.167$ (below the preregistered $0.50$ threshold, yielding \textbf{H-gap = mixed}).
+Both selection rules pick configurations failing $V_{\mathrm{weak}}$ or $V_{\mathrm{rep}}$ in 6/6 families.
+A nonnegative ridge fit to $\rho_{\mathrm{heldout}}$ across held-out families yields failure gap $0.000$ (\textbf{H-gap-fitted = falsified}) and out-of-fold Spearman $0.424$ $[0.195, 0.607]$ ($p = 0.0018$, \textbf{H-pred = supported}), weaker than unfitted \texttt{ATI\_equal} ($\rho = 0.788$).
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l l l r r@{}}
+\toprule
+Family ($n$) & $\arg\max \rho_{\mathrm{heldout}}$ ($\rho$, failures) & $\arg\max \mathrm{ATI}_{\mathrm{equal}}$ ($\rho$, failures) & $\rho$ Regret & Failure Gap \\ \midrule
+\texttt{gem31h} (9) & \texttt{gem31h|H2} (0.880, $V_{\mathrm{weak}}$) & \texttt{gem31h|H0} (0.697, $V_{\mathrm{rep}}$) & 0.183 & 0 \\
+\texttt{luna} (11) & \texttt{luna6h|H2} (0.815, $V_{\mathrm{weak}}, V_{\mathrm{overc}}, V_{\mathrm{rep}}$) & \texttt{luna6h|D0} (0.534, $V_{\mathrm{weak}}, V_{\mathrm{rep}}$) & 0.281 & 1 \\
+\texttt{opus55x} (5) & \texttt{opus55x|H2} (0.837, $V_{\mathrm{weak}}$) & \texttt{opus55x|H2} (0.837, $V_{\mathrm{weak}}$) & 0.000 & 0 \\
+\texttt{qwen} (11) & \texttt{t2\_qwen|H2} (0.870, $V_{\mathrm{rep}}$) & \texttt{t2\_qwen|H2} (0.870, $V_{\mathrm{rep}}$) & 0.000 & 0 \\
+\texttt{sol6h} (9) & \texttt{sol6h|H2} (0.811, $V_{\mathrm{weak}}, V_{\mathrm{overc}}$) & \texttt{sol6h|D0} (0.325, $V_{\mathrm{weak}}, V_{\mathrm{rep}}$) & 0.486 & 0 \\
+\texttt{sonnet} (11) & \texttt{t2\_sonnet5|H2} (0.864, $V_{\mathrm{rep}}$) & \texttt{t2\_sonnet5|H2} (0.864, $V_{\mathrm{rep}}$) & 0.000 & 0 \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item Census of the six logged families; \texttt{fail\_count} omits $V_{\mathrm{fmt}}$ (Amendment~1) and excludes $V_{\mathrm{bug}}$ per Exp~03/06 construct boundaries.
+  \item \texttt{H-pred}'s family-cluster interval is $[0.265, 0.756]$ across the 6 families.
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item CPU analysis (\$0.00) on Experiment~03 \path{judge_table.csv}; alignment verified at $\rho = 0.788325$.
+  \item Record: \path{experiments/09_selection_gap_human_correlation_vs_formal_properties/RESULTS.md} (commits \texttt{6e28b12}, \texttt{1c62824}, \texttt{5738d50}).
+\end{itemize}

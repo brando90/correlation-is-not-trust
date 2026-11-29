@@ -1,0 +1,32 @@
+%% title: Task-held-out ordinal calibration of Experiment 05 six-item batch judges (11-27-2026)
+%% result-date: 11-27-2026
+%% result-time: 10:00
+%% experiment: 08_task_heldout_calibration_of_exp05_judges
+%% headline: H1-cal is untestable because no calibrated batch config beats train-only CONST on RPS (CAL-CONST: +0.0007, +0.0020 [p=0.0005], -0.0066); exact V\_bug stays unchanged for positive slopes (A/B).
+
+\subsection*{Bottom line}
+Under leave-one-task-out (24 train tasks $\to$ 1 held-out task) cumulative-logit ordinal calibration (\texttt{CAL}) of Experiment~05's 75 files, none of the three six-item batch configurations (\texttt{A}, \texttt{A2}, \texttt{B}) beats the train-only smoothed constant forecast (\texttt{CONST}, $\mathrm{RPS} = 0.0825$ $[0.0573, 0.1114]$), rendering \textbf{H1-cal untestable}.
+\texttt{A2} is reliably worse than \texttt{CONST} ($\Delta\mathrm{RPS} = +0.0020$ $[+0.0008, +0.0035]$, $p = 0.0005$) and exhibits negative calibration slopes on 5/25 tasks.
+Where slopes remain positive on all 25/25 tasks (\texttt{A} and \texttt{B}), exact $V_{\mathrm{bug}}$ is unchanged ($0.676$ and $0.568$), and \texttt{B}'s exact-change declaration renames remain $0.583$ despite the $0.05$-band share dropping from $0.375$ $[0.167, 0.542]$ to $0.000$.
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l r r r r r r@{}}
+\toprule
+Config & \texttt{CAL} RPS [95\% CI] & \texttt{CAL}-\texttt{CONST} RPS ($p$) & \texttt{CAL}-\texttt{CONST} CE & \texttt{CAL}-\texttt{CONST} TVD & \texttt{V\_bug} Raw / Cal & \texttt{RN\_d} ($>0.05$ / Exact) \\ \midrule
+\texttt{A} (\texttt{gpt-6-astra}, \texttt{P4}) & 0.0832 [0.0592, 0.1095] & +0.0007 [-0.0046, +0.0060] (\texttt{0.8056}) & +0.0009 [-0.0263, +0.0287] & +0.0037 [-0.0043, +0.0115] & 0.676 / 0.676 & 0.083 / 0.083 \\
+\texttt{A2} (\texttt{gpt-6-astra}, \texttt{P8}) & 0.0845 [0.0583, 0.1146] & \textbf{+0.0020 [+0.0008, +0.0035]} (\texttt{0.0005}) & +0.0111 [+0.0039, +0.0197] & +0.0025 [+0.0007, +0.0045] & 0.757 / 0.730 & 0.042 / 0.042 \\
+\texttt{B} (\texttt{opus55}, \texttt{P4}) & 0.0759 [0.0538, 0.1022] & -0.0066 [-0.0229, +0.0136] (\texttt{0.5257}) & -0.0387 [-0.1229, +0.0714] & -0.0129 [-0.0387, +0.0138] & 0.568 / 0.568 & 0.000 / 0.583 \\
+\texttt{CONST} (train pooled) & 0.0825 [0.0573, 0.1114] & 0 & 0 & 0 & n/a & n/a \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item Three logged six-item batch configs only; isotonic (\texttt{ISO}) calibration sensitivity also fails to beat \texttt{CONST} and pushes \texttt{B}'s exact $V_{\mathrm{bug}}$ to $0.919$ due to ceiling tie extrapolation.
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item CPU analysis (\$0.00, no LLM calls) via \path{experiments/08_.../scripts/analysis.py}, seed \texttt{20261127}.
+  \item Record: \path{experiments/08_task_heldout_calibration_of_exp05_judges/RESULTS.md} (PREREG \texttt{6e28b12}, results \texttt{5738d50}).
+\end{itemize}

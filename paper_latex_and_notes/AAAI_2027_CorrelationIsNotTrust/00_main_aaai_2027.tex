@@ -1,0 +1,83 @@
+\ifdefined\isarxiv
+  \documentclass[letterpaper]{article}
+  \usepackage[preprint]{aaai2027}
+\else
+  \documentclass[letterpaper]{article}
+  \usepackage[submission]{aaai2027}
+\fi
+\usepackage{times}
+\usepackage{helvet}
+\usepackage{courier}
+\usepackage[hyphens]{url}
+\usepackage{graphicx}
+\urlstyle{rm}
+\def\UrlFont{\rm}
+\usepackage{natbib}
+\usepackage{caption}
+\frenchspacing
+\setlength{\pdfpagewidth}{8.5in}
+\setlength{\pdfpageheight}{11in}
+
+\usepackage{amsmath,amssymb,booktabs,array,xcolor}
+\input{math_commands}
+
+\pdfinfo{
+/TemplateVersion (2027.1)
+}
+
+\setcounter{secnumdepth}{2}
+
+\newif\ifsupplementary
+\ifdefined\withsupplementary
+  \supplementarytrue
+\else
+  \supplementaryfalse
+\fi
+\newif\ifappendices
+\ifdefined\withoutappendices
+  \appendicesfalse
+\else
+  \appendicestrue
+\fi
+\newcommand{\appref}[2]{\ifappendices Appendix~\ref{#1}\else #2\fi}
+\newcommand{\RepoBenchmark}{\ifdefined\isarxiv \textsc{VeriBench}\else the formal code-verification benchmark\fi}
+\newcommand{\CertBenchmark}{\ifdefined\isarxiv \textsc{CertJudge}\else the theorem-scoring suite\fi}
+
+\title{Correlation Is Not Trust:\\LLM Judges That Match Human Ratings Still Fail Axiomatic Properties}
+
+\ifdefined\isarxiv
+  \author{
+    Brando Miranda\thanks{Corresponding author: \texttt{brando9@stanford.edu}}, Sanmi Koyejo
+  }
+  \affiliations{
+    Stanford University
+  }
+\else
+  \author{Anonymous Submission}
+  \affiliations{}
+\fi
+
+\begin{document}
+\maketitle
+
+\input{1-abstract}
+\input{2-introduction}
+\input{3-problem-and-properties}
+\input{4-retrospective-and-mechanism}
+\input{5-human-inconsistency}
+\input{6-prospective-and-certification}
+\input{7-related-work-and-discussion}
+
+\bibliography{00_main}
+
+\ifappendices
+\appendix
+\setcounter{secnumdepth}{2}
+\input{8-appendix-protocol-and-ledger}
+\input{9-appendix-controls-and-prospective}
+\ifsupplementary
+\input{10-supplementary}
+\fi
+\fi
+
+\end{document}

@@ -1,0 +1,35 @@
+% !TEX root = 00_main_aaai_2027.tex
+\section{Preregistered Experimental Ledger (Exps 01--10)}
+\label{app:ledger}
+
+% Provenance: docs/STATE_OF_EVIDENCE.md, experiments/01..10/RESULTS.md.
+Table~\ref{tab:master_ledger} summarizes all ten preregistered experiments (\$0.00 extra spend beyond existing subscriptions/CPUs), recording exact sample sizes, primary metrics with 95\% task-cluster bootstrap intervals, and preregistered hypothesis outcomes.
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}clp{4.1cm}p{4.9cm}l@{}}
+\toprule
+Exp & Focus & Setup / Models & Headline Metrics (\texttt{[95\% CI]}) & Verdict \\
+\midrule
+01 & Human ceiling (safety) & DICES-350, $350 \times 123$ raters, CPU & Split-half $r=0.952$; single rater $r=0.479$; binary agree $0.732$ $[0.355, 0.876]$ & H2 cross-rater supp. \\
+02 & Gold-shared pilot & \texttt{Qwen2.5-1.5B..14B}, MATH-500 & \texttt{ref} $C=0.701\text{--}0.775$, $P_2=0.062\text{--}0.085$; $\rho(C,P_2)=-0.98$ & Mixed (gold overlap) \\
+03 & Corr.\ vs.\ axioms & 56 Lean~4 configs + 5 raters & $22/22$ $\rho\ge0.70$ fail (\texttt{V\_weak}/\texttt{V\_rep}); exact agree $0.294$ $[0.237, 0.353]$ & H1 \& H2 supp. \\
+04 & Spec.\ coverage (\texttt{FSC}) & \texttt{M1..M6} + \texttt{opus55} \texttt{judge\_only} & \texttt{M1} $V_{\mathrm{equiv}}=0.615\text{--}0.750$; real swap $0.486\text{--}0.600$; full gate $0.000$ & H1-eq \& H1-game supp. \\
+05 & Batch probes (\texttt{6/call}) & \texttt{A/A2} (\texttt{gpt-6-astra}), \texttt{B} (\texttt{opus55}) & Raw RPS $0.282\text{--}0.395 > 0.077$; $V_{\mathrm{bug}}=0.568\text{--}0.757$; \texttt{B} RN exc.\ $+0.195$ & Proper untest.; Sp.\ supp. \\
+06 & Mechanism & Exps 03--05 logs + Cond.\ I (\texttt{RUBRIC\_I}) & $r_{\mathrm{part}}(\rho, V_{\mathrm{weak}}\mid V_{\mathrm{bug}})=-0.766$; \texttt{RUBRIC\_I} $V_{\mathrm{bug}}$ $0.568\to0.108$ & CPU mixed; Cond.\ I supp. \\
+07 & Proper scores \& \texttt{ATI} & \texttt{Exp~03} ($n=56+4$); \ifdefined\isarxiv New VB\else New Wave\fi\ ($247$ rat.) & $29/29$ \texttt{RPS}, $24/24$ \texttt{LORO} fail; \texttt{LOMFO ATI} $\rho=0.72\text{--}0.75$; non-ceil $0.886$ & H1-prop \& H2-new supp.; Idea3 mix \\
+08 & Held-out calibration & LOTO (\texttt{24-\textgreater{}1}) on \texttt{Exp~05} & \texttt{CAL-CONST} RPS: \texttt{A} $+0.0007$, \texttt{A2} $+0.0020$, \texttt{B} $-0.0066$; exact \texttt{V\_bug} unch. & H1-cal untest. \\
+09 & Selection gap & 56 configs / 6 families (\texttt{Exp~03}) & $\arg\max\rho$ vs \texttt{ATI\_eq} differ $3/6$ (\texttt{fail gap=0.167}); $\rho$-ridge 0.000 ($0.424$) & H-gap mix; fit fals.; pred supp. \\
+10 & Prospective zero-exp. & 513 Lean probes, 603 judg./config & \texttt{gpt-6-astra} RPS $0.1334$ (\texttt{V\_weak} $0.632$, \texttt{V\_overc} $0.541$); \texttt{opus55} RPS $0.1324$ (\texttt{V\_rep/ord/verb} $0.20\text{--}0.244$); \texttt{ATI} MAE $0.0067$ & H10-prop supp.; ord/verb mix; ATI mix/supp. \\
+\bottomrule
+\end{tabular}%
+} \caption{\textbf{Master preregistered ledger across Experiments 01--10.} All confirmatory runs used task-cluster bootstrap intervals ($2{,}000\text{--}10{,}000$ draws) and \$0.00 extra out-of-pocket spend beyond authorized subscriptions.}
+\label{tab:master_ledger}
+\end{table*}
+
+\paragraph{Calibration and Statistical Details.}
+In Experiments~07, 08, and~10, raw scores are converted to categorical probabilities over $\{0, 1, 2, 3, 4, 5\}$ using cumulative-logit ordinal regression (\texttt{fit\_ce\_ordinal}) fit exclusively on training tasks (30 items / 10 tasks in Exps~07 and~10; 24 leave-one-task-out training tasks in Exp~08).
+Normalized ranked probability score for forecast vector $q \in \Delta^5$ and human label $y \in \{0,\dots,5\}$ is $\mathrm{RPS}(q, y) = \frac{1}{5} \sum_{k=0}^{4} \bigl(Q(k) - \mathbf{1}[y \le k]\bigr)^2$, where $Q(k) = \sum_{j=0}^{k} q_j$ is the cumulative forecast probability.
+Fixed Experiment~07 ridge weights for $\mathrm{ATI}_{\mathrm{cal\_rps}} = w^\top f + b$ are $w = [0.0865,\, 0.0378,\, 0.0447,\, 0.0000,\, 0.0149,\, 0.0202]^\top$ on $[1-V_{\mathrm{ms}},\, 1-V_{\mathrm{weak}},\, 1-V_{\mathrm{vac}},\, 1-V_{\mathrm{overc}},\, 1-V_{\mathrm{fmt}},\, 1-V_{\mathrm{rep}}]$ with intercept $b = -0.3244$ ($\lambda = 0.01$).

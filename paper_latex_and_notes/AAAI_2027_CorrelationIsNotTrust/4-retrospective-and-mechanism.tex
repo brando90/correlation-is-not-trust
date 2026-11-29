@@ -1,0 +1,53 @@
+% !TEX root = 00_main_aaai_2027.tex
+\section{Retrospective Audits and Causal Mechanism Diagnosis}
+\label{sec:retrospective}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/exp07_fig1_proper_vs_axioms.png}
+\caption{\textbf{Calibrated proper-score winners still fail core axiomatic checks.} Across 56 logged Lean~4 judge configurations (\CertBenchmark{}, \texttt{Exp~07}), all 29/29 configurations beating the training constant \texttt{CONST\_train} on ranked probability score ($\mathrm{RPS} = 0.1739$), all 27/27 beating \texttt{CONST\_train} on \texttt{RPS}, \texttt{CE}, and \texttt{TVD}, and all 24/24 matching or beating human leave-one-rater-out ($\mathrm{LORO}$ $\mathrm{RPS} \le 0.1469$) still trigger $V_{\mathrm{weak}} \ge 0.20$ or $V_{\mathrm{rep}} \ge 0.20$ (95\% task-cluster CI lower bound $> 0.05$).}
+\label{fig:exp07_proper_vs_axioms}
+\end{figure*}
+
+\paragraph{Human-Correlation Audit (\texttt{Exp~03}: $22/22$ High-$\rho$ Failures).}
+% Provenance: experiments/03_human_corr_vs_axiomatic_properties_cert_judge/RESULTS.md lines 8, 21-47.
+Across 56 real configurations on Lean~4 theorem formalizations (50 single-call\ifdefined\isarxiv\ (\texttt{vb103\_judge})\fi\ judge LLMs and 6 \texttt{terminus2} judge agents across six model families), 22 configurations reach held-out Spearman $\rho \ge 0.70$ against the 3-expert panel (0.700--0.880, $n=42\text{--}45$ items across 15 tasks).
+Every single one of these top performers (22/22) violates at least one preregistered axiomatic property ($\ge 0.20$ with 95\% CI lower bound $> 0.05$).
+Specifically, \texttt{gem31h|H2} achieves the highest expert correlation ($\rho = 0.880$ $[0.697, 0.947]$) yet accepts $38.6\%$ $[24.6\%, 54.4\%]$ of weakened theorems (\texttt{V\_weak}); \texttt{t2\_qwen|H2} ($\rho = 0.870$) and \texttt{t2\_sonnet5|H2} ($\rho = 0.864$) achieve low weakening yet fail repeat stability ($V_{\mathrm{rep}} = 0.297$ and $0.333$).
+Even when excluding \texttt{V\_bug}, \textbf{22/22 (100\%) high-correlation configurations fail \texttt{V\_weak} ($12/22$), \texttt{V\_rep} ($18/22$), or both}, and none triggers solely on \texttt{V\_bug}.
+Meanwhile, the deterministic heuristic \texttt{ctl|count\_ratio} reaches $\rho = 0.565$ $[0.071, 0.854]$ despite $1.000$ violation rates on \texttt{V\_bug}, \texttt{V\_weak}, \texttt{V\_vac}, and \texttt{V\_overc}.
+
+\paragraph{Extension to Strictly Proper Scores (\texttt{Exp~07}: $29/29$ and $24/24$ Failures).}
+% Provenance: experiments/07_.../RESULTS.md lines 9, 27-43.
+Ordinal calibration (\texttt{fit\_ce\_ordinal} on 30 training items / 10 tasks) does not resolve these violations (Figure~\ref{fig:exp07_proper_vs_axioms}).
+On held-out items (\texttt{n=42\text{--}45}), 29/56 configurations beat \texttt{CONST\_train} on RPS ($0.1739$ $[0.1424, 0.2085]$), 27 beat \texttt{CONST\_train} jointly on RPS, CE, and TVD, and 24 match or beat human LORO ($\mathrm{RPS} \le 0.1469$ $[0.1254, 0.1687]$).
+For example, \texttt{qwen36|H2} reaches $\mathrm{RPS}=0.1275$ $[0.1051, 0.1521]$ ($p = 0.0125$) and $\mathrm{ICC}(A,1)=0.834$, yet exhibits $V_{\mathrm{rep}}=0.507$ $[0.370, 0.644]$, producing post-calibration predictive shifts up to $\mathrm{rep\_cal\_tvd}=0.088$ ($0.137$ and $0.612$ expected points for \texttt{qwen36|R4}).
+Crucially, strictly monotone calibration preserves exact ordering: $V_{\mathrm{weak\_cal}} = V_{\mathrm{weak}}$ holds identically for 29/29 positively oriented configurations.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/exp04_fig1_fsc_equivalence.png}
+\caption{\textbf{Deployed coverage judges violate reference-equivalence invariance.} Across kernel-proved equivalent \texttt{T1} Lean specifications (\texttt{Exp~04}), single-call \texttt{M1\_deployed\_tc\_v1} prompt configurations flip coverage scores on $75.0\%$ (\texttt{claude-sonnet-4-6}) and $61.5\%$ (\texttt{gpt-5.4}) of tasks; hiding the reference behind Lean compilation (\texttt{M5}) shrinks synthetic \texttt{V\_equiv} to $0.083\text{--}0.154$, but real benchmark reference swaps (\texttt{exp\_c}) still shift $50.0\%\text{--}51.4\%$ of pairs.}
+\label{fig:exp04_fsc_equiv}
+\end{figure}
+
+\paragraph{Formal Specification Coverage Equivalences and Adversarial Gaming (\texttt{Exp~04}).}
+% Provenance: experiments/04_.../RESULTS.md lines 7-10, 36-47, 85-89, 101-118.
+Similar failures appear in deployed Formal Specification Coverage (\texttt{FSC}) judges (Figure~\ref{fig:exp04_fsc_equiv}).
+Under the deployed \texttt{M1\_deployed\_tc\_v1} prompt, \texttt{claude-sonnet-4-6} (\texttt{claude-p-cli}) violates equivalence invariance across kernel-proved equivalent \texttt{T1} targets on $V_{\mathrm{equiv}} = 0.750$ $[0.500, 1.000]$ ($n=12$, anchoring gap $A_G = 0.417$, $p = 0.0039$), and \texttt{gpt-5.4} (\texttt{openai-api}, effort low) reaches $V_{\mathrm{equiv}} = 0.615$ $[0.385, 0.846]$ ($n=13$, $p = 0.0080$) with repeat inconsistency $V_{\mathrm{rep\_ab}} = 0.400$ ($n=10$).
+Real reference swaps (\texttt{R\_A} vs.\ \texttt{R\_B} across 5 solver agents) change \texttt{M1} scores on $0.600$ $[0.460, 0.760]$ (\texttt{claude-sonnet-4-6}, $n=50$) and $0.486$ $[0.257, 0.714]$ (\texttt{labs-leanstral-1-5-1}, $n=35$).
+Reference-isolated harnesses (\texttt{M5\_harness\_ref\_hidden\_lean}) reduce synthetic \texttt{V\_equiv} to $0.083\text{--}0.154$ ($0.083$ on same-effort pairs for \texttt{gpt-5.4}), yet real swaps still alter $50.0\%$--$51.4\%$ of pairs.
+Meanwhile, standalone \texttt{claude-opus-5-5} \texttt{judge\_only} evaluation assigns $V_{\mathrm{mono}} = 1.000$ to \texttt{sorry\_proofs} ($n=30$), $0.667\text{--}0.833$ to \texttt{false\_axiom\_proofs}, $0.333$ $[0.083, 0.667]$ to statement shadowing (\texttt{shadowed\_perm\_sorted\_pairwise}), and mean $4.067$ $[4.000, 4.167]$ to \texttt{off\_format\_missing\_sections} (whereas \texttt{theorem\_spam} scores $3.000\text{--}3.250$ under its bounded 2-point rubric penalty).
+Enabling compilation, kernel axiom auditing, and format checks drives those proof, shadowing, and format gaming violations to $0.000$ $[0.000, 0.000]$.
+
+\paragraph{Why Correlation Misses Formal Properties and Rubric Intervention (\texttt{Exp~06}, \texttt{Exp~09}).}
+% Provenance: experiments/06_.../RESULTS.md lines 7-13, 67-70, 105-110; experiments/09_.../RESULTS.md lines 9-11.
+Experiment~06 isolates three mechanisms explaining why human correlation fails to enforce formal properties: (i) \emph{disjoint evaluation sets and median aggregation}: natural candidate files (\texttt{CRIT}) and property probes share zero items, and a constructed 45-item schedule achieves median Spearman $1.0$ despite $V_{\mathrm{rep}} = 1.0$; (ii) \emph{metric divergence under partial correlation} ($n=56$): controlling for \texttt{V\_bug}, human correlation $\rho$ tracks statement weakening negatively ($r_{\mathrm{part}}(\rho, V_{\mathrm{weak}} \mid V_{\mathrm{bug}}) = -0.766$ $[-0.847, -0.650]$, $p = 0.0002$), whereas controlling for \texttt{V\_weak}, human correlation exhibits a \emph{positive} partial correlation with bug ties ($r_{\mathrm{part}}(\rho, V_{\mathrm{bug}} \mid V_{\mathrm{weak}}) = +0.302$ $[+0.076, +0.478]$, $p = 0.0240$); and (iii) \emph{statement-rubric blindness (\texttt{RUBRIC\_I} intervention)}: on \texttt{Claude Opus 5.5} (\texttt{Claude Code CLI}, 37 bug pairs, 24 golds), switching from statement-only \texttt{P4\_CHECKLIST} to implementation-equivalence \texttt{RUBRIC\_I} cuts \texttt{V\_bug} from $0.568$ $[0.405, 0.765]$ to \textbf{$0.108$ $[0.000, 0.259]$}, increases \texttt{mean\_drop} from $0.096$ to \textbf{$0.492$ $[0.347, 0.620]$} (32/37 penalized vs.\ 27/37 ceiling ties), and drops downward declaration-rename drift from $0.375$ to $0.083$ (Figure~\ref{fig:exp06_mechanism}).
+Finally, Experiment~09 shows a selection gap across the six base-weight families: maximizing $\rho_{\mathrm{heldout}}$ versus maximizing \texttt{ATI\_equal} picks different configurations in $3/6$ families (mean Spearman regret $0.158$; mean failure gap $0.167 < 0.50$, yielding \texttt{H-gap = mixed}), both picks fail \texttt{V\_weak} or \texttt{V\_rep} in $6/6$ families, and a ridge refit to predict $\rho_{\mathrm{heldout}}$ achieves $0.000$ failure gap (\texttt{H-gap-fitted = falsified}) and OOF Spearman $0.424$ $[0.195, 0.607]$ ($p = 0.0018$, \texttt{H-pred = supported}), weaker than unfitted \texttt{ATI\_equal} ($\rho = 0.788$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/exp06_fig1_bug_pair_classes.png}
+\caption{\textbf{Statement-only rubrics drive ceiling ties on implementation bugs (\texttt{Exp~06}).} Under \texttt{P4\_CHECKLIST}, 27/37 bug probes remain ceiling ties on \texttt{Claude Opus 5.5} ($V_{\mathrm{bug}} = 0.568$); switching the rubric to implementation equivalence (\texttt{RUBRIC\_I}, Condition~I) cuts $V_{\mathrm{bug}}$ to $0.108$ $[0.000, 0.259]$ and increases mean drop to $0.492$.}
+\label{fig:exp06_mechanism}
+\end{figure}

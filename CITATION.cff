@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software or research results, please cite this repository."
+type: dataset
+title: "Correlation Is Not Trust: LLM Judges That Match Human Ratings Still Fail Axiomatic Properties"
+authors:
+  - family-names: Miranda
+    given-names: Brando
+    affiliation: Stanford University
+    email: brando9@stanford.edu
+  - family-names: Koyejo
+    given-names: Sanmi
+    affiliation: Stanford University
+repository-code: "https://github.com/brando90/correlation-is-not-trust"
+url: "https://github.com/brando90/correlation-is-not-trust"
+license: Apache-2.0
+date-released: "2026-11-29"
+keywords:
+  - llm-as-a-judge
+  - trustworthy-evaluation
+  - axiomatic-invariance
+  - strictly-proper-scoring-rules
+  - ranked-probability-score
+  - formal-code-verification

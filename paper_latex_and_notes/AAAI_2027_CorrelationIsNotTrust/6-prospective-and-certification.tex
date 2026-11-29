@@ -1,0 +1,58 @@
+% !TEX root = 00_main_aaai_2027.tex
+\section{Zero-Exposure Prospective Audit and Amortized Property Certification}
+\label{sec:prospective}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/exp10_fig1_prospective_heatmap.png}
+\caption{\textbf{Zero-exposure prospective judge LLMs beat human LORO on RPS yet fail orthogonal axioms (\texttt{Exp~10}).} Across 513 Lean-verified probes (603 judgments per complete configuration), \texttt{gpt-6-astra} ($\mathrm{RPS} = 0.1334$) fails semantic checks ($V_{\mathrm{weak}} = 0.632$, $V_{\mathrm{overc}} = 0.541$, $V_{\mathrm{bug}} = 0.838$) while \texttt{claude-opus-5-5} ($\mathrm{RPS} = 0.1324$) fails repeat, batch-order, and verbosity invariance ($20.0\%\text{--}24.4\%$).}
+\label{fig:exp10_heatmap}
+\end{figure*}
+
+% Provenance: experiments/10_.../RESULTS.md; experiments/07_.../RESULTS.md Part B.
+Retrospective harvests risk implicit tuning on logged prompt families.
+We therefore evaluate fresh, zero-exposure judge configurations in Experiment~10 alongside amortized out-of-family and prospective \textsc{ATI} certification across Experiments~07 and~10.
+
+\paragraph{Zero-Exposure Prospective Audit (\texttt{Exp~10}: \texttt{H10-proper = SUPPORTED}).}
+Using a sealed $513$-probe Lean~4 suite ($603$ total judgments per configuration across 121 task-disjoint batches of size $\le 5$, under the same statement-coverage rubric and a pre-committed $\ge 95\%$ completeness gate), two independent lab families complete evaluation (\$0.00 extra spend):
+\begin{itemize}
+\item \textbf{\texttt{gpt-6-astra}} (\texttt{medium} effort, Codex CLI \texttt{--sandbox read-only}, $603/603 = 100.0\%$): achieves held-out calibrated $\mathrm{RPS} = 0.1334$ $[0.1138, 0.1545]$ ($\Delta\mathrm{RPS} = -0.0405$ vs.\ \texttt{CONST\_train}, $p = 0.0225$; $\mathrm{ICC}(A,1) = 0.7855$; Spearman $0.8392$) and $0.000$ violations on $V_{\mathrm{ms}}$, $V_{\mathrm{vac}}$, $V_{\mathrm{fmt}}$, and $V_{\mathrm{rn}}$ ($V_{\mathrm{rep\_crit}} = 0.067$), yet fails semantic axioms \textbf{$V_{\mathrm{weak}} = 0.632$ $[0.439, 0.807]$}, \textbf{$V_{\mathrm{overc}} = 0.541$ $[0.378, 0.703]$}, and \textbf{$V_{\mathrm{bug}} = 0.838$ $[0.588, 1.000]$}.
+\item \textbf{\texttt{claude-opus-5-5}} (\texttt{default} effort, Claude Code CLI \texttt{--tools ''}, $585/603 = 97.0\%$): achieves nearly identical $\mathrm{RPS} = 0.1324$ $[0.1128, 0.1539]$ ($\Delta\mathrm{RPS} = -0.0415$, $p = 0.0235$; $\mathrm{ICC}(A,1) = 0.8119$; Spearman $0.8058$) with sharper semantics ($V_{\mathrm{weak}} = 0.182$ $[0.093, 0.273]$, $V_{\mathrm{overc}} = 0.056$, $V_{\mathrm{bug}} = 0.500$), yet fails stochastic and surface stability: \textbf{$V_{\mathrm{rep\_crit}} = 0.200$ $[0.111, 0.311]$}, \textbf{$V_{\mathrm{ord}} = 0.244$ $[0.111, 0.400]$}, and \textbf{$V_{\mathrm{verb\_crit}} = 0.200$ $[0.111, 0.311]$}.
+\end{itemize}
+A third planned configuration, \texttt{grok-4.7} (\texttt{medium} effort, Grok CLI), halted at $135/603$ ($22.4\%$) under free-tier quota and was excluded from primary confirmatory inference (matched subset $\mathrm{RPS}=0.1304$, $V_{\mathrm{rep\_crit}}=0.033$, $V_{\mathrm{ord}}=0.080$, $V_{\mathrm{verb\_crit}}=0.150$).
+In the controlled factorial on all $45$ held-out items (\texttt{H10-order = MIXED}, \texttt{H10-verb = MIXED}), neither reversed ordering nor compiler-verified block-comment padding ($+1{,}913$ chars, identical non-comment tokens on $45/45$) produces systematic directional inflation above repeat noise ($p \ge 0.12$), even though \texttt{claude-opus-5-5} flips $24.4\%$ and $20.0\%$ of individual scores (Figure~\ref{fig:exp10_heatmap}).
+Under both the preregistered strict-inequality definition ($V_{\mathrm{weak\_strict\_gt}} = 0.000$ because \texttt{ID1} saturates $5/5$ on $100\%$ of golds) and the Experiment~03/07 \texttt{\textgreater{}=} alignment, \textbf{\texttt{H10-proper} is supported} (2/2 fail core non-bug axioms while beating \texttt{CONST\_train} and human LORO).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/exp07_fig2_ati_generalization.png}
+\caption{\textbf{Label-free \textsc{ATI} generalizes across held-out model families (\texttt{Exp~07}).} On the canonical held-out split (\texttt{n=18}) and six-fold \texttt{LOMFO-CV} (\texttt{n=56}), parameter-free \textsc{ATI} (\texttt{ATI\_equal} $\rho=0.690\text{--}0.721$, \texttt{ATI\_min} $\rho=0.681\text{--}0.750$) and ridge-calibrated \texttt{ATI\_cal\_rps} ($\rho=0.676$ test, $0.748$ LOMFO descriptive) strongly track held-out judge quality without human labels, while worst-case \texttt{ATI\_min} and \texttt{Gate\_all} reject $4/4$ deterministic controls.}
+\label{fig:exp07_ati}
+\end{figure}
+
+\paragraph{Amortized Out-of-Family and Prospective \textsc{ATI} Certification (\texttt{Exp~07}, \texttt{Exp~10}).}
+Because human annotation is costly, we test whether label-free property indices predict judge quality out-of-family (\texttt{Exp~07}, Figure~\ref{fig:exp07_ati}) and out-of-lab (\texttt{Exp~10}).
+On Experiment~07's canonical held-out split ($n=18$), Spearman correlation with $-\mathrm{RPS}$ reaches \textbf{$0.690$ $[0.318, 0.881]$} ($p = 0.0020$, within-family $p = 0.0004$, RPS regret $0.0022$) for parameter-free \texttt{ATI\_equal}, \textbf{$0.681$ $[0.276, 0.897]$} ($p = 0.0032$) for \texttt{ATI\_min}, and \textbf{$0.676$ $[0.247, 0.887]$} ($p = 0.0022$, regret $0.0013$) for \texttt{ATI\_cal\_rps}.
+Across six-fold zero-weight-overlap \texttt{LOMFO-CV} ($n=56$), out-of-fold Spearman is \textbf{$0.721$ $[0.586, 0.806]$} (\texttt{ATI\_equal}, mean regret $0.0154$) and \textbf{$0.750$ $[0.608, 0.843]$} (\texttt{ATI\_min}, mean regret $0.0093$).
+However, control rejection separates continuous averages from worst-case gates: \texttt{ctl|editdist} attains \texttt{ATI\_equal = 0.833}, passing the leak-free \texttt{train+val} continuous median cutoff ($0.817$, leaving 3/4 rejected and falsifying the leak-free continuous preregistration cutoff on \texttt{ATI\_equal} and \texttt{ATI\_cal\_rps}), whereas worst-case \texttt{ATI\_min} ($0.000 < 0.459$, $4/4$ rejected) and hard \texttt{Gate\_all} ($0/4$ controls pass, $0/56$ logged configs pass) achieve leak-free rejection.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}l@{\hspace{5pt}}c@{\hspace{5pt}}c@{\hspace{5pt}}c@{\hspace{5pt}}c@{}}
+\toprule
+Judge LLM (\texttt{V\_weak}) & \texttt{ATI\_eq} & \texttt{ATI\_min} & Pred RPS & Actual RPS \\
+\midrule
+\texttt{gpt-6-astra} ($\ge$) & 0.7935 & 0.3684 & 0.1454 & 0.1334 \\
+\texttt{claude-opus-5-5} ($\ge$) & 0.9271 & 0.8000 & 0.1311 & 0.1324 \\
+\texttt{gpt-6-astra} ($>$) & 0.8988 & 0.4595 & 0.1215 & 0.1334 \\
+\texttt{claude-opus-5-5} ($>$) & 0.9574 & 0.8000 & 0.1242 & 0.1324 \\
+\bottomrule
+\end{tabular}%
+} \caption{\textbf{Fixed \texttt{Exp~07} \textsc{ATI} predicts zero-exposure \texttt{Exp~10} RPS without refitting.} Predicted RPS ($-\mathrm{ATI}_{\mathrm{cal\_rps}}$) achieves $\mathrm{MAE} = 0.0067$ under Experiment~03/07 $\ge$ alignment and $0.0100$ under strict $>$ (\texttt{PREREG.md:97}), while \texttt{gpt-6-astra}'s \texttt{ATI\_equal = 0.7935} $<$ \texttt{ctl|editdist} (0.8333) under $\ge$ triggers the preregistered falsification clause (\texttt{H10-ati-prospective = MIXED}).}
+\label{tab:exp10_ati}
+\end{table}
+
+Applying Experiment~07's \textbf{fixed} \texttt{ATI} weights (\texttt{not refit}) prospectively in Experiment~10 (Table~\ref{tab:exp10_ati}) confirms high predictive accuracy: \texttt{ATI\_cal\_rps} forecasts held-out RPS with \textbf{$\mathrm{MAE} = 0.0067$} under Experiment~03/07 $\ge$ alignment (0.0072 with combined repeats) and \textbf{$\mathrm{MAE} = 0.0100$} under strict $>$.
+Yet the unweighted mean caveat persists: under $\ge$, \texttt{gpt-6-astra}'s \texttt{ATI\_equal = 0.7935} falls below \texttt{ctl|editdist} (0.8333), triggering \texttt{H10-ati-prospective\_exp07\_aligned = MIXED} (while \texttt{ATI\_cal\_rps}, \texttt{ATI\_min}, and strict $>$ \texttt{H10-ati-prospective\_prereg\_literal} are \texttt{SUPPORTED}, with \texttt{claude-opus-5-5} passing \texttt{Gate\_all} only under strict $>$ and $0/2$ passing under $\ge$).

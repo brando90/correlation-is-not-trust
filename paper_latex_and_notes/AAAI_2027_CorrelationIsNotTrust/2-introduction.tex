@@ -1,0 +1,41 @@
+% !TEX root = 00_main_aaai_2027.tex
+% CS197 move 1..6 expansion (~1 paragraph per move; Countervailing Wisdom + Discovery archetype).
+\section{Introduction}
+\label{sec:intro}
+
+% CS197 move 1: problem motivation -- judges aligned to humans still break under elementary perturbations.
+Automated evaluation increasingly relies on large language model (LLM) judges to grade reasoning traces, open-ended responses, and formal code synthesis where exact string matching fails~\citep{zheng2023judging,liu2023geval,kim2024prometheus}.
+When an LLM judge exhibits high rank correlation or pairwise agreement with human annotators, benchmark maintainers routinely treat that correlation as a certificate of trustworthiness.
+In high-stakes formal code verification, however, evaluation is strictly conjunctive: a judge must penalize weakened specifications, reject semantic implementation bugs, ignore equivalent variable renamings, and return stable scores under benign formatting or batch reordering~\citep{tan2025judgebench,dubois2024lengthcontrolled,wang2024fair}.
+
+% CS197 move 2: setup prior assumption -- prior work equates human alignment / agreement / even proper scores with judge reliability, and ignores human ceiling noise.
+Prior validation practice rests on two implicit assumptions.
+First, leaderboard benchmarks validate judge LLMs via Spearman or Pearson correlation, Cohen's kappa, or Likert agreement against a small human reference panel~\citep{zheng2023judging,cohen1960coefficient,krippendorff1970estimating}, assuming that high rank agreement on natural candidates implies behavioral reliability across unseen perturbations.
+Second, recent distribution-aware work replaces correlation with strictly proper scoring rules such as Brier score and ranked probability score (RPS) against human label distributions~\citep{elangovan2025beyond,lyu2026humanresidual,li2026judging,gneiting2007strictly}, yet even distribution-level calibration measures agreement on observed samples without probing structural invariances.
+Furthermore, human annotation pools themselves suffer from substantial inter-rater disagreement and rubric-wording drift~\citep{pavlick2019inherent,plank2022problem,aroyo2023dices}, raising a complementary question: if human raters violate basic consistency properties, human correlation cannot serve as a complete gold standard.
+
+% CS197 move 3: contribution -- test both H1 (correlation and proper scores do not imply axiomatic trust) and H2 (humans are noisy), plus label-free ATI.
+In contrast to validating judges by human alignment alone, we propose that trustworthy evaluation requires independent, criterion-free axiomatic auditing alongside distributional calibration.
+Notice that this question is orthogonal to which training or selection objective best matches human ratings (for example, cross-entropy versus correlation~\citep{gneiting2007strictly}): we ask whether matching human ratings---even optimally under strictly proper losses---guarantees trustworthy behavior when inputs are perturbed.
+
+% CS197 move 4: instantiation -- 10 preregistered studies on Lean 4 verification + DICES-350 + MATH-500, defining H1/H2, Gate_all, ATI.
+We instantiate this framework across ten preregistered studies on Lean~4 formal code verification (\RepoBenchmark{}) and public benchmarks (\textsc{DICES-350}~\citep{aroyo2023dices} and \textsc{MATH-500}~\citep{hendrycks2021math}).
+First, we define a suite of automated, compiler-checked property tests that require zero human labels: multiset reordering ($V_{\mathrm{ms}}$), specification weakening ($V_{\mathrm{weak}}$), vacuous truth ($V_{\mathrm{vac}}$), overconstraint ($V_{\mathrm{overc}}$), executable implementation bug sensitivity ($V_{\mathrm{bug}}$), syntactic variable and declaration renaming ($V_{\mathrm{rn}}$), surface formatting ($V_{\mathrm{fmt}}$), benign verbosity padding ($V_{\mathrm{verb}}$), batch presentation order ($V_{\mathrm{ord}}$), repeat stability ($V_{\mathrm{rep}}$), and reference-equivalence invariance ($V_{\mathrm{equiv}}$).
+Second, we evaluate whether a label-free Axiomatic Trust Index (\textsc{ATI}) constructed from these property pass rates generalizes across unseen model families without human labels.
+
+% CS197 move 5: evaluation summary with exact verified numbers from Exps 01-10.
+Our empirical findings falsify the correlation-implies-trust assumption across both retrospective and zero-exposure prospective regimes.
+Among 56 logged Lean~4 judge configurations (50 single-call judge LLMs and 6 tool-using judge agents), 22/22 configurations reaching held-out expert Spearman $\rho \ge 0.70$ (0.700--0.880) violate theorem-statement weakening ($V_{\mathrm{weak}}$), repeat stability ($V_{\mathrm{rep}}$), or both, even when excluding executable-bug checks.
+After task-disjoint ordinal calibration, all 29/29 configurations beating the training constant on RPS and all 24/24 matching or beating human leave-one-rater-out (LORO; $\mathrm{RPS} \le 0.1469$) still fail $V_{\mathrm{weak}}$ or $V_{\mathrm{rep}}$.
+In a zero-exposure prospective study of 513 Lean-verified probes (603 judgments per complete model), both \texttt{gpt-6-astra} ($\mathrm{RPS}=0.1334$) and \texttt{claude-opus-5-5} ($\mathrm{RPS}=0.1324$) significantly beat the training constant ($p = 0.0225$ and $p = 0.0235$) and human LORO, yet fail completely orthogonal trustworthiness axes: \texttt{gpt-6-astra} fails semantic checks ($V_{\mathrm{weak}}=0.632$, $V_{\mathrm{overc}}=0.541$, $V_{\mathrm{bug}}=0.838$), whereas \texttt{claude-opus-5-5} fails repeat, order, and verbosity stability ($20.0\%$--$24.4\%$).
+Meanwhile, five human raters on the same Lean~4 domain achieve only $0.294$ pairwise exact agreement, and fixed label-free \textsc{ATI} (\texttt{ATI\_cal\_rps}) predicts prospective RPS with $\mathrm{MAE}=0.0067$ ($\mathrm{MAE}=0.0100$ under strict inequality).
+
+% CS197 move 6: implications + explicit bulleted contributions list.
+Together, these results shift judge validation from chasing human rank correlation alone toward dual proper-score calibration and compiler-checked axiomatic certification.
+Our contributions are fourfold:
+\begin{itemize}
+\item \textbf{Axiomatic counterexamples under correlation and proper scores (H1):} We establish across retrospective (22/22 high-$\rho$, 29/29 RPS-beating, 24/24 LORO-matching) and prospective (2/2 zero-exposure) Lean~4 audits plus formal specification coverage ($V_{\mathrm{equiv}} = 0.615\text{--}0.750$) that distributional alignment does not imply invariance or monotonicity.
+\item \textbf{Causal mechanism diagnosis and fix:} We show via human correlation regression ($r_{\mathrm{part}}(\rho, V_{\mathrm{weak}} \mid V_{\mathrm{bug}}) = -0.766$) and a controlled rubric intervention (\texttt{RUBRIC\_I}) that statement-only coverage rubrics---not model blindness---drive bug ties, cutting $V_{\mathrm{bug}}$ from $0.568$ to $0.108$.
+\item \textbf{Empirical bounds on the human target (H2):} Across \textsc{DICES-350} (90.6\% of items with $\ge 10\%$ minority share; binary single-rater agreement $0.732$), old Lean~4 ratings (exact agreement $0.294$), and ceiling-saturated new ratings ($72.9\%$ at $5/5$ yet $88.6\%$ disagreement on non-ceiling items), we quantify the noise ceiling of human supervision.
+\item \textbf{Label-free amortized certification (\textsc{ATI}) and negative controls:} We evaluate \texttt{ATI} generalization across six model families (\texttt{LOMFO-CV} $\rho = 0.721\text{--}0.750$) and prospective runs ($\mathrm{MAE} = 0.0067$), while transparently documenting negative and untestable controls (\texttt{Exp~02}, \texttt{Exp~05}, \texttt{Exp~08}, \texttt{Exp~09} $H_{\text{gap-fitted}}$, and unweighted \texttt{ATI\_equal} vs.\ \texttt{ctl|editdist}).
+\end{itemize}

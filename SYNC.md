@@ -1,4 +1,13 @@
-# correlation-is-not-trust: shared state (as of 2026-11-28)
+# correlation-is-not-trust: shared state (as of 2026-11-29)
+
+## antigravity (2026-11-29 manuscript, tech report, slides & repo parity)
+- updated: 2026-11-29
+- branch: main
+- docs_ledger: done (`docs/STATE_OF_EVIDENCE.md`, Exps 01–10 verbatim numbers, 95% CIs, `Gate_all`, fixed `ATI` weights)
+- paper_aaai27: done (`paper_latex_and_notes/AAAI_2027_CorrelationIsNotTrust/` dual build `00_main_aaai_2027.pdf` anonymized + `00_main_arxiv.pdf` preprint + supplementary; improved title *Correlation Is Not Trust: LLM Judges That Match Human Ratings Still Fail Axiomatic Properties*)
+- mega_tech_report: done (`paper_latex_and_notes/mega_tech_report/mega_tech_report.pdf`, chronological Exps 01–10 by `git log --follow`)
+- slides_phd_defense: done (live deck `1s5kxKWdi0_FUkuVxSDAvWBG2ewaepplvvLGjMSdCGCs`, 14 main + 5 executive backup `BACKUP · 1/5`–`5/5`; repo artifacts `slides/aaai27_phd_defense_style/`)
+- repo_parity: done (`README.md`, `CITATION.cff`, `.gitignore`, byte-identical `AGENTS.md`/`CLAUDE.md`, `.cursor/rules/repo-rules.mdc`, `NEXT.md`, `SYNC.md`, Drive PDF sync)
 
 ## antigravity (orchestration session; all Exp 10 judge LLM calls ran exclusively via Codex CLI / Claude Code CLI / Grok CLI)
 - updated: 2026-11-28
@@ -6,9 +15,8 @@
 - exp10_prospective: done (`H10-proper` supported; `H10-order` & `H10-verb` mixed; `H10-ati-prospective` `prereg_literal` `>` supported / `exp07_aligned` `>=` mixed — `ATI_cal_rps` & `ATI_min` supported, `ATI_equal` vs `ctl|editdist` triggered; `$0.00` extra spend)
   - `astra_codex` (`gpt-6-astra` `effort=medium`, `Codex CLI --sandbox read-only`, `vals-codex`, `603/603=100%`): `all5 RPS = 0.1334 [0.1138, 0.1545]`, `p = 0.0225` vs `CONST_train`; `V_weak = 0.632` (`>=`; `0.000` strict `>`), `V_overc = 0.541`, `V_bug = 0.838`; `V_ms/V_vac/V_fmt/V_rn = 0.000`; `V_rep_crit = 0.067`, `V_ord = 0.156`, `V_verb_crit = 0.022`.
   - `opus55_claude` (`claude-opus-5-5` `effort=default`, `Claude Code CLI --tools ''`, `plan-rr stanford-claude`, `585/603=97.0%`): `all5 RPS = 0.1324 [0.1128, 0.1539]`, `p = 0.0235`; `V_weak = 0.182` (`>=`; `0.000` strict `>`), `V_overc = 0.056`, `V_bug = 0.500`; `V_rep_crit = 0.200`, `V_ord = 0.244`, `V_verb_crit = 0.200`.
-  - Fixed Exp 07 `ATI`: under literal `PREREG.md:97` (`>`), `H10-ati-prospective = SUPPORTED` (`MAE = 0.0100`, `claude-opus-5-5` `Gate_all = PASS`, `ATI_equal = 0.899/0.957 > 0.833`); under Exp 03/07 `>=`, `H10-ati-prospective_exp07_aligned = MIXED` (`ATI_cal_rps` `MAE = 0.0067` & `ATI_min = 0.368, 0.800 > 0.000` `SUPPORTED`; `gpt-6-astra` `ATI_equal = 0.7935 < ctl|editdist 0.8333` falsification clause triggered; `0/2` pass `Gate_all`).
   - `grok47_cli` (`grok-4.7` `effort=medium`, `Grok CLI`, `personal-grok`): quota-halted at `135/603=22.4%`, excluded from confirmatory inference by `>= 95%` gate; descriptive matched `RPS = 0.1304`, `V_rep_crit = 0.033 (n=30)`, `V_ord = 0.080 (n=25)`, `V_verb_crit = 0.150 (n=20)`.
-- exp06_arm_i: supported (`V_bug = 0.108 [0.000, 0.259]`; `claude-opus-5-5`, Claude Code CLI, `vals-claude-opus`)
+- exp06_cond_i: supported (`V_bug = 0.108 [0.000, 0.259]`; `claude-opus-5-5`, Claude Code CLI, `vals-claude-opus`)
 - exp07_h1_proper: supported (`29/29`, `27/27`, `24/24` fail `V_weak` or `V_rep`)
 - exp07_h_idea3: prereg_literal=supported / leak_free_prereg=falsified / leak_free_extension_ati_min=supported
 - exp07_h2_new: supported (new VeriBench rating-weighted `P(r == 5) = 0.729 [0.605, 0.850]`)
@@ -21,4 +29,4 @@
 - exp09_h_gap_fitted: falsified (failure gap `0`)
 - exp09_h_pred: supported (rho-targeted ridge OOF Spearman `0.424 [0.195, 0.607]`, `p = 0.0018`; unfitted `ATI_equal` remains the experiment 07 value `0.788`)
 - doing: results committed on main
-- next: prospective zero-exposure judge run on Vals or Stanford lanes; not started here (no plan router on this VM)
+- next: optional third-lab prospective completion (`grok-4.7` / `gemini`)

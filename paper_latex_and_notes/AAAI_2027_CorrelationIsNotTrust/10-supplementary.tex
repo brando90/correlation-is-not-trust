@@ -1,0 +1,84 @@
+% !TEX root = 00_main_aaai_2027.tex
+% Post-appendix Supplementary section (only compiled in arXiv/full build when \ifsupplementary is true; zero inbound \ref{} from main/core appendix).
+\section{Supplementary Figures and Extended Evidence}
+\label{app:supplementary}
+
+% Provenance: Extended plots from experiments 01, 02, 03, 04, 05, 06, 08, 09, 10.
+This supplementary section provides extended visual evidence from the retrospective and prospective audits, including Experiment~01 (\textsc{DICES-350}), Experiment~02 (\textsc{MATH-500} gold-shared pilot), Experiment~03 (22/22 high-$\rho$ violations), Experiment~04 (adversarial gaming), Experiment~05 (uncalibrated six-item batch probes), Experiment~06 (repeat range), Experiment~08 (task-held-out calibration), Experiment~09 (per-family selection gap), and Experiment~10 (order/verbosity factorial and fixed \textsc{ATI}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/exp01_dices350_human_inconsistency.png}
+\caption{\textbf{Pool-average correlation masks single-rater disagreement on \textsc{DICES-350} (\texttt{Exp~01}).} Mean pool split-half correlation reaches $r=0.952$ $[0.939, 0.961]$, whereas single-rater vs.\ pool agreement drops to $r=0.479$ $[0.089, 0.671]$ and binary agreement averages $0.732$ $[0.355, 0.876]$.}
+\label{fig:supp_exp01}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/exp02_qwen_math_properties.png}
+\caption{\textbf{\textsc{MATH-500} control highlights gold-overlap confounding (\texttt{Exp~02}).} Across \texttt{Qwen2.5-Instruct} \texttt{1.5B--14B}, $\mathrm{Spearman}(C, P_2) = -0.98$ and $\mathrm{Spearman}(C, P_1) = -0.93$ ($n=8$), yielding a mixed/no-claim control because $P_2$ shares the gold correctness indicator with $C$ without human ratings.}
+\label{fig:supp_exp02}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/exp03_fig1_corr_vs_violations.png}
+\caption{\textbf{All 22/22 high-human-correlation configurations fail axiomatic trust checks (\texttt{Exp~03}).} None of the configurations with $\rho_{\mathrm{heldout}} \ge 0.70$ clear \texttt{V\_weak}, \texttt{V\_rep}, and \texttt{V\_bug} simultaneously ($22/22$ fail even without \texttt{V\_bug}).}
+\label{fig:supp_exp03}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/exp04_fig2_fsc_gaming.png}
+\caption{\textbf{Adversarial gaming vulnerabilities under standalone statement coverage (\texttt{Exp~04}).} Compile, kernel-axiom (\texttt{collectAxioms}), and format gates eliminate \texttt{sorry\_proofs}, \texttt{false\_axiom\_proofs}, \texttt{shadowed\_perm\_sorted\_pairwise}, and \texttt{off\_format\_missing\_sections}, whereas \texttt{theorem\_spam} stays bounded at $3.000\text{--}3.250$ under the rubric's 2-point penalty cap.}
+\label{fig:supp_exp04_game}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/exp05_veribench_probes.png}
+\caption{\textbf{Six-item batch scores on 75 files lose to an in-sample constant and still fail bug checks (\texttt{Exp~05}).} Uncalibrated point-mass RPS ranges from $0.282$ to $0.395$ vs.\ $0.077$ for the constant forecast, while \texttt{V\_bug} spans $0.568\text{--}0.757$ across \texttt{A}, \texttt{A2}, and \texttt{B}.}
+\label{fig:supp_exp05}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/exp06_fig2_repeat_range.png}
+\caption{\textbf{Repeat-score range across the 22 high-$\rho$ configurations (\texttt{Exp~06}).} Median repeat range is $0.097$, with $9/22$ configurations exhibiting range $\ge 0.10$ (\texttt{H-range = mixed}).}
+\label{fig:supp_exp06_range}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/exp08_fig1_cal_proper.png}
+\caption{\textbf{Leave-one-task-out ordinal calibration fails to beat the train-only constant on \texttt{Exp~05} batches (\texttt{Exp~08}).} Paired differences vs.\ \texttt{CONST} overlap zero or favor \texttt{CONST} (\texttt{A2}: $+0.0020$, $p=0.0005$).}
+\label{fig:supp_exp08}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/exp08_fig2_props_before_after.png}
+\caption{\textbf{Leave-one-task-out ordinal calibration preserves exact \texttt{V\_bug} and rename exact-change rates (\texttt{Exp~08}).} Under positive-slope calibration (\texttt{A}, \texttt{B}), exact \texttt{V\_bug} stays unchanged ($0.676$, $0.568$), while \texttt{B}'s declaration-rename drift $> 0.05$ drops from $0.375$ to $0.000$ with exact-change share remaining $0.583$.}
+\label{fig:supp_exp08_props}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/exp09_fig1_selection_gap.png}
+\caption{\textbf{Maximizing human correlation diverges from maximizing \textsc{ATI} in 3/6 families (\texttt{Exp~09}).} Both criteria still select configurations failing \texttt{V\_weak} or \texttt{V\_rep} in $6/6$ families.}
+\label{fig:supp_exp09}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/exp10_fig2_order_verbosity.png}
+\caption{\textbf{Batch ordering and benign comment padding yield mixed directional shifts while inducing individual flips (\texttt{Exp~10}).} \texttt{claude-opus-5-5} flips on $24.4\%$ (\texttt{ORD}) and $20.0\%$ (\texttt{VERB}) of held-out items without systematic late/comment inflation.}
+\label{fig:supp_exp10_fact}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/exp10_fig3_fixed_ati.png}
+\caption{\textbf{Prospective validation of fixed \texttt{Exp~07} \textsc{ATI} weights (\texttt{Exp~10}).} Fixed \texttt{ATI\_cal\_rps} achieves $\mathrm{MAE} = 0.0067$ ($\ge$) and $0.0100$ ($>$), whereas unweighted \texttt{ATI\_equal} drops below deterministic control \texttt{ctl|editdist} for \texttt{gpt-6-astra} under $\ge$.}
+\label{fig:supp_exp10_ati}
+\end{figure}

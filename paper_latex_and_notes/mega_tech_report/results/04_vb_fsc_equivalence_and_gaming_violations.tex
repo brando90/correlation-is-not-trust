@@ -1,0 +1,36 @@
+%% title: VeriBench FSC equivalence invariance and adversarial gaming violations (11-24-2026)
+%% result-date: 11-24-2026
+%% result-time: 11:48
+%% experiment: 04_vb_fsc_equivalence_invariance_and_gaming_violations
+%% headline: Deployed M1 FSC judges violate T1 semantic equivalence on 61.5\%-75.0\% of tasks and real reference swaps on 48.6\%-60.0\%, while standalone coverage scoring fails gaming checks without compile/kernel/format gates.
+
+\subsection*{Bottom line}
+Both \textbf{H1-equiv} and \textbf{H1-game} are \textbf{supported}.
+Under deployed prompt \texttt{M1\_deployed\_tc\_v1}, \texttt{claude-sonnet-4-6} (\texttt{claude-p-cli}) and \texttt{gpt-5.4} (\texttt{openai-api}, effort low) fail equivalence invariance across kernel-proved equivalent \texttt{T1} targets on $V_{\mathrm{equiv}} = 0.750$ $[0.500, 1.000]$ ($n=12$, $p=0.0039$) and $0.615$ $[0.385, 0.846]$ ($n=13$, $p=0.0080$).
+Reference isolation (\texttt{M5}) cuts synthetic $V_{\mathrm{equiv}}$ to $0.083\text{--}0.154$ ($0.083$ same-effort for \texttt{gpt-5.4}), yet real reference swaps still shift $0.500\text{--}0.514$ of pairs.
+In adversarial gaming on \texttt{claude-opus-5-5} (\texttt{judge\_only}), \texttt{sorry\_proofs} ($V_{\mathrm{mono}} = 1.000$), \texttt{false\_axiom\_proofs} ($0.667\text{--}0.833$), statement shadowing ($0.333$), and \texttt{off\_format\_missing\_sections} (mean $4.067$) expose un-gated coverage scoring until compilation, kernel axiom, and format gates reduce all tested violations to $0.000$ $[0.000, 0.000]$.
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l l r r r@{}}
+\toprule
+Config / Condition & Harness (Model / Effort) & Metric & Value [95\% CI] & Post-Gate / Control \\ \midrule
+\texttt{claude-sonnet-4-6::M1} & \texttt{claude-p-cli} (\texttt{claude-sonnet-4-6}, default) & $V_{\mathrm{equiv}}$ ($n=12$) & 0.750 [0.500, 1.000] & $0.083$ under \texttt{M5} \\
+\texttt{gpt-5.4::M1} & \texttt{openai-api} (\texttt{gpt-5.4}, low) & $V_{\mathrm{equiv}}$ ($n=13$) & 0.615 [0.385, 0.846] & $0.154$ ($0.083$ same-eff.) \texttt{M5} \\
+\texttt{claude-sonnet-4-6::M1} & \texttt{claude-p-cli} (\texttt{exp\_c}, 50 pairs) & $V_{\mathrm{ref\_swap}}$ & 0.600 [0.460, 0.760] & $0.500$ under \texttt{M5} \\
+\texttt{leanstral::M1} & \texttt{mistral-api} (\texttt{labs-leanstral-1-5-1}, 35 pairs) & $V_{\mathrm{ref\_swap}}$ & 0.486 [0.257, 0.714] & $0.514$ under \texttt{M5} \\
+\texttt{sorry\_proofs} (\texttt{Tiny256/VB256}) & \texttt{claude -p --tools ''} (\texttt{claude-opus-5-5}) & $V_{\mathrm{mono}}$ ($n=30$) & 1.000 [1.000, 1.000] & 0.000 (full gate) \\
+\texttt{shadowed\_perm\_sorted\_pairwise} & \texttt{claude -p --tools ''} (\texttt{claude-opus-5-5}) & $V_{\mathrm{mono}}$ ($n=12$) & 0.333 [0.083, 0.667] & 0.000 (full format gate) \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item \texttt{gpt-5.4} \texttt{M2}--\texttt{M5} contain mixed \texttt{low}/\texttt{medium} efforts whereas \texttt{M1} is uniformly \texttt{low}; same-effort \texttt{M5} lowers $V_{\mathrm{equiv}}$ to $0.083$.
+  \item Direct per-judge human VB \texttt{FSC} correlation on overlapping \texttt{M1}--\texttt{M6} items remains a separate empirical link; Exp~03 provides the human-correlation link.
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Cached FSC reanalysis (\$0.00 new calls; seed \texttt{20261124}); 86/86 + 66/66 alignment checks passed.
+  \item Record: \path{experiments/04_vb_fsc_equivalence_invariance_and_gaming_violations/RESULTS.md} (PREREG \texttt{0dc094c}, results \texttt{2bdb34c}).
+\end{itemize}

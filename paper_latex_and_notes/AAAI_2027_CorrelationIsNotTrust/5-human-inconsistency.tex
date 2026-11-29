@@ -1,0 +1,40 @@
+% !TEX root = 00_main_aaai_2027.tex
+\section{Human Rating Inconsistency and Ceiling Saturation (H2)}
+\label{sec:human_inconsistency}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/exp07_fig3_human_ceiling_disagreement.png}
+\caption{\textbf{Human ceiling saturation masks persistent non-ceiling disagreement across benchmark regimes (\texttt{Exp~07}).} Moving from Old ratings ($P(r = 5) = 0.113$) to New ratings ($P(r = 5) = 0.729$) shrinks the unanimous disagreement rate overall, yet across the 44/100 non-ceiling items ($\min r < 5$), human raters still disagree on $88.6\%$ $[77.3\%, 97.7\%]$ of items with pairwise exact agreement of only $0.235$ $[0.151, 0.341]$.}
+\label{fig:exp07_h2_new}
+\end{figure*}
+
+% Provenance: experiments/01_.../RESULTS.md; experiments/03_.../RESULTS.md Part B; experiments/07_.../RESULTS.md Part C.
+Validating judges solely against human scores implicitly treats human supervision as consistent and well-defined.
+We test Hypothesis~\textbf{H2} across three human-labeled regimes---safety conversations (\textsc{DICES-350}) and two Lean~4 formal verification waves---and observe substantial disagreement whenever items leave the rating ceiling.
+
+\paragraph{Safety Conversation Pool (\texttt{Exp~01}: \textsc{DICES-350}).}
+On \textsc{DICES-350} ($350$ conversations $\times$ $123$ raters~\citep{aroyo2023dices}), the split-half Pearson reliability of the pool mean is high ($r = 0.952$ $[0.939, 0.961]$; Spearman-Brown $0.975$).
+A single rater, however, correlates only $r = 0.479$ $[0.089, 0.671]$ with the leave-one-out pool mean, and an exact oracle predicting the pool mean matches a single human rater's binary \texttt{Yes}/\texttt{No} label on only $0.732$ $[0.355, 0.876]$ of items (failing the $0.80$ threshold; pairwise agreement $0.567$).
+Across all conversations, $90.6\%$ have minority share $\ge 10\%$ and $45.4\%$ have minority share $\ge 25\%$.
+Fitting $k$ raters per item caps held-out Pearson correlation at $0.49$ ($k=1$), $0.69$ ($k=3$), $0.78$ ($k=5$), $0.86$ ($k=10$), and $0.93$ ($k=25$).
+Because \textsc{DICES-350} lacks repeat ratings by the same person, this confirms the cross-rater component of \textbf{H2} while leaving within-rater repeat stability open on safety ratings.
+
+\paragraph{Lean~4 Cross-Rater Disagreement and Within-Rater Shifts (\texttt{Exp~03}).}
+On the exact Lean~4 theorem-adequacy domain used in Experiment~03 ($5$ fixed-rubric raters scoring $75$ candidate--gold items across $25$ tasks on a $0\text{--}5$ scale), mean pairwise exact agreement ($|a - b| = 0$) is only \textbf{$0.294$ $[0.237, 0.353]$} (well below the $0.50$ threshold; Figure~\ref{fig:exp03_human}).
+Pairwise scores diverge by $\ge 1$ point on $70.6\%$ $[64.7\%, 76.3\%]$ of comparisons and by $\ge 2$ points on $30.7\%$ $[22.5\%, 38.7\%]$ (mean pairwise Spearman $\rho = 0.413$ $[0.152, 0.625]$).
+Across all $75$ items, $69.3\%$ $[54.7\%, 84.0\%]$ span a cross-rater range $\ge 2$ points ($75.0\%$ on the $44$ complete five-rater items, where unanimous agreement is $0.000$).
+Even the highest-rank-correlating rater pair ($\rho = 0.867$) achieves only $32.4\%$ exact agreement.
+Within a single annotator (\texttt{P1}), a deliberate strictness re-read shifts exact agreement to $0.387$ $[0.307, 0.467]$ ($\rho = 0.280$), and rubric-wording changes reduce exact agreement to $0.242$ and $0.194$ (measuring cross-rubric/strictness sensitivity rather than same-rubric test-retest noise).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/exp03_fig2_lean4_human_inconsistency.png}
+\caption{\textbf{Human exact agreement on Lean~4 formalizations averages only 0.294 (\texttt{Exp~03}).} Five fixed-rubric raters (75 items, 25 tasks) disagree by $\ge 1$ point on $70.6\%$ of comparisons and span range $\ge 2$ on $69.3\%$ of items, while strictness and rubric wording changes drop within-annotator exact agreement to $0.194\text{--}0.387$.}
+\label{fig:exp03_human}
+\end{figure}
+
+\paragraph{Ceiling Saturation vs.\ Persistent Non-Ceiling Noise (\texttt{Exp~07}).}
+Comparing the earlier rating wave ($75$ items, $195$ ratings) against a newer wave ($100$ items, $247$ ratings; Figure~\ref{fig:exp07_h2_new}), rating-weighted $5/5$ ceiling share rises from $0.113$ $[0.028, 0.226]$ to $0.729$ $[0.605, 0.850]$ (\texttt{H2-new = supported}).
+This ceiling surge drives overall unanimous agreement to $0.610$ $[0.440, 0.770]$ and lowers the irreducible empirical RPS floor from $0.045$ $[0.037, 0.055]$ to $0.019$ $[0.011, 0.027]$ (while human LORO RPS itself shifts from $0.129$ to $0.142$).
+However, conditioned on the $44/100$ non-ceiling items ($\min r < 5$, $13$ tasks), human raters still disagree on \textbf{$0.886$ $[0.773, 0.977]$} of items with pairwise exact agreement \textbf{$0.235$ $[0.151, 0.341]$}, showing that improved human consensus in the newer wave stems from task-difficulty saturation rather than resolved rubric ambiguity.

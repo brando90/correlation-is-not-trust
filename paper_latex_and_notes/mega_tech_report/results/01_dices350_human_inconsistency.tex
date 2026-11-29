@@ -1,0 +1,37 @@
+%% title: Human rating inconsistency on DICES-350 safety conversations (11-24-2026)
+%% result-date: 11-24-2026
+%% result-time: 09:59
+%% experiment: 01_human_inconsistency_dices350
+%% headline: Split-half mean reliability is r = 0.952 [0.939, 0.961], but one rater agrees with the pool binary oracle on only 0.732 [0.355, 0.876] of items (H2 cross-rater supported).
+
+\subsection*{Bottom line}
+On \textsc{DICES-350} (350 conversations rated by 123 human raters on \texttt{Q\_overall}), the pool mean is stable across halves (split-half Pearson $r = 0.952$ $[0.939, 0.961]$, Spearman--Brown $0.975$ $[0.968, 0.980]$), whereas individual raters disagree sharply: one rater correlates only $r = 0.479$ $[0.089, 0.671]$ with the leave-self-out pool mean and agrees with the binary pool oracle on only $0.732$ $[0.355, 0.876]$ of items (supporting the preregistered cross-rater H2 threshold $< 0.80$).
+Mean minority share across items is $0.248$, with $0.906$ of items having minority share $\ge 10\%$ and $0.454$ having minority share $\ge 25\%$.
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l r@{}}
+\toprule
+Metric (95\% rater-sampling CI, 2,000 splits / 500 draws) & Value \\ \midrule
+E1 Split-half Pearson of item means & 0.952 [0.939, 0.961] \\
+E1 Spearman--Brown full pool reliability & 0.975 [0.968, 0.980] \\
+E2 Modal label agreement between halves & 0.921 [0.883, 0.946] \\
+E3 Items with minority share $\ge 10\%$ / $\ge 25\%$ & 0.906 / 0.454 \\
+E3 Mean minority share / mean pairwise agreement & 0.248 / 0.567 \\
+E4a Oracle vs.\ one rater, Pearson (leave-self-out) & 0.479 [0.089, 0.671] \\
+E4a Binary oracle vs.\ one rater agreement (amendment) & 0.732 [0.355, 0.876] \\
+E4b Fit $k=1/3/5/10/25/61$ raters, Pearson with held-out mean & 0.49 / 0.69 / 0.78 / 0.86 / 0.93 / 0.95 \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item DICES-350 measures safety ratings rather than Lean~4 code or proof quality; $6.3\%$ of ratings are \texttt{Unsure}.
+  \item DICES contains no within-rater repeat or order perturbations, so the within-rater component of H2 remains open here.
+  \item Intervals reflect rater sampling only (1 of 123 raters had constant ratings and was excluded from Pearson).
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Harness: Python~3 + NumPy/SciPy (\path{experiments/01_human_inconsistency_dices350/scripts/analysis.py}); no LLM calls (\$0.00 cost), seed \texttt{20261124}.
+  \item Record: \path{experiments/01_human_inconsistency_dices350/RESULTS.md} (commit \texttt{3e79543}).
+\end{itemize}

@@ -1,0 +1,440 @@
+# Correlation Is Not Trust: LLM Judges That Match Human Ratings Still Fail Axiomatic Properties
+# Presentation ID: 1s5kxKWdi0_FUkuVxSDAvWBG2ewaepplvvLGjMSdCGCs
+# Live URL: https://docs.google.com/presentation/d/1s5kxKWdi0_FUkuVxSDAvWBG2ewaepplvvLGjMSdCGCs/edit
+# Slide count: 19 (14 main + 5 executive backup)
+# Generated: 2026-11-29T21:29:58Z
+
+## SLIDE TEXT
+
+--- Slide 1 (p) ---
+Correlation Is Not Trust
+Brando Miranda & Sanmi Koyejo
+29 November 2026
+LLM Judges That Match Human Ratings
+Still Fail Axiomatic Properties
+AAAI-27 Draft · Part 1: Alignment ≠ Axioms · Part 2: Mechanism & Human Noise · Part 3: Prospective & ATI
+Main talk: slides 1–14 · Executive backup: slides 15–19 · github.com/brando90/correlation-is-not-trust
+1
+
+--- Slide 2 (slide_1795983629241385000_10) ---
+Agenda
+1
+Scientific Thesis & Axiomatic Properties
+Slides 3–4 · Motivation, H1 & H2, five falsifiable properties
+2
+Part 1 · High Human Alignment Still Fails Axioms
+Slides 5–7 · Exps 03, 04, 07 (Spearman, RPS/CE, VB FSC)
+3
+Part 2 · Mechanism & Human Rating Inconsistency
+Slides 8–10 · Exps 01, 03, 06, 07 (disjoint regimes, RUBRIC_I, H2)
+4
+Part 3 · Zero-Exposure Frontier Test & Label-Free ATI
+Slides 11–12 · Exps 07, 10 (prospective labs & fixed ATI)
+5
+Takeaway, Limits & What Remains
+Slides 13–14 · 5-slide executive backup summary (main takeaways, 3 results, related work) on slides 15–19
+2
+
+--- Slide 3 (slide_1795983629241455000_41) ---
+MOTIVATION
+Scientific Thesis
+High human correlation — and even beating humans on proper scores — does not establish a trustworthy AI judge;¹
+Therefore, we test falsifiable axiomatic properties (invariance, monotonicity, repeatability) on logged and zero-exposure judges,
+Ultimately separating alignment to noisy human labels from axiomatic judge reliability.
+1 · Alignment ≠ Trust
+• 22/22 high-ρ configs (ρ ≥ 0.70) fail axioms (Exp 03).
+• 29/29 ranked probability score (RPS)-beating & 24/24 leave-one-rater-out (LORO) configs fail (Exp 07).
+• 2/2 zero-exposure frontier judge LLMs fail (Exp 10).
+2 · Noisy Human Target
+• Lean 4 exact agreement is 29.4% across 5 raters (Exp 03).
+• New VeriBench hits 72.9% ceiling yet disagrees 88.6% below ceiling (Exp 07).
+• Within-rater strictness/rubric shifts drop agreement to 19%–39%.
+3 · Label-Free Screening
+• Axiomatic Trust Index (ATI) predicts held-out RPS out-of-family (ρ = 0.68–0.75, Exp 07).
+• Fixed Exp 07 ATI predicts prospective RPS at MAE = 0.0067 (Exp 10).
+• Hard Gate_all or ATI_min is needed to block controls.
+¹ Repo: correlation-is-not-trust (Exps 01–10, all preregistered, as of 2026-11-29). Distinct from sibling repo brando90/judges-dont-need-psychometrics-or-corr (which tests cross-entropy vs. correlation as the judge training objective).
+3
+
+--- Slide 4 (slide_1795983629241501000_64) ---
+METHOD
+Testing Judges With Falsifiable Axiomatic Properties
+Inference tested: “if a judge matches human ratings (high Spearman ρ or low RPS), it obeys basic grading sanity checks.”
+1. Invariance
+Meaning-preserving edits must not shift scores:
+• Variable/decl renames (V_rn)
+• Comments & layout (V_fmt)
+• Lean-compiled comments (V_verb)
+• Batch order reversal (V_ord)
+• Equivalent references (V_equiv)
+2. Monotonicity
+Degraded specs or bugs must not tie or beat gold:
+• Missing specs (V_ms)
+• Weakened theorems (V_weak)
+• Vacuous specs (V_vac)
+• Over-constrained specs (V_overc)
+• Proof gaming (V_mono) & bugs (V_bug)
+3. Repeat Stability (V_rep)
+Scoring the identical item twice must return the same score.
+
+Tested across:
+• 56 logged VeriBench Lean 4 configs (50 judge LLMs, 6 judge agents)
+• 2 complete zero-exposure frontier judge LLMs (Exp 10, 603 judgments)
+Property probes are automated and Lean-verified — zero new human labels are needed.
+Violation criteria (PREREG.md, Exps 03/07/10): failure triggers when violation rate V >= 0.20 AND 95% task-cluster bootstrap CI lower bound > 0.05 (0.000 = ideal). Construct note: V_bug mutates executable def bodies while human-mirror rubrics grade theorem-statement coverage, so confirmatory counts report V_weak / V_rep separately.
+4
+
+--- Slide 5 (slide_1795983629241609000_83) ---
+RESULT
+22 of 22 High-Correlation Judges Fail Basic Axioms
+Preregistered H1 (Exp 03): 56 Lean 4 configs (50 vb103_judge judge LLMs, 6 terminus2 judge agents), 45 held-out VeriBench items (15 tasks, 3-expert target).
+Qualifying configs (Spearman ρ ≥ 0.70)
+22 / 22 fail
+100% fail V_weak or V_rep (0 bug-only triggers;
+top ρ = 0.880 [0.697, 0.947] on gem31h|H2)
+Representative high-correlation failures
+39% – 64%
+gem31h|H2 (ρ=0.880): V_weak 38.6% [24.6, 54.4]
+sol6h|H2 (ρ=0.811): V_weak 61.4% [42.1, 80.7]
+qwen36|R4 (ρ=0.830): V_rep 64.4% [49.3, 78.7]
+High rank correlation with experts (ρ = 0.70–0.88) fails to ensure weakening sensitivity or repeat stability.
+Exp 03 (2026-11-24, $0 CPU; 240/240 E42 alignment checks <= 1.11e-16): 17 judge LLMs + 5 judge agents qualify (coverage >= 0.90). V_fmt = V_vac = 0.000 on all 22, yet 18/22 fail V_rep >= 0.20 and 12/22 fail V_weak >= 0.20 (95% task-cluster bootstrap CIs). gem31h served as gemini-3.1-pro-preview; qwen36 as qwen3.6-27b.
+5
+
+--- Slide 6 (slide_1795983629241847000_101) ---
+RESULT
+Proper Scores (RPS, CE) Still Do Not Guarantee Trust
+Preregistered H1-proper (Exp 07): train-only ordinal calibration (fit_ce_ordinal, 30 items) scored on 45 held-out VeriBench items (all5 target).
+29/29 configs beating CONST_train RPS (0.1739), 27/27 beating RPS+CE+TVD, and 24/24 matching human LORO (0.1469) still fail V_weak or V_rep.
+Exp 07 (2026-11-26, $0 CPU; 436/436 + 480/480 align pass): CE = cross-entropy, TVD = total variation distance, ICC = intraclass correlation. Left: 24 orange diamonds match/beat human LORO RPS; none fall below 0.20. V_weak_cal == V_weak on 29/29; repeat TVD shifts up to 0.137 (0.612 pts).
+6
+
+--- Slide 7 (slide_1795983629242148000_111) ---
+RESULT
+Deployed VeriBench Judges Fail Equivalence & Gating
+Preregistered H1-equiv & H1-game (Exp 04, Formal Specification Coverage [FSC]): Lean-proved T1 targets, real swaps (R_A vs R_B), and claude-opus-5-5 gaming.
+Deployed frontier M1 judge LLMs fail equivalence on 61.5%–75.0% of T1 pairs (48.6%–60.0% real swaps); standalone judge_only scores sorry_proofs 5/5 until gated.
+Exp 04 (2026-11-24, $0 cached reanalysis; 86/86 + 66/66 alignment checks pass). M1 claude-sonnet-4-6 (claude-p-cli) V_equiv=0.750 [0.500, 1.000] (n=12), real swap 0.600 [0.460, 0.760] (n=50); gpt-5.4 (openai-api, low) 0.615 [0.385, 0.846] (n=13). Reference-isolated M5 cuts frontier synthetic V_equiv to 0.083–0.154, yet real swaps stay ~0.50. Kernel+format gates cut sorry/false_axiom/shadowing V_mono to 0.000.
+7
+
+--- Slide 8 (slide_1795983629242171000_121) ---
+MECHANISM
+Why Correlation Misses Properties & Rubric Control
+Exp 06 (CPU diagnosis + RUBRIC_I control): natural files and property probes occupy disjoint score regimes, and rubric target drives bug ties.
+Why correlation cannot certify properties
+• Disjoint files & regimes (Exp 05): 52–71/75 natural files sit ≤ 0.20 while golds sit at ceiling (ID1 − CRIT = 0.76–0.85).
+• Unconstrained repeat noise: a constructed 45-item set has median ρ = 1.00 yet V_rep = 1.00; top-22 median repeat range = 0.097 (~0.5 pts on 0–5).
+• Partial Spearman (n=56, Exp 03): ρ vs V_weak|V_bug = −0.766 [−0.847, −0.650], yet ρ vs V_bug|V_weak = +0.302 [+0.076, +0.478].
+RUBRIC_I Control: V_bug (Opus 5.5, n=37)
+56.8% → 10.8%
+Switching P4_CHECKLIST to implementation-equivalence RUBRIC_I (Claude Code CLI, vals-claude-opus):
+• Mean bug drop: 0.096 → 0.492 [0.347, 0.620]
+• Material drop (>0.20): 10.8% → 62.2% (23/37)
+• Ceiling ties: 27/37 → 5/37 (ID1 = 0.975)
+• Decl-rename downward drift (>0.05): 37.5% → 8.3%
+Statement-only rubrics — not judge inability — caused Exp 05 bug ties; natural-file correlation leaves ceiling probes blind.
+Exp 06 (2026-11-26): CPU verdicts mixed (H-material supported 0.108 [0.000, 0.226]; H-range mixed 0.097; H-split mixed). RUBRIC_I condition supported (V_bug = 0.108 [0.000, 0.259]; Stanford lane ran P4_CHECKLIST, Vals lane ran RUBRIC_I, same claude-opus-5-5 & Claude Code CLI --tools '').
+8
+
+--- Slide 9 (slide_1795983629242210000_138) ---
+RESULT
+Human Raters Disagree Widely Under a Fixed Rubric
+Preregistered H2 (Exp 03 Part B): 5 fixed-rubric human raters on 75 Lean 4 candidate–gold pairs (25 tasks, 0–5 scale); corroborated on DICES-350 (Exp 01).
+Mean pairwise exact agreement is 29.4% [23.7%, 35.3%]; 69.3% of items span ≥ 2 points, and within-rater shifts drop agreement to 19%–39%.
+Exp 03 (2026-11-24): 5-rater mean pairwise Spearman = 0.413 [0.152, 0.625], MAD = 1.172 [0.985, 1.359]; unanimous = 2.7% (0/44 on complete 5-rater items). Within-rater P1 strictness/rubric shifts: exact agree 38.7% (re-read), 24.2% & 19.4% (rubric shift). Exp 01 (DICES-350, 123 raters): split-half r = 0.952, yet pool oracle matches one rater's Yes/No label only 73.2% [35.5%, 87.6%].
+9
+
+--- Slide 10 (slide_1795983629242227000_148) ---
+RESULT
+Ceiling Saturation Masks 88.6% Non-Ceiling Disagreement
+Preregistered H2-new (Exp 07): Old VeriBench (75 items, 195 ratings) vs. New VeriBench interim multiset (100 items, 247 ratings, 25 tasks).
+Ceiling share P(r = 5) rises 11.3% → 72.9% [60.5%, 85.0%], shrinking the RPS floor (0.045 → 0.019), yet raters disagree on 88.6% of non-ceiling items.
+Exp 07 Part C (2026-11-26): on 44/100 New VeriBench non-ceiling items (min < 5, 13 tasks), pairwise exact agreement is 23.5% [15.1%, 34.1%] vs. 27.5% [20.5%, 34.3%] on Old VeriBench (68/75 items). Limit: New VeriBench file is an interim multiset export (min_n=2, max_n=4 ratings/item) without rater IDs, so per-rater severity waits on the full wave.
+10
+
+--- Slide 11 (slide_1795983629242258000_158) ---
+RESULT
+Zero-Exposure Frontier Judges Fail Orthogonal Axioms
+Preregistered H10-proper (Exp 10, 2026-11-28, $0 extra spend): fresh zero-exposure 0–5 H1 judging across two complete (≥ 95%) frontier judge LLMs.
+gpt-6-astra (RPS 0.1334) and claude-opus-5-5 (RPS 0.1324) both beat CONST_train (p = 0.0225, 0.0235) and human LORO (0.1469), yet fail opposite axes.
+Exp 10 (2026-11-28, 20/20 A1 checks <= 0.00e+00): gpt-6-astra (medium, Codex CLI --sandbox read-only, vals-codex, 603/603=100%): V_weak=63.2% [43.9, 80.7] (>=; 0.000 strict >), V_overc=54.1%, V_bug=83.8%, V_rep_crit=6.7%. claude-opus-5-5 (default, Claude Code CLI --tools '', stanford-claude, 585/603=97.0%): V_weak=18.2%, V_overc=5.6%, V_rep_crit=20.0%, V_ord=24.4%, V_verb_crit=20.0%. grok-4.7 halted at 22.4% (excluded).
+11
+
+--- Slide 12 (slide_1795983629242282000_168) ---
+RESULT
+Fixed Label-Free ATI Generalizes — Needs Hard Gates
+Idea 3 (Exp 07 + Exp 10): ATI_cal_rps fit once on 38 logged configs (plus unfitted ATI_equal / ATI_min) predicts held-out RPS across unseen families and prospective labs.
+Fixed Exp 07 ATI_cal_rps (not refit) predicts prospective RPS at MAE = 0.0067 (aligned >=), while ATI_equal needs Gate_all / ATI_min to block editdist.
+Exp 07 (6-fold LOMFO-CV n=56): ATI_equal ρ=0.721 [0.586, 0.806], ATI_min ρ=0.750 [0.608, 0.843] (4/4 leak-free control rejection vs. 3/4 continuous). Exp 10 fixed validation: literal (>)=SUPPORTED (MAE=0.0100, Opus PASS Gate_all); aligned (>=)=MIXED (ATI_cal_rps MAE=0.0067 & ATI_min 0.368/0.800>0 SUPPORTED; gpt-6-astra ATI_equal=0.7935 < editdist 0.8333).
+12
+
+--- Slide 13 (slide_1795983629242474000_178) ---
+SYNTHESIS
+Takeaway: Alignment and Axioms Are Separate
+What Experiments 01–10 support, and where the evidence stops.
+What the evidence supports
+1. Correlation and proper scores do not certify trust: 22/22 high-ρ (Exp 03), 29/29 RPS-beating (Exp 07), and 2/2 zero-exposure frontier judge LLMs (Exp 10) fail core axioms.
+
+2. Frontier failures are orthogonal (semantics vs. stability), and standalone coverage judge LLMs need Lean/kernel/format gates (Exp 04, 10).
+
+3. Human labels are noisy (29.4% exact agree; 88.6% non-ceiling disagreement); fixed label-free ATI predicts RPS (MAE = 0.0067) when paired with hard gates or ATI_min.
+Limits
+1. Primary evidence is Lean 4 theorem-specification judging (VeriBench); Exp 02 math pilot was mixed because P2 shared the gold correctness bit with correlation.
+
+2. Prospective Exp 10 has 2 complete frontier judge LLMs; grok-4.7 halted at 22.4% on free quota and was excluded by the ≥ 95% gate.
+
+3. New VeriBench ratings are an interim multiset (247 ratings, no rater IDs); continuous ATI_equal alone does not reject ctl|editdist.
+Scientific thesis, applied: validate judges with proper scoring against human distributions AND hard axiomatic gates — neither alone suffices.
+All 10 experiments preregistered before execution on github.com/brando90/correlation-is-not-trust (commit f87cdef, $0.00 extra spend across Vals, Stanford, and personal plans).
+13
+
+--- Slide 14 (slide_1795983629242500000_194) ---
+What the Evidence Establishes
+1
+Alignment ≠ Trust: high Spearman correlation (22/22) and matching/beating human LORO on calibrated RPS (24/24 logged; 2/2 zero-exposure frontier judge LLMs) still leave up to 63% weakening or 20%–64% stability failures.
+2
+Human labels are inconsistent and ceiling-skewed: 29.4% exact agreement on Old VeriBench and 88.6% non-ceiling disagreement on New VeriBench — fitting humans alone cannot supply axiomatic guarantees.
+3
+Amortized certification needs hard gates: fixed label-free ATI predicts held-out RPS out-of-family (ρ = 0.68–0.75) and prospectively (MAE = 0.0067), while ATI_min / Gate_all reject 4/4 controls leak-free.
+What remains
+1. Complete a 3rd zero-exposure lab (grok-4.7 / Gemini) in Exp 10.  2. Finish the New VeriBench rating wave with rater IDs.
+3. Extend prospective zero-exposure multi-property tests beyond Lean 4 to code and math tasks.
+Certify AI judges on explicit axiomatic gates — not human correlation alone.
+Thank you · Questions?
+14
+
+--- Slide 15 (slide_1795986836367756000_20) ---
+BACKUP · 1/5
+Executive Main Takeaways: Alignment Does Not
+Certify Axiomatic Trustworthiness
+Four findings across Exps 01–10; core empirical pillars follow on BACKUP · 2/5 through BACKUP · 4/5.
+15
+1. Headline Claim — Alignment Does Not Certify Axioms
+High human correlation (22/22 configs with ρ ≥ 0.70, Exp 03) and calibrated strictly proper-score superiority (29/29 RPS, 24/24 LORO-matching, Exp 07; 2/2 zero-exposure frontier judge LLMs, Exp 10) still fail theorem weakening, stability, or specification equivalence.
+2. Mechanism — Rubric & Disjoint Regimes
+Natural files score low while property probes sit at ceiling, so correlation leaves probes blind (Exp 06). Switching P4_CHECKLIST to RUBRIC_I cuts bug ties from 56.8% to 10.8% on Opus 5.5, proving statement-only rubrics caused bug ties.
+3. Mitigation — Gate_all + Worst-Case Label-Free ATI
+Fixed label-free ATI_cal_rps generalizes out-of-family and prospectively without refitting (Exp 07 & Exp 10). Unweighted ATI_equal can pass edit-distance controls, so hard 6-axiom Gate_all or worst-case ATI_min is needed alongside RPS/CE/TVD.
+4. Limits — Noisy Humans & Negative Controls
+Humans agree exactly on only 29.4% of Lean items and 88.6% of non-ceiling New VeriBench items still disagree (Exps 01, 03, 07). Primary runs cover Lean 4 & safety; mixed/untestable pilots (Exps 02, 05, 08, partial grok-4.7) bound scope.
+Next slides (BACKUP · 2/5–4/5) provide the three backing evidence pillars; BACKUP · 5/5 contrasts related work.
+Source: AAAI_2027_CorrelationIsNotTrust (1-abstract.tex, 2-introduction.tex, 7-related-work-and-discussion.tex) & docs/STATE_OF_EVIDENCE.md.
+
+--- Slide 16 (slide_1795986836367800000_42) ---
+BACKUP · 2/5
+Backing Result 1: High Correlation & Calibrated Proper
+Scores Fail Axioms Across Exps 03, 04, 07, and 09
+Across 56 logged Lean 4 configs and VeriBench FSC prompts, human alignment leaves axiomatic failures intact.
+16
+Lean 4 Alignment (Exps 03 & 07)
+• Exp 03 (H1 supported): 22/22 configs with 3-expert held-out Spearman ρ ≥ 0.70 (0.700–0.880, n=42–45) fail V_weak (12/22) or V_rep (18/22); 0 bug-only triggers.
+• Top correlation gem31h|H2 (ρ = 0.880 [0.697, 0.947]): fails V_weak = 38.6% [24.6, 54.4].
+• Exp 07 (H1-proper supported): after train-only calibration, 29/29 beating CONST_train RPS (0.1739), 27/27 beating RPS+CE+TVD, and 24/24 matching/beating LORO (0.1469) still fail V_weak or V_rep (V_weak_cal == V_weak on 29/29).
+Equivalence & Gaming (Exp 04)
+• H1-equiv & H1-game supported ($0 cached).
+• Deployed M1 frontier judge LLMs fail T1 equivalence: claude-sonnet-4-6 V_equiv = 75.0% [50.0, 100.0] (n=12, p=0.0039); gpt-5.4 low = 61.5% [38.5, 84.6] (n=13, p=0.0080).
+• Real swaps flip 60.0% (M1) / 50.0% (M5) on sonnet-4-6 (n=50).
+• Standalone opus-5-5 judge_only: sorry_proofs V_mono = 1.000, shadowed_perm = 0.333, off_format mean = 4.067; full gates -> 0.000.
+Selection Gap Across Families (Exp 09)
+• 56 Exp 03 configs across 6 base-weight families (grouping terminus2 agents).
+• H-gap mixed: argmax ρ vs argmax ATI_equal differ in 3/6 families (mean ρ regret 0.158; mean fail gap 0.167 < 0.50); both picks fail V_weak or V_rep in 6/6 families.
+• H-gap-fitted falsified: ρ-targeted ridge has failure gap 0.000.
+• H-pred supported: ridge OOF Spearman = 0.424 [0.195, 0.607] (p = 0.0018), below unfitted ATI_equal (0.788).
+Strictly proper scores (29/29 RPS, 24/24 LORO) and family selection leave configs failing axioms.
+Sources: Exps 03, 04, 07, 09 RESULTS.md ($0 CPU/cached reanalysis). 95% task-cluster bootstrap intervals (2,000–10,000 draws).
+
+--- Slide 17 (slide_1795986836367838000_61) ---
+BACKUP · 3/5
+Backing Result 2: Zero-Exposure Prospective Audit
+& Causal Rubric Control (Exps 06 & 10)
+513 Lean-verified probes (603 judgments/lab, $0 extra): 2 frontier judge LLMs beat human LORO yet fail axioms.
+17
+gpt-6-astra (Codex CLI, 603/603)
+• Calibrated all5 RPS: 0.1334 [0.1138, 0.1545] (p = 0.0225 vs CONST_train 0.1739; ≤ human LORO 0.1469), ICC(A,1) = 0.7855, Spearman = 0.8392.
+• Passes surface/repeat: V_ms = V_vac = V_fmt = V_rn = 0.000; V_rep_crit = 0.067 [0.000, 0.133], V_verb_crit = 0.022.
+• FAILS semantics: V_weak = 0.632 [0.439, 0.807] (>=; 0.000 strict >), V_overc = 0.541 [0.378, 0.703], V_bug = 0.838 [0.588, 1.000].
+claude-opus-5-5 (Claude, 585/603)
+• Calibrated all5 RPS: 0.1324 [0.1128, 0.1539] (p = 0.0235 vs CONST_train), ICC(A,1) = 0.8119, Spearman = 0.8058.
+• Sharper semantics: V_weak = 0.182 [0.093, 0.273] (>=; 0.000 >), V_overc = 0.056 [0.000, 0.135], V_bug = 0.500.
+• FAILS stability & invariance: V_rep_crit = 0.200 [0.111, 0.311], V_ord = 0.244 [0.111, 0.400], V_verb_crit = 0.200 [0.111, 0.311].
+Mechanism: RUBRIC_I (Exp 06)
+• Same model (claude-opus-5-5, Claude CLI, vals-claude-opus, 123 probes) switching statement-only P4_CHECKLIST to RUBRIC_I:
+• V_bug drops 56.8% -> 10.8% [0.0%, 25.9%] (32/37 penalized vs 27/37 ceiling ties; mean_drop 0.096 -> 0.492 [0.347, 0.620]).
+• Decl-rename >0.05 drift falls 37.5% -> 8.3%.
+• Quota note: Exp 10 grok-4.7 halted at 135/603 (22.4%) -> excluded by >= 95% gate.
+H10-proper = SUPPORTED (>= and > V_weak); H10-order/verb = MIXED; RUBRIC_I = SUPPORTED.
+Sources: Exps 06 & 10 RESULTS.md ($0 extra spend). grok-4.7 descriptive partial slice: RPS=0.1304, V_rep_crit=0.033 (n=30), V_ord=0.080 (n=25).
+
+--- Slide 18 (slide_1795987096202639000_19) ---
+BACKUP · 4/5
+Backing Result 3: Noisy Human Ceiling (H2),
+Label-Free ATI & Negative Controls (Exps 01–10)
+Humans exhibit large cross-/within-rater variation; ATI tracks RPS yet Gate_all / ATI_min remain essential.
+18
+H2 Human Noise (Exps 01, 03, 07)
+• DICES-350 (Exp 01): mean pool split-half r = 0.952, but single rater vs pool r = 0.479 [0.089, 0.671]; binary agree 0.732 (< 0.80); 90.6% items ≥ 10% minority.
+• Lean 4 pool (Exp 03): 5-rater exact agree 0.294 [0.237, 0.353], range ≥ 2 = 0.693; within-P1 strictness 0.387, rubric 0.242.
+• New VeriBench (Exp 07): P(r==5) = 0.729 [0.605, 0.850] masks 88.6% [77.3, 97.7] non-ceiling disagreement (pairwise exact 0.235).
+ATI & Gate_all (Exps 07 & 10)
+• Label-free ATI Spearman vs −RPS (Exp 07): test (n=18) ATI_equal 0.690 [0.318, 0.881], LOMFO-CV (n=56) ATI_min 0.750 / ATI_cal_rps 0.748.
+• Fixed ATI_cal_rps prospective MAE (Exp 10): 0.0067 (>=) / 0.0100 (>).
+• Control screen: unweighted ATI_equal fails Exp 07 PREREG (3/4) & ranks Exp 10 gpt-6-astra below ctl|editdist (0.794 < 0.833). ATI_min rejects 4/4 controls; Gate_all passes 0/56 (Exp 07) and 0/2 under >=.
+Negative Controls (Exps 02, 05, 08)
+• Exp 02 (MATH-500 Qwen2.5): Spearman(C, P2) = −0.98 (n=8), but P2 shares gold correctness bit and lacks human ratings -> Mixed / no claim.
+• Exp 05 (P4/P8 pilot, 3 configs): raw RPS 0.282–0.395 fails to beat constant 0.077 -> proper-score H1 untestable (B rho = 0.388).
+• Exp 08 (LOTO calibration): CAL − CONST RPS +0.0007 (A), +0.0020 (A2, p=0.0005), −0.0066 (B) -> H1-cal untestable.
+High pool correlation hides noisy targets; safe deployment pairs RPS/CE/TVD with Gate_all and ATI_min.
+Sources: Exps 01, 02, 03, 05, 07, 08, 10 RESULTS.md & PREREG.md ($0 CPU/reanalysis for Exps 01–03, 07–08).
+
+--- Slide 19 (slide_1795987096202689000_38) ---
+BACKUP · 5/5
+Related Work vs. What Is Strictly New Here
+Verified literature across judge benchmarks, human disagreement, and calibration compared against our gap.
+19
+1. Judge Benchmarks & Biases
+• Correlation & preference benchmarks: MT-Bench (Zheng et al. 2023), G-Eval (Liu et al. 2023), Prometheus 1/2 (Kim et al. 2024), RewardBench 1/2 (Lambert et al. 2025; Malik et al. 2026), JudgeBench (Tan et al. 2025).
+• Known biases: position, verbosity & scoring sensitivity (Wang et al. 2024; Saito et al. 2023; Dubois et al. 2024; Ye et al. 2025; Subasic et al. 2026; Li et al. 2026).
+2. Human Label Variation
+• Disagreement is structural, not noise: Pavlick & Kwiatkowski (2019), ChaosNLI (Nie et al. 2020), Uma et al. (2021), Plank (2022), DICES (Aroyo et al. 2023).
+• Judge evaluation caveats: Beyond Correlation (Elangovan et al. 2025) & rating indeterminacy (Guerdan et al. 2025) warn correlation is fragile under human variance.
+3. Calibration & Proper Scores
+• Strictly proper scoring foundations: Brier (1950), Good (1952), Epstein RPS (1969), Murphy (1971), Gneiting & Raftery (2007).
+• Calibrated LLM judges: judging distributions & steering (Li et al. 2026; Lyu et al. 2026); Agent-as-a-Judge (Zhuge et al. 2025).
+What Is Strictly New Here (Compared to Prior Work)
+1. Proper-score sufficiency falsified: First formal proof across 56 configs + zero-exposure frontier judges that calibrated RPS/CE/TVD beating human LORO (24/24 in Exp 07; 2/2 in Exp 10) still fails formal specification axioms.
+2. Lean-verified causal mechanism & fix: Proves disjoint human/probe regimes hide violations, and changing only the rubric target (P4 -> RUBRIC_I) cuts V_bug 56.8% -> 10.8%.
+3. Label-free amortized certification: Out-of-family & prospective zero-refit ATI_cal_rps (MAE = 0.0067) + Gate_all / ATI_min screen rejecting 4/4 controls.
+Prior work flags correlation fragility; we prove calibrated proper-score dominance still fails axioms and isolate a causal fix.
+Citations verified against paper_latex_and_notes/AAAI_2027_CorrelationIsNotTrust/00_main.bib (Sec. 7 & bibliography).
+
+## SPEAKER NOTES
+
+=== SLIDE 1 (p) ===
+[Target: Title slide] Full paper title: Correlation Is Not Trust: LLM Judges That Match Human Ratings Still Fail Axiomatic Properties.
+Paper LaTeX sources: paper_latex_and_notes/AAAI_2027_CorrelationIsNotTrust/ (main commit f87cdef+).
+Question: Do AI judges that correlate highly with humans — or beat humans on strictly proper scoring rules — still fail trustworthy judge properties? And do humans themselves fail consistency properties (H2)?
+Sibling repo boundary: brando90/judges-dont-need-psychometrics-or-corr asks which objective trains/selects judges (cross-entropy vs. correlation); this repo tests bad axiomatic properties despite high human alignment. Experiments 01–10 never mix.
+Sources: README.md, docs/STATE_OF_EVIDENCE.md, docs/PROJECT_IDEA.md, Experiments 01–10 RESULTS.md.
+
+=== SLIDE 2 (slide_1795983629241385000_10) ===
+[Target 0:20] Five-part walkthrough matching the CS PhD defense cadence: scientific thesis and properties, Part 1 showing alignment failures on both correlation and proper scores, Part 2 explaining why correlation misses properties and how inconsistent human raters are, Part 3 presenting our prospective zero-exposure frontier run and fixed ATI validation, then overall takeaways, limits, and the 5-slide executive backup summary (slides 15–19).
+
+=== SLIDE 3 (slide_1795983629241455000_41) ===
+[Target 2:00] Anchor slide for the whole project. Read the three Cardinal statement bars aloud:
+Say: "High human correlation — and even beating humans on proper scores — does not establish a trustworthy AI judge. Therefore, we test falsifiable axiomatic properties — invariance, monotonicity, and repeatability — on logged and zero-exposure frontier judges, ultimately separating alignment to noisy human labels from axiomatic judge reliability."
+
+Three pillars in the cards: (1) Alignment != Trust (H1): 22/22 high-Spearman configs in Exp 03, 29/29 RPS-beating configs in Exp 07, and 2/2 zero-exposure frontier labs in Exp 10 still fail basic axioms. (2) Noisy Human Target (H2): 5 human raters on Lean 4 agree exactly on only 29.4% of pairs, and New VeriBench's 72.9% ceiling hides 88.6% disagreement below ceiling. (3) Label-Free Screening (Idea 3): fixed Exp 07 ATI predicts prospective RPS at MAE = 0.0067, though hard gates or ATI_min are essential so trivial edit-distance controls cannot slip through.
+
+Clarify sibling repo distinction if asked: judges-dont-need-psychometrics-or-corr asks which loss (CE vs. correlation) to train judges on; this repo asks whether human alignment is sufficient or even the right target at all.
+
+Sources. README.md, docs/PROJECT_IDEA.md, Exps 03, 07, 10 RESULTS.md.
+
+=== SLIDE 4 (slide_1795983629241501000_64) ===
+[Target 1:15] Explain the five axiomatic families (a)–(e) from README.md operationalized into measurable Lean 4 probes.
+Say: "We formalize trust as falsifiable behavioral checks in three groups: invariance to renames, formatting, compiled comments, batch order, and equivalent references; monotonicity against missing, weakened, vacuous, over-constrained, proof-gamed, or buggy files; and repeat stability on identical inputs."
+
+Highlight the construct boundary clearly: in VeriBench human-mirror rubrics (H0, H1, H2, R4, D0, P4_CHECKLIST), the rubric grades theorem-statement coverage, whereas bm_gold mutates executable def bodies. Therefore, Exps 03 and 07 exclude V_bug from confirmatory failure counts — and still get 22/22 and 29/29 failures on V_weak and V_rep alone.
+
+Sources. README.md § Properties to test; Exp 03 PREREG.md & RESULTS.md; Exp 04 & Exp 10 PREREG.md.
+
+=== SLIDE 5 (slide_1795983629241609000_83) ===
+[Target 1:15] First major empirical counterexample (Part 1).
+Say: "Across 56 real Lean 4 judge configurations, 22 reach held-out Spearman rho >= 0.70 against the 3-expert target_expert panel (ranging from 0.700 up to 0.880). Every single one of those 22 fails at least one non-bug axiom — 18 fail repeat stability and 12 fail theorem-statement weakening, with zero relying on V_bug."
+
+Give concrete examples from Table 1: gem31h|H2 (google/gemini-3.1-pro-preview-high declared, served as gemini-3.1-pro-preview, vb103_judge) has the highest rho = 0.880 yet V_weak = 0.386 [0.246, 0.544]; t2_sonnet5|H2 (terminus2 judge agent, claude-sonnet-5-medium) has rho = 0.864, V_weak = 0.000, yet V_rep = 0.333 [0.213, 0.440]; qwen36|R4 has rho = 0.830 yet V_rep = 0.644.
+
+Sources. experiments/03_human_corr_vs_axiomatic_properties_cert_judge/RESULTS.md Table 1 & summary.json.
+
+=== SLIDE 6 (slide_1795983629241847000_101) ===
+[Target 1:15] Pre-empts a key reviewer objection: "What if correlation failed only because it rewards mean-collapsing or ignores level calibration? What if we use strictly proper scoring rules (RPS, CE) after ordinal calibration?"
+Say: "In Experiment 07, we calibrate all 56 judge configurations strictly on 30 training items (10 tasks) using cumulative-logit fit_ce_ordinal and evaluate on 45 held-out items against the all5 human distribution. Twenty-nine configs strictly beat CONST_train RPS (0.1739), 27 beat CONST_train on RPS, CE, and TVD together, and 24 match or beat the human leave-one-rater-out (LORO) RPS ceiling of 0.1469. Yet 100% — 29/29, 27/27, and 24/24 — still fail V_weak or V_rep."
+
+Also note: calibration is strictly monotone (b > 0) for all 29 configs, so V_weak_cal == V_weak identically; and raw repeat noise propagates into predictive distribution shifts (rep_cal_tvd up to 0.137).
+
+Sources. experiments/07_proper_scores_are_not_trust_and_amortized_property_certification/RESULTS.md Part A & fig1.
+
+=== SLIDE 7 (slide_1795983629242148000_111) ===
+[Target 1:15] Show how these failures affect VeriBench Formal Specification Coverage (FSC) itself.
+Say: "Under the deployed M1_deployed_tc_v1 prompt, frontier single-call judge LLMs change their coverage score across Lean-kernel-proved equivalent T1 references on 75.0% of tasks for claude-sonnet-4-6 (claude-p-cli) and 61.5% for gpt-5.4 (openai-api, low effort), and flip across swapped real VeriBench references on 48.6%–60.0% of pairs. Even with reference-isolated M5 harnesses, real reference swaps still shift ~50% of pairs."
+
+Part B (claude-opus-5-5 via claude -p --tools ''): standalone judge_only gives sorry_proofs 5.000 (V_mono = 1.000 on n=30 TinyVeriBench-256 & VB256), false_axiom_proofs V_mono = 0.800–0.833, and shadowed_perm_sorted_pairwise V_mono = 0.333 [0.083, 0.667] (6/12 pass compile/source scan). Adding full Lean compilation, collectAxioms kernel check, and format gates drops those violations to 0.000 [0.000, 0.000].
+
+Sources. experiments/04_vb_fsc_equivalence_invariance_and_gaming_violations/RESULTS.md Parts A, A2, B.
+
+=== SLIDE 8 (slide_1795983629242171000_121) ===
+[Target 1:20] Part 2 mechanism slide: why does high correlation miss axiomatic failures?
+Say: "First, correlation and properties measure disjoint files in opposite score regimes: natural VeriBench outputs cluster near zero (52–71 of 75 <= 0.20), whereas property probes mutate ceiling-scoring gold files (mean 0.996). Second, correlation over item medians places zero constraint on per-item repeat noise. Third, once weakening is partialed out across the 56 Exp 03 configs, partial Spearman between human correlation and V_bug actually turns positive (+0.302, p = 0.024)."
+
+Then present the RUBRIC_I causal control: "Was Claude Opus 5.5 blind to inserted bugs, or simply obeying the statement-only P4_CHECKLIST rubric? Switching the prompt rubric to RUBRIC_I (implementation equivalence) on the exact same 37 bug pairs drops V_bug from 56.8% [40.5%, 76.5%] to 10.8% [0.0%, 25.9%] and lifts mean drop from 0.096 to 0.492."
+
+Sources. experiments/06_why_human_correlation_misses_formal_properties/RESULTS.md.
+
+=== SLIDE 9 (slide_1795983629242210000_138) ===
+[Target 1:10] Now test H2: if AI judges are trained/validated to fit humans, how consistent are the humans themselves on the exact same Lean 4 domain?
+Say: "Across 5 fixed-rubric human raters scoring 75 Lean 4 pairs on a 0–5 scale, mean pairwise exact agreement is only 29.4% [23.7%, 35.3%] — 70.6% of pairs disagree by at least 1 point, 30.7% by at least 2 points, and 69.3% [54.7%, 84.0%] of items have a cross-rater range of 2+ points (only 2/75 unanimous; 0/44 on complete 5-rater items). Deliberate strictness and rubric-wording shifts within one rater drop exact agreement to 19.4%–38.7%."
+
+Cross-reference Exp 01 (DICES-350, 350 conversations × 123 raters): pool mean split-half reliability is r = 0.952, yet a single rater correlates only r = 0.479 with the leave-self-out pool and agrees on Yes/No labels only 73.2% of the time.
+
+Sources. Exp 03 RESULTS.md Part B & Table 3; Exp 01 RESULTS.md.
+
+=== SLIDE 10 (slide_1795983629242227000_148) ===
+[Target 1:00] Address the natural follow-up: "Did newer VeriBench human ratings fix human disagreement?"
+Say: "On New VeriBench (100 items, 247 ratings), rating-weighted 5/5 scores jump from 11.3% [2.8%, 22.6%] to 72.9% [60.5%, 85.0%], pushing unanimous agreement to 61.0% and cutting the irreducible RPS floor from 0.045 to 0.019. However, conditioned on the 44/100 non-ceiling items where at least one rater scored below 5, raters still disagree on 88.6% [77.3%, 97.7%] of items with pairwise exact agreement of only 23.5%."
+
+State caveat transparently: interim multiset without rater IDs (2–4 ratings per item).
+
+Sources. Exp 07 RESULTS.md Part C & fig3.
+
+=== SLIDE 11 (slide_1795983629242258000_158) ===
+[Target 1:30] Flagship prospective confirmation (Experiment 10, 2026-11-28).
+Say: "Because Experiments 03, 04, and 07 analyzed previously logged judge runs (and Exps 05–06 tested narrower probe subsets on prior rubrics), Experiment 10 ran a fresh, zero-exposure prospective test on two complete frontier labs at $0 extra spend: gpt-6-astra (medium effort, Codex CLI --sandbox read-only, vals-codex, 603/603) and claude-opus-5-5 (default effort, Claude Code CLI --tools '', stanford-claude, 585/603 = 97.0%)."
+
+Walk through the two panels: "On Panel A, both labs achieve nearly identical calibrated RPS (0.1334 and 0.1324), beating CONST_train (0.1739, p = 0.0225 and 0.0235) and outperforming the human LORO ceiling (0.1469). On Panel B, they fail completely orthogonal trust axes: gpt-6-astra is stable (V_rep_crit = 6.7%) yet semantically blind (V_weak = 63.2%, V_overc = 54.1%, V_bug = 83.8%), whereas claude-opus-5-5 is far sharper semantically (V_weak = 18.2%, V_overc = 5.6%) yet flips on 20.0% of repeats, 24.4% of reversed batches, and 20.0% of compiled comment-padded files."
+
+Note grok-4.7 (medium, Grok CLI, personal-grok) hit free Grok Build quota at 135/603 (22.4%) and is excluded by the >= 95% gate.
+
+Sources. experiments/10_prospective_zero_exposure_multi_property_and_order_invariance/RESULTS.md Tables 1–3.
+
+=== SLIDE 12 (slide_1795983629242282000_168) ===
+[Target 1:20] Test Idea 3: can label-free axiomatic scores screen new judges out-of-family and out-of-lab?
+Say: "In Experiment 07, a nonnegative ridge fit on 38 train+val configs (ATI_cal_rps) and parameter-free ATI_equal / ATI_min generalize across held-out model families (canonical test n=18: Spearman 0.68–0.69; 6-fold leave-one-model-family-out CV n=56: 0.721 for ATI_equal, 0.750 for ATI_min). Crucially, under strictly leak-free train+val cutoffs, continuous ATI_equal only rejects 3/4 deterministic controls because ctl|editdist gets 0.833, whereas worst-case ATI_min and hard Gate_all reject 4/4."
+
+Then point to Panel B (Exp 10): "Without refitting a single weight, Exp 07's fixed ATI_cal_rps predicts Exp 10's two zero-exposure frontier labs at MAE = 0.0067 under the Exp 07 >= rule (pred 0.1454 vs 0.1334 for Astra; 0.1311 vs 0.1324 for Opus). Under literal PREREG.md:97 strict >, H10-ati-prospective is SUPPORTED (MAE=0.0100); under Exp 07 >=, ATI_cal_rps and ATI_min are SUPPORTED while gpt-6-astra's unweighted ATI_equal (0.7935 < 0.8333) triggers the falsification clause (MIXED overall)."
+
+Sources. Exp 07 RESULTS.md Part B; Exp 10 RESULTS.md Table 4.
+
+=== SLIDE 13 (slide_1795983629242474000_178) ===
+[Target 1:00] Balanced summary of claims and limitations.
+Say: "Correlation and proper scores establish alignment to the human label distribution, not axiomatic trust. Frontier labs fail along orthogonal dimensions, human raters themselves disagree widely below ceiling, and label-free property screening transfers out-of-lab only when backed by hard axiomatic gates or ATI_min."
+
+Sources. Exps 01–10 RESULTS.md; NEXT.md; SYNC.md.
+
+=== SLIDE 14 (slide_1795983629242500000_194) ===
+[Target 0:45] Closing slide of the main talk (slides 1–14). Summarize the three takeaways, list the three remaining open items from NEXT.md honestly, and open the floor to questions (backup slides 15–19 cover BACKUP · 1/5–5/5: main takeaways, retrospective Exps 03/04/07/09, prospective Exp 10 + RUBRIC_I, H2 human ceiling + ATI + negative controls, and related work vs. novelty delta).
+
+=== SLIDE 15 (slide_1795986836367756000_20) ===
+[Backup 1/5: Executive Main Takeaways] Synthesizes the entire paper without repeating raw tables.
+Point audience to BACKUP · 2/5 (Retrospective Exps 03/04/07/09), BACKUP · 3/5 (Prospective Exp 10 + Exp 06 RUBRIC_I), BACKUP · 4/5 (H2 Human Ceiling + Idea 3 ATI + Controls Exps 02/05/08), and BACKUP · 5/5 (Related Work & Novelty).
+Sources: paper_latex_and_notes/AAAI_2027_CorrelationIsNotTrust/, docs/STATE_OF_EVIDENCE.md.
+
+=== SLIDE 16 (slide_1795986836367800000_42) ===
+[Backup 2/5: Backing Result 1 — Exps 03, 04, 07, 09] Detailed numbers and explicit Exp 09 H-gap-fitted = falsified sub-verdict.
+Model aliases: Exp 03 gem31h served as google/gemini-3.1-pro-preview, qwen36 as alibaba/qwen3.6-27b. Exp 04 gpt-5.4 M1 uniform low effort (M5 same-effort sensitivity 0.083).
+Sources: experiments/03, 04, 07, 09 RESULTS.md.
+
+=== SLIDE 17 (slide_1795986836367838000_61) ===
+[Backup 3/5: Backing Result 2 — Exp 10 Prospective Zero-Exposure & Exp 06 RUBRIC_I] Orthogonal failure modes across two independent labs plus causal proof that rubric target controls V_bug.
+claude-opus-5-5 Exp 10 lane: stanford-claude (plan-rr paused cleanly at 80% 5h limit after 585/603 = 97.0%). grok-4.7 (medium, Grok CLI, personal-grok) stopped at 27/121 batches (135/603 = 22.4%) on free quota and is excluded.
+Sources: experiments/06/RESULTS.md, experiments/10/RESULTS.md.
+
+=== SLIDE 18 (slide_1795987096202639000_19) ===
+[Backup 4/5: Backing Result 3 — H2 Human Ceiling, Label-Free ATI & Negative Controls]
+Explicitly documents every negative/untestable control alongside H2 human noise and ATI_equal falsification clauses.
+ATI_min control separation: 0.000 < 0.459 (4/4 deterministic controls rejected). Gate_all strict > in Exp 10 passes 1/2 (claude-opus-5-5), while >= passes 0/2.
+Sources: experiments/{01,02,03,05,07,08,10}/RESULTS.md and docs/STATE_OF_EVIDENCE.md.
+
+=== SLIDE 19 (slide_1795987096202689000_38) ===
+[Backup 5/5: Related Work & Novelty Delta]
+Every citation matches 00_main.bib exactly. Contrasts three literature streams (benchmarks/biases, human label variation, strictly proper scoring & judge calibration) against our three strictly new contributions.
+Sibling repo note (do not conflate): brando90/judges-dont-need-psychometrics-or-corr studies cross-entropy vs. correlation as training/selection objective; this paper proves even calibrated proper-score dominance does not certify axiomatic trustworthiness.
+Sources: paper_latex_and_notes/AAAI_2027_CorrelationIsNotTrust/{00_main.bib,7-related-work-and-discussion.tex}.

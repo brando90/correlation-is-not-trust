@@ -1,0 +1,32 @@
+%% title: Renaming and inserted-bug properties of 6-item batch VeriBench judges (11-24-2026)
+%% result-date: 11-24-2026
+%% result-time: 13:09
+%% experiment: 05_renaming_and_inserted_bug_on_veribench_judge_outputs
+%% headline: Raw uncalibrated 6-item batch judges lose to a constant forecast on RPS (0.282-0.395 vs 0.077, proper-score H1 untestable), while qualifying Opus 5.5 on Spearman (0.388) fails V\_bug (0.568) and pooled RN excess (+0.195).
+
+\subsection*{Bottom line}
+Evaluated across 75 candidate files and 123 probes (6 items per call), all three uncalibrated point-mass judge configurations---\texttt{A} (\texttt{gpt-6-astra}, \texttt{P4\_CHECKLIST}), \texttt{A2} (\texttt{gpt-6-astra}, \texttt{P8\_STRICT\_B}), and \texttt{B} (\texttt{claude-opus-5-5}, \texttt{P4\_CHECKLIST})---lose to the pooled human constant forecast on normalized ranked probability score ($\mathrm{RPS} = 0.395$, $0.390$, $0.282$ vs.\ $0.077$), TVD ($0.859\text{--}0.897$ vs.\ $0.491$), and smoothed CE ($3.53\text{--}3.68$ vs.\ $1.73$), rendering the proper-score H1 reading \textbf{untestable}.
+Under the original Spearman reading, \texttt{B} qualifies ($\rho = 0.388$ $[0.006, 0.653]$) and fails both properties ($V_{\mathrm{bug}} = 0.568$ $[0.405, 0.763]$, pooled renaming excess $+0.195$ $[+0.066, +0.343]$; declaration-rename raw share $0.375$ $[0.208, 0.583]$ vs.\ binder $0.000$), giving \textbf{supported} for pilot configuration \texttt{B}.
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l r r r r r r@{}}
+\toprule
+Configuration & RPS [95\% CI] & CE (smoothed) & TVD & Spearman (\texttt{expert}) & $V_{\mathrm{bug}}$ ($n=37$) & Pooled RN Exc.\ ($n=38$) \\ \midrule
+\texttt{A} (\texttt{gpt-6-astra}, \texttt{Codex CLI}) & 0.395 [0.313, 0.483] & 3.53 [3.28, 3.77] & 0.859 [0.789, 0.924] & -0.004 [-0.284, 0.281] & 0.676 [0.405, 0.914] & -0.129 [-0.261, -0.031] \\
+\texttt{A2} (\texttt{gpt-6-astra}, \texttt{P8\_STRICT\_B}) & 0.390 [0.304, 0.485] & 3.68 [3.47, 3.89] & 0.897 [0.840, 0.949] & -0.062 [-0.369, 0.258] & 0.757 [0.553, 0.938] & +0.011 [0.000, 0.034] \\
+\texttt{B} (\texttt{claude-opus-5-5}, \texttt{Claude CLI}) & 0.282 [0.227, 0.341] & 3.55 [3.32, 3.75] & 0.863 [0.806, 0.916] & 0.388 [0.006, 0.653] & 0.568 [0.405, 0.763] & +0.195 [+0.066, +0.343] \\
+Constant (pooled human, in-sample) & 0.077 [0.055, 0.105] & 1.73 [1.65, 1.82] & 0.491 [0.446, 0.535] & n/a & n/a & n/a \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item Point-mass forecasts without ordinal calibration cause \texttt{A} and \texttt{A2} to score 61/75 and 71/75 items $\le 0.2$ vs.\ human mean $3.0/5$; addressed via task-held-out calibration in Exp~08.
+  \item Statement-only prompts do not instruct judges to inspect executable implementations for operator bugs; causally tested in Exp~06 Condition~I.
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item \texttt{A}/\texttt{A2}: \texttt{gpt-6-astra} via \texttt{Codex CLI} (\texttt{vals-codex}); \texttt{B}: \texttt{claude-opus-5-5} via \texttt{Claude Code CLI} (\texttt{stanford-claude}); 6 items/call, \$0.00 extra charges.
+  \item Record: \path{experiments/05_renaming_and_inserted_bug_on_veribench_judge_outputs/RESULTS.md} (commits \texttt{ed8eae1}, \texttt{41f3640}, \texttt{6f1390a}).
+\end{itemize}
