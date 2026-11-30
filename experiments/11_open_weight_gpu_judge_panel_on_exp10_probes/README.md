@@ -1,7 +1,7 @@
 # Experiment 11 (2026-11-30): Open-weight GPU judge panel on frozen Experiment 10 probes
 
 **Date:** 2026-11-30 (as of 2026-11-30)
-**Status:** preregistered. No GPU run has been executed. No scores and no verdicts yet.
+**Status:** done (primary Qwen arms complete; `phi4_14b` PARTIAL / excluded). See [`RESULTS.md`](RESULTS.md).
 
 Same frozen Experiment 10 bundle (`seed=20261128`, `K=5`, `121` batches, `603` judgments), same `RUBRIC_H1_EXP10`, same proper-score cuts (`RPS`, `CE`, `TVD` first; Spearman and `ICC(A,1)` second). Three local judge LLMs on SNAP `skampere3` (B200 183 GB, vLLM `v0.21.0`, `$0.00` extra API spend):
 
@@ -12,7 +12,7 @@ Same frozen Experiment 10 bundle (`seed=20261128`, `K=5`, `121` batches, `603` j
 | `phi4_14b` | `microsoft/phi-4` |
 
 - **Design (committed before any GPU call):** [`PREREG.md`](PREREG.md)
-- **Results:** [`RESULTS.md`](RESULTS.md) (empty until the GPU run)
+- **Results:** [`RESULTS.md`](RESULTS.md) (`H11-proper`, `H11-order`, `H11-verb` supported; `H11-ati-prospective` mixed; `phi4_14b` excluded at `20/603`)
 - **Runner (stdlib only):** [`scripts/run_vllm_judges.py`](scripts/run_vllm_judges.py)
 - **Analysis:** [`scripts/analysis.py`](scripts/analysis.py)
 - **Tests:** [`tests/test_exp11.py`](tests/test_exp11.py)

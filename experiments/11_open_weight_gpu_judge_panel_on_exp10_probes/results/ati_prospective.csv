@@ -1,0 +1,5 @@
+arm,model,definition,ati_equal,ati_min,ati_cal_rps,pred_rps,actual_rps,abs_err_rps,gate_all_pass,gate_failed
+qwen36_27b,Qwen/Qwen3.6-27B,prereg_literal_gt,0.930358,0.621622,-0.121715,0.121715,0.145913,0.024198,False,V_overc
+qwen36_27b,Qwen/Qwen3.6-27B,exp07_aligned_ge,0.898194,0.621622,-0.129010,0.129010,0.145913,0.016904,False,V_weak;V_overc
+qwen3_coder_30b,Qwen/Qwen3-Coder-30B-A3B-Instruct,prereg_literal_gt,0.713105,0.236842,-0.201569,0.201569,0.178788,0.022781,False,V_ms;V_vac;V_overc
+qwen3_coder_30b,Qwen/Qwen3-Coder-30B-A3B-Instruct,exp07_aligned_ge,0.593222,0.236842,-0.228759,0.228759,0.178788,0.049971,False,V_ms;V_weak;V_vac;V_overc

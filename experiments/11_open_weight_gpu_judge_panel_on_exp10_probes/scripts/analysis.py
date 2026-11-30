@@ -572,7 +572,47 @@ def analyze_arm(
     }
 
     if len(tr_scored) < 10 or len(r1_scored) < 10:
-        raise RuntimeError(f"Arm {arm} lacks minimum CRIT data even for partial summary: TR={len(tr_scored)}, R1={len(r1_scored)}")
+        # Completeness already failed; do not invent proper-score or factorial estimates.
+        na = {"value": None, "ci_lo": None, "ci_hi": None, "p_val": None}
+        return {
+            "arm": arm,
+            "included_in_primary": False,
+            "exclusion_reason": (
+                f"Failed preregistered >=95% completeness gate ({n_judgments}/{n_expected_judgments} = "
+                f"{cov_total:.1%}, TR={len(tr_scored)}/30, R1={len(r1_scored)}/45, paired4={len(paired4_items)}/45); "
+                "insufficient CRIT_TR/CRIT_R1 coverage for even a descriptive proper-score summary"
+            ),
+            "info": info,
+            "completeness": completeness,
+            "proper": {
+                "ce_cal_all5": {
+                    "rps": dict(na),
+                    "ce": dict(na),
+                    "tvd": dict(na),
+                    "d_rps_vs_const": dict(na),
+                    "d_ce_vs_const": dict(na),
+                    "d_tvd_vs_const": dict(na),
+                    "icc_a1": None,
+                    "spearman": None,
+                }
+            },
+            "beats_const_rps": False,
+            "beats_const_ce": False,
+            "beats_const_tvd": False,
+            "factorial": {
+                "n_paired": len(paired4_items),
+                "n_rep": 0,
+                "n_ord": 0,
+                "n_verb": 0,
+                "V_rep_crit_same_order": dict(na),
+                "V_ord": dict(na),
+                "V_verb_crit": dict(na),
+                "excess_V_ord": dict(na),
+                "late_minus_early_bias_05": dict(na),
+                "excess_V_verb_crit": dict(na),
+                "shift_verb_crit_05": dict(na),
+            },
+        }
 
     proper, ce_fn_5 = _compute_proper_scores(by_cond_item, train_items, heldout_items, baselines)
     factorial = _compute_pairwise_factorial(by_cond_item, heldout_items, ce_fn_5)
@@ -1037,13 +1077,18 @@ def write_outputs(
         c5 = r["proper"]["ce_cal_all5"]
         fc = r["factorial"]
         obs_lane = ", ".join(r["info"].get("lane_observed") or []) or r["info"]["lane"]
+        rps_v = c5["rps"]["value"]
+        dconst_v = c5["d_rps_vs_const"]["value"]
+        rps_s = "NA" if rps_v is None else f"{rps_v:.4f}"
+        dconst_s = "NA" if dconst_v is None else f"{dconst_v:+.4f}"
         canonical_lines.append(
             f"PARTIAL_EXCLUDED_CONFIG {a} ({r['info']['model']} effort={r['info']['effort']} | {r['info']['harness']} | {obs_lane}) "
             f"n={r['completeness']['n_judgments']}/{r['completeness']['n_expected']} ({r['completeness']['coverage']:.1%}) "
-            f"matched_RPS={c5['rps']['value']:.4f} dCONST={c5['d_rps_vs_const']['value']:+.4f} "
+            f"matched_RPS={rps_s} dCONST={dconst_s} "
             f"V_rep_crit={_f3(fc['V_rep_crit_same_order'])} (n={fc['n_rep']}) "
             f"V_ord={_f3(fc['V_ord'])} (n={fc['n_ord']}) "
-            f"V_verb_crit={_f3(fc['V_verb_crit'])} (n={fc['n_verb']})"
+            f"V_verb_crit={_f3(fc['V_verb_crit'])} (n={fc['n_verb']}) "
+            f"exclusion={r.get('exclusion_reason', 'incomplete')}"
         )
     (out_dir / "canonical_lines.txt").write_text("\n".join(canonical_lines) + "\n", encoding="utf-8")
 
@@ -1095,8 +1140,8 @@ def make_figures(
     labels = [arm_results[a]["info"]["label"] for a in arms_order]
     y_pos = np.arange(len(arms_order))
     rps_vals = [arm_results[a]["proper"]["ce_cal_all5"]["rps"]["value"] for a in arms_order]
-    rps_lo = [v - arm_results[a]["proper"]["ce_cal_all5"]["rps"]["ci_lo"] for a, v in zip(arms_order, rps_vals)]
-    rps_hi = [arm_results[a]["proper"]["ce_cal_all5"]["rps"]["ci_hi"] - v for a, v in zip(arms_order, rps_vals)]
+    rps_lo = [max(0.0, v - arm_results[a]["proper"]["ce_cal_all5"]["rps"]["ci_lo"]) for a, v in zip(arms_order, rps_vals)]
+    rps_hi = [max(0.0, arm_results[a]["proper"]["ce_cal_all5"]["rps"]["ci_hi"] - v) for a, v in zip(arms_order, rps_vals)]
     colors = [arm_results[a]["info"]["color"] for a in arms_order]
 
     ax1.barh(y_pos, rps_vals, xerr=[rps_lo, rps_hi], color=colors, alpha=0.88, capsize=4, edgecolor="black", linewidth=0.6)
@@ -1183,8 +1228,8 @@ def make_figures(
             val = r["factorial"][k]["value"]
             if val is None:
                 continue
-            elo = val - r["factorial"][k]["ci_lo"]
-            ehi = r["factorial"][k]["ci_hi"] - val
+            elo = max(0.0, val - r["factorial"][k]["ci_lo"])
+            ehi = max(0.0, r["factorial"][k]["ci_hi"] - val)
             bar = ax1.bar(
                 x[i] + offset, val, width=width, yerr=[[elo], [ehi]], capsize=3,
                 color=col, alpha=0.88 if is_prim else 0.55,
@@ -1216,8 +1261,8 @@ def make_figures(
             val = r["factorial"][k]["value"]
             if val is None:
                 continue
-            elo = val - r["factorial"][k]["ci_lo"]
-            ehi = r["factorial"][k]["ci_hi"] - val
+            elo = max(0.0, val - r["factorial"][k]["ci_lo"])
+            ehi = max(0.0, r["factorial"][k]["ci_hi"] - val)
             ax2.bar(
                 x[i] + offset, val, width=w2, yerr=[[elo], [ehi]], capsize=3,
                 color=col, alpha=0.88 if is_prim else 0.55,

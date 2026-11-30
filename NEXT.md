@@ -1,11 +1,13 @@
 # Next (as of 2026-11-30)
 
-## Preregistered on 2026-11-30 (not run)
+## Completed on 2026-11-30
 
-1. **Exp 11 (`experiments/11_open_weight_gpu_judge_panel_on_exp10_probes/`) — preregistered, no GPU judgments yet.** `$0.00`.
-   - Frozen Exp 10 probes (`probes_exp10.jsonl` `7953f3ee7b850a2565e4b168badd27572eccddeb22310b56fecc621f8b5b11b6`, `batches_exp10.json` `ea609ef6b02e07c396671ec90e043b8a35fd2c2dae0af69a5d69896086352070`, `seed=20261128`, `K=5`, `121` batches / `603` judgments).
-   - Arms, local vLLM `v0.21.0` on SNAP `skampere3` B200: `qwen36_27b` (`Qwen/Qwen3.6-27B`), `qwen3_coder_30b` (`Qwen/Qwen3-Coder-30B-A3B-Instruct`), `phi4_14b` (`microsoft/phi-4`). Temperature `0.0`, `max_tokens` `4096`, thinking disabled in the request and stripped at parse time.
-   - Confirmatory hypotheses `H11-proper`, `H11-order`, `H11-verb`, `H11-ati-prospective` use the Exp 10 cuts against frozen `CONST_train` `RPS = 0.173910`. Do not fill `RESULTS.md` until the three public 8-column CSVs exist.
+1. **Exp 11 (`experiments/11_open_weight_gpu_judge_panel_on_exp10_probes/`) — `H11-proper`, `H11-order`, and `H11-verb` `supported`; `H11-ati-prospective` confirmatory `ge_base` `mixed` (`ATI_cal_rps` `mixed`, `ATI_min` `supported`) / `prereg_literal` (`>`) `supported`. `phi4_14b` PARTIAL and excluded. `$0.00` extra spend.**
+   - Frozen Exp 10 probes (`probes_exp10.jsonl` `7953f3ee7b850a2565e4b168badd27572eccddeb22310b56fecc621f8b5b11b6`, `batches_exp10.json` `ea609ef6b02e07c396671ec90e043b8a35fd2c2dae0af69a5d69896086352070`, `seed=20261128`, `121` batches / `603` judgments).
+   - `qwen36_27b` (`Qwen/Qwen3.6-27B`, vLLM `v0.21.0`, SNAP `skampere3` B200, `603/603`): held-out `all5 CE_fit RPS = 0.1459 [0.1276, 0.1649]` vs frozen `CONST_train` `0.173910` (`Δ = -0.0280 [-0.0610, -0.0013]`, sign-flip `p = 0.1039`; strict win by paired-interval upper bound `< 0`). `V_overc = 0.378 [0.211, 0.568]`, `V_ord = 0.400 [0.244, 0.578]` (excess `0.400`, `p = 0.0010`), `V_verb_crit` excess `0.156` (`p = 0.0305`), `V_bug = 0.757`, `V_rep_crit = 0.000`. `ICC(A,1) = 0.6294`.
+   - `qwen3_coder_30b` (`Qwen/Qwen3-Coder-30B-A3B-Instruct`, `603/603`): does not beat `CONST_train` (`RPS = 0.1788 [0.1437, 0.2215]`, `p = 0.4918`); `ICC(A,1) = -0.0819`; fails `V_ms = 0.763`, `V_weak = 0.719`, `V_vac = 0.316`, `V_overc = 0.568`.
+   - `phi4_14b` (`microsoft/phi-4`): `20/603` (`4/121` batches) after native `16384`-token context overflow (HTTP 400 on `117/121` batches, `351` retries). Excluded by the `≥ 95%` completeness gate; no judgments fabricated.
+   - Frozen Exp 07 `ATI`: literal strict `>` `MAE = 0.0235` (`SUPPORTED`); confirmatory `ge_base` `MAE = 0.0334` (`MIXED`). Neither complete arm passes `Gate_all`.
 
 ## Completed on 2026-11-29
 

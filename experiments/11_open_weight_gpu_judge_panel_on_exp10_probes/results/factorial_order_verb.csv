@@ -1,0 +1,4 @@
+arm,model,included_in_primary,n_paired,n_rep,n_ord,n_verb,V_rep_crit,V_rep_ci_lo,V_rep_ci_hi,V_ord,V_ord_ci_lo,V_ord_ci_hi,excess_V_ord,p_excess_ord,late_minus_early_05,late_bias_ci_lo,late_bias_ci_hi,p_late_bias,V_verb_crit,V_verb_ci_lo,V_verb_ci_hi,excess_V_verb,p_excess_verb,shift_verb_05,shift_verb_ci_lo,shift_verb_ci_hi,p_shift_verb
+qwen36_27b,Qwen/Qwen3.6-27B,True,45,45,45,45,0.000000,0.000000,0.000000,0.400000,0.244444,0.577778,0.400000,0.001000,0.166667,-0.353092,0.682927,0.649175,0.155556,0.066667,0.266667,0.155556,0.030485,-0.111111,-0.466667,0.244444,0.639180
+qwen3_coder_30b,Qwen/Qwen3-Coder-30B-A3B-Instruct,True,45,45,45,45,0.022222,0.000000,0.066667,0.222222,0.088889,0.377778,0.200000,0.011494,-0.444444,-0.906388,-0.028571,0.194903,0.222222,0.111111,0.355556,0.200000,0.016492,-0.533333,-1.222222,0.044444,0.168416
+phi4_14b,microsoft/phi-4,False,0,0,0,0,,,,,,,,,,,,,,,,,,,,,
