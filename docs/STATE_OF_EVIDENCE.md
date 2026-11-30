@@ -1,11 +1,11 @@
-# State of Evidence: Correlation Is Not Trust (11-29-2026)
+# State of Evidence: Correlation Is Not Trust (11-30-2026)
 
 **Doc link:** <https://github.com/brando90/correlation-is-not-trust/blob/main/docs/STATE_OF_EVIDENCE.md>
 
-**TLDR:** Single canonical ledger for all 10 preregistered experiments in `brando90/correlation-is-not-trust` (as of `main` `f87cdef`, `11-28-2026` data): high human correlation and calibrated proper-score superiority (`RPS`, `CE`, `TVD`) do not prevent failures on basic trustworthiness axioms (`H1`, `H1-proper`, `H10-proper` supported), human targets themselves carry large cross-rater and rubric/strictness noise (`H2`, `H2-new` supported), and negative/untestable controls (`Exp 02`, `Exp 05`, `Exp 08`, `Exp 09 H-gap-fitted`, `Exp 10` partial `grok-4.7`) are preserved verbatim.
+**TLDR:** Single canonical ledger for preregistered experiments in `brando90/correlation-is-not-trust`. Exps `01–10` (as of `main` `f87cdef`, `11-28-2026` data): high human correlation and calibrated proper-score superiority (`RPS`, `CE`, `TVD`) do not prevent failures on basic trustworthiness axioms (`H1`, `H1-proper`, `H10-proper` supported), human targets themselves carry large cross-rater and rubric/strictness noise (`H2`, `H2-new` supported), and negative/untestable controls (`Exp 02`, `Exp 05`, `Exp 08`, `Exp 09 H-gap-fitted`, `Exp 10` partial `grok-4.7`) are preserved verbatim. **Exp 11** (`11_open_weight_gpu_judge_panel_on_exp10_probes`) was preregistered on `2026-11-30` and has no judge outputs; it is not in the verdict table.
 
-Date: 11-29-2026
-As of 11-29-2026 (recording committed runs through `f87cdef` on `11-28-2026`).
+Date: 11-30-2026
+As of 11-30-2026 (verdict rows still record committed runs through `f87cdef` on `11-28-2026`; Exp 11 is preregistered only).
 
 ## Scope & Sibling Repo Boundary
 

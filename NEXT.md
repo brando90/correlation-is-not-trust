@@ -1,4 +1,11 @@
-# Next (as of 2026-11-29)
+# Next (as of 2026-11-30)
+
+## Preregistered on 2026-11-30 (not run)
+
+1. **Exp 11 (`experiments/11_open_weight_gpu_judge_panel_on_exp10_probes/`) — preregistered, no GPU judgments yet.** `$0.00`.
+   - Frozen Exp 10 probes (`probes_exp10.jsonl` `7953f3ee7b850a2565e4b168badd27572eccddeb22310b56fecc621f8b5b11b6`, `batches_exp10.json` `ea609ef6b02e07c396671ec90e043b8a35fd2c2dae0af69a5d69896086352070`, `seed=20261128`, `K=5`, `121` batches / `603` judgments).
+   - Arms, local vLLM `v0.21.0` on SNAP `skampere3` B200: `qwen36_27b` (`Qwen/Qwen3.6-27B`), `qwen3_coder_30b` (`Qwen/Qwen3-Coder-30B-A3B-Instruct`), `phi4_14b` (`microsoft/phi-4`). Temperature `0.0`, `max_tokens` `4096`, thinking disabled in the request and stripped at parse time.
+   - Confirmatory hypotheses `H11-proper`, `H11-order`, `H11-verb`, `H11-ati-prospective` use the Exp 10 cuts against frozen `CONST_train` `RPS = 0.173910`. Do not fill `RESULTS.md` until the three public 8-column CSVs exist.
 
 ## Completed on 2026-11-29
 
