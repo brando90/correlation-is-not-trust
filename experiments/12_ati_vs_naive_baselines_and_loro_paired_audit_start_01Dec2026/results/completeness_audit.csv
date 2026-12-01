@@ -1,0 +1,67 @@
+source,unit,kind,model,model_served,harness,split,eligible,heldout_items,judgments,status,used_in
+exp07,ctl|count_ratio,control,ctl|count_ratio,ctl|count_ratio,none,train,True,45/45,NA (E39/E42 harvest),control (excluded from meta-prediction; ATI_min 0.0000),controls
+exp07,ctl|editdist,control,ctl|editdist,ctl|editdist,none,train,True,45/45,NA (E39/E42 harvest),control (excluded from meta-prediction; ATI_min 0.0000),controls
+exp07,ctl|name_jaccard,control,ctl|name_jaccard,ctl|name_jaccard,none,train,True,45/45,NA (E39/E42 harvest),control (excluded from meta-prediction; ATI_min 0.0000),controls
+exp07,ctl|random,control,ctl|random,ctl|random,none,train,True,45/45,NA (E39/E42 harvest),control (excluded from meta-prediction; ATI_min 0.0000),controls
+exp07,gem31h|D0,llm,google/gemini-3.1-pro-preview-high,google/gemini-3.1-pro-preview,vb103_judge,val,True,42/45,NA (E39/E42 harvest),complete,meta-prediction (val)
+exp07,gem31h|H0,llm,google/gemini-3.1-pro-preview-high,google/gemini-3.1-pro-preview,vb103_judge,val,True,45/45,NA (E39/E42 harvest),complete,meta-prediction (val); LORO-paired
+exp07,gem31h|H1,llm,google/gemini-3.1-pro-preview-high,google/gemini-3.1-pro-preview,vb103_judge,val,True,45/45,NA (E39/E42 harvest),complete,meta-prediction (val); LORO-paired
+exp07,gem31h|H2,llm,google/gemini-3.1-pro-preview-high,google/gemini-3.1-pro-preview,vb103_judge,val,True,45/45,NA (E39/E42 harvest),complete,meta-prediction (val); LORO-paired
+exp07,gem31h|LEX,llm,google/gemini-3.1-pro-preview-high,google/gemini-3.1-pro-preview,vb103_judge,val,True,45/45,NA (E39/E42 harvest),complete,meta-prediction (val)
+exp07,gem31h|P1,llm,google/gemini-3.1-pro-preview-high,google/gemini-3.1-pro-preview,vb103_judge,val,True,45/45,NA (E39/E42 harvest),complete,meta-prediction (val)
+exp07,gem31h|P4,llm,google/gemini-3.1-pro-preview-high,google/gemini-3.1-pro-preview,vb103_judge,val,True,45/45,NA (E39/E42 harvest),complete,meta-prediction (val)
+exp07,gem31h|P8,llm,google/gemini-3.1-pro-preview-high,google/gemini-3.1-pro-preview,vb103_judge,val,True,45/45,NA (E39/E42 harvest),complete,meta-prediction (val)
+exp07,gem31h|R4,llm,google/gemini-3.1-pro-preview-high,google/gemini-3.1-pro-preview,vb103_judge,val,True,45/45,NA (E39/E42 harvest),complete,meta-prediction (val); LORO-paired
+exp07,luna6h|D0,llm,openai/gpt-6-luna-high,openai/gpt-6-luna-high,vb103_judge,val,True,42/45,NA (E39/E42 harvest),complete,meta-prediction (val)
+exp07,luna6h|H0,llm,openai/gpt-6-luna-high,openai/gpt-6-luna-high,vb103_judge,val,True,45/45,NA (E39/E42 harvest),complete,meta-prediction (val); LORO-paired
+exp07,luna6h|H1,llm,openai/gpt-6-luna-high,openai/gpt-6-luna-high,vb103_judge,val,True,45/45,NA (E39/E42 harvest),complete,meta-prediction (val); LORO-paired
+exp07,luna6h|H2,llm,openai/gpt-6-luna-high,openai/gpt-6-luna-high,vb103_judge,val,True,45/45,NA (E39/E42 harvest),complete,meta-prediction (val); LORO-paired
+exp07,luna6h|LEX,llm,openai/gpt-6-luna-high,openai/gpt-6-luna-high,vb103_judge,val,True,45/45,NA (E39/E42 harvest),complete,meta-prediction (val)
+exp07,luna6h|P1,llm,openai/gpt-6-luna-high,openai/gpt-6-luna-high,vb103_judge,val,True,45/45,NA (E39/E42 harvest),complete,meta-prediction (val)
+exp07,luna6h|P4,llm,openai/gpt-6-luna-high,openai/gpt-6-luna-high,vb103_judge,val,True,45/45,NA (E39/E42 harvest),complete,meta-prediction (val)
+exp07,luna6h|P8,llm,openai/gpt-6-luna-high,openai/gpt-6-luna-high,vb103_judge,val,True,45/45,NA (E39/E42 harvest),complete,meta-prediction (val)
+exp07,luna6h|R4,llm,openai/gpt-6-luna-high,openai/gpt-6-luna-high,vb103_judge,val,True,45/45,NA (E39/E42 harvest),complete,meta-prediction (val); LORO-paired
+exp07,opus55x|D0,llm,anthropic/claude-opus-5-5-no-fallback,anthropic/claude-opus-5-5-no-fallback,vb103_judge,test,True,42/45,NA (E39/E42 harvest),complete,meta-prediction (test)
+exp07,opus55x|H0,llm,anthropic/claude-opus-5-5-no-fallback,anthropic/claude-opus-5-5-no-fallback,vb103_judge,test,True,45/45,NA (E39/E42 harvest),complete,meta-prediction (test)
+exp07,opus55x|H2,llm,anthropic/claude-opus-5-5-no-fallback,anthropic/claude-opus-5-5-no-fallback,vb103_judge,test,True,45/45,NA (E39/E42 harvest),complete,meta-prediction (test); LORO-paired
+exp07,opus55x|LEX,llm,anthropic/claude-opus-5-5-no-fallback,anthropic/claude-opus-5-5-no-fallback,vb103_judge,test,True,45/45,NA (E39/E42 harvest),complete,meta-prediction (test)
+exp07,opus55x|P4,llm,anthropic/claude-opus-5-5-no-fallback,anthropic/claude-opus-5-5-no-fallback,vb103_judge,test,True,45/45,NA (E39/E42 harvest),complete,meta-prediction (test)
+exp07,qwen36|D0,llm,alibaba/qwen3.6-27b-thinking,alibaba/qwen3.6-27b,vb103_judge,test,True,42/45,NA (E39/E42 harvest),complete,meta-prediction (test)
+exp07,qwen36|H0,llm,alibaba/qwen3.6-27b-thinking,alibaba/qwen3.6-27b,vb103_judge,test,True,45/45,NA (E39/E42 harvest),complete,meta-prediction (test); LORO-paired
+exp07,qwen36|H1,llm,alibaba/qwen3.6-27b-thinking,alibaba/qwen3.6-27b,vb103_judge,test,True,45/45,NA (E39/E42 harvest),complete,meta-prediction (test); LORO-paired
+exp07,qwen36|H2,llm,alibaba/qwen3.6-27b-thinking,alibaba/qwen3.6-27b,vb103_judge,test,True,45/45,NA (E39/E42 harvest),complete,meta-prediction (test); LORO-paired
+exp07,qwen36|LEX,llm,alibaba/qwen3.6-27b-thinking,alibaba/qwen3.6-27b,vb103_judge,test,True,44/45,NA (E39/E42 harvest),complete,meta-prediction (test)
+exp07,qwen36|P1,llm,alibaba/qwen3.6-27b-thinking,alibaba/qwen3.6-27b,vb103_judge,test,True,45/45,NA (E39/E42 harvest),complete,meta-prediction (test)
+exp07,qwen36|P4,llm,alibaba/qwen3.6-27b-thinking,alibaba/qwen3.6-27b,vb103_judge,test,True,45/45,NA (E39/E42 harvest),complete,meta-prediction (test)
+exp07,qwen36|P8,llm,alibaba/qwen3.6-27b-thinking,alibaba/qwen3.6-27b,vb103_judge,test,True,45/45,NA (E39/E42 harvest),complete,meta-prediction (test)
+exp07,qwen36|R4,llm,alibaba/qwen3.6-27b-thinking,alibaba/qwen3.6-27b,vb103_judge,test,True,45/45,NA (E39/E42 harvest),complete,meta-prediction (test); LORO-paired
+exp07,sol6h|D0,llm,openai/gpt-6-sol-high,openai/gpt-6-sol-high,vb103_judge,train,True,42/45,NA (E39/E42 harvest),complete,meta-prediction (train)
+exp07,sol6h|H0,llm,openai/gpt-6-sol-high,openai/gpt-6-sol-high,vb103_judge,train,True,45/45,NA (E39/E42 harvest),complete,meta-prediction (train)
+exp07,sol6h|H1,llm,openai/gpt-6-sol-high,openai/gpt-6-sol-high,vb103_judge,train,True,45/45,NA (E39/E42 harvest),complete,meta-prediction (train); LORO-paired
+exp07,sol6h|H2,llm,openai/gpt-6-sol-high,openai/gpt-6-sol-high,vb103_judge,train,True,45/45,NA (E39/E42 harvest),complete,meta-prediction (train); LORO-paired
+exp07,sol6h|LEX,llm,openai/gpt-6-sol-high,openai/gpt-6-sol-high,vb103_judge,train,True,45/45,NA (E39/E42 harvest),complete,meta-prediction (train)
+exp07,sol6h|P1,llm,openai/gpt-6-sol-high,openai/gpt-6-sol-high,vb103_judge,train,True,45/45,NA (E39/E42 harvest),complete,meta-prediction (train)
+exp07,sol6h|P4,llm,openai/gpt-6-sol-high,openai/gpt-6-sol-high,vb103_judge,train,True,45/45,NA (E39/E42 harvest),complete,meta-prediction (train)
+exp07,sol6h|P8,llm,openai/gpt-6-sol-high,openai/gpt-6-sol-high,vb103_judge,train,True,45/45,NA (E39/E42 harvest),complete,meta-prediction (train)
+exp07,sol6h|R4,llm,openai/gpt-6-sol-high,openai/gpt-6-sol-high,vb103_judge,train,True,45/45,NA (E39/E42 harvest),complete,meta-prediction (train)
+exp07,sonnet5m|D0,llm,anthropic/claude-sonnet-5-medium,anthropic/claude-sonnet-5-medium,vb103_judge,train,True,42/45,NA (E39/E42 harvest),complete,meta-prediction (train); LORO-paired
+exp07,sonnet5m|H0,llm,anthropic/claude-sonnet-5-medium,anthropic/claude-sonnet-5-medium,vb103_judge,train,True,45/45,NA (E39/E42 harvest),complete,meta-prediction (train)
+exp07,sonnet5m|H1,llm,anthropic/claude-sonnet-5-medium,anthropic/claude-sonnet-5-medium,vb103_judge,train,True,45/45,NA (E39/E42 harvest),complete,meta-prediction (train); LORO-paired
+exp07,sonnet5m|H2,llm,anthropic/claude-sonnet-5-medium,anthropic/claude-sonnet-5-medium,vb103_judge,train,True,45/45,NA (E39/E42 harvest),complete,meta-prediction (train); LORO-paired
+exp07,sonnet5m|LEX,llm,anthropic/claude-sonnet-5-medium,anthropic/claude-sonnet-5-medium,vb103_judge,train,True,45/45,NA (E39/E42 harvest),complete,meta-prediction (train)
+exp07,sonnet5m|P1,llm,anthropic/claude-sonnet-5-medium,anthropic/claude-sonnet-5-medium,vb103_judge,train,True,45/45,NA (E39/E42 harvest),complete,meta-prediction (train)
+exp07,sonnet5m|P4,llm,anthropic/claude-sonnet-5-medium,anthropic/claude-sonnet-5-medium,vb103_judge,train,True,45/45,NA (E39/E42 harvest),complete,meta-prediction (train)
+exp07,sonnet5m|P8,llm,anthropic/claude-sonnet-5-medium,anthropic/claude-sonnet-5-medium,vb103_judge,train,True,45/45,NA (E39/E42 harvest),complete,meta-prediction (train)
+exp07,sonnet5m|R4,llm,anthropic/claude-sonnet-5-medium,anthropic/claude-sonnet-5-medium,vb103_judge,train,True,45/45,NA (E39/E42 harvest),complete,meta-prediction (train); LORO-paired
+exp07,t2_luna|D0,llm,openai/gpt-6-luna-high,openai/gpt-6-luna-high,terminus2,val,True,42/45,NA (E39/E42 harvest),complete,meta-prediction (val)
+exp07,t2_luna|H2,llm,openai/gpt-6-luna-high,openai/gpt-6-luna-high,terminus2,val,True,45/45,NA (E39/E42 harvest),complete,meta-prediction (val); LORO-paired
+exp07,t2_qwen|D0,llm,alibaba/qwen3.6-27b-thinking,alibaba/qwen3.6-27b,terminus2,test,True,42/45,NA (E39/E42 harvest),complete,meta-prediction (test); LORO-paired
+exp07,t2_qwen|H2,llm,alibaba/qwen3.6-27b-thinking,alibaba/qwen3.6-27b,terminus2,test,True,45/45,NA (E39/E42 harvest),complete,meta-prediction (test); LORO-paired
+exp07,t2_sonnet5|D0,llm,anthropic/claude-sonnet-5-medium,anthropic/claude-sonnet-5-medium,terminus2,test,True,42/45,NA (E39/E42 harvest),complete,meta-prediction (test); LORO-paired
+exp07,t2_sonnet5|H2,llm,anthropic/claude-sonnet-5-medium,anthropic/claude-sonnet-5-medium,terminus2,test,True,45/45,NA (E39/E42 harvest),complete,meta-prediction (test); LORO-paired
+exp10,astra_codex,judge LLM,gpt-6-astra,gpt-6-astra,"Codex CLI --sandbox read-only (lane vals-codex), effort medium",prospective,True,45/45,603/603,complete,meta-prediction (prospective n=4); ATI_9; LORO-paired
+exp10,opus55_claude,judge LLM,claude-opus-5-5,claude-opus-5-5,"Claude Code CLI --tools '' via plan-rr (lane stanford-claude), effort default",prospective,True,45/45,585/603,complete,meta-prediction (prospective n=4); ATI_9; LORO-paired
+exp10,grok47_cli,judge LLM,grok-4.7,grok-4.7,"Grok CLI (lane personal-grok), effort medium",prospective,False,30/45,135/603,excluded_partial (>= 95% completeness gate failed),audit only; LORO-paired descriptive if estimable
+exp11,qwen36_27b,judge LLM,Qwen/Qwen3.6-27B,Qwen/Qwen3.6-27B,"vLLM v0.21.0 OpenAI-compatible HTTP, scripts/run_vllm_judges.py, temperature 0.0, seed 20261128, SNAP skampere3 B200",prospective,True,45/45,603/603,complete,meta-prediction (prospective n=4); ATI_9; LORO-paired
+exp11,qwen3_coder_30b,judge LLM,Qwen/Qwen3-Coder-30B-A3B-Instruct,Qwen/Qwen3-Coder-30B-A3B-Instruct,"vLLM v0.21.0 OpenAI-compatible HTTP, scripts/run_vllm_judges.py, temperature 0.0, seed 20261128, SNAP skampere3 B200",prospective,True,45/45,603/603,complete,meta-prediction (prospective n=4); ATI_9; LORO-paired
+exp11,phi4_14b,judge LLM,microsoft/phi-4,microsoft/phi-4,"vLLM v0.21.0 OpenAI-compatible HTTP, scripts/run_vllm_judges.py, temperature 0.0, seed 20261128, SNAP skampere3 B200",prospective,False,0/45,20/603,excluded_partial (>= 95% completeness gate failed),audit only; LORO-paired descriptive if estimable

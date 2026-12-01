@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-01",
+  "note": "Observed pins (no expected SHA-256 in the repository; not verified against an expected value). Computed on the host before any statistic.",
+  "observed_pins": [
+    {
+      "role": "Off-repo E39 panel.json",
+      "path": "/lfs/skampere2/0/brando9/cert-judge_e39/experiments/39_label_free_proxy_index_train_val_test_over_judge_families/results/panel.json",
+      "observed": "472855b9b4ff293d9ad618e1b2bf0f8fbe1c7a4b8aa8957c5aa7d1f7e5baaa40",
+      "exists": true,
+      "kind": "observed"
+    },
+    {
+      "role": "Off-repo E39 units_train_val.json",
+      "path": "/lfs/skampere2/0/brando9/cert-judge_e39/experiments/39_label_free_proxy_index_train_val_test_over_judge_families/results/units_train_val.json",
+      "observed": "3af3b24dd3ae42981ffd0c40bff0db50be781cecb4c102b56575ba17cbfa3c02",
+      "exists": true,
+      "kind": "observed"
+    },
+    {
+      "role": "Off-repo E39 units_test.json",
+      "path": "/lfs/skampere2/0/brando9/cert-judge_e39/experiments/39_label_free_proxy_index_train_val_test_over_judge_families/results/units_test.json",
+      "observed": "a02ed371a81c3d8589e23ca5af3b2d483900e377a4f45c113219546c8afc282f",
+      "exists": true,
+      "kind": "observed"
+    },
+    {
+      "role": "Off-repo E42 semantic_screen.json",
+      "path": "/lfs/skampere2/0/brando9/cert-judge_e42/experiments/42_semantic_weakening_overconstraint_vacuity_probes_on_e39_judges/results/semantic_screen.json",
+      "observed": "d4d398838ea4d55972ade099c33ebe5081b8ebdc198613e9e9c0d929bed68b46",
+      "exists": true,
+      "kind": "observed"
+    },
+    {
+      "role": "Off-repo E68 study_b_e39_proper_scores.json",
+      "path": "/lfs/skampere2/0/brando9/at3781/cj/experiments/68_proper_scoring_expansion_e39_e63_and_vb_ratings_start_24Nov2026/results/study_b_e39_proper_scores.json",
+      "observed": "32056ae51d646f2232923c7c5fb12015d7bcdf5cd2dd3faecf880bb0bcac46fb",
+      "exists": true,
+      "kind": "observed"
+    }
+  ],
+  "e42_harvest_manifest": {
+    "name": "E42",
+    "path": "/lfs/skampere2/0/brando9/cert-judge_e42/experiments/42_semantic_weakening_overconstraint_vacuity_probes_on_e39_judges/results/harvest",
+    "n_files": 60,
+    "expected": null,
+    "observed": "a9dadfaa78a43439ef5f4155b5b8d26f7d292362da4729a5bda03e5d841f11ae",
+    "match": null
+  },
+  "e39_harvest_manifest": {
+    "name": "E39",
+    "path": "/lfs/skampere2/0/brando9/cert-judge_e39/experiments/39_label_free_proxy_index_train_val_test_over_judge_families/results/harvest",
+    "n_files": 60,
+    "expected": "58630c14da231a176779dab07441139f070d011e9ebe05a0706b74d1d7cbb1c6",
+    "observed": "58630c14da231a176779dab07441139f070d011e9ebe05a0706b74d1d7cbb1c6",
+    "match": true
+  },
+  "gate0_status": "PASS"
+}

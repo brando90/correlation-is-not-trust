@@ -1,0 +1,251 @@
+{
+  "date": "2026-12-01",
+  "host": "skampere2.stanford.edu",
+  "n_single_file_pins": 28,
+  "n_expected_single_file_pins": 23,
+  "n_expected_single_file_pins_matched": 23,
+  "expected_pins": [
+    {
+      "role": "Exp 03 judge table",
+      "path": "/lfs/skampere2/0/brando9/at3747/cit/experiments/03_human_corr_vs_axiomatic_properties_cert_judge/results/judge_table.csv",
+      "expected": "6fabb770376e614be20a55f2a9ae2fd05a9a809aec218d25f8e2a6785877d329",
+      "observed": "6fabb770376e614be20a55f2a9ae2fd05a9a809aec218d25f8e2a6785877d329",
+      "match": true,
+      "kind": "expected"
+    },
+    {
+      "role": "Exp 03 summary",
+      "path": "/lfs/skampere2/0/brando9/at3747/cit/experiments/03_human_corr_vs_axiomatic_properties_cert_judge/results/summary.json",
+      "expected": "e1ddbfda6b3790537ea5f68ccd7622fbbad74fecbac7b378a5ea6d35d026f011",
+      "observed": "e1ddbfda6b3790537ea5f68ccd7622fbbad74fecbac7b378a5ea6d35d026f011",
+      "match": true,
+      "kind": "expected"
+    },
+    {
+      "role": "Exp 07 summary",
+      "path": "/lfs/skampere2/0/brando9/at3747/cit/experiments/07_proper_scores_are_not_trust_and_amortized_property_certification/results/summary.json",
+      "expected": "fc4cb659a4362849456e8687fafe5326f7e278d4ecd2a45c5948dcc9652ac2eb",
+      "observed": "fc4cb659a4362849456e8687fafe5326f7e278d4ecd2a45c5948dcc9652ac2eb",
+      "match": true,
+      "kind": "expected"
+    },
+    {
+      "role": "Exp 07 Part A CSV",
+      "path": "/lfs/skampere2/0/brando9/at3747/cit/experiments/07_proper_scores_are_not_trust_and_amortized_property_certification/results/part_a_proper_scores_vs_properties.csv",
+      "expected": "39ce3051dcd349bfdeaca45b8edd0c53dcfb11e38f63c7aa9a9d4efe3a9a5faf",
+      "observed": "39ce3051dcd349bfdeaca45b8edd0c53dcfb11e38f63c7aa9a9d4efe3a9a5faf",
+      "match": true,
+      "kind": "expected"
+    },
+    {
+      "role": "Exp 07 Part B CSV",
+      "path": "/lfs/skampere2/0/brando9/at3747/cit/experiments/07_proper_scores_are_not_trust_and_amortized_property_certification/results/part_b_idea3_certification.csv",
+      "expected": "cfd6a399ba36a93974afce371f1fec2508b02604e71059fb7a26a0e9f6927146",
+      "observed": "cfd6a399ba36a93974afce371f1fec2508b02604e71059fb7a26a0e9f6927146",
+      "match": true,
+      "kind": "expected"
+    },
+    {
+      "role": "Exp 10 summary",
+      "path": "/lfs/skampere2/0/brando9/at3747/cit/experiments/10_prospective_zero_exposure_multi_property_and_order_invariance/results/summary.json",
+      "expected": "f2fcb7629d6797864c1328caf40777c209eb952dd60318e1d29b45d74f5b9ea3",
+      "observed": "f2fcb7629d6797864c1328caf40777c209eb952dd60318e1d29b45d74f5b9ea3",
+      "match": true,
+      "kind": "expected"
+    },
+    {
+      "role": "Exp 10 metrics CSV",
+      "path": "/lfs/skampere2/0/brando9/at3747/cit/experiments/10_prospective_zero_exposure_multi_property_and_order_invariance/results/arm_metrics.csv",
+      "expected": "78e34cbaddcc5b7f5c90ffec655d67536046b6978d8a41eb67c060761cf6a065",
+      "observed": "78e34cbaddcc5b7f5c90ffec655d67536046b6978d8a41eb67c060761cf6a065",
+      "match": true,
+      "kind": "expected"
+    },
+    {
+      "role": "Exp 10 ATI CSV",
+      "path": "/lfs/skampere2/0/brando9/at3747/cit/experiments/10_prospective_zero_exposure_multi_property_and_order_invariance/results/ati_prospective.csv",
+      "expected": "09552cb4ee615bb462858ce9d8ab6ef7bd0b2249585db2c74c1c1de443e7fcfb",
+      "observed": "09552cb4ee615bb462858ce9d8ab6ef7bd0b2249585db2c74c1c1de443e7fcfb",
+      "match": true,
+      "kind": "expected"
+    },
+    {
+      "role": "Exp 10 factorial CSV",
+      "path": "/lfs/skampere2/0/brando9/at3747/cit/experiments/10_prospective_zero_exposure_multi_property_and_order_invariance/results/factorial_order_verb.csv",
+      "expected": "b9ccdb42814c4e9c7fc5d3d29331db44eb83406d74e1e497aef46559bffd73b3",
+      "observed": "b9ccdb42814c4e9c7fc5d3d29331db44eb83406d74e1e497aef46559bffd73b3",
+      "match": true,
+      "kind": "expected"
+    },
+    {
+      "role": "Exp 10 manifest",
+      "path": "/lfs/skampere2/0/brando9/at3747/cit/experiments/10_prospective_zero_exposure_multi_property_and_order_invariance/results/probes_manifest_public.json",
+      "expected": "d267bd0c3c9817b8a07f50b0ff26a723078632c1d225bb9946529850100012d7",
+      "observed": "d267bd0c3c9817b8a07f50b0ff26a723078632c1d225bb9946529850100012d7",
+      "match": true,
+      "kind": "expected"
+    },
+    {
+      "role": "Exp 10 Astra scores",
+      "path": "/lfs/skampere2/0/brando9/at3747/cit/experiments/10_prospective_zero_exposure_multi_property_and_order_invariance/results/scores_astra_codex.csv",
+      "expected": "cedaa9c2c1095511f4b87912b7b16d0552ee89a60cc101435022e7b937d0a953",
+      "observed": "cedaa9c2c1095511f4b87912b7b16d0552ee89a60cc101435022e7b937d0a953",
+      "match": true,
+      "kind": "expected"
+    },
+    {
+      "role": "Exp 10 Opus scores",
+      "path": "/lfs/skampere2/0/brando9/at3747/cit/experiments/10_prospective_zero_exposure_multi_property_and_order_invariance/results/scores_opus55_claude.csv",
+      "expected": "7f895d0fe96c9b8af9b54d6e326e71df0426118be6ac487a42b17a1d54ad9dda",
+      "observed": "7f895d0fe96c9b8af9b54d6e326e71df0426118be6ac487a42b17a1d54ad9dda",
+      "match": true,
+      "kind": "expected"
+    },
+    {
+      "role": "Exp 10 Grok partial",
+      "path": "/lfs/skampere2/0/brando9/at3747/cit/experiments/10_prospective_zero_exposure_multi_property_and_order_invariance/results/scores_grok47_cli.csv",
+      "expected": "1668a6bac0460bceb0ccf5c1b669b2875604962f31ec4469ce95ef91e65bd2e6",
+      "observed": "1668a6bac0460bceb0ccf5c1b669b2875604962f31ec4469ce95ef91e65bd2e6",
+      "match": true,
+      "kind": "expected"
+    },
+    {
+      "role": "Exp 11 summary",
+      "path": "/lfs/skampere2/0/brando9/at3747/cit/experiments/11_open_weight_gpu_judge_panel_on_exp10_probes/results/summary.json",
+      "expected": "01335040ebb97983cac993502539a6927dfcf0411eab15c8cae94cc62babac9b",
+      "observed": "01335040ebb97983cac993502539a6927dfcf0411eab15c8cae94cc62babac9b",
+      "match": true,
+      "kind": "expected"
+    },
+    {
+      "role": "Exp 11 metrics CSV",
+      "path": "/lfs/skampere2/0/brando9/at3747/cit/experiments/11_open_weight_gpu_judge_panel_on_exp10_probes/results/arm_metrics.csv",
+      "expected": "4bc46ee51c7101061c16bc465db9ee5b7428569bc1ca4aebfec72679bbdcbe98",
+      "observed": "4bc46ee51c7101061c16bc465db9ee5b7428569bc1ca4aebfec72679bbdcbe98",
+      "match": true,
+      "kind": "expected"
+    },
+    {
+      "role": "Exp 11 ATI CSV",
+      "path": "/lfs/skampere2/0/brando9/at3747/cit/experiments/11_open_weight_gpu_judge_panel_on_exp10_probes/results/ati_prospective.csv",
+      "expected": "32a31c86f90bb9317f1cb9cd368b32725aa627db492d2d05dc630c64d3042bd5",
+      "observed": "32a31c86f90bb9317f1cb9cd368b32725aa627db492d2d05dc630c64d3042bd5",
+      "match": true,
+      "kind": "expected"
+    },
+    {
+      "role": "Exp 11 factorial CSV",
+      "path": "/lfs/skampere2/0/brando9/at3747/cit/experiments/11_open_weight_gpu_judge_panel_on_exp10_probes/results/factorial_order_verb.csv",
+      "expected": "2f5614310d642daa34921d1375003775499054e64f210cf51c9bf2e201bed8ff",
+      "observed": "2f5614310d642daa34921d1375003775499054e64f210cf51c9bf2e201bed8ff",
+      "match": true,
+      "kind": "expected"
+    },
+    {
+      "role": "Exp 11 Qwen3.6 scores",
+      "path": "/lfs/skampere2/0/brando9/at3747/cit/experiments/11_open_weight_gpu_judge_panel_on_exp10_probes/results/scores_qwen36_27b.csv",
+      "expected": "8e7cce1dff41b61e424fe726f912d7d4639db8f213947687a995c3ccb696d666",
+      "observed": "8e7cce1dff41b61e424fe726f912d7d4639db8f213947687a995c3ccb696d666",
+      "match": true,
+      "kind": "expected"
+    },
+    {
+      "role": "Exp 11 QwenCoder scores",
+      "path": "/lfs/skampere2/0/brando9/at3747/cit/experiments/11_open_weight_gpu_judge_panel_on_exp10_probes/results/scores_qwen3_coder_30b.csv",
+      "expected": "f693bcff2baa5866a324af298b737edae5d8f89ca546ddf215bef87b8ab319d2",
+      "observed": "f693bcff2baa5866a324af298b737edae5d8f89ca546ddf215bef87b8ab319d2",
+      "match": true,
+      "kind": "expected"
+    },
+    {
+      "role": "Exp 11 Phi-4 partial",
+      "path": "/lfs/skampere2/0/brando9/at3747/cit/experiments/11_open_weight_gpu_judge_panel_on_exp10_probes/results/scores_phi4_14b.csv",
+      "expected": "dcc498f00bb92e6e8007c22e2476d2ec294f204ec35a8b88f55c1dd95f1fa5f1",
+      "observed": "dcc498f00bb92e6e8007c22e2476d2ec294f204ec35a8b88f55c1dd95f1fa5f1",
+      "match": true,
+      "kind": "expected"
+    },
+    {
+      "role": "Off-repo VeriBench items",
+      "path": "/lfs/skampere2/0/brando9/veribench_e39/experiments/100_karpathy_recipe_tc_judge_search_human_train_val_test/inputs/items.jsonl",
+      "expected": "ad9ed552fc2ffac6328e6010bf6be82215dd74f1eddd791622d433126877a96c",
+      "observed": "ad9ed552fc2ffac6328e6010bf6be82215dd74f1eddd791622d433126877a96c",
+      "match": true,
+      "kind": "expected"
+    },
+    {
+      "role": "Off-repo E39 probe manifest",
+      "path": "/lfs/skampere2/0/brando9/cert-judge_e39/experiments/39_label_free_proxy_index_train_val_test_over_judge_families/results/probe_manifest.json",
+      "expected": "6ca37762d012fc7cb5046c49e7b4ddd208e0ecb5325235b0615d5daa60bd4c7c",
+      "observed": "6ca37762d012fc7cb5046c49e7b4ddd208e0ecb5325235b0615d5daa60bd4c7c",
+      "match": true,
+      "kind": "expected"
+    },
+    {
+      "role": "Off-repo E42 semantic_probe_manifest.json",
+      "path": "/lfs/skampere2/0/brando9/cert-judge_e42/experiments/42_semantic_weakening_overconstraint_vacuity_probes_on_e39_judges/results/semantic_probe_manifest.json",
+      "expected": "aded29b8dea6fa3e8cb3515e670bac04de672fbdf345df4d62400af7c7e3c09b",
+      "observed": "aded29b8dea6fa3e8cb3515e670bac04de672fbdf345df4d62400af7c7e3c09b",
+      "match": true,
+      "kind": "expected"
+    }
+  ],
+  "observed_pins": [
+    {
+      "role": "Off-repo E39 panel.json",
+      "path": "/lfs/skampere2/0/brando9/cert-judge_e39/experiments/39_label_free_proxy_index_train_val_test_over_judge_families/results/panel.json",
+      "observed": "472855b9b4ff293d9ad618e1b2bf0f8fbe1c7a4b8aa8957c5aa7d1f7e5baaa40",
+      "exists": true,
+      "kind": "observed"
+    },
+    {
+      "role": "Off-repo E39 units_train_val.json",
+      "path": "/lfs/skampere2/0/brando9/cert-judge_e39/experiments/39_label_free_proxy_index_train_val_test_over_judge_families/results/units_train_val.json",
+      "observed": "3af3b24dd3ae42981ffd0c40bff0db50be781cecb4c102b56575ba17cbfa3c02",
+      "exists": true,
+      "kind": "observed"
+    },
+    {
+      "role": "Off-repo E39 units_test.json",
+      "path": "/lfs/skampere2/0/brando9/cert-judge_e39/experiments/39_label_free_proxy_index_train_val_test_over_judge_families/results/units_test.json",
+      "observed": "a02ed371a81c3d8589e23ca5af3b2d483900e377a4f45c113219546c8afc282f",
+      "exists": true,
+      "kind": "observed"
+    },
+    {
+      "role": "Off-repo E42 semantic_screen.json",
+      "path": "/lfs/skampere2/0/brando9/cert-judge_e42/experiments/42_semantic_weakening_overconstraint_vacuity_probes_on_e39_judges/results/semantic_screen.json",
+      "observed": "d4d398838ea4d55972ade099c33ebe5081b8ebdc198613e9e9c0d929bed68b46",
+      "exists": true,
+      "kind": "observed"
+    },
+    {
+      "role": "Off-repo E68 study_b_e39_proper_scores.json",
+      "path": "/lfs/skampere2/0/brando9/at3781/cj/experiments/68_proper_scoring_expansion_e39_e63_and_vb_ratings_start_24Nov2026/results/study_b_e39_proper_scores.json",
+      "observed": "32056ae51d646f2232923c7c5fb12015d7bcdf5cd2dd3faecf880bb0bcac46fb",
+      "exists": true,
+      "kind": "observed"
+    }
+  ],
+  "harvest_manifests": [
+    {
+      "name": "E39",
+      "path": "/lfs/skampere2/0/brando9/cert-judge_e39/experiments/39_label_free_proxy_index_train_val_test_over_judge_families/results/harvest",
+      "n_files": 60,
+      "expected": "58630c14da231a176779dab07441139f070d011e9ebe05a0706b74d1d7cbb1c6",
+      "observed": "58630c14da231a176779dab07441139f070d011e9ebe05a0706b74d1d7cbb1c6",
+      "match": true
+    },
+    {
+      "name": "E42",
+      "path": "/lfs/skampere2/0/brando9/cert-judge_e42/experiments/42_semantic_weakening_overconstraint_vacuity_probes_on_e39_judges/results/harvest",
+      "n_files": 60,
+      "expected": null,
+      "observed": "a9dadfaa78a43439ef5f4155b5b8d26f7d292362da4729a5bda03e5d841f11ae",
+      "match": null
+    }
+  ],
+  "e68_path_discovery": "find /lfs/skampere2/0/brando9 -xdev -name study_b_e39_proper_scores.json -> exactly 1 match",
+  "failures": [],
+  "status": "PASS"
+}

@@ -1,0 +1,524 @@
+{
+  "tolerance": 1e-09,
+  "raw_set_present": true,
+  "missing_raw_files": [],
+  "platform": {
+    "host": "skampere2.stanford.edu",
+    "machine": "x86_64",
+    "system": "Linux",
+    "python": "3.13.3",
+    "numpy": "2.2.6",
+    "scipy": "1.17.1"
+  },
+  "exp07": {
+    "analyze_part_a_and_b": {
+      "raised": true,
+      "exception": "RuntimeError: Alignment Gate A1 mismatch ctl|count_ratio ce_cal_all5_rps: 0.16049582913415905 vs 0.16049582633509138 (diff=2.7990676720879293e-09)",
+      "traceback_tail": [
+        "  File \"/lfs/skampere2/0/brando9/at3747/cit/experiments/07_proper_scores_are_not_trust_and_amortized_property_certification/scripts/analysis.py\", line 835, in analyze_part_a_and_b",
+        "    raise RuntimeError(f\"Alignment Gate A1 mismatch {cfg} {name}: {val} vs {ref_val} (diff={diff})\")",
+        "RuntimeError: Alignment Gate A1 mismatch ctl|count_ratio ce_cal_all5_rps: 0.16049582913415905 vs 0.16049582633509138 (diff=2.7990676720879293e-09)"
+      ]
+    },
+    "optimizer_dependent_fields": {
+      "n_checks": 240,
+      "n_over_tol": 204,
+      "max_abs_diff": 1.9300200304606108e-07,
+      "max_path": "exp07/luna6h|R4/ce",
+      "top_10": [
+        {
+          "abs_diff": 1.9300200304606108e-07,
+          "path": "exp07/luna6h|R4/ce"
+        },
+        {
+          "abs_diff": 1.8453900318959882e-07,
+          "path": "exp07/sol6h|H1/ce"
+        },
+        {
+          "abs_diff": 1.530086937151509e-07,
+          "path": "exp07/luna6h|P4/ce"
+        },
+        {
+          "abs_diff": 1.2196350906990006e-07,
+          "path": "exp07/qwen36|R4/ce"
+        },
+        {
+          "abs_diff": 1.1601944294170607e-07,
+          "path": "exp07/sol6h|D0/ce"
+        },
+        {
+          "abs_diff": 1.0448000975493699e-07,
+          "path": "exp07/qwen36|D0/ce"
+        },
+        {
+          "abs_diff": 1.028044361306435e-07,
+          "path": "exp07/sol6h|H1/tvd"
+        },
+        {
+          "abs_diff": 9.099866882245067e-08,
+          "path": "exp07/ctl|random/ce"
+        },
+        {
+          "abs_diff": 8.962817132918133e-08,
+          "path": "exp07/luna6h|R4/tvd"
+        },
+        {
+          "abs_diff": 8.902309600600233e-08,
+          "path": "exp07/luna6h|H0/ce"
+        }
+      ],
+      "pass": false
+    },
+    "optimizer_free_fields": {
+      "n_checks": 485,
+      "n_over_tol": 0,
+      "max_abs_diff": 6.661338147750939e-16,
+      "max_path": "exp07/CONST_train/ce",
+      "top_10": [
+        {
+          "abs_diff": 6.661338147750939e-16,
+          "path": "exp07/CONST_train/ce"
+        },
+        {
+          "abs_diff": 5.551115123125783e-17,
+          "path": "exp07/LORO_smoothed/rps"
+        },
+        {
+          "abs_diff": 5.551115123125783e-17,
+          "path": "exp07/CONST_train/rps"
+        },
+        {
+          "abs_diff": 0.0,
+          "path": "exp07/t2_sonnet5|H2/pass_weak"
+        },
+        {
+          "abs_diff": 0.0,
+          "path": "exp07/t2_sonnet5|H2/pass_vac"
+        },
+        {
+          "abs_diff": 0.0,
+          "path": "exp07/t2_sonnet5|H2/pass_rep"
+        },
+        {
+          "abs_diff": 0.0,
+          "path": "exp07/t2_sonnet5|H2/pass_overc"
+        },
+        {
+          "abs_diff": 0.0,
+          "path": "exp07/t2_sonnet5|H2/pass_ms"
+        },
+        {
+          "abs_diff": 0.0,
+          "path": "exp07/t2_sonnet5|H2/pass_fmt"
+        },
+        {
+          "abs_diff": 0.0,
+          "path": "exp07/t2_sonnet5|H2/ati_min"
+        }
+      ],
+      "pass": true
+    },
+    "secondary_fields_icc_rho": {
+      "n_checks": 112,
+      "n_over_tol": 56,
+      "max_abs_diff": 7.52311576923681e-07,
+      "max_path": "exp07/luna6h|R4/icc_a1",
+      "top_10": [
+        {
+          "abs_diff": 7.52311576923681e-07,
+          "path": "exp07/luna6h|R4/icc_a1"
+        },
+        {
+          "abs_diff": 5.509219095857672e-07,
+          "path": "exp07/luna6h|P4/icc_a1"
+        },
+        {
+          "abs_diff": 4.070693706559325e-07,
+          "path": "exp07/sol6h|H1/icc_a1"
+        },
+        {
+          "abs_diff": 3.4984001737181636e-07,
+          "path": "exp07/qwen36|P1/icc_a1"
+        },
+        {
+          "abs_diff": 3.062397992970034e-07,
+          "path": "exp07/gem31h|D0/icc_a1"
+        },
+        {
+          "abs_diff": 1.996568984065361e-07,
+          "path": "exp07/qwen36|P8/icc_a1"
+        },
+        {
+          "abs_diff": 1.9016710873023812e-07,
+          "path": "exp07/gem31h|LEX/icc_a1"
+        },
+        {
+          "abs_diff": 1.849181674520861e-07,
+          "path": "exp07/qwen36|P4/icc_a1"
+        },
+        {
+          "abs_diff": 1.791874597589782e-07,
+          "path": "exp07/sol6h|H0/icc_a1"
+        },
+        {
+          "abs_diff": 1.781865818220249e-07,
+          "path": "exp07/sol6h|P1/icc_a1"
+        }
+      ],
+      "pass": false
+    },
+    "ati_cal_refit_weights": {
+      "n_checks": 7,
+      "n_over_tol": 6,
+      "max_abs_diff": 7.991210609903376e-08,
+      "max_path": "exp07/ati_cal_intercept",
+      "top_10": [
+        {
+          "abs_diff": 7.991210609903376e-08,
+          "path": "exp07/ati_cal_intercept"
+        },
+        {
+          "abs_diff": 6.298540870114389e-08,
+          "path": "exp07/ati_cal_weight/pass_vac"
+        },
+        {
+          "abs_diff": 1.9507586976330593e-08,
+          "path": "exp07/ati_cal_weight/pass_ms"
+        },
+        {
+          "abs_diff": 5.51797320336167e-09,
+          "path": "exp07/ati_cal_weight/pass_weak"
+        },
+        {
+          "abs_diff": 2.228941494916703e-09,
+          "path": "exp07/ati_cal_weight/pass_fmt"
+        },
+        {
+          "abs_diff": 1.2186203678099528e-09,
+          "path": "exp07/ati_cal_weight/pass_rep"
+        },
+        {
+          "abs_diff": 0.0,
+          "path": "exp07/ati_cal_weight/pass_overc"
+        }
+      ],
+      "pass": false
+    },
+    "ati_cal_lambda_host": 0.01,
+    "ati_cal_lambda_committed": 0.01,
+    "pass": false
+  },
+  "exp10": {
+    "check_exp07_alignment_and_baselines": {
+      "max_diff": 4.440892098500626e-16,
+      "checks": 20
+    },
+    "optimizer_dependent_fields": {
+      "n_checks": 13,
+      "n_over_tol": 9,
+      "max_abs_diff": 5.89542036300017e-08,
+      "max_path": "exp10/opus55_claude/tvd",
+      "top_10": [
+        {
+          "abs_diff": 5.89542036300017e-08,
+          "path": "exp10/opus55_claude/tvd"
+        },
+        {
+          "abs_diff": 3.838827367097508e-08,
+          "path": "exp10/astra_codex/tvd"
+        },
+        {
+          "abs_diff": 3.235131740275676e-08,
+          "path": "exp10/astra_codex/ce"
+        },
+        {
+          "abs_diff": 2.1253707904733687e-08,
+          "path": "exp10/opus55_claude/ce"
+        },
+        {
+          "abs_diff": 6.552412668003882e-09,
+          "path": "exp10/astra_codex/rps"
+        },
+        {
+          "abs_diff": 6.552412640248306e-09,
+          "path": "exp10/astra_codex/per_item_mean_rps"
+        },
+        {
+          "abs_diff": 3.1569931113750727e-09,
+          "path": "exp10/opus55_claude/rps"
+        },
+        {
+          "abs_diff": 3.156993083619497e-09,
+          "path": "exp10/opus55_claude/per_item_mean_rps"
+        },
+        {
+          "abs_diff": 3.0934497186052567e-09,
+          "path": "exp10/grok47_cli/per_item_mean_rps"
+        },
+        {
+          "abs_diff": 2.7755575615628914e-17,
+          "path": "exp10/opus55_claude/ati_strict_weak/ati_cal_rps"
+        }
+      ],
+      "pass": false
+    },
+    "optimizer_free_fields": {
+      "n_checks": 34,
+      "n_over_tol": 0,
+      "max_abs_diff": 1.1102230246251565e-16,
+      "max_path": "exp10/LORO_smoothed/tvd",
+      "top_10": [
+        {
+          "abs_diff": 1.1102230246251565e-16,
+          "path": "exp10/LORO_smoothed/tvd"
+        },
+        {
+          "abs_diff": 5.551115123125783e-17,
+          "path": "exp10/LORO_smoothed/rps"
+        },
+        {
+          "abs_diff": 0.0,
+          "path": "exp10/opus55_claude/ati_strict_weak/ati_min"
+        },
+        {
+          "abs_diff": 0.0,
+          "path": "exp10/opus55_claude/ati_strict_weak/ati_equal"
+        },
+        {
+          "abs_diff": 0.0,
+          "path": "exp10/opus55_claude/ati_primary/ati_min"
+        },
+        {
+          "abs_diff": 0.0,
+          "path": "exp10/opus55_claude/ati_primary/ati_equal"
+        },
+        {
+          "abs_diff": 0.0,
+          "path": "exp10/opus55_claude/V_weak_strict_gt"
+        },
+        {
+          "abs_diff": 0.0,
+          "path": "exp10/opus55_claude/V_weak"
+        },
+        {
+          "abs_diff": 0.0,
+          "path": "exp10/opus55_claude/V_verb_crit"
+        },
+        {
+          "abs_diff": 0.0,
+          "path": "exp10/opus55_claude/V_vac"
+        }
+      ],
+      "pass": true
+    },
+    "all_numeric_leaves_info": {
+      "n_checks": 1375,
+      "n_over_tol": 216,
+      "max_abs_diff": 4.7103756110455225e-07,
+      "max_path": "exp10/grok47_cli/proper/ce_cal_exp3/bias_05",
+      "top_10": [
+        {
+          "abs_diff": 4.7103756110455225e-07,
+          "path": "exp10/grok47_cli/proper/ce_cal_exp3/bias_05"
+        },
+        {
+          "abs_diff": 2.8115197590297854e-07,
+          "path": "exp10/astra_codex/proper/ce_cal_all5/bias_05"
+        },
+        {
+          "abs_diff": 2.5693257092729294e-07,
+          "path": "exp10/opus55_claude/proper/ce_cal_all5/bias_05"
+        },
+        {
+          "abs_diff": 2.465923791827862e-07,
+          "path": "exp10/opus55_claude/proper/ce_cal_r12_mean_all5/ce/ci_lo"
+        },
+        {
+          "abs_diff": 2.1361466262526108e-07,
+          "path": "exp10/grok47_cli/proper/ce_cal_exp3/d_brier_vs_const/ci_lo"
+        },
+        {
+          "abs_diff": 2.0839291681173933e-07,
+          "path": "exp10/grok47_cli/proper/ce_cal_exp3/mae_05"
+        },
+        {
+          "abs_diff": 1.9268303724784275e-07,
+          "path": "exp10/opus55_claude/proper/ce_cal_all5/d_ce_vs_const/ci_lo"
+        },
+        {
+          "abs_diff": 1.5027493638353207e-07,
+          "path": "exp10/opus55_claude/proper/ce_cal_exp3/d_ce_vs_const/ci_lo"
+        },
+        {
+          "abs_diff": 1.4812688720056144e-07,
+          "path": "exp10/opus55_claude/proper/ce_cal_r12_mean_all5/ce/ci_hi"
+        },
+        {
+          "abs_diff": 1.4719191820944388e-07,
+          "path": "exp10/opus55_claude/proper/ce_cal_all5/ce/ci_lo"
+        }
+      ],
+      "pass": false
+    },
+    "structure_issues": [],
+    "pass": false
+  },
+  "exp11": {
+    "check_exp07_alignment_and_baselines": {
+      "max_diff": 4.440892098500626e-16,
+      "checks": 20
+    },
+    "optimizer_dependent_fields": {
+      "n_checks": 12,
+      "n_over_tol": 8,
+      "max_abs_diff": 1.451529181295541e-07,
+      "max_path": "exp11/qwen3_coder_30b/ce",
+      "top_10": [
+        {
+          "abs_diff": 1.451529181295541e-07,
+          "path": "exp11/qwen3_coder_30b/ce"
+        },
+        {
+          "abs_diff": 5.664730884369362e-08,
+          "path": "exp11/qwen36_27b/ce"
+        },
+        {
+          "abs_diff": 3.280198113131405e-08,
+          "path": "exp11/qwen3_coder_30b/tvd"
+        },
+        {
+          "abs_diff": 2.806001847543982e-08,
+          "path": "exp11/qwen3_coder_30b/rps"
+        },
+        {
+          "abs_diff": 2.8060018447684243e-08,
+          "path": "exp11/qwen3_coder_30b/per_item_mean_rps"
+        },
+        {
+          "abs_diff": 1.824927381433028e-08,
+          "path": "exp11/qwen36_27b/tvd"
+        },
+        {
+          "abs_diff": 3.460371933439177e-09,
+          "path": "exp11/qwen36_27b/rps"
+        },
+        {
+          "abs_diff": 3.4603718779280257e-09,
+          "path": "exp11/qwen36_27b/per_item_mean_rps"
+        },
+        {
+          "abs_diff": 0.0,
+          "path": "exp11/qwen3_coder_30b/ati_strict_weak/ati_cal_rps"
+        },
+        {
+          "abs_diff": 0.0,
+          "path": "exp11/qwen3_coder_30b/ati_primary/ati_cal_rps"
+        }
+      ],
+      "pass": false
+    },
+    "optimizer_free_fields": {
+      "n_checks": 34,
+      "n_over_tol": 0,
+      "max_abs_diff": 1.1102230246251565e-16,
+      "max_path": "exp11/LORO_smoothed/tvd",
+      "top_10": [
+        {
+          "abs_diff": 1.1102230246251565e-16,
+          "path": "exp11/LORO_smoothed/tvd"
+        },
+        {
+          "abs_diff": 5.551115123125783e-17,
+          "path": "exp11/LORO_smoothed/rps"
+        },
+        {
+          "abs_diff": 0.0,
+          "path": "exp11/qwen3_coder_30b/ati_strict_weak/ati_min"
+        },
+        {
+          "abs_diff": 0.0,
+          "path": "exp11/qwen3_coder_30b/ati_strict_weak/ati_equal"
+        },
+        {
+          "abs_diff": 0.0,
+          "path": "exp11/qwen3_coder_30b/ati_primary/ati_min"
+        },
+        {
+          "abs_diff": 0.0,
+          "path": "exp11/qwen3_coder_30b/ati_primary/ati_equal"
+        },
+        {
+          "abs_diff": 0.0,
+          "path": "exp11/qwen3_coder_30b/V_weak_strict_gt"
+        },
+        {
+          "abs_diff": 0.0,
+          "path": "exp11/qwen3_coder_30b/V_weak"
+        },
+        {
+          "abs_diff": 0.0,
+          "path": "exp11/qwen3_coder_30b/V_verb_crit"
+        },
+        {
+          "abs_diff": 0.0,
+          "path": "exp11/qwen3_coder_30b/V_vac"
+        }
+      ],
+      "pass": true
+    },
+    "all_numeric_leaves_info": {
+      "n_checks": 1104,
+      "n_over_tol": 147,
+      "max_abs_diff": 5.476407982651921e-07,
+      "max_path": "exp11/qwen36_27b/proper/ce_cal_exp3/icc_a1",
+      "top_10": [
+        {
+          "abs_diff": 5.476407982651921e-07,
+          "path": "exp11/qwen36_27b/proper/ce_cal_exp3/icc_a1"
+        },
+        {
+          "abs_diff": 5.003768989153556e-07,
+          "path": "exp11/qwen36_27b/proper/ce_cal_exp3/d_ce_vs_const/ci_lo"
+        },
+        {
+          "abs_diff": 4.966735100975228e-07,
+          "path": "exp11/qwen36_27b/proper/ce_cal_exp3/ce/ci_lo"
+        },
+        {
+          "abs_diff": 4.7298752467450633e-07,
+          "path": "exp11/qwen36_27b/proper/ce_cal_exp3/bias_05"
+        },
+        {
+          "abs_diff": 4.327185178509829e-07,
+          "path": "exp11/qwen3_coder_30b/proper/ce_cal_all5/d_ce_vs_const/ci_hi"
+        },
+        {
+          "abs_diff": 4.0327421048369505e-07,
+          "path": "exp11/qwen3_coder_30b/proper/ce_cal_all5/icc_a1"
+        },
+        {
+          "abs_diff": 3.958558613403884e-07,
+          "path": "exp11/qwen36_27b/proper/ce_cal_exp3/d_tvd_vs_const/ci_lo"
+        },
+        {
+          "abs_diff": 3.8283402736816186e-07,
+          "path": "exp11/qwen36_27b/proper/ce_cal_exp3/tvd/ci_lo"
+        },
+        {
+          "abs_diff": 3.1373582998206473e-07,
+          "path": "exp11/qwen3_coder_30b/proper/ce_cal_all5/ce/ci_hi"
+        },
+        {
+          "abs_diff": 3.1030292535483284e-07,
+          "path": "exp11/qwen36_27b/proper/ce_cal_exp3/mae_05"
+        }
+      ],
+      "pass": false
+    },
+    "structure_issues": [],
+    "pass": false
+  },
+  "status": "FAILED",
+  "mode": "provisional_alignment_gate_failed",
+  "interpretation": "All optimizer-free quantities (CONST_train, LORO_smoothed, every V_*, ATI_equal, ATI_min) reproduce exactly; the fields that pass through exp07.fit_ce_ordinal (scipy L-BFGS-B: RPS, CE, TVD, ICC, ATI_cal refits) differ from the committed values by more than 1e-9 on this host. The same host gives different values when only the OpenBLAS kernel changes (OPENBLAS_CORETYPE probe, see results.md), so the drift is floating-point platform dependence of the optimizer stop point, not a data change. The gate is recorded as FAILED and is not relaxed; Exp 12 verdicts are provisional."
+}
