@@ -1,8 +1,8 @@
-# Correlation Is Not Trust: LLM Judges That Match Human Ratings Still Fail Axiomatic Properties (as of 2026-11-29)
+# Correlation Is Not Trust: LLM Judges That Match Human Ratings Still Fail Axiomatic Properties (as of 2026-12-01)
 
 **Main question being de-risked:** Do judge LLMs and judge agents that match or outperform human raters on rank correlation or strictly proper scoring rules (`RPS`, `CE`, `TVD`) still fail foundational axiomatic trust properties—and are human rater pools themselves consistent enough to serve as the sole validation target?
 
-**TLDR:** No—human alignment does not certify axiomatic trust (`$0` extra spend across 10 preregistered studies). All `22/22` high-correlation configs (`ρ ≥ 0.70`, `Exp 03`), all `29/29` calibrated `RPS`-beating configs (`24/24` matching human `LORO`, `Exp 07`), and `2/2` zero-exposure frontier judge LLMs (`Exp 10`) still violate theorem weakening, overconstraint, bug rejection, or repeat/order/verbosity stability, while human exact agreement averages `29.4%` (`Exp 03`) with `88.6%` non-ceiling disagreement (`Exp 07`). Switching from statement-only checklists (`P4_CHECKLIST`) to implementation-equivalence rubrics (`RUBRIC_I`) cuts `V_bug` from `56.8%` to `10.8%` (`Exp 06`), motivating dual evaluation with `RPS`/`CE`/`TVD` plus hard axiomatic gates (`Gate_all` / `ATI_min`).
+**TLDR:** No—human alignment does not certify axiomatic trust (`$0` extra spend across 11 preregistered studies). All `22/22` high-correlation configs (`ρ ≥ 0.70`, `Exp 03`), all `29/29` calibrated `RPS`-beating configs (`24/24` matching human `LORO`, `Exp 07`), `2/2` zero-exposure frontier judge LLMs (`Exp 10`), and the `1/2` complete open-weight GPU judge LLM beating `CONST_train` (`Qwen/Qwen3.6-27B`, `Exp 11`) still violate theorem weakening, overconstraint, bug rejection, or repeat/order/verbosity stability, while human exact agreement averages `29.4%` (`Exp 03`) with `88.6%` non-ceiling disagreement (`Exp 07`). Switching from statement-only checklists (`P4_CHECKLIST`) to implementation-equivalence rubrics (`RUBRIC_I`) cuts `V_bug` from `56.8%` to `10.8%` (`Exp 06`), motivating dual evaluation with `RPS`/`CE`/`TVD` plus hard axiomatic gates (`Gate_all` / `ATI_min`).
 
 **Quick Links:** [AAAI-27 Venue PDF (10p)](paper_latex_and_notes/AAAI_2027_CorrelationIsNotTrust/00_main_aaai_2027.pdf) · [arXiv Preprint + Supp (12p)](paper_latex_and_notes/AAAI_2027_CorrelationIsNotTrust/00_main_arxiv.pdf) · [Mega Tech Report (12p)](paper_latex_and_notes/mega_tech_report/mega_tech_report.pdf) · [Live Google Slides (19p)](https://docs.google.com/presentation/d/1s5kxKWdi0_FUkuVxSDAvWBG2ewaepplvvLGjMSdCGCs/edit) · [Slides Drive PDF (19p)](https://drive.google.com/file/d/1UXyhE9uVv1SXj48340YlKGwAa1O89lQZ/view) · [Slides Repo Exports](slides/aaai27_phd_defense_style/) · [Evidence Ledger](docs/STATE_OF_EVIDENCE.md) · [Google Drive PDFs](https://drive.google.com/drive/folders/10IuFZUAcPmzNGjixCH0nomuxR6I9Hb2F)
 
@@ -13,7 +13,7 @@
 
 ---
 
-## Summary of Preregistered Experiments (`Exps 01–10`)
+## Summary of Preregistered Experiments (`Exps 01–11`)
 
 Full numbers, 95% intervals, harnesses, models, and negative controls live in [`docs/STATE_OF_EVIDENCE.md`](docs/STATE_OF_EVIDENCE.md) and [`experiments/README.md`](experiments/README.md).
 
@@ -29,14 +29,15 @@ Full numbers, 95% intervals, harnesses, models, and negative controls live in [`
 | **08** | Leave-one-task-out (`24 -> 1`) ordinal calibration on `Exp 05` (`A`, `A2`, `B`) | `CAL - CONST` `RPS`: `+0.0007` (`A`), `+0.0020` (`A2`), `-0.0066` (`B`) | `H1-cal` **untestable** |
 | **09** | Within-family selection gap (`56` `Exp 03` configs across `6` base-weight families) | `argmax rho` vs `argmax ATI_equal` differ in `3/6` (gap `0.167 < 0.50`); both fail in `6/6`; ridge fail gap `0.000` | `H-gap` **mixed**; `H-gap-fitted` **falsified**; `H-pred` **supported** |
 | **10** | Prospective zero-exposure `0–5` audit (`513` probes, `603` judgments): `gpt-6-astra` (`Codex CLI`, `vals-codex`, `603/603`), `claude-opus-5-5` (`Claude Code CLI`, `stanford-claude`, `585/603`), `grok-4.7` (`22.4%` excluded) | Both complete labs beat `CONST_train` & match/beat `LORO` (`RPS = 0.1334`, `0.1324`), yet fail orthogonal axioms (`gpt-6-astra` `V_weak = 0.632`, `V_overc = 0.541`; `opus-5-5` `V_rep_crit = 0.200`, `V_ord = 0.244`, `V_verb_crit = 0.200`); fixed `ATI_cal_rps` `MAE = 0.0067` (`>=`) | `H10-proper` **supported**; `H10-order`/`verb` **mixed**; `H10-ati` `>` **supported** / `>=` **mixed** |
+| **11** | Open-weight GPU panel on Exp 10 probes (`513` probes, `603` judgments; vLLM `v0.21.0`, `scripts/run_vllm_judges.py`, SNAP `skampere3` B200, greedy `temp=0.0`): `Qwen/Qwen3.6-27B` (`603/603`), `Qwen/Qwen3-Coder-30B-A3B-Instruct` (`603/603`), `microsoft/phi-4` (`20/603 = 3.3%` context-overflow excluded) | `Qwen/Qwen3.6-27B` beats `CONST_train` (`RPS = 0.1459 [0.1276, 0.1649]`, `Δ = -0.0280 [-0.0610, -0.0013]`, `p = 0.1039`, `CE = 1.609 [1.508, 1.714]`, `TVD = 0.447 [0.406, 0.487]`, `Spearman = 0.6776`) yet fails `V_overc = 0.378 [0.211, 0.568]`, `V_ord = 0.400 [0.244, 0.578]` (`p = 0.0010`), `V_verb_crit` excess `0.156` (`p = 0.0305`); `Qwen3-Coder-30B-A3B` fails `CONST_train` (`RPS = 0.1788`, `p = 0.4918`); fixed `ATI_cal_rps` `MAE = 0.0334` (`>=`) / `0.0235` (`>`) | `H11-proper`, `H11-order`, `H11-verb` **supported**; `H11-ati` `>=` **mixed** / `>` **supported** |
 
 ---
 
-## Manuscript, Slides, Tech Report & Evidence Artifacts (11-29-2026)
+## Manuscript, Slides, Tech Report & Evidence Artifacts (as of 12-01-2026)
 
 | Artifact | Purpose | Path / Link |
 |---|---|---|
-| **Evidence Ledger** | Canonical verified metrics, 95% CIs, `Gate_all`, fixed `ATI` weights, and verdicts (`Exps 01–10`) | [docs/STATE_OF_EVIDENCE.md](docs/STATE_OF_EVIDENCE.md) |
+| **Evidence Ledger** | Canonical verified metrics, 95% CIs, `Gate_all`, fixed `ATI` weights, and verdicts (`Exps 01–11`) | [docs/STATE_OF_EVIDENCE.md](docs/STATE_OF_EVIDENCE.md) |
 | **AAAI-27 Paper (Venue PDF)** | Anonymized double-blind AAAI-27 submission build (`10` pages) | [paper_latex_and_notes/AAAI_2027_CorrelationIsNotTrust/00_main_aaai_2027.pdf](paper_latex_and_notes/AAAI_2027_CorrelationIsNotTrust/00_main_aaai_2027.pdf) |
 | **arXiv Preprint (Full PDF)** | Named authors + toggleable supplementary appendix (`12` pages) | [paper_latex_and_notes/AAAI_2027_CorrelationIsNotTrust/00_main_arxiv.pdf](paper_latex_and_notes/AAAI_2027_CorrelationIsNotTrust/00_main_arxiv.pdf) |
 | **Mega Tech Report (PDF)** | Chronological record (`Exps 01–10` ordered by `git log --follow` landing date, `12` pages) | [paper_latex_and_notes/mega_tech_report/mega_tech_report.pdf](paper_latex_and_notes/mega_tech_report/mega_tech_report.pdf) |
@@ -55,7 +56,7 @@ Answer the scientific hypothesis: is fitting human judgments even good? Humans a
 ### Hypotheses
 `H1`: A judge or metric can correlate highly with human judgments (or dominate strictly proper scoring rules) and still violate basic axiomatic properties, so correlation or proper-score accuracy alone is not sufficient for trust. `H2`: Humans themselves violate some of these properties (inconsistent across repeats, order, wording, rubric/strictness), so fitting humans alone is an unreliable target. Falsifiable: `H1` fails if high-alignment judges pass all properties; `H2` fails if humans pass them all.
 
-### Axiomatic Properties Tested (preregistered across Exps 03–10)
+### Axiomatic Properties Tested (preregistered across Exps 03–11)
 1. Multiset / permutation invariance (`V_ms`) and identifier renaming invariance (`V_rn`: variables `RN_b` and declarations `RN_d`);
 2. Monotonicity under theorem weakening (`V_weak`), vacuity (`V_vac`), overconstraint (`V_overc`), and equivalence (`V_equiv`);
 3. Implementation-level bug rejection (`V_bug`: an inserted bug must not score `>=` the original);
@@ -73,13 +74,13 @@ Slides *"Certifying the Formal Judge"* (<https://docs.google.com/presentation/d/
 correlation-is-not-trust/
 ├── AGENTS.md / CLAUDE.md                 # Identical repo rules + agent instructions
 ├── CITATION.cff                          # Canonical citation metadata
-├── NEXT.md / SYNC.md                     # Current hand-off state (11-29-2026)
+├── NEXT.md / SYNC.md                     # Current hand-off state: NEXT.md (11-30-2026) / SYNC.md (11-29-2026)
 ├── docs/
 │   ├── PROJECT_IDEA.md                   # Original design & Idea 1–3 taxonomy
-│   └── STATE_OF_EVIDENCE.md              # Single source of truth for Exps 01–10
+│   └── STATE_OF_EVIDENCE.md              # Single source of truth for Exps 01–11
 ├── experiments/
-│   ├── README.md                         # Newest-first index of Exps 01–10
-│   └── 01_... .. 10_.../                 # PREREG.md, scripts, results, RESULTS.md
+│   ├── README.md                         # Newest-first index of Exps 01–11
+│   └── 01_... .. 11_.../                 # PREREG.md, scripts, results, RESULTS.md
 ├── paper_latex_and_notes/
 │   ├── AAAI_2027_CorrelationIsNotTrust/  # Dual AAAI-27 venue + arXiv LaTeX + figures/ + 00_main.bib
 │   └── mega_tech_report/                 # Chronological consolidated report (Exps 01–10)
@@ -96,7 +97,7 @@ make -C paper_latex_and_notes/AAAI_2027_CorrelationIsNotTrust all body-only
 (cd paper_latex_and_notes/mega_tech_report && pdflatex -interaction=nonstopmode -halt-on-error mega_tech_report.tex && pdflatex -interaction=nonstopmode -halt-on-error mega_tech_report.tex)
 ```
 
-Next steps & open follow-ups (as of `2026-11-29`): [NEXT.md](NEXT.md) and [SYNC.md](SYNC.md).
+Next steps & open follow-ups: [NEXT.md](NEXT.md) (as of `2026-11-30`) and [SYNC.md](SYNC.md) (as of `2026-11-29`).
 
 ---
 

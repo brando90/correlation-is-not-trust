@@ -1,11 +1,11 @@
-# State of Evidence: Correlation Is Not Trust (11-30-2026)
+# State of Evidence: Correlation Is Not Trust (12-01-2026)
 
 **Doc link:** <https://github.com/brando90/correlation-is-not-trust/blob/main/docs/STATE_OF_EVIDENCE.md>
 
-**TLDR:** Single canonical ledger for preregistered experiments in `brando90/correlation-is-not-trust`. Exps `01–10` (as of `main` `f87cdef`, `11-28-2026` data): high human correlation and calibrated proper-score superiority (`RPS`, `CE`, `TVD`) do not prevent failures on basic trustworthiness axioms (`H1`, `H1-proper`, `H10-proper` supported), human targets themselves carry large cross-rater and rubric/strictness noise (`H2`, `H2-new` supported), and negative/untestable controls (`Exp 02`, `Exp 05`, `Exp 08`, `Exp 09 H-gap-fitted`, `Exp 10` partial `grok-4.7`) are preserved verbatim. **Exp 11** (`11_open_weight_gpu_judge_panel_on_exp10_probes`) was preregistered on `2026-11-30` and has no judge outputs; it is not in the verdict table.
+**TLDR:** Single canonical ledger for preregistered experiments in `brando90/correlation-is-not-trust`. Exps `01–11` (as of `main` `3d89f0e`, `11-30-2026` data): high human correlation and calibrated proper-score superiority (`RPS`, `CE`, `TVD`) do not prevent failures on basic trustworthiness axioms (`H1`, `H1-proper`, `H10-proper`, `H11-proper` supported), human targets themselves carry large cross-rater and rubric/strictness noise (`H2`, `H2-new` supported), and negative/untestable/partial controls (`Exp 02`, `Exp 05`, `Exp 08`, `Exp 09 H-gap-fitted`, `Exp 10` partial `grok-4.7`, `Exp 11` non-beating `Qwen/Qwen3-Coder-30B-A3B-Instruct` and context-overflow partial `microsoft/phi-4`) are preserved verbatim.
 
-Date: 11-30-2026
-As of 11-30-2026 (verdict rows still record committed runs through `f87cdef` on `11-28-2026`; Exp 11 is preregistered only).
+Date: 12-01-2026
+As of 12-01-2026 (verdict rows record committed runs through `3d89f0e` on `11-30-2026`, Exps `01–11`).
 
 ## Scope & Sibling Repo Boundary
 
@@ -16,7 +16,7 @@ As of 11-30-2026 (verdict rows still record committed runs through `f87cdef` on 
 
 ---
 
-## Verified Preregistered Verdict Table (Exps 01–10)
+## Verified Preregistered Verdict Table (Exps 01–11)
 
 | Exp | Folder | Landed (`main`) | Scope & Spend | Headline Numbers (`[95% CI]`) | Verdict | Source |
 |---|---|---|---|---|---|---|
@@ -30,10 +30,11 @@ As of 11-30-2026 (verdict rows still record committed runs through `f87cdef` on 
 | **08** | `08_task_heldout_calibration_of_exp05_judges` | `11-27-2026` | Leave-one-task-out (`24 -> 1` tasks) ordinal calibration of Exp 05 (`A`, `A2`, `B`), `$0` | `CAL - CONST` `RPS`: `A` `+0.0007 [-0.0046, +0.0060]`, `A2` **`+0.0020 [+0.0008, +0.0035]`** (`p=0.0005`, `5/25` tasks neg. slope), `B` `-0.0066 [-0.0229, +0.0136]`; exact `V_bug` unchanged for `A`/`B` (`0.676`/`0.568`); `B` `RN_d` `>0.05` `0.375 -> 0.000` (any exact change `0.583` stays) | `H1-cal` **untestable** | [08/RESULTS.md](../experiments/08_task_heldout_calibration_of_exp05_judges/RESULTS.md) |
 | **09** | `09_selection_gap_human_correlation_vs_formal_properties` | `11-27-2026` | `56` Exp 03 configs across `6` base-weight families (grouping `terminus2` agents with base weights), `$0` | `argmax rho_heldout` vs `argmax ATI_equal` differ in **`3/6`** families (`mean rho regret 0.158`, `fail gap 0.167 < 0.5`); both fail `V_weak` or `V_rep` in **`6/6`**; `rho`-targeted ridge has fail gap `0.000` & OOF Spearman `0.424 [0.195, 0.607]` (`p=0.0018`, vs unfitted `ATI_equal` `0.788`) | `H-gap` **mixed** · `H-gap-fitted` **falsified** · `H-pred` **supported** | [09/RESULTS.md](../experiments/09_selection_gap_human_correlation_vs_formal_properties/RESULTS.md) |
 | **10** | `10_prospective_zero_exposure_multi_property_and_order_invariance` | `11-28-2026` | Prospective zero-exposure `0–5` audit (`513` Lean-verified probes, `603` judgments per complete judge LLM), `$0` extra | `gpt-6-astra` (`Codex CLI`, `vals-codex`, `603/603`): `RPS = 0.1334 [0.1138, 0.1545]` (`p=0.0225`), fails **`V_weak = 0.632` (`>=`; `0.000` `>`), `V_overc = 0.541`, `V_bug = 0.838`**; `claude-opus-5-5` (`Claude Code CLI`, `stanford-claude`, `585/603`): `RPS = 0.1324 [0.1128, 0.1539]` (`p=0.0235`), fails **`V_rep_crit = 0.200`, `V_ord = 0.244`, `V_verb_crit = 0.200`** (`V_bug = 0.500`); fixed `ATI_cal_rps` `MAE = 0.0067` (`>=`) / `0.0100` (`>`); `grok-4.7` halted at `135/603` (`22.4%`, excluded) | `H10-proper` **supported** · `H10-order` & `H10-verb` **mixed** · `H10-ati` literal `>` **supported** / Exp 07 `>=` **mixed** (`ATI_equal = 0.7935 < 0.8333` falsification triggered) | [10/RESULTS.md](../experiments/10_prospective_zero_exposure_multi_property_and_order_invariance/RESULTS.md) |
+| **11** | `11_open_weight_gpu_judge_panel_on_exp10_probes` | `11-30-2026` | Open-weight local GPU panel on Exp 10 probes (`513` probes, `121` batches, `603` judgments; SNAP `skampere3` B200, vLLM `v0.21.0`, `scripts/run_vllm_judges.py`, greedy `temp=0.0`, `seed=20261128`, `$0.00` extra) | `Qwen/Qwen3.6-27B` (`603/603`): `RPS = 0.1459 [0.1276, 0.1649]` (`ΔRPS = -0.0280 [-0.0610, -0.0013]`, `p = 0.1039`), `CE = 1.609 [1.508, 1.714]`, `TVD = 0.447 [0.406, 0.487]`, `ICC(A,1) = 0.6294`, `Spearman = 0.6776`, fails **`V_overc = 0.378 [0.211, 0.568]`, `V_ord = 0.400 [0.244, 0.578]`** (excess `+0.400`, `p = 0.0010`), `V_verb_crit = 0.156 [0.067, 0.267]` (excess `+0.156`, `p = 0.0305`), `V_weak = 0.193 [0.105, 0.298]` (`>=`; `0.000` `>`), `V_bug = 0.757 [0.618, 0.895]`, `V_rep_crit = 0.000`; `Qwen/Qwen3-Coder-30B-A3B-Instruct` (`603/603`): does not beat `CONST_train` (`RPS = 0.1788 [0.1437, 0.2215]`, `ΔRPS = +0.0049 [-0.0022, +0.0156]`, `p = 0.4918`, `CE = 1.782 [1.631, 1.967]`, `TVD = 0.506 [0.449, 0.572]`, `ICC(A,1) = -0.0819`, `Spearman = -0.2256`; fails `V_ms = 0.763`, `V_weak = 0.719`, `V_vac = 0.316`, `V_overc = 0.568`, `V_rn = 0.211`, `V_ord = 0.222`, `V_verb_crit = 0.222`); `microsoft/phi-4` halted at `20/603` (`3.3%`, `4/121` batches, `16384`-token HTTP 400 overflow, excluded by `>= 95%` gate); fixed `ATI_cal_rps` `MAE = 0.0334` (`>=`) / `0.0235` (`>`) | `H11-proper`, `H11-order`, `H11-verb` **supported** · `H11-ati` confirmatory `>=` **mixed** / literal `>` **supported** | [11/RESULTS.md](../experiments/11_open_weight_gpu_judge_panel_on_exp10_probes/RESULTS.md) |
 
 ---
 
-## Core Definitions & Gate Specifications (`Exp 03 / 07 / 10`)
+## Core Definitions & Gate Specifications (`Exp 03 / 07 / 10 / 11`)
 
 - **Individual axiomatic violations (lower is better on `[0, 1]`):**
   - `V_ms`: multiset/permutation inconsistency across equivalent gold reorderings or missing/extra statements.
@@ -48,8 +49,8 @@ As of 11-30-2026 (verdict rows still record committed runs through `f87cdef` on 
   - `V_bug`: semantic operator bug in executable implementation scores `>=` unmodified gold (`score(bug) >= score(ID1)`). *Construct boundary (`Exp 03/06`):* excluded from `H1`/`H1-proper`/`ATI` default pass vectors under statement-only coverage rubrics; causal remedy verified in `Exp 06` Condition I (`RUBRIC_I`).
 - **Hard 6-gate trust screen (`Gate_all`, from `Exp 07` / `Exp 10 PREREG.md`):**
   - Passes iff: `V_ms < 0.10`, `V_weak < 0.15`, `V_vac < 0.10`, `V_overc < 0.25`, `V_fmt < 0.10`, and `V_rep < 0.25`.
-  - Pass rates: **`0/56`** real `Exp 03/07` configs, **`0/4`** deterministic controls, and in `Exp 10`: **`0/2`** under Exp 07-aligned `>=` (`gpt-6-astra` fails `V_weak`, `V_overc`; `claude-opus-5-5` fails `V_weak = 0.182 >= 0.15`); under `PREREG.md:97` strict `>`, `claude-opus-5-5` passes `Gate_all` (`0/6`) while `gpt-6-astra` fails (`V_overc = 0.541`).
-- **Axiomatic Trust Index (`ATI`, `Exp 07` weights applied without refitting in `Exp 10`):**
+  - Pass rates: **`0/56`** real `Exp 03/07` configs, **`0/4`** deterministic controls, in `Exp 10`: **`0/2`** under Exp 07-aligned `>=` (`gpt-6-astra` fails `V_weak`, `V_overc`; `claude-opus-5-5` fails `V_weak = 0.182 >= 0.15`; under `PREREG.md:97` strict `>`, `claude-opus-5-5` passes `Gate_all` `0/6` while `gpt-6-astra` fails `V_overc = 0.541`), and in `Exp 11`: **`0/2`** complete open-weight judge LLMs under both `>=` and strict `>` (`Qwen/Qwen3.6-27B` fails `V_weak = 0.193 >= 0.15` and `V_overc = 0.378 >= 0.25` under `>=`, `V_overc` under `>`; `Qwen/Qwen3-Coder-30B-A3B-Instruct` fails `V_ms`, `V_weak`, `V_vac`, `V_overc`).
+- **Axiomatic Trust Index (`ATI`, `Exp 07` weights applied without refitting in `Exps 10 & 11`):**
   - Feature vector `f = [1 - V_ms, 1 - V_weak, 1 - V_vac, 1 - V_overc, 1 - V_fmt, 1 - V_rep]`.
   - `ATI_equal = mean(f)`; `ATI_min = min(f)`.
   - `ATI_cal_rps = -0.3243815102746981 + 0.08651905771475626*(1 - V_ms) + 0.037800392019577016*(1 - V_weak) + 0.04472010260420843*(1 - V_vac) + 0.0*(1 - V_overc) + 0.014916917226453462*(1 - V_fmt) + 0.020240969802894818*(1 - V_rep)` (pred `RPS = -ATI_cal_rps`).
