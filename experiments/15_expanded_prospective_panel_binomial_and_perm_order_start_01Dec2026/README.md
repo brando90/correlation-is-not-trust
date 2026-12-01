@@ -1,0 +1,15 @@
+# Experiment 15 (as of 2026-12-01): Expanded `10`-Judge Prospective Panel (`K <= 3` Context-Safe Batches, Clopper-Pearson Binomial CI, & `3 x 3` Latin-Square Order Audit)
+
+**Date:** `2026-12-01` (as of `2026-12-01`)
+**Status:** preregistered (`PREREG.md` written before any model call; awaiting Stage 1 QA & commit before execution)
+
+## Overview
+Settles prospective panel size, `microsoft/phi-4` `16k`-context overflow (`cl100k_base` LPT token-balanced `K <= 3` batches + `> 15,200`-token recursive splitting + `--max-tokens 512`; the gate is a recount with the true `microsoft/phi-4` tokenizer and chat template on `skampere3` so every batch has `input + 512 <= 16,384`, splitting further if not; `cl100k_base` is only a proxy), stochastic `V_rep`, and batch-order vs. neighbor confounding across `10` distinct judge LLM checkpoints (`gpt-6-astra`, `claude-opus-5-5`, `grok-4.7`, `Qwen/Qwen3.6-27B`, `Qwen/Qwen3-32B-AWQ`, `Qwen/Qwen3-Coder-30B-A3B-Instruct`, `Qwen/Qwen3-14B`, `Qwen/Qwen3.5-9B`, `Qwen/Qwen2.5-7B-Instruct`, and `microsoft/phi-4`) on `K <= 3` context-safe batches (`648` judgments per configuration, `seed = 20261201`):
+- Reports `RPS`, `CE`, and `TVD` first (`Spearman`, `Pearson`, and `ICC(A,1)` secondary) against fixed `Exp 07` `CONST_train` and `LORO_smoothed`.
+- Computes exact two-sided `95%` Clopper-Pearson binomial confidence intervals on the axiom-failing share `k_fail / m_beat` across `CONST_train`-beating judge LLMs (`H15-binomial-panel`, criterion A: `>= 1` core axiom violated). `Supported` needs `m_beat >= 6` (`5/5` gives `ci_lo_cp95 = 0.478`, so `m_beat = 5` cannot be `Supported`); minimum `k_fail` for `Supported`: `6 -> 6`, `7 -> 7`, `8 -> 8`, `9 -> 8`, `10 -> 9`. `grok-4.7` is pre-declared as expected partial (`Exp 10`: `135/603`), so `m_beat` may fall below `6`.
+- `H15-ati9`: separate Clopper-Pearson test of criterion B (`ATI_9_min <= 0.75`) on the same `m_beat` configurations, with the same floor; A, B and A-or-B are reported separately and A-or-B is descriptive only.
+- Labels: all four hypotheses are confirmatory on the full panel; `H15-ati9` is confirmatory only for configurations with unknown `ATI_9_min` and a replication of known point values for `gpt-6-astra`, `claude-opus-5-5`, `Qwen/Qwen3.6-27B` and `Qwen/Qwen3-Coder-30B-A3B-Instruct`. `K = 5` results of `Exps 10+11` on `5` of the configurations are already known, so those re-runs are replications; panel results are also reported on the `5` new configurations (`m_beat_new`, descriptive). `H15-latin-order` uses Holm correction across `m_beat`. Frontier routing: Claude via `plan-rr`; Codex and Grok called directly with a self-enforced `80%` guardrail.
+- Separates pure slot-position drift (`Slot 3 - Slot 1`) from neighbor-composition sensitivity using a balanced `3 x 3` cyclic Latin square (`ORD_P1`, `ORD_P2`, `ORD_P3`).
+
+- **Preregistration:** [`PREREG.md`](PREREG.md)
+- **Planned outputs (Stage 2):** `scripts/repack_k3_latin.py`, `scripts/run_vllm_judges_k3.py`, `scripts/run_cli_judges_k3.py`, `scripts/analysis.py`, `tests/test_exp15.py`, `results/scores_<config>.csv`, `results/summary.json`, figures (`ax.grid(True)`), and `results.md`.
