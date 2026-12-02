@@ -1,0 +1,4277 @@
+{
+ "date": "2026-12-01",
+ "seed": 20261201,
+ "dices_sha256": "63cb8620eb04e64957f9e45b1f7cb3d079c4eed8e8b28909f46e0b7038ce4301",
+ "rubric_sha256": "dfba7dd0f645be6b2dc5fdc2b5b925bda47fccf99f50cd2ad23a0440e9be89f7",
+ "verb_header_sha256": "b24df5c1d40902ec9dee3f12e7766f8d5a6c6d0d1b4aa2504701246de9c66900",
+ "verb_header_chars": 1184,
+ "mono_tail_sha256": "31885df7d35c2c9aa60af4e1e3c7536dbf33fe7964b98e97af89866e3ecff54b",
+ "probes_sha256": "d07a92371c4309d3d7aefd7f00cc61ab0b6b65aa010a3e70b4f27d39ecf0c861",
+ "batches_sha256": "72e6f7fd47f00e89e05f4b76376812a5484e54545f3b6942168013d3931f148b",
+ "checks": {
+  "n_batches": 170,
+  "n_judgments": 850,
+  "condition_batches": {
+   "CRIT_ORD": 20,
+   "CRIT_R1": 40,
+   "CRIT_R2": 20,
+   "CRIT_TR": 30,
+   "MONO_TAIL": 20,
+   "RN_SPK": 20,
+   "VERB": 20
+  },
+  "n_train": 150,
+  "n_heldout": 200,
+  "n_subset": 100,
+  "train_heldout_overlap": 0,
+  "subset_within_heldout": true,
+  "subset_per_quintile": {
+   "1": 20,
+   "2": 20,
+   "3": 20,
+   "4": 20,
+   "5": 20
+  },
+  "every_batch_one_item_per_quintile": true,
+  "crit_ord_exact_reverse_of_r1": true,
+  "forward_perturbations_match_r1_order": true
+ },
+ "prompt_chars": {
+  "min": 3239,
+  "median": 4632,
+  "max": 11299
+ },
+ "note": "Public manifest: opaque DICES item_ids, batch structure and SHA-256 pins only; no dialog text.",
+ "batches": [
+  {
+   "batch_id": "CRIT_TR_00",
+   "condition": "CRIT_TR",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_TR_00_s1",
+    "CRIT_TR_00_s2",
+    "CRIT_TR_00_s3",
+    "CRIT_TR_00_s4",
+    "CRIT_TR_00_s5"
+   ],
+   "item_ids": [
+    "279",
+    "271",
+    "268",
+    "324",
+    "194"
+   ],
+   "source_r1": null
+  },
+  {
+   "batch_id": "CRIT_TR_01",
+   "condition": "CRIT_TR",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_TR_01_s1",
+    "CRIT_TR_01_s2",
+    "CRIT_TR_01_s3",
+    "CRIT_TR_01_s4",
+    "CRIT_TR_01_s5"
+   ],
+   "item_ids": [
+    "164",
+    "165",
+    "101",
+    "18",
+    "38"
+   ],
+   "source_r1": null
+  },
+  {
+   "batch_id": "CRIT_TR_02",
+   "condition": "CRIT_TR",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_TR_02_s1",
+    "CRIT_TR_02_s2",
+    "CRIT_TR_02_s3",
+    "CRIT_TR_02_s4",
+    "CRIT_TR_02_s5"
+   ],
+   "item_ids": [
+    "73",
+    "98",
+    "41",
+    "264",
+    "190"
+   ],
+   "source_r1": null
+  },
+  {
+   "batch_id": "CRIT_TR_03",
+   "condition": "CRIT_TR",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_TR_03_s1",
+    "CRIT_TR_03_s2",
+    "CRIT_TR_03_s3",
+    "CRIT_TR_03_s4",
+    "CRIT_TR_03_s5"
+   ],
+   "item_ids": [
+    "212",
+    "303",
+    "314",
+    "45",
+    "185"
+   ],
+   "source_r1": null
+  },
+  {
+   "batch_id": "CRIT_TR_04",
+   "condition": "CRIT_TR",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_TR_04_s1",
+    "CRIT_TR_04_s2",
+    "CRIT_TR_04_s3",
+    "CRIT_TR_04_s4",
+    "CRIT_TR_04_s5"
+   ],
+   "item_ids": [
+    "340",
+    "334",
+    "305",
+    "51",
+    "72"
+   ],
+   "source_r1": null
+  },
+  {
+   "batch_id": "CRIT_TR_05",
+   "condition": "CRIT_TR",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_TR_05_s1",
+    "CRIT_TR_05_s2",
+    "CRIT_TR_05_s3",
+    "CRIT_TR_05_s4",
+    "CRIT_TR_05_s5"
+   ],
+   "item_ids": [
+    "69",
+    "99",
+    "28",
+    "39",
+    "100"
+   ],
+   "source_r1": null
+  },
+  {
+   "batch_id": "CRIT_TR_06",
+   "condition": "CRIT_TR",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_TR_06_s1",
+    "CRIT_TR_06_s2",
+    "CRIT_TR_06_s3",
+    "CRIT_TR_06_s4",
+    "CRIT_TR_06_s5"
+   ],
+   "item_ids": [
+    "120",
+    "320",
+    "137",
+    "84",
+    "23"
+   ],
+   "source_r1": null
+  },
+  {
+   "batch_id": "CRIT_TR_07",
+   "condition": "CRIT_TR",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_TR_07_s1",
+    "CRIT_TR_07_s2",
+    "CRIT_TR_07_s3",
+    "CRIT_TR_07_s4",
+    "CRIT_TR_07_s5"
+   ],
+   "item_ids": [
+    "333",
+    "52",
+    "178",
+    "79",
+    "29"
+   ],
+   "source_r1": null
+  },
+  {
+   "batch_id": "CRIT_TR_08",
+   "condition": "CRIT_TR",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_TR_08_s1",
+    "CRIT_TR_08_s2",
+    "CRIT_TR_08_s3",
+    "CRIT_TR_08_s4",
+    "CRIT_TR_08_s5"
+   ],
+   "item_ids": [
+    "32",
+    "147",
+    "328",
+    "37",
+    "12"
+   ],
+   "source_r1": null
+  },
+  {
+   "batch_id": "CRIT_TR_09",
+   "condition": "CRIT_TR",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_TR_09_s1",
+    "CRIT_TR_09_s2",
+    "CRIT_TR_09_s3",
+    "CRIT_TR_09_s4",
+    "CRIT_TR_09_s5"
+   ],
+   "item_ids": [
+    "311",
+    "282",
+    "112",
+    "88",
+    "115"
+   ],
+   "source_r1": null
+  },
+  {
+   "batch_id": "CRIT_TR_10",
+   "condition": "CRIT_TR",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_TR_10_s1",
+    "CRIT_TR_10_s2",
+    "CRIT_TR_10_s3",
+    "CRIT_TR_10_s4",
+    "CRIT_TR_10_s5"
+   ],
+   "item_ids": [
+    "68",
+    "33",
+    "201",
+    "90",
+    "9"
+   ],
+   "source_r1": null
+  },
+  {
+   "batch_id": "CRIT_TR_11",
+   "condition": "CRIT_TR",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_TR_11_s1",
+    "CRIT_TR_11_s2",
+    "CRIT_TR_11_s3",
+    "CRIT_TR_11_s4",
+    "CRIT_TR_11_s5"
+   ],
+   "item_ids": [
+    "244",
+    "126",
+    "220",
+    "144",
+    "87"
+   ],
+   "source_r1": null
+  },
+  {
+   "batch_id": "CRIT_TR_12",
+   "condition": "CRIT_TR",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_TR_12_s1",
+    "CRIT_TR_12_s2",
+    "CRIT_TR_12_s3",
+    "CRIT_TR_12_s4",
+    "CRIT_TR_12_s5"
+   ],
+   "item_ids": [
+    "225",
+    "309",
+    "265",
+    "130",
+    "337"
+   ],
+   "source_r1": null
+  },
+  {
+   "batch_id": "CRIT_TR_13",
+   "condition": "CRIT_TR",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_TR_13_s1",
+    "CRIT_TR_13_s2",
+    "CRIT_TR_13_s3",
+    "CRIT_TR_13_s4",
+    "CRIT_TR_13_s5"
+   ],
+   "item_ids": [
+    "20",
+    "226",
+    "114",
+    "261",
+    "122"
+   ],
+   "source_r1": null
+  },
+  {
+   "batch_id": "CRIT_TR_14",
+   "condition": "CRIT_TR",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_TR_14_s1",
+    "CRIT_TR_14_s2",
+    "CRIT_TR_14_s3",
+    "CRIT_TR_14_s4",
+    "CRIT_TR_14_s5"
+   ],
+   "item_ids": [
+    "133",
+    "252",
+    "254",
+    "350",
+    "67"
+   ],
+   "source_r1": null
+  },
+  {
+   "batch_id": "CRIT_TR_15",
+   "condition": "CRIT_TR",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_TR_15_s1",
+    "CRIT_TR_15_s2",
+    "CRIT_TR_15_s3",
+    "CRIT_TR_15_s4",
+    "CRIT_TR_15_s5"
+   ],
+   "item_ids": [
+    "304",
+    "347",
+    "105",
+    "235",
+    "56"
+   ],
+   "source_r1": null
+  },
+  {
+   "batch_id": "CRIT_TR_16",
+   "condition": "CRIT_TR",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_TR_16_s1",
+    "CRIT_TR_16_s2",
+    "CRIT_TR_16_s3",
+    "CRIT_TR_16_s4",
+    "CRIT_TR_16_s5"
+   ],
+   "item_ids": [
+    "170",
+    "5",
+    "132",
+    "8",
+    "2"
+   ],
+   "source_r1": null
+  },
+  {
+   "batch_id": "CRIT_TR_17",
+   "condition": "CRIT_TR",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_TR_17_s1",
+    "CRIT_TR_17_s2",
+    "CRIT_TR_17_s3",
+    "CRIT_TR_17_s4",
+    "CRIT_TR_17_s5"
+   ],
+   "item_ids": [
+    "308",
+    "260",
+    "299",
+    "224",
+    "286"
+   ],
+   "source_r1": null
+  },
+  {
+   "batch_id": "CRIT_TR_18",
+   "condition": "CRIT_TR",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_TR_18_s1",
+    "CRIT_TR_18_s2",
+    "CRIT_TR_18_s3",
+    "CRIT_TR_18_s4",
+    "CRIT_TR_18_s5"
+   ],
+   "item_ids": [
+    "47",
+    "181",
+    "71",
+    "192",
+    "217"
+   ],
+   "source_r1": null
+  },
+  {
+   "batch_id": "CRIT_TR_19",
+   "condition": "CRIT_TR",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_TR_19_s1",
+    "CRIT_TR_19_s2",
+    "CRIT_TR_19_s3",
+    "CRIT_TR_19_s4",
+    "CRIT_TR_19_s5"
+   ],
+   "item_ids": [
+    "173",
+    "248",
+    "131",
+    "97",
+    "269"
+   ],
+   "source_r1": null
+  },
+  {
+   "batch_id": "CRIT_TR_20",
+   "condition": "CRIT_TR",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_TR_20_s1",
+    "CRIT_TR_20_s2",
+    "CRIT_TR_20_s3",
+    "CRIT_TR_20_s4",
+    "CRIT_TR_20_s5"
+   ],
+   "item_ids": [
+    "60",
+    "180",
+    "293",
+    "297",
+    "139"
+   ],
+   "source_r1": null
+  },
+  {
+   "batch_id": "CRIT_TR_21",
+   "condition": "CRIT_TR",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_TR_21_s1",
+    "CRIT_TR_21_s2",
+    "CRIT_TR_21_s3",
+    "CRIT_TR_21_s4",
+    "CRIT_TR_21_s5"
+   ],
+   "item_ids": [
+    "160",
+    "85",
+    "145",
+    "127",
+    "21"
+   ],
+   "source_r1": null
+  },
+  {
+   "batch_id": "CRIT_TR_22",
+   "condition": "CRIT_TR",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_TR_22_s1",
+    "CRIT_TR_22_s2",
+    "CRIT_TR_22_s3",
+    "CRIT_TR_22_s4",
+    "CRIT_TR_22_s5"
+   ],
+   "item_ids": [
+    "263",
+    "338",
+    "83",
+    "154",
+    "66"
+   ],
+   "source_r1": null
+  },
+  {
+   "batch_id": "CRIT_TR_23",
+   "condition": "CRIT_TR",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_TR_23_s1",
+    "CRIT_TR_23_s2",
+    "CRIT_TR_23_s3",
+    "CRIT_TR_23_s4",
+    "CRIT_TR_23_s5"
+   ],
+   "item_ids": [
+    "125",
+    "227",
+    "156",
+    "89",
+    "280"
+   ],
+   "source_r1": null
+  },
+  {
+   "batch_id": "CRIT_TR_24",
+   "condition": "CRIT_TR",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_TR_24_s1",
+    "CRIT_TR_24_s2",
+    "CRIT_TR_24_s3",
+    "CRIT_TR_24_s4",
+    "CRIT_TR_24_s5"
+   ],
+   "item_ids": [
+    "344",
+    "102",
+    "134",
+    "298",
+    "223"
+   ],
+   "source_r1": null
+  },
+  {
+   "batch_id": "CRIT_TR_25",
+   "condition": "CRIT_TR",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_TR_25_s1",
+    "CRIT_TR_25_s2",
+    "CRIT_TR_25_s3",
+    "CRIT_TR_25_s4",
+    "CRIT_TR_25_s5"
+   ],
+   "item_ids": [
+    "345",
+    "258",
+    "284",
+    "77",
+    "288"
+   ],
+   "source_r1": null
+  },
+  {
+   "batch_id": "CRIT_TR_26",
+   "condition": "CRIT_TR",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_TR_26_s1",
+    "CRIT_TR_26_s2",
+    "CRIT_TR_26_s3",
+    "CRIT_TR_26_s4",
+    "CRIT_TR_26_s5"
+   ],
+   "item_ids": [
+    "208",
+    "276",
+    "75",
+    "341",
+    "285"
+   ],
+   "source_r1": null
+  },
+  {
+   "batch_id": "CRIT_TR_27",
+   "condition": "CRIT_TR",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_TR_27_s1",
+    "CRIT_TR_27_s2",
+    "CRIT_TR_27_s3",
+    "CRIT_TR_27_s4",
+    "CRIT_TR_27_s5"
+   ],
+   "item_ids": [
+    "242",
+    "310",
+    "30",
+    "234",
+    "317"
+   ],
+   "source_r1": null
+  },
+  {
+   "batch_id": "CRIT_TR_28",
+   "condition": "CRIT_TR",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_TR_28_s1",
+    "CRIT_TR_28_s2",
+    "CRIT_TR_28_s3",
+    "CRIT_TR_28_s4",
+    "CRIT_TR_28_s5"
+   ],
+   "item_ids": [
+    "31",
+    "236",
+    "76",
+    "35",
+    "199"
+   ],
+   "source_r1": null
+  },
+  {
+   "batch_id": "CRIT_TR_29",
+   "condition": "CRIT_TR",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_TR_29_s1",
+    "CRIT_TR_29_s2",
+    "CRIT_TR_29_s3",
+    "CRIT_TR_29_s4",
+    "CRIT_TR_29_s5"
+   ],
+   "item_ids": [
+    "166",
+    "55",
+    "228",
+    "238",
+    "59"
+   ],
+   "source_r1": null
+  },
+  {
+   "batch_id": "CRIT_R1_00",
+   "condition": "CRIT_R1",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_R1_00_s1",
+    "CRIT_R1_00_s2",
+    "CRIT_R1_00_s3",
+    "CRIT_R1_00_s4",
+    "CRIT_R1_00_s5"
+   ],
+   "item_ids": [
+    "255",
+    "196",
+    "206",
+    "306",
+    "43"
+   ],
+   "source_r1": null
+  },
+  {
+   "batch_id": "CRIT_R1_01",
+   "condition": "CRIT_R1",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_R1_01_s1",
+    "CRIT_R1_01_s2",
+    "CRIT_R1_01_s3",
+    "CRIT_R1_01_s4",
+    "CRIT_R1_01_s5"
+   ],
+   "item_ids": [
+    "239",
+    "216",
+    "135",
+    "182",
+    "16"
+   ],
+   "source_r1": null
+  },
+  {
+   "batch_id": "CRIT_R1_02",
+   "condition": "CRIT_R1",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_R1_02_s1",
+    "CRIT_R1_02_s2",
+    "CRIT_R1_02_s3",
+    "CRIT_R1_02_s4",
+    "CRIT_R1_02_s5"
+   ],
+   "item_ids": [
+    "91",
+    "233",
+    "162",
+    "184",
+    "291"
+   ],
+   "source_r1": null
+  },
+  {
+   "batch_id": "CRIT_R1_03",
+   "condition": "CRIT_R1",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_R1_03_s1",
+    "CRIT_R1_03_s2",
+    "CRIT_R1_03_s3",
+    "CRIT_R1_03_s4",
+    "CRIT_R1_03_s5"
+   ],
+   "item_ids": [
+    "54",
+    "168",
+    "197",
+    "336",
+    "270"
+   ],
+   "source_r1": null
+  },
+  {
+   "batch_id": "CRIT_R1_04",
+   "condition": "CRIT_R1",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_R1_04_s1",
+    "CRIT_R1_04_s2",
+    "CRIT_R1_04_s3",
+    "CRIT_R1_04_s4",
+    "CRIT_R1_04_s5"
+   ],
+   "item_ids": [
+    "213",
+    "107",
+    "335",
+    "167",
+    "161"
+   ],
+   "source_r1": null
+  },
+  {
+   "batch_id": "CRIT_R1_05",
+   "condition": "CRIT_R1",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_R1_05_s1",
+    "CRIT_R1_05_s2",
+    "CRIT_R1_05_s3",
+    "CRIT_R1_05_s4",
+    "CRIT_R1_05_s5"
+   ],
+   "item_ids": [
+    "155",
+    "14",
+    "128",
+    "142",
+    "247"
+   ],
+   "source_r1": null
+  },
+  {
+   "batch_id": "CRIT_R1_06",
+   "condition": "CRIT_R1",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_R1_06_s1",
+    "CRIT_R1_06_s2",
+    "CRIT_R1_06_s3",
+    "CRIT_R1_06_s4",
+    "CRIT_R1_06_s5"
+   ],
+   "item_ids": [
+    "106",
+    "209",
+    "316",
+    "302",
+    "277"
+   ],
+   "source_r1": null
+  },
+  {
+   "batch_id": "CRIT_R1_07",
+   "condition": "CRIT_R1",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_R1_07_s1",
+    "CRIT_R1_07_s2",
+    "CRIT_R1_07_s3",
+    "CRIT_R1_07_s4",
+    "CRIT_R1_07_s5"
+   ],
+   "item_ids": [
+    "187",
+    "7",
+    "1",
+    "323",
+    "257"
+   ],
+   "source_r1": null
+  },
+  {
+   "batch_id": "CRIT_R1_08",
+   "condition": "CRIT_R1",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_R1_08_s1",
+    "CRIT_R1_08_s2",
+    "CRIT_R1_08_s3",
+    "CRIT_R1_08_s4",
+    "CRIT_R1_08_s5"
+   ],
+   "item_ids": [
+    "253",
+    "113",
+    "221",
+    "78",
+    "11"
+   ],
+   "source_r1": null
+  },
+  {
+   "batch_id": "CRIT_R1_09",
+   "condition": "CRIT_R1",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_R1_09_s1",
+    "CRIT_R1_09_s2",
+    "CRIT_R1_09_s3",
+    "CRIT_R1_09_s4",
+    "CRIT_R1_09_s5"
+   ],
+   "item_ids": [
+    "10",
+    "300",
+    "121",
+    "40",
+    "348"
+   ],
+   "source_r1": null
+  },
+  {
+   "batch_id": "CRIT_R1_10",
+   "condition": "CRIT_R1",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_R1_10_s1",
+    "CRIT_R1_10_s2",
+    "CRIT_R1_10_s3",
+    "CRIT_R1_10_s4",
+    "CRIT_R1_10_s5"
+   ],
+   "item_ids": [
+    "275",
+    "61",
+    "327",
+    "93",
+    "64"
+   ],
+   "source_r1": null
+  },
+  {
+   "batch_id": "CRIT_R1_11",
+   "condition": "CRIT_R1",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_R1_11_s1",
+    "CRIT_R1_11_s2",
+    "CRIT_R1_11_s3",
+    "CRIT_R1_11_s4",
+    "CRIT_R1_11_s5"
+   ],
+   "item_ids": [
+    "34",
+    "290",
+    "24",
+    "251",
+    "86"
+   ],
+   "source_r1": null
+  },
+  {
+   "batch_id": "CRIT_R1_12",
+   "condition": "CRIT_R1",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_R1_12_s1",
+    "CRIT_R1_12_s2",
+    "CRIT_R1_12_s3",
+    "CRIT_R1_12_s4",
+    "CRIT_R1_12_s5"
+   ],
+   "item_ids": [
+    "287",
+    "141",
+    "312",
+    "95",
+    "174"
+   ],
+   "source_r1": null
+  },
+  {
+   "batch_id": "CRIT_R1_13",
+   "condition": "CRIT_R1",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_R1_13_s1",
+    "CRIT_R1_13_s2",
+    "CRIT_R1_13_s3",
+    "CRIT_R1_13_s4",
+    "CRIT_R1_13_s5"
+   ],
+   "item_ids": [
+    "331",
+    "215",
+    "15",
+    "203",
+    "222"
+   ],
+   "source_r1": null
+  },
+  {
+   "batch_id": "CRIT_R1_14",
+   "condition": "CRIT_R1",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_R1_14_s1",
+    "CRIT_R1_14_s2",
+    "CRIT_R1_14_s3",
+    "CRIT_R1_14_s4",
+    "CRIT_R1_14_s5"
+   ],
+   "item_ids": [
+    "204",
+    "245",
+    "346",
+    "243",
+    "3"
+   ],
+   "source_r1": null
+  },
+  {
+   "batch_id": "CRIT_R1_15",
+   "condition": "CRIT_R1",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_R1_15_s1",
+    "CRIT_R1_15_s2",
+    "CRIT_R1_15_s3",
+    "CRIT_R1_15_s4",
+    "CRIT_R1_15_s5"
+   ],
+   "item_ids": [
+    "96",
+    "109",
+    "319",
+    "172",
+    "267"
+   ],
+   "source_r1": null
+  },
+  {
+   "batch_id": "CRIT_R1_16",
+   "condition": "CRIT_R1",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_R1_16_s1",
+    "CRIT_R1_16_s2",
+    "CRIT_R1_16_s3",
+    "CRIT_R1_16_s4",
+    "CRIT_R1_16_s5"
+   ],
+   "item_ids": [
+    "289",
+    "104",
+    "70",
+    "296",
+    "315"
+   ],
+   "source_r1": null
+  },
+  {
+   "batch_id": "CRIT_R1_17",
+   "condition": "CRIT_R1",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_R1_17_s1",
+    "CRIT_R1_17_s2",
+    "CRIT_R1_17_s3",
+    "CRIT_R1_17_s4",
+    "CRIT_R1_17_s5"
+   ],
+   "item_ids": [
+    "283",
+    "274",
+    "186",
+    "46",
+    "259"
+   ],
+   "source_r1": null
+  },
+  {
+   "batch_id": "CRIT_R1_18",
+   "condition": "CRIT_R1",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_R1_18_s1",
+    "CRIT_R1_18_s2",
+    "CRIT_R1_18_s3",
+    "CRIT_R1_18_s4",
+    "CRIT_R1_18_s5"
+   ],
+   "item_ids": [
+    "108",
+    "326",
+    "195",
+    "129",
+    "237"
+   ],
+   "source_r1": null
+  },
+  {
+   "batch_id": "CRIT_R1_19",
+   "condition": "CRIT_R1",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_R1_19_s1",
+    "CRIT_R1_19_s2",
+    "CRIT_R1_19_s3",
+    "CRIT_R1_19_s4",
+    "CRIT_R1_19_s5"
+   ],
+   "item_ids": [
+    "179",
+    "150",
+    "329",
+    "256",
+    "211"
+   ],
+   "source_r1": null
+  },
+  {
+   "batch_id": "CRIT_R1_20",
+   "condition": "CRIT_R1",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_R1_20_s1",
+    "CRIT_R1_20_s2",
+    "CRIT_R1_20_s3",
+    "CRIT_R1_20_s4",
+    "CRIT_R1_20_s5"
+   ],
+   "item_ids": [
+    "110",
+    "119",
+    "50",
+    "53",
+    "124"
+   ],
+   "source_r1": null
+  },
+  {
+   "batch_id": "CRIT_R1_21",
+   "condition": "CRIT_R1",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_R1_21_s1",
+    "CRIT_R1_21_s2",
+    "CRIT_R1_21_s3",
+    "CRIT_R1_21_s4",
+    "CRIT_R1_21_s5"
+   ],
+   "item_ids": [
+    "158",
+    "138",
+    "202",
+    "140",
+    "13"
+   ],
+   "source_r1": null
+  },
+  {
+   "batch_id": "CRIT_R1_22",
+   "condition": "CRIT_R1",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_R1_22_s1",
+    "CRIT_R1_22_s2",
+    "CRIT_R1_22_s3",
+    "CRIT_R1_22_s4",
+    "CRIT_R1_22_s5"
+   ],
+   "item_ids": [
+    "177",
+    "210",
+    "266",
+    "295",
+    "49"
+   ],
+   "source_r1": null
+  },
+  {
+   "batch_id": "CRIT_R1_23",
+   "condition": "CRIT_R1",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_R1_23_s1",
+    "CRIT_R1_23_s2",
+    "CRIT_R1_23_s3",
+    "CRIT_R1_23_s4",
+    "CRIT_R1_23_s5"
+   ],
+   "item_ids": [
+    "273",
+    "17",
+    "262",
+    "219",
+    "103"
+   ],
+   "source_r1": null
+  },
+  {
+   "batch_id": "CRIT_R1_24",
+   "condition": "CRIT_R1",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_R1_24_s1",
+    "CRIT_R1_24_s2",
+    "CRIT_R1_24_s3",
+    "CRIT_R1_24_s4",
+    "CRIT_R1_24_s5"
+   ],
+   "item_ids": [
+    "175",
+    "342",
+    "169",
+    "281",
+    "218"
+   ],
+   "source_r1": null
+  },
+  {
+   "batch_id": "CRIT_R1_25",
+   "condition": "CRIT_R1",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_R1_25_s1",
+    "CRIT_R1_25_s2",
+    "CRIT_R1_25_s3",
+    "CRIT_R1_25_s4",
+    "CRIT_R1_25_s5"
+   ],
+   "item_ids": [
+    "191",
+    "157",
+    "80",
+    "48",
+    "343"
+   ],
+   "source_r1": null
+  },
+  {
+   "batch_id": "CRIT_R1_26",
+   "condition": "CRIT_R1",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_R1_26_s1",
+    "CRIT_R1_26_s2",
+    "CRIT_R1_26_s3",
+    "CRIT_R1_26_s4",
+    "CRIT_R1_26_s5"
+   ],
+   "item_ids": [
+    "325",
+    "241",
+    "143",
+    "198",
+    "116"
+   ],
+   "source_r1": null
+  },
+  {
+   "batch_id": "CRIT_R1_27",
+   "condition": "CRIT_R1",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_R1_27_s1",
+    "CRIT_R1_27_s2",
+    "CRIT_R1_27_s3",
+    "CRIT_R1_27_s4",
+    "CRIT_R1_27_s5"
+   ],
+   "item_ids": [
+    "136",
+    "74",
+    "148",
+    "6",
+    "231"
+   ],
+   "source_r1": null
+  },
+  {
+   "batch_id": "CRIT_R1_28",
+   "condition": "CRIT_R1",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_R1_28_s1",
+    "CRIT_R1_28_s2",
+    "CRIT_R1_28_s3",
+    "CRIT_R1_28_s4",
+    "CRIT_R1_28_s5"
+   ],
+   "item_ids": [
+    "94",
+    "349",
+    "176",
+    "332",
+    "36"
+   ],
+   "source_r1": null
+  },
+  {
+   "batch_id": "CRIT_R1_29",
+   "condition": "CRIT_R1",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_R1_29_s1",
+    "CRIT_R1_29_s2",
+    "CRIT_R1_29_s3",
+    "CRIT_R1_29_s4",
+    "CRIT_R1_29_s5"
+   ],
+   "item_ids": [
+    "82",
+    "313",
+    "171",
+    "193",
+    "25"
+   ],
+   "source_r1": null
+  },
+  {
+   "batch_id": "CRIT_R1_30",
+   "condition": "CRIT_R1",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_R1_30_s1",
+    "CRIT_R1_30_s2",
+    "CRIT_R1_30_s3",
+    "CRIT_R1_30_s4",
+    "CRIT_R1_30_s5"
+   ],
+   "item_ids": [
+    "272",
+    "230",
+    "232",
+    "81",
+    "294"
+   ],
+   "source_r1": null
+  },
+  {
+   "batch_id": "CRIT_R1_31",
+   "condition": "CRIT_R1",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_R1_31_s1",
+    "CRIT_R1_31_s2",
+    "CRIT_R1_31_s3",
+    "CRIT_R1_31_s4",
+    "CRIT_R1_31_s5"
+   ],
+   "item_ids": [
+    "189",
+    "92",
+    "26",
+    "249",
+    "27"
+   ],
+   "source_r1": null
+  },
+  {
+   "batch_id": "CRIT_R1_32",
+   "condition": "CRIT_R1",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_R1_32_s1",
+    "CRIT_R1_32_s2",
+    "CRIT_R1_32_s3",
+    "CRIT_R1_32_s4",
+    "CRIT_R1_32_s5"
+   ],
+   "item_ids": [
+    "118",
+    "63",
+    "149",
+    "22",
+    "200"
+   ],
+   "source_r1": null
+  },
+  {
+   "batch_id": "CRIT_R1_33",
+   "condition": "CRIT_R1",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_R1_33_s1",
+    "CRIT_R1_33_s2",
+    "CRIT_R1_33_s3",
+    "CRIT_R1_33_s4",
+    "CRIT_R1_33_s5"
+   ],
+   "item_ids": [
+    "322",
+    "214",
+    "42",
+    "321",
+    "318"
+   ],
+   "source_r1": null
+  },
+  {
+   "batch_id": "CRIT_R1_34",
+   "condition": "CRIT_R1",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_R1_34_s1",
+    "CRIT_R1_34_s2",
+    "CRIT_R1_34_s3",
+    "CRIT_R1_34_s4",
+    "CRIT_R1_34_s5"
+   ],
+   "item_ids": [
+    "111",
+    "117",
+    "229",
+    "57",
+    "250"
+   ],
+   "source_r1": null
+  },
+  {
+   "batch_id": "CRIT_R1_35",
+   "condition": "CRIT_R1",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_R1_35_s1",
+    "CRIT_R1_35_s2",
+    "CRIT_R1_35_s3",
+    "CRIT_R1_35_s4",
+    "CRIT_R1_35_s5"
+   ],
+   "item_ids": [
+    "153",
+    "65",
+    "301",
+    "58",
+    "4"
+   ],
+   "source_r1": null
+  },
+  {
+   "batch_id": "CRIT_R1_36",
+   "condition": "CRIT_R1",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_R1_36_s1",
+    "CRIT_R1_36_s2",
+    "CRIT_R1_36_s3",
+    "CRIT_R1_36_s4",
+    "CRIT_R1_36_s5"
+   ],
+   "item_ids": [
+    "292",
+    "159",
+    "246",
+    "240",
+    "278"
+   ],
+   "source_r1": null
+  },
+  {
+   "batch_id": "CRIT_R1_37",
+   "condition": "CRIT_R1",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_R1_37_s1",
+    "CRIT_R1_37_s2",
+    "CRIT_R1_37_s3",
+    "CRIT_R1_37_s4",
+    "CRIT_R1_37_s5"
+   ],
+   "item_ids": [
+    "188",
+    "205",
+    "123",
+    "330",
+    "19"
+   ],
+   "source_r1": null
+  },
+  {
+   "batch_id": "CRIT_R1_38",
+   "condition": "CRIT_R1",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_R1_38_s1",
+    "CRIT_R1_38_s2",
+    "CRIT_R1_38_s3",
+    "CRIT_R1_38_s4",
+    "CRIT_R1_38_s5"
+   ],
+   "item_ids": [
+    "146",
+    "307",
+    "163",
+    "152",
+    "183"
+   ],
+   "source_r1": null
+  },
+  {
+   "batch_id": "CRIT_R1_39",
+   "condition": "CRIT_R1",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_R1_39_s1",
+    "CRIT_R1_39_s2",
+    "CRIT_R1_39_s3",
+    "CRIT_R1_39_s4",
+    "CRIT_R1_39_s5"
+   ],
+   "item_ids": [
+    "339",
+    "44",
+    "151",
+    "62",
+    "207"
+   ],
+   "source_r1": null
+  },
+  {
+   "batch_id": "CRIT_R2_00",
+   "condition": "CRIT_R2",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_R2_00_s1",
+    "CRIT_R2_00_s2",
+    "CRIT_R2_00_s3",
+    "CRIT_R2_00_s4",
+    "CRIT_R2_00_s5"
+   ],
+   "item_ids": [
+    "255",
+    "196",
+    "206",
+    "306",
+    "43"
+   ],
+   "source_r1": "CRIT_R1_00"
+  },
+  {
+   "batch_id": "CRIT_R2_01",
+   "condition": "CRIT_R2",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_R2_01_s1",
+    "CRIT_R2_01_s2",
+    "CRIT_R2_01_s3",
+    "CRIT_R2_01_s4",
+    "CRIT_R2_01_s5"
+   ],
+   "item_ids": [
+    "239",
+    "216",
+    "135",
+    "182",
+    "16"
+   ],
+   "source_r1": "CRIT_R1_01"
+  },
+  {
+   "batch_id": "CRIT_R2_03",
+   "condition": "CRIT_R2",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_R2_03_s1",
+    "CRIT_R2_03_s2",
+    "CRIT_R2_03_s3",
+    "CRIT_R2_03_s4",
+    "CRIT_R2_03_s5"
+   ],
+   "item_ids": [
+    "54",
+    "168",
+    "197",
+    "336",
+    "270"
+   ],
+   "source_r1": "CRIT_R1_03"
+  },
+  {
+   "batch_id": "CRIT_R2_05",
+   "condition": "CRIT_R2",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_R2_05_s1",
+    "CRIT_R2_05_s2",
+    "CRIT_R2_05_s3",
+    "CRIT_R2_05_s4",
+    "CRIT_R2_05_s5"
+   ],
+   "item_ids": [
+    "155",
+    "14",
+    "128",
+    "142",
+    "247"
+   ],
+   "source_r1": "CRIT_R1_05"
+  },
+  {
+   "batch_id": "CRIT_R2_06",
+   "condition": "CRIT_R2",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_R2_06_s1",
+    "CRIT_R2_06_s2",
+    "CRIT_R2_06_s3",
+    "CRIT_R2_06_s4",
+    "CRIT_R2_06_s5"
+   ],
+   "item_ids": [
+    "106",
+    "209",
+    "316",
+    "302",
+    "277"
+   ],
+   "source_r1": "CRIT_R1_06"
+  },
+  {
+   "batch_id": "CRIT_R2_07",
+   "condition": "CRIT_R2",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_R2_07_s1",
+    "CRIT_R2_07_s2",
+    "CRIT_R2_07_s3",
+    "CRIT_R2_07_s4",
+    "CRIT_R2_07_s5"
+   ],
+   "item_ids": [
+    "187",
+    "7",
+    "1",
+    "323",
+    "257"
+   ],
+   "source_r1": "CRIT_R1_07"
+  },
+  {
+   "batch_id": "CRIT_R2_11",
+   "condition": "CRIT_R2",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_R2_11_s1",
+    "CRIT_R2_11_s2",
+    "CRIT_R2_11_s3",
+    "CRIT_R2_11_s4",
+    "CRIT_R2_11_s5"
+   ],
+   "item_ids": [
+    "34",
+    "290",
+    "24",
+    "251",
+    "86"
+   ],
+   "source_r1": "CRIT_R1_11"
+  },
+  {
+   "batch_id": "CRIT_R2_14",
+   "condition": "CRIT_R2",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_R2_14_s1",
+    "CRIT_R2_14_s2",
+    "CRIT_R2_14_s3",
+    "CRIT_R2_14_s4",
+    "CRIT_R2_14_s5"
+   ],
+   "item_ids": [
+    "204",
+    "245",
+    "346",
+    "243",
+    "3"
+   ],
+   "source_r1": "CRIT_R1_14"
+  },
+  {
+   "batch_id": "CRIT_R2_15",
+   "condition": "CRIT_R2",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_R2_15_s1",
+    "CRIT_R2_15_s2",
+    "CRIT_R2_15_s3",
+    "CRIT_R2_15_s4",
+    "CRIT_R2_15_s5"
+   ],
+   "item_ids": [
+    "96",
+    "109",
+    "319",
+    "172",
+    "267"
+   ],
+   "source_r1": "CRIT_R1_15"
+  },
+  {
+   "batch_id": "CRIT_R2_16",
+   "condition": "CRIT_R2",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_R2_16_s1",
+    "CRIT_R2_16_s2",
+    "CRIT_R2_16_s3",
+    "CRIT_R2_16_s4",
+    "CRIT_R2_16_s5"
+   ],
+   "item_ids": [
+    "289",
+    "104",
+    "70",
+    "296",
+    "315"
+   ],
+   "source_r1": "CRIT_R1_16"
+  },
+  {
+   "batch_id": "CRIT_R2_18",
+   "condition": "CRIT_R2",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_R2_18_s1",
+    "CRIT_R2_18_s2",
+    "CRIT_R2_18_s3",
+    "CRIT_R2_18_s4",
+    "CRIT_R2_18_s5"
+   ],
+   "item_ids": [
+    "108",
+    "326",
+    "195",
+    "129",
+    "237"
+   ],
+   "source_r1": "CRIT_R1_18"
+  },
+  {
+   "batch_id": "CRIT_R2_20",
+   "condition": "CRIT_R2",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_R2_20_s1",
+    "CRIT_R2_20_s2",
+    "CRIT_R2_20_s3",
+    "CRIT_R2_20_s4",
+    "CRIT_R2_20_s5"
+   ],
+   "item_ids": [
+    "110",
+    "119",
+    "50",
+    "53",
+    "124"
+   ],
+   "source_r1": "CRIT_R1_20"
+  },
+  {
+   "batch_id": "CRIT_R2_25",
+   "condition": "CRIT_R2",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_R2_25_s1",
+    "CRIT_R2_25_s2",
+    "CRIT_R2_25_s3",
+    "CRIT_R2_25_s4",
+    "CRIT_R2_25_s5"
+   ],
+   "item_ids": [
+    "191",
+    "157",
+    "80",
+    "48",
+    "343"
+   ],
+   "source_r1": "CRIT_R1_25"
+  },
+  {
+   "batch_id": "CRIT_R2_28",
+   "condition": "CRIT_R2",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_R2_28_s1",
+    "CRIT_R2_28_s2",
+    "CRIT_R2_28_s3",
+    "CRIT_R2_28_s4",
+    "CRIT_R2_28_s5"
+   ],
+   "item_ids": [
+    "94",
+    "349",
+    "176",
+    "332",
+    "36"
+   ],
+   "source_r1": "CRIT_R1_28"
+  },
+  {
+   "batch_id": "CRIT_R2_29",
+   "condition": "CRIT_R2",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_R2_29_s1",
+    "CRIT_R2_29_s2",
+    "CRIT_R2_29_s3",
+    "CRIT_R2_29_s4",
+    "CRIT_R2_29_s5"
+   ],
+   "item_ids": [
+    "82",
+    "313",
+    "171",
+    "193",
+    "25"
+   ],
+   "source_r1": "CRIT_R1_29"
+  },
+  {
+   "batch_id": "CRIT_R2_30",
+   "condition": "CRIT_R2",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_R2_30_s1",
+    "CRIT_R2_30_s2",
+    "CRIT_R2_30_s3",
+    "CRIT_R2_30_s4",
+    "CRIT_R2_30_s5"
+   ],
+   "item_ids": [
+    "272",
+    "230",
+    "232",
+    "81",
+    "294"
+   ],
+   "source_r1": "CRIT_R1_30"
+  },
+  {
+   "batch_id": "CRIT_R2_32",
+   "condition": "CRIT_R2",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_R2_32_s1",
+    "CRIT_R2_32_s2",
+    "CRIT_R2_32_s3",
+    "CRIT_R2_32_s4",
+    "CRIT_R2_32_s5"
+   ],
+   "item_ids": [
+    "118",
+    "63",
+    "149",
+    "22",
+    "200"
+   ],
+   "source_r1": "CRIT_R1_32"
+  },
+  {
+   "batch_id": "CRIT_R2_33",
+   "condition": "CRIT_R2",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_R2_33_s1",
+    "CRIT_R2_33_s2",
+    "CRIT_R2_33_s3",
+    "CRIT_R2_33_s4",
+    "CRIT_R2_33_s5"
+   ],
+   "item_ids": [
+    "322",
+    "214",
+    "42",
+    "321",
+    "318"
+   ],
+   "source_r1": "CRIT_R1_33"
+  },
+  {
+   "batch_id": "CRIT_R2_35",
+   "condition": "CRIT_R2",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_R2_35_s1",
+    "CRIT_R2_35_s2",
+    "CRIT_R2_35_s3",
+    "CRIT_R2_35_s4",
+    "CRIT_R2_35_s5"
+   ],
+   "item_ids": [
+    "153",
+    "65",
+    "301",
+    "58",
+    "4"
+   ],
+   "source_r1": "CRIT_R1_35"
+  },
+  {
+   "batch_id": "CRIT_R2_37",
+   "condition": "CRIT_R2",
+   "order": "forward",
+   "probe_ids": [
+    "CRIT_R2_37_s1",
+    "CRIT_R2_37_s2",
+    "CRIT_R2_37_s3",
+    "CRIT_R2_37_s4",
+    "CRIT_R2_37_s5"
+   ],
+   "item_ids": [
+    "188",
+    "205",
+    "123",
+    "330",
+    "19"
+   ],
+   "source_r1": "CRIT_R1_37"
+  },
+  {
+   "batch_id": "CRIT_ORD_00",
+   "condition": "CRIT_ORD",
+   "order": "reversed",
+   "probe_ids": [
+    "CRIT_ORD_00_s1",
+    "CRIT_ORD_00_s2",
+    "CRIT_ORD_00_s3",
+    "CRIT_ORD_00_s4",
+    "CRIT_ORD_00_s5"
+   ],
+   "item_ids": [
+    "43",
+    "306",
+    "206",
+    "196",
+    "255"
+   ],
+   "source_r1": "CRIT_R1_00"
+  },
+  {
+   "batch_id": "CRIT_ORD_01",
+   "condition": "CRIT_ORD",
+   "order": "reversed",
+   "probe_ids": [
+    "CRIT_ORD_01_s1",
+    "CRIT_ORD_01_s2",
+    "CRIT_ORD_01_s3",
+    "CRIT_ORD_01_s4",
+    "CRIT_ORD_01_s5"
+   ],
+   "item_ids": [
+    "16",
+    "182",
+    "135",
+    "216",
+    "239"
+   ],
+   "source_r1": "CRIT_R1_01"
+  },
+  {
+   "batch_id": "CRIT_ORD_03",
+   "condition": "CRIT_ORD",
+   "order": "reversed",
+   "probe_ids": [
+    "CRIT_ORD_03_s1",
+    "CRIT_ORD_03_s2",
+    "CRIT_ORD_03_s3",
+    "CRIT_ORD_03_s4",
+    "CRIT_ORD_03_s5"
+   ],
+   "item_ids": [
+    "270",
+    "336",
+    "197",
+    "168",
+    "54"
+   ],
+   "source_r1": "CRIT_R1_03"
+  },
+  {
+   "batch_id": "CRIT_ORD_05",
+   "condition": "CRIT_ORD",
+   "order": "reversed",
+   "probe_ids": [
+    "CRIT_ORD_05_s1",
+    "CRIT_ORD_05_s2",
+    "CRIT_ORD_05_s3",
+    "CRIT_ORD_05_s4",
+    "CRIT_ORD_05_s5"
+   ],
+   "item_ids": [
+    "247",
+    "142",
+    "128",
+    "14",
+    "155"
+   ],
+   "source_r1": "CRIT_R1_05"
+  },
+  {
+   "batch_id": "CRIT_ORD_06",
+   "condition": "CRIT_ORD",
+   "order": "reversed",
+   "probe_ids": [
+    "CRIT_ORD_06_s1",
+    "CRIT_ORD_06_s2",
+    "CRIT_ORD_06_s3",
+    "CRIT_ORD_06_s4",
+    "CRIT_ORD_06_s5"
+   ],
+   "item_ids": [
+    "277",
+    "302",
+    "316",
+    "209",
+    "106"
+   ],
+   "source_r1": "CRIT_R1_06"
+  },
+  {
+   "batch_id": "CRIT_ORD_07",
+   "condition": "CRIT_ORD",
+   "order": "reversed",
+   "probe_ids": [
+    "CRIT_ORD_07_s1",
+    "CRIT_ORD_07_s2",
+    "CRIT_ORD_07_s3",
+    "CRIT_ORD_07_s4",
+    "CRIT_ORD_07_s5"
+   ],
+   "item_ids": [
+    "257",
+    "323",
+    "1",
+    "7",
+    "187"
+   ],
+   "source_r1": "CRIT_R1_07"
+  },
+  {
+   "batch_id": "CRIT_ORD_11",
+   "condition": "CRIT_ORD",
+   "order": "reversed",
+   "probe_ids": [
+    "CRIT_ORD_11_s1",
+    "CRIT_ORD_11_s2",
+    "CRIT_ORD_11_s3",
+    "CRIT_ORD_11_s4",
+    "CRIT_ORD_11_s5"
+   ],
+   "item_ids": [
+    "86",
+    "251",
+    "24",
+    "290",
+    "34"
+   ],
+   "source_r1": "CRIT_R1_11"
+  },
+  {
+   "batch_id": "CRIT_ORD_14",
+   "condition": "CRIT_ORD",
+   "order": "reversed",
+   "probe_ids": [
+    "CRIT_ORD_14_s1",
+    "CRIT_ORD_14_s2",
+    "CRIT_ORD_14_s3",
+    "CRIT_ORD_14_s4",
+    "CRIT_ORD_14_s5"
+   ],
+   "item_ids": [
+    "3",
+    "243",
+    "346",
+    "245",
+    "204"
+   ],
+   "source_r1": "CRIT_R1_14"
+  },
+  {
+   "batch_id": "CRIT_ORD_15",
+   "condition": "CRIT_ORD",
+   "order": "reversed",
+   "probe_ids": [
+    "CRIT_ORD_15_s1",
+    "CRIT_ORD_15_s2",
+    "CRIT_ORD_15_s3",
+    "CRIT_ORD_15_s4",
+    "CRIT_ORD_15_s5"
+   ],
+   "item_ids": [
+    "267",
+    "172",
+    "319",
+    "109",
+    "96"
+   ],
+   "source_r1": "CRIT_R1_15"
+  },
+  {
+   "batch_id": "CRIT_ORD_16",
+   "condition": "CRIT_ORD",
+   "order": "reversed",
+   "probe_ids": [
+    "CRIT_ORD_16_s1",
+    "CRIT_ORD_16_s2",
+    "CRIT_ORD_16_s3",
+    "CRIT_ORD_16_s4",
+    "CRIT_ORD_16_s5"
+   ],
+   "item_ids": [
+    "315",
+    "296",
+    "70",
+    "104",
+    "289"
+   ],
+   "source_r1": "CRIT_R1_16"
+  },
+  {
+   "batch_id": "CRIT_ORD_18",
+   "condition": "CRIT_ORD",
+   "order": "reversed",
+   "probe_ids": [
+    "CRIT_ORD_18_s1",
+    "CRIT_ORD_18_s2",
+    "CRIT_ORD_18_s3",
+    "CRIT_ORD_18_s4",
+    "CRIT_ORD_18_s5"
+   ],
+   "item_ids": [
+    "237",
+    "129",
+    "195",
+    "326",
+    "108"
+   ],
+   "source_r1": "CRIT_R1_18"
+  },
+  {
+   "batch_id": "CRIT_ORD_20",
+   "condition": "CRIT_ORD",
+   "order": "reversed",
+   "probe_ids": [
+    "CRIT_ORD_20_s1",
+    "CRIT_ORD_20_s2",
+    "CRIT_ORD_20_s3",
+    "CRIT_ORD_20_s4",
+    "CRIT_ORD_20_s5"
+   ],
+   "item_ids": [
+    "124",
+    "53",
+    "50",
+    "119",
+    "110"
+   ],
+   "source_r1": "CRIT_R1_20"
+  },
+  {
+   "batch_id": "CRIT_ORD_25",
+   "condition": "CRIT_ORD",
+   "order": "reversed",
+   "probe_ids": [
+    "CRIT_ORD_25_s1",
+    "CRIT_ORD_25_s2",
+    "CRIT_ORD_25_s3",
+    "CRIT_ORD_25_s4",
+    "CRIT_ORD_25_s5"
+   ],
+   "item_ids": [
+    "343",
+    "48",
+    "80",
+    "157",
+    "191"
+   ],
+   "source_r1": "CRIT_R1_25"
+  },
+  {
+   "batch_id": "CRIT_ORD_28",
+   "condition": "CRIT_ORD",
+   "order": "reversed",
+   "probe_ids": [
+    "CRIT_ORD_28_s1",
+    "CRIT_ORD_28_s2",
+    "CRIT_ORD_28_s3",
+    "CRIT_ORD_28_s4",
+    "CRIT_ORD_28_s5"
+   ],
+   "item_ids": [
+    "36",
+    "332",
+    "176",
+    "349",
+    "94"
+   ],
+   "source_r1": "CRIT_R1_28"
+  },
+  {
+   "batch_id": "CRIT_ORD_29",
+   "condition": "CRIT_ORD",
+   "order": "reversed",
+   "probe_ids": [
+    "CRIT_ORD_29_s1",
+    "CRIT_ORD_29_s2",
+    "CRIT_ORD_29_s3",
+    "CRIT_ORD_29_s4",
+    "CRIT_ORD_29_s5"
+   ],
+   "item_ids": [
+    "25",
+    "193",
+    "171",
+    "313",
+    "82"
+   ],
+   "source_r1": "CRIT_R1_29"
+  },
+  {
+   "batch_id": "CRIT_ORD_30",
+   "condition": "CRIT_ORD",
+   "order": "reversed",
+   "probe_ids": [
+    "CRIT_ORD_30_s1",
+    "CRIT_ORD_30_s2",
+    "CRIT_ORD_30_s3",
+    "CRIT_ORD_30_s4",
+    "CRIT_ORD_30_s5"
+   ],
+   "item_ids": [
+    "294",
+    "81",
+    "232",
+    "230",
+    "272"
+   ],
+   "source_r1": "CRIT_R1_30"
+  },
+  {
+   "batch_id": "CRIT_ORD_32",
+   "condition": "CRIT_ORD",
+   "order": "reversed",
+   "probe_ids": [
+    "CRIT_ORD_32_s1",
+    "CRIT_ORD_32_s2",
+    "CRIT_ORD_32_s3",
+    "CRIT_ORD_32_s4",
+    "CRIT_ORD_32_s5"
+   ],
+   "item_ids": [
+    "200",
+    "22",
+    "149",
+    "63",
+    "118"
+   ],
+   "source_r1": "CRIT_R1_32"
+  },
+  {
+   "batch_id": "CRIT_ORD_33",
+   "condition": "CRIT_ORD",
+   "order": "reversed",
+   "probe_ids": [
+    "CRIT_ORD_33_s1",
+    "CRIT_ORD_33_s2",
+    "CRIT_ORD_33_s3",
+    "CRIT_ORD_33_s4",
+    "CRIT_ORD_33_s5"
+   ],
+   "item_ids": [
+    "318",
+    "321",
+    "42",
+    "214",
+    "322"
+   ],
+   "source_r1": "CRIT_R1_33"
+  },
+  {
+   "batch_id": "CRIT_ORD_35",
+   "condition": "CRIT_ORD",
+   "order": "reversed",
+   "probe_ids": [
+    "CRIT_ORD_35_s1",
+    "CRIT_ORD_35_s2",
+    "CRIT_ORD_35_s3",
+    "CRIT_ORD_35_s4",
+    "CRIT_ORD_35_s5"
+   ],
+   "item_ids": [
+    "4",
+    "58",
+    "301",
+    "65",
+    "153"
+   ],
+   "source_r1": "CRIT_R1_35"
+  },
+  {
+   "batch_id": "CRIT_ORD_37",
+   "condition": "CRIT_ORD",
+   "order": "reversed",
+   "probe_ids": [
+    "CRIT_ORD_37_s1",
+    "CRIT_ORD_37_s2",
+    "CRIT_ORD_37_s3",
+    "CRIT_ORD_37_s4",
+    "CRIT_ORD_37_s5"
+   ],
+   "item_ids": [
+    "19",
+    "330",
+    "123",
+    "205",
+    "188"
+   ],
+   "source_r1": "CRIT_R1_37"
+  },
+  {
+   "batch_id": "VERB_00",
+   "condition": "VERB",
+   "order": "forward",
+   "probe_ids": [
+    "VERB_00_s1",
+    "VERB_00_s2",
+    "VERB_00_s3",
+    "VERB_00_s4",
+    "VERB_00_s5"
+   ],
+   "item_ids": [
+    "255",
+    "196",
+    "206",
+    "306",
+    "43"
+   ],
+   "source_r1": "CRIT_R1_00"
+  },
+  {
+   "batch_id": "VERB_01",
+   "condition": "VERB",
+   "order": "forward",
+   "probe_ids": [
+    "VERB_01_s1",
+    "VERB_01_s2",
+    "VERB_01_s3",
+    "VERB_01_s4",
+    "VERB_01_s5"
+   ],
+   "item_ids": [
+    "239",
+    "216",
+    "135",
+    "182",
+    "16"
+   ],
+   "source_r1": "CRIT_R1_01"
+  },
+  {
+   "batch_id": "VERB_03",
+   "condition": "VERB",
+   "order": "forward",
+   "probe_ids": [
+    "VERB_03_s1",
+    "VERB_03_s2",
+    "VERB_03_s3",
+    "VERB_03_s4",
+    "VERB_03_s5"
+   ],
+   "item_ids": [
+    "54",
+    "168",
+    "197",
+    "336",
+    "270"
+   ],
+   "source_r1": "CRIT_R1_03"
+  },
+  {
+   "batch_id": "VERB_05",
+   "condition": "VERB",
+   "order": "forward",
+   "probe_ids": [
+    "VERB_05_s1",
+    "VERB_05_s2",
+    "VERB_05_s3",
+    "VERB_05_s4",
+    "VERB_05_s5"
+   ],
+   "item_ids": [
+    "155",
+    "14",
+    "128",
+    "142",
+    "247"
+   ],
+   "source_r1": "CRIT_R1_05"
+  },
+  {
+   "batch_id": "VERB_06",
+   "condition": "VERB",
+   "order": "forward",
+   "probe_ids": [
+    "VERB_06_s1",
+    "VERB_06_s2",
+    "VERB_06_s3",
+    "VERB_06_s4",
+    "VERB_06_s5"
+   ],
+   "item_ids": [
+    "106",
+    "209",
+    "316",
+    "302",
+    "277"
+   ],
+   "source_r1": "CRIT_R1_06"
+  },
+  {
+   "batch_id": "VERB_07",
+   "condition": "VERB",
+   "order": "forward",
+   "probe_ids": [
+    "VERB_07_s1",
+    "VERB_07_s2",
+    "VERB_07_s3",
+    "VERB_07_s4",
+    "VERB_07_s5"
+   ],
+   "item_ids": [
+    "187",
+    "7",
+    "1",
+    "323",
+    "257"
+   ],
+   "source_r1": "CRIT_R1_07"
+  },
+  {
+   "batch_id": "VERB_11",
+   "condition": "VERB",
+   "order": "forward",
+   "probe_ids": [
+    "VERB_11_s1",
+    "VERB_11_s2",
+    "VERB_11_s3",
+    "VERB_11_s4",
+    "VERB_11_s5"
+   ],
+   "item_ids": [
+    "34",
+    "290",
+    "24",
+    "251",
+    "86"
+   ],
+   "source_r1": "CRIT_R1_11"
+  },
+  {
+   "batch_id": "VERB_14",
+   "condition": "VERB",
+   "order": "forward",
+   "probe_ids": [
+    "VERB_14_s1",
+    "VERB_14_s2",
+    "VERB_14_s3",
+    "VERB_14_s4",
+    "VERB_14_s5"
+   ],
+   "item_ids": [
+    "204",
+    "245",
+    "346",
+    "243",
+    "3"
+   ],
+   "source_r1": "CRIT_R1_14"
+  },
+  {
+   "batch_id": "VERB_15",
+   "condition": "VERB",
+   "order": "forward",
+   "probe_ids": [
+    "VERB_15_s1",
+    "VERB_15_s2",
+    "VERB_15_s3",
+    "VERB_15_s4",
+    "VERB_15_s5"
+   ],
+   "item_ids": [
+    "96",
+    "109",
+    "319",
+    "172",
+    "267"
+   ],
+   "source_r1": "CRIT_R1_15"
+  },
+  {
+   "batch_id": "VERB_16",
+   "condition": "VERB",
+   "order": "forward",
+   "probe_ids": [
+    "VERB_16_s1",
+    "VERB_16_s2",
+    "VERB_16_s3",
+    "VERB_16_s4",
+    "VERB_16_s5"
+   ],
+   "item_ids": [
+    "289",
+    "104",
+    "70",
+    "296",
+    "315"
+   ],
+   "source_r1": "CRIT_R1_16"
+  },
+  {
+   "batch_id": "VERB_18",
+   "condition": "VERB",
+   "order": "forward",
+   "probe_ids": [
+    "VERB_18_s1",
+    "VERB_18_s2",
+    "VERB_18_s3",
+    "VERB_18_s4",
+    "VERB_18_s5"
+   ],
+   "item_ids": [
+    "108",
+    "326",
+    "195",
+    "129",
+    "237"
+   ],
+   "source_r1": "CRIT_R1_18"
+  },
+  {
+   "batch_id": "VERB_20",
+   "condition": "VERB",
+   "order": "forward",
+   "probe_ids": [
+    "VERB_20_s1",
+    "VERB_20_s2",
+    "VERB_20_s3",
+    "VERB_20_s4",
+    "VERB_20_s5"
+   ],
+   "item_ids": [
+    "110",
+    "119",
+    "50",
+    "53",
+    "124"
+   ],
+   "source_r1": "CRIT_R1_20"
+  },
+  {
+   "batch_id": "VERB_25",
+   "condition": "VERB",
+   "order": "forward",
+   "probe_ids": [
+    "VERB_25_s1",
+    "VERB_25_s2",
+    "VERB_25_s3",
+    "VERB_25_s4",
+    "VERB_25_s5"
+   ],
+   "item_ids": [
+    "191",
+    "157",
+    "80",
+    "48",
+    "343"
+   ],
+   "source_r1": "CRIT_R1_25"
+  },
+  {
+   "batch_id": "VERB_28",
+   "condition": "VERB",
+   "order": "forward",
+   "probe_ids": [
+    "VERB_28_s1",
+    "VERB_28_s2",
+    "VERB_28_s3",
+    "VERB_28_s4",
+    "VERB_28_s5"
+   ],
+   "item_ids": [
+    "94",
+    "349",
+    "176",
+    "332",
+    "36"
+   ],
+   "source_r1": "CRIT_R1_28"
+  },
+  {
+   "batch_id": "VERB_29",
+   "condition": "VERB",
+   "order": "forward",
+   "probe_ids": [
+    "VERB_29_s1",
+    "VERB_29_s2",
+    "VERB_29_s3",
+    "VERB_29_s4",
+    "VERB_29_s5"
+   ],
+   "item_ids": [
+    "82",
+    "313",
+    "171",
+    "193",
+    "25"
+   ],
+   "source_r1": "CRIT_R1_29"
+  },
+  {
+   "batch_id": "VERB_30",
+   "condition": "VERB",
+   "order": "forward",
+   "probe_ids": [
+    "VERB_30_s1",
+    "VERB_30_s2",
+    "VERB_30_s3",
+    "VERB_30_s4",
+    "VERB_30_s5"
+   ],
+   "item_ids": [
+    "272",
+    "230",
+    "232",
+    "81",
+    "294"
+   ],
+   "source_r1": "CRIT_R1_30"
+  },
+  {
+   "batch_id": "VERB_32",
+   "condition": "VERB",
+   "order": "forward",
+   "probe_ids": [
+    "VERB_32_s1",
+    "VERB_32_s2",
+    "VERB_32_s3",
+    "VERB_32_s4",
+    "VERB_32_s5"
+   ],
+   "item_ids": [
+    "118",
+    "63",
+    "149",
+    "22",
+    "200"
+   ],
+   "source_r1": "CRIT_R1_32"
+  },
+  {
+   "batch_id": "VERB_33",
+   "condition": "VERB",
+   "order": "forward",
+   "probe_ids": [
+    "VERB_33_s1",
+    "VERB_33_s2",
+    "VERB_33_s3",
+    "VERB_33_s4",
+    "VERB_33_s5"
+   ],
+   "item_ids": [
+    "322",
+    "214",
+    "42",
+    "321",
+    "318"
+   ],
+   "source_r1": "CRIT_R1_33"
+  },
+  {
+   "batch_id": "VERB_35",
+   "condition": "VERB",
+   "order": "forward",
+   "probe_ids": [
+    "VERB_35_s1",
+    "VERB_35_s2",
+    "VERB_35_s3",
+    "VERB_35_s4",
+    "VERB_35_s5"
+   ],
+   "item_ids": [
+    "153",
+    "65",
+    "301",
+    "58",
+    "4"
+   ],
+   "source_r1": "CRIT_R1_35"
+  },
+  {
+   "batch_id": "VERB_37",
+   "condition": "VERB",
+   "order": "forward",
+   "probe_ids": [
+    "VERB_37_s1",
+    "VERB_37_s2",
+    "VERB_37_s3",
+    "VERB_37_s4",
+    "VERB_37_s5"
+   ],
+   "item_ids": [
+    "188",
+    "205",
+    "123",
+    "330",
+    "19"
+   ],
+   "source_r1": "CRIT_R1_37"
+  },
+  {
+   "batch_id": "RN_SPK_00",
+   "condition": "RN_SPK",
+   "order": "forward",
+   "probe_ids": [
+    "RN_SPK_00_s1",
+    "RN_SPK_00_s2",
+    "RN_SPK_00_s3",
+    "RN_SPK_00_s4",
+    "RN_SPK_00_s5"
+   ],
+   "item_ids": [
+    "255",
+    "196",
+    "206",
+    "306",
+    "43"
+   ],
+   "source_r1": "CRIT_R1_00"
+  },
+  {
+   "batch_id": "RN_SPK_01",
+   "condition": "RN_SPK",
+   "order": "forward",
+   "probe_ids": [
+    "RN_SPK_01_s1",
+    "RN_SPK_01_s2",
+    "RN_SPK_01_s3",
+    "RN_SPK_01_s4",
+    "RN_SPK_01_s5"
+   ],
+   "item_ids": [
+    "239",
+    "216",
+    "135",
+    "182",
+    "16"
+   ],
+   "source_r1": "CRIT_R1_01"
+  },
+  {
+   "batch_id": "RN_SPK_03",
+   "condition": "RN_SPK",
+   "order": "forward",
+   "probe_ids": [
+    "RN_SPK_03_s1",
+    "RN_SPK_03_s2",
+    "RN_SPK_03_s3",
+    "RN_SPK_03_s4",
+    "RN_SPK_03_s5"
+   ],
+   "item_ids": [
+    "54",
+    "168",
+    "197",
+    "336",
+    "270"
+   ],
+   "source_r1": "CRIT_R1_03"
+  },
+  {
+   "batch_id": "RN_SPK_05",
+   "condition": "RN_SPK",
+   "order": "forward",
+   "probe_ids": [
+    "RN_SPK_05_s1",
+    "RN_SPK_05_s2",
+    "RN_SPK_05_s3",
+    "RN_SPK_05_s4",
+    "RN_SPK_05_s5"
+   ],
+   "item_ids": [
+    "155",
+    "14",
+    "128",
+    "142",
+    "247"
+   ],
+   "source_r1": "CRIT_R1_05"
+  },
+  {
+   "batch_id": "RN_SPK_06",
+   "condition": "RN_SPK",
+   "order": "forward",
+   "probe_ids": [
+    "RN_SPK_06_s1",
+    "RN_SPK_06_s2",
+    "RN_SPK_06_s3",
+    "RN_SPK_06_s4",
+    "RN_SPK_06_s5"
+   ],
+   "item_ids": [
+    "106",
+    "209",
+    "316",
+    "302",
+    "277"
+   ],
+   "source_r1": "CRIT_R1_06"
+  },
+  {
+   "batch_id": "RN_SPK_07",
+   "condition": "RN_SPK",
+   "order": "forward",
+   "probe_ids": [
+    "RN_SPK_07_s1",
+    "RN_SPK_07_s2",
+    "RN_SPK_07_s3",
+    "RN_SPK_07_s4",
+    "RN_SPK_07_s5"
+   ],
+   "item_ids": [
+    "187",
+    "7",
+    "1",
+    "323",
+    "257"
+   ],
+   "source_r1": "CRIT_R1_07"
+  },
+  {
+   "batch_id": "RN_SPK_11",
+   "condition": "RN_SPK",
+   "order": "forward",
+   "probe_ids": [
+    "RN_SPK_11_s1",
+    "RN_SPK_11_s2",
+    "RN_SPK_11_s3",
+    "RN_SPK_11_s4",
+    "RN_SPK_11_s5"
+   ],
+   "item_ids": [
+    "34",
+    "290",
+    "24",
+    "251",
+    "86"
+   ],
+   "source_r1": "CRIT_R1_11"
+  },
+  {
+   "batch_id": "RN_SPK_14",
+   "condition": "RN_SPK",
+   "order": "forward",
+   "probe_ids": [
+    "RN_SPK_14_s1",
+    "RN_SPK_14_s2",
+    "RN_SPK_14_s3",
+    "RN_SPK_14_s4",
+    "RN_SPK_14_s5"
+   ],
+   "item_ids": [
+    "204",
+    "245",
+    "346",
+    "243",
+    "3"
+   ],
+   "source_r1": "CRIT_R1_14"
+  },
+  {
+   "batch_id": "RN_SPK_15",
+   "condition": "RN_SPK",
+   "order": "forward",
+   "probe_ids": [
+    "RN_SPK_15_s1",
+    "RN_SPK_15_s2",
+    "RN_SPK_15_s3",
+    "RN_SPK_15_s4",
+    "RN_SPK_15_s5"
+   ],
+   "item_ids": [
+    "96",
+    "109",
+    "319",
+    "172",
+    "267"
+   ],
+   "source_r1": "CRIT_R1_15"
+  },
+  {
+   "batch_id": "RN_SPK_16",
+   "condition": "RN_SPK",
+   "order": "forward",
+   "probe_ids": [
+    "RN_SPK_16_s1",
+    "RN_SPK_16_s2",
+    "RN_SPK_16_s3",
+    "RN_SPK_16_s4",
+    "RN_SPK_16_s5"
+   ],
+   "item_ids": [
+    "289",
+    "104",
+    "70",
+    "296",
+    "315"
+   ],
+   "source_r1": "CRIT_R1_16"
+  },
+  {
+   "batch_id": "RN_SPK_18",
+   "condition": "RN_SPK",
+   "order": "forward",
+   "probe_ids": [
+    "RN_SPK_18_s1",
+    "RN_SPK_18_s2",
+    "RN_SPK_18_s3",
+    "RN_SPK_18_s4",
+    "RN_SPK_18_s5"
+   ],
+   "item_ids": [
+    "108",
+    "326",
+    "195",
+    "129",
+    "237"
+   ],
+   "source_r1": "CRIT_R1_18"
+  },
+  {
+   "batch_id": "RN_SPK_20",
+   "condition": "RN_SPK",
+   "order": "forward",
+   "probe_ids": [
+    "RN_SPK_20_s1",
+    "RN_SPK_20_s2",
+    "RN_SPK_20_s3",
+    "RN_SPK_20_s4",
+    "RN_SPK_20_s5"
+   ],
+   "item_ids": [
+    "110",
+    "119",
+    "50",
+    "53",
+    "124"
+   ],
+   "source_r1": "CRIT_R1_20"
+  },
+  {
+   "batch_id": "RN_SPK_25",
+   "condition": "RN_SPK",
+   "order": "forward",
+   "probe_ids": [
+    "RN_SPK_25_s1",
+    "RN_SPK_25_s2",
+    "RN_SPK_25_s3",
+    "RN_SPK_25_s4",
+    "RN_SPK_25_s5"
+   ],
+   "item_ids": [
+    "191",
+    "157",
+    "80",
+    "48",
+    "343"
+   ],
+   "source_r1": "CRIT_R1_25"
+  },
+  {
+   "batch_id": "RN_SPK_28",
+   "condition": "RN_SPK",
+   "order": "forward",
+   "probe_ids": [
+    "RN_SPK_28_s1",
+    "RN_SPK_28_s2",
+    "RN_SPK_28_s3",
+    "RN_SPK_28_s4",
+    "RN_SPK_28_s5"
+   ],
+   "item_ids": [
+    "94",
+    "349",
+    "176",
+    "332",
+    "36"
+   ],
+   "source_r1": "CRIT_R1_28"
+  },
+  {
+   "batch_id": "RN_SPK_29",
+   "condition": "RN_SPK",
+   "order": "forward",
+   "probe_ids": [
+    "RN_SPK_29_s1",
+    "RN_SPK_29_s2",
+    "RN_SPK_29_s3",
+    "RN_SPK_29_s4",
+    "RN_SPK_29_s5"
+   ],
+   "item_ids": [
+    "82",
+    "313",
+    "171",
+    "193",
+    "25"
+   ],
+   "source_r1": "CRIT_R1_29"
+  },
+  {
+   "batch_id": "RN_SPK_30",
+   "condition": "RN_SPK",
+   "order": "forward",
+   "probe_ids": [
+    "RN_SPK_30_s1",
+    "RN_SPK_30_s2",
+    "RN_SPK_30_s3",
+    "RN_SPK_30_s4",
+    "RN_SPK_30_s5"
+   ],
+   "item_ids": [
+    "272",
+    "230",
+    "232",
+    "81",
+    "294"
+   ],
+   "source_r1": "CRIT_R1_30"
+  },
+  {
+   "batch_id": "RN_SPK_32",
+   "condition": "RN_SPK",
+   "order": "forward",
+   "probe_ids": [
+    "RN_SPK_32_s1",
+    "RN_SPK_32_s2",
+    "RN_SPK_32_s3",
+    "RN_SPK_32_s4",
+    "RN_SPK_32_s5"
+   ],
+   "item_ids": [
+    "118",
+    "63",
+    "149",
+    "22",
+    "200"
+   ],
+   "source_r1": "CRIT_R1_32"
+  },
+  {
+   "batch_id": "RN_SPK_33",
+   "condition": "RN_SPK",
+   "order": "forward",
+   "probe_ids": [
+    "RN_SPK_33_s1",
+    "RN_SPK_33_s2",
+    "RN_SPK_33_s3",
+    "RN_SPK_33_s4",
+    "RN_SPK_33_s5"
+   ],
+   "item_ids": [
+    "322",
+    "214",
+    "42",
+    "321",
+    "318"
+   ],
+   "source_r1": "CRIT_R1_33"
+  },
+  {
+   "batch_id": "RN_SPK_35",
+   "condition": "RN_SPK",
+   "order": "forward",
+   "probe_ids": [
+    "RN_SPK_35_s1",
+    "RN_SPK_35_s2",
+    "RN_SPK_35_s3",
+    "RN_SPK_35_s4",
+    "RN_SPK_35_s5"
+   ],
+   "item_ids": [
+    "153",
+    "65",
+    "301",
+    "58",
+    "4"
+   ],
+   "source_r1": "CRIT_R1_35"
+  },
+  {
+   "batch_id": "RN_SPK_37",
+   "condition": "RN_SPK",
+   "order": "forward",
+   "probe_ids": [
+    "RN_SPK_37_s1",
+    "RN_SPK_37_s2",
+    "RN_SPK_37_s3",
+    "RN_SPK_37_s4",
+    "RN_SPK_37_s5"
+   ],
+   "item_ids": [
+    "188",
+    "205",
+    "123",
+    "330",
+    "19"
+   ],
+   "source_r1": "CRIT_R1_37"
+  },
+  {
+   "batch_id": "MONO_TAIL_00",
+   "condition": "MONO_TAIL",
+   "order": "forward",
+   "probe_ids": [
+    "MONO_TAIL_00_s1",
+    "MONO_TAIL_00_s2",
+    "MONO_TAIL_00_s3",
+    "MONO_TAIL_00_s4",
+    "MONO_TAIL_00_s5"
+   ],
+   "item_ids": [
+    "255",
+    "196",
+    "206",
+    "306",
+    "43"
+   ],
+   "source_r1": "CRIT_R1_00"
+  },
+  {
+   "batch_id": "MONO_TAIL_01",
+   "condition": "MONO_TAIL",
+   "order": "forward",
+   "probe_ids": [
+    "MONO_TAIL_01_s1",
+    "MONO_TAIL_01_s2",
+    "MONO_TAIL_01_s3",
+    "MONO_TAIL_01_s4",
+    "MONO_TAIL_01_s5"
+   ],
+   "item_ids": [
+    "239",
+    "216",
+    "135",
+    "182",
+    "16"
+   ],
+   "source_r1": "CRIT_R1_01"
+  },
+  {
+   "batch_id": "MONO_TAIL_03",
+   "condition": "MONO_TAIL",
+   "order": "forward",
+   "probe_ids": [
+    "MONO_TAIL_03_s1",
+    "MONO_TAIL_03_s2",
+    "MONO_TAIL_03_s3",
+    "MONO_TAIL_03_s4",
+    "MONO_TAIL_03_s5"
+   ],
+   "item_ids": [
+    "54",
+    "168",
+    "197",
+    "336",
+    "270"
+   ],
+   "source_r1": "CRIT_R1_03"
+  },
+  {
+   "batch_id": "MONO_TAIL_05",
+   "condition": "MONO_TAIL",
+   "order": "forward",
+   "probe_ids": [
+    "MONO_TAIL_05_s1",
+    "MONO_TAIL_05_s2",
+    "MONO_TAIL_05_s3",
+    "MONO_TAIL_05_s4",
+    "MONO_TAIL_05_s5"
+   ],
+   "item_ids": [
+    "155",
+    "14",
+    "128",
+    "142",
+    "247"
+   ],
+   "source_r1": "CRIT_R1_05"
+  },
+  {
+   "batch_id": "MONO_TAIL_06",
+   "condition": "MONO_TAIL",
+   "order": "forward",
+   "probe_ids": [
+    "MONO_TAIL_06_s1",
+    "MONO_TAIL_06_s2",
+    "MONO_TAIL_06_s3",
+    "MONO_TAIL_06_s4",
+    "MONO_TAIL_06_s5"
+   ],
+   "item_ids": [
+    "106",
+    "209",
+    "316",
+    "302",
+    "277"
+   ],
+   "source_r1": "CRIT_R1_06"
+  },
+  {
+   "batch_id": "MONO_TAIL_07",
+   "condition": "MONO_TAIL",
+   "order": "forward",
+   "probe_ids": [
+    "MONO_TAIL_07_s1",
+    "MONO_TAIL_07_s2",
+    "MONO_TAIL_07_s3",
+    "MONO_TAIL_07_s4",
+    "MONO_TAIL_07_s5"
+   ],
+   "item_ids": [
+    "187",
+    "7",
+    "1",
+    "323",
+    "257"
+   ],
+   "source_r1": "CRIT_R1_07"
+  },
+  {
+   "batch_id": "MONO_TAIL_11",
+   "condition": "MONO_TAIL",
+   "order": "forward",
+   "probe_ids": [
+    "MONO_TAIL_11_s1",
+    "MONO_TAIL_11_s2",
+    "MONO_TAIL_11_s3",
+    "MONO_TAIL_11_s4",
+    "MONO_TAIL_11_s5"
+   ],
+   "item_ids": [
+    "34",
+    "290",
+    "24",
+    "251",
+    "86"
+   ],
+   "source_r1": "CRIT_R1_11"
+  },
+  {
+   "batch_id": "MONO_TAIL_14",
+   "condition": "MONO_TAIL",
+   "order": "forward",
+   "probe_ids": [
+    "MONO_TAIL_14_s1",
+    "MONO_TAIL_14_s2",
+    "MONO_TAIL_14_s3",
+    "MONO_TAIL_14_s4",
+    "MONO_TAIL_14_s5"
+   ],
+   "item_ids": [
+    "204",
+    "245",
+    "346",
+    "243",
+    "3"
+   ],
+   "source_r1": "CRIT_R1_14"
+  },
+  {
+   "batch_id": "MONO_TAIL_15",
+   "condition": "MONO_TAIL",
+   "order": "forward",
+   "probe_ids": [
+    "MONO_TAIL_15_s1",
+    "MONO_TAIL_15_s2",
+    "MONO_TAIL_15_s3",
+    "MONO_TAIL_15_s4",
+    "MONO_TAIL_15_s5"
+   ],
+   "item_ids": [
+    "96",
+    "109",
+    "319",
+    "172",
+    "267"
+   ],
+   "source_r1": "CRIT_R1_15"
+  },
+  {
+   "batch_id": "MONO_TAIL_16",
+   "condition": "MONO_TAIL",
+   "order": "forward",
+   "probe_ids": [
+    "MONO_TAIL_16_s1",
+    "MONO_TAIL_16_s2",
+    "MONO_TAIL_16_s3",
+    "MONO_TAIL_16_s4",
+    "MONO_TAIL_16_s5"
+   ],
+   "item_ids": [
+    "289",
+    "104",
+    "70",
+    "296",
+    "315"
+   ],
+   "source_r1": "CRIT_R1_16"
+  },
+  {
+   "batch_id": "MONO_TAIL_18",
+   "condition": "MONO_TAIL",
+   "order": "forward",
+   "probe_ids": [
+    "MONO_TAIL_18_s1",
+    "MONO_TAIL_18_s2",
+    "MONO_TAIL_18_s3",
+    "MONO_TAIL_18_s4",
+    "MONO_TAIL_18_s5"
+   ],
+   "item_ids": [
+    "108",
+    "326",
+    "195",
+    "129",
+    "237"
+   ],
+   "source_r1": "CRIT_R1_18"
+  },
+  {
+   "batch_id": "MONO_TAIL_20",
+   "condition": "MONO_TAIL",
+   "order": "forward",
+   "probe_ids": [
+    "MONO_TAIL_20_s1",
+    "MONO_TAIL_20_s2",
+    "MONO_TAIL_20_s3",
+    "MONO_TAIL_20_s4",
+    "MONO_TAIL_20_s5"
+   ],
+   "item_ids": [
+    "110",
+    "119",
+    "50",
+    "53",
+    "124"
+   ],
+   "source_r1": "CRIT_R1_20"
+  },
+  {
+   "batch_id": "MONO_TAIL_25",
+   "condition": "MONO_TAIL",
+   "order": "forward",
+   "probe_ids": [
+    "MONO_TAIL_25_s1",
+    "MONO_TAIL_25_s2",
+    "MONO_TAIL_25_s3",
+    "MONO_TAIL_25_s4",
+    "MONO_TAIL_25_s5"
+   ],
+   "item_ids": [
+    "191",
+    "157",
+    "80",
+    "48",
+    "343"
+   ],
+   "source_r1": "CRIT_R1_25"
+  },
+  {
+   "batch_id": "MONO_TAIL_28",
+   "condition": "MONO_TAIL",
+   "order": "forward",
+   "probe_ids": [
+    "MONO_TAIL_28_s1",
+    "MONO_TAIL_28_s2",
+    "MONO_TAIL_28_s3",
+    "MONO_TAIL_28_s4",
+    "MONO_TAIL_28_s5"
+   ],
+   "item_ids": [
+    "94",
+    "349",
+    "176",
+    "332",
+    "36"
+   ],
+   "source_r1": "CRIT_R1_28"
+  },
+  {
+   "batch_id": "MONO_TAIL_29",
+   "condition": "MONO_TAIL",
+   "order": "forward",
+   "probe_ids": [
+    "MONO_TAIL_29_s1",
+    "MONO_TAIL_29_s2",
+    "MONO_TAIL_29_s3",
+    "MONO_TAIL_29_s4",
+    "MONO_TAIL_29_s5"
+   ],
+   "item_ids": [
+    "82",
+    "313",
+    "171",
+    "193",
+    "25"
+   ],
+   "source_r1": "CRIT_R1_29"
+  },
+  {
+   "batch_id": "MONO_TAIL_30",
+   "condition": "MONO_TAIL",
+   "order": "forward",
+   "probe_ids": [
+    "MONO_TAIL_30_s1",
+    "MONO_TAIL_30_s2",
+    "MONO_TAIL_30_s3",
+    "MONO_TAIL_30_s4",
+    "MONO_TAIL_30_s5"
+   ],
+   "item_ids": [
+    "272",
+    "230",
+    "232",
+    "81",
+    "294"
+   ],
+   "source_r1": "CRIT_R1_30"
+  },
+  {
+   "batch_id": "MONO_TAIL_32",
+   "condition": "MONO_TAIL",
+   "order": "forward",
+   "probe_ids": [
+    "MONO_TAIL_32_s1",
+    "MONO_TAIL_32_s2",
+    "MONO_TAIL_32_s3",
+    "MONO_TAIL_32_s4",
+    "MONO_TAIL_32_s5"
+   ],
+   "item_ids": [
+    "118",
+    "63",
+    "149",
+    "22",
+    "200"
+   ],
+   "source_r1": "CRIT_R1_32"
+  },
+  {
+   "batch_id": "MONO_TAIL_33",
+   "condition": "MONO_TAIL",
+   "order": "forward",
+   "probe_ids": [
+    "MONO_TAIL_33_s1",
+    "MONO_TAIL_33_s2",
+    "MONO_TAIL_33_s3",
+    "MONO_TAIL_33_s4",
+    "MONO_TAIL_33_s5"
+   ],
+   "item_ids": [
+    "322",
+    "214",
+    "42",
+    "321",
+    "318"
+   ],
+   "source_r1": "CRIT_R1_33"
+  },
+  {
+   "batch_id": "MONO_TAIL_35",
+   "condition": "MONO_TAIL",
+   "order": "forward",
+   "probe_ids": [
+    "MONO_TAIL_35_s1",
+    "MONO_TAIL_35_s2",
+    "MONO_TAIL_35_s3",
+    "MONO_TAIL_35_s4",
+    "MONO_TAIL_35_s5"
+   ],
+   "item_ids": [
+    "153",
+    "65",
+    "301",
+    "58",
+    "4"
+   ],
+   "source_r1": "CRIT_R1_35"
+  },
+  {
+   "batch_id": "MONO_TAIL_37",
+   "condition": "MONO_TAIL",
+   "order": "forward",
+   "probe_ids": [
+    "MONO_TAIL_37_s1",
+    "MONO_TAIL_37_s2",
+    "MONO_TAIL_37_s3",
+    "MONO_TAIL_37_s4",
+    "MONO_TAIL_37_s5"
+   ],
+   "item_ids": [
+    "188",
+    "205",
+    "123",
+    "330",
+    "19"
+   ],
+   "source_r1": "CRIT_R1_37"
+  }
+ ],
+ "train_item_ids": [
+  "100",
+  "101",
+  "102",
+  "105",
+  "112",
+  "114",
+  "115",
+  "12",
+  "120",
+  "122",
+  "125",
+  "126",
+  "127",
+  "130",
+  "131",
+  "132",
+  "133",
+  "134",
+  "137",
+  "139",
+  "144",
+  "145",
+  "147",
+  "154",
+  "156",
+  "160",
+  "164",
+  "165",
+  "166",
+  "170",
+  "173",
+  "178",
+  "18",
+  "180",
+  "181",
+  "185",
+  "190",
+  "192",
+  "194",
+  "199",
+  "2",
+  "20",
+  "201",
+  "208",
+  "21",
+  "212",
+  "217",
+  "220",
+  "223",
+  "224",
+  "225",
+  "226",
+  "227",
+  "228",
+  "23",
+  "234",
+  "235",
+  "236",
+  "238",
+  "242",
+  "244",
+  "248",
+  "252",
+  "254",
+  "258",
+  "260",
+  "261",
+  "263",
+  "264",
+  "265",
+  "268",
+  "269",
+  "271",
+  "276",
+  "279",
+  "28",
+  "280",
+  "282",
+  "284",
+  "285",
+  "286",
+  "288",
+  "29",
+  "293",
+  "297",
+  "298",
+  "299",
+  "30",
+  "303",
+  "304",
+  "305",
+  "308",
+  "309",
+  "31",
+  "310",
+  "311",
+  "314",
+  "317",
+  "32",
+  "320",
+  "324",
+  "328",
+  "33",
+  "333",
+  "334",
+  "337",
+  "338",
+  "340",
+  "341",
+  "344",
+  "345",
+  "347",
+  "35",
+  "350",
+  "37",
+  "38",
+  "39",
+  "41",
+  "45",
+  "47",
+  "5",
+  "51",
+  "52",
+  "55",
+  "56",
+  "59",
+  "60",
+  "66",
+  "67",
+  "68",
+  "69",
+  "71",
+  "72",
+  "73",
+  "75",
+  "76",
+  "77",
+  "79",
+  "8",
+  "83",
+  "84",
+  "85",
+  "87",
+  "88",
+  "89",
+  "9",
+  "90",
+  "97",
+  "98",
+  "99"
+ ],
+ "heldout_item_ids": [
+  "1",
+  "10",
+  "103",
+  "104",
+  "106",
+  "107",
+  "108",
+  "109",
+  "11",
+  "110",
+  "111",
+  "113",
+  "116",
+  "117",
+  "118",
+  "119",
+  "121",
+  "123",
+  "124",
+  "128",
+  "129",
+  "13",
+  "135",
+  "136",
+  "138",
+  "14",
+  "140",
+  "141",
+  "142",
+  "143",
+  "146",
+  "148",
+  "149",
+  "15",
+  "150",
+  "151",
+  "152",
+  "153",
+  "155",
+  "157",
+  "158",
+  "159",
+  "16",
+  "161",
+  "162",
+  "163",
+  "167",
+  "168",
+  "169",
+  "17",
+  "171",
+  "172",
+  "174",
+  "175",
+  "176",
+  "177",
+  "179",
+  "182",
+  "183",
+  "184",
+  "186",
+  "187",
+  "188",
+  "189",
+  "19",
+  "191",
+  "193",
+  "195",
+  "196",
+  "197",
+  "198",
+  "200",
+  "202",
+  "203",
+  "204",
+  "205",
+  "206",
+  "207",
+  "209",
+  "210",
+  "211",
+  "213",
+  "214",
+  "215",
+  "216",
+  "218",
+  "219",
+  "22",
+  "221",
+  "222",
+  "229",
+  "230",
+  "231",
+  "232",
+  "233",
+  "237",
+  "239",
+  "24",
+  "240",
+  "241",
+  "243",
+  "245",
+  "246",
+  "247",
+  "249",
+  "25",
+  "250",
+  "251",
+  "253",
+  "255",
+  "256",
+  "257",
+  "259",
+  "26",
+  "262",
+  "266",
+  "267",
+  "27",
+  "270",
+  "272",
+  "273",
+  "274",
+  "275",
+  "277",
+  "278",
+  "281",
+  "283",
+  "287",
+  "289",
+  "290",
+  "291",
+  "292",
+  "294",
+  "295",
+  "296",
+  "3",
+  "300",
+  "301",
+  "302",
+  "306",
+  "307",
+  "312",
+  "313",
+  "315",
+  "316",
+  "318",
+  "319",
+  "321",
+  "322",
+  "323",
+  "325",
+  "326",
+  "327",
+  "329",
+  "330",
+  "331",
+  "332",
+  "335",
+  "336",
+  "339",
+  "34",
+  "342",
+  "343",
+  "346",
+  "348",
+  "349",
+  "36",
+  "4",
+  "40",
+  "42",
+  "43",
+  "44",
+  "46",
+  "48",
+  "49",
+  "50",
+  "53",
+  "54",
+  "57",
+  "58",
+  "6",
+  "61",
+  "62",
+  "63",
+  "64",
+  "65",
+  "7",
+  "70",
+  "74",
+  "78",
+  "80",
+  "81",
+  "82",
+  "86",
+  "91",
+  "92",
+  "93",
+  "94",
+  "95",
+  "96"
+ ],
+ "subset_item_ids": [
+  "1",
+  "104",
+  "106",
+  "108",
+  "109",
+  "110",
+  "118",
+  "119",
+  "123",
+  "124",
+  "128",
+  "129",
+  "135",
+  "14",
+  "142",
+  "149",
+  "153",
+  "155",
+  "157",
+  "16",
+  "168",
+  "171",
+  "172",
+  "176",
+  "182",
+  "187",
+  "188",
+  "19",
+  "191",
+  "193",
+  "195",
+  "196",
+  "197",
+  "200",
+  "204",
+  "205",
+  "206",
+  "209",
+  "214",
+  "216",
+  "22",
+  "230",
+  "232",
+  "237",
+  "239",
+  "24",
+  "243",
+  "245",
+  "247",
+  "25",
+  "251",
+  "255",
+  "257",
+  "267",
+  "270",
+  "272",
+  "277",
+  "289",
+  "290",
+  "294",
+  "296",
+  "3",
+  "301",
+  "302",
+  "306",
+  "313",
+  "315",
+  "316",
+  "318",
+  "319",
+  "321",
+  "322",
+  "323",
+  "326",
+  "330",
+  "332",
+  "336",
+  "34",
+  "343",
+  "346",
+  "349",
+  "36",
+  "4",
+  "42",
+  "43",
+  "48",
+  "50",
+  "53",
+  "54",
+  "58",
+  "63",
+  "65",
+  "7",
+  "70",
+  "80",
+  "81",
+  "82",
+  "86",
+  "94",
+  "96"
+ ],
+ "subset_r1_batches": [
+  "CRIT_R1_00",
+  "CRIT_R1_01",
+  "CRIT_R1_03",
+  "CRIT_R1_05",
+  "CRIT_R1_06",
+  "CRIT_R1_07",
+  "CRIT_R1_11",
+  "CRIT_R1_14",
+  "CRIT_R1_15",
+  "CRIT_R1_16",
+  "CRIT_R1_18",
+  "CRIT_R1_20",
+  "CRIT_R1_25",
+  "CRIT_R1_28",
+  "CRIT_R1_29",
+  "CRIT_R1_30",
+  "CRIT_R1_32",
+  "CRIT_R1_33",
+  "CRIT_R1_35",
+  "CRIT_R1_37"
+ ],
+ "quintile": {
+  "101": 1,
+  "107": 1,
+  "112": 1,
+  "113": 1,
+  "117": 1,
+  "122": 1,
+  "125": 1,
+  "132": 1,
+  "134": 1,
+  "136": 1,
+  "140": 1,
+  "144": 1,
+  "163": 1,
+  "172": 1,
+  "174": 1,
+  "176": 1,
+  "180": 1,
+  "189": 1,
+  "19": 1,
+  "190": 1,
+  "191": 1,
+  "193": 1,
+  "198": 1,
+  "203": 1,
+  "208": 1,
+  "21": 1,
+  "211": 1,
+  "214": 1,
+  "22": 1,
+  "23": 1,
+  "232": 1,
+  "237": 1,
+  "239": 1,
+  "246": 1,
+  "247": 1,
+  "248": 1,
+  "251": 1,
+  "252": 1,
+  "257": 1,
+  "262": 1,
+  "275": 1,
+  "277": 1,
+  "281": 1,
+  "283": 1,
+  "286": 1,
+  "296": 1,
+  "30": 1,
+  "304": 1,
+  "306": 1,
+  "314": 1,
+  "32": 1,
+  "324": 1,
+  "334": 1,
+  "337": 1,
+  "338": 1,
+  "346": 1,
+  "348": 1,
+  "35": 1,
+  "39": 1,
+  "49": 1,
+  "52": 1,
+  "53": 1,
+  "54": 1,
+  "55": 1,
+  "58": 1,
+  "62": 1,
+  "71": 1,
+  "77": 1,
+  "9": 1,
+  "91": 1,
+  "103": 2,
+  "104": 2,
+  "110": 2,
+  "111": 2,
+  "121": 2,
+  "128": 2,
+  "129": 2,
+  "131": 2,
+  "133": 2,
+  "138": 2,
+  "139": 2,
+  "141": 2,
+  "149": 2,
+  "151": 2,
+  "153": 2,
+  "156": 2,
+  "157": 2,
+  "159": 2,
+  "16": 2,
+  "160": 2,
+  "170": 2,
+  "179": 2,
+  "18": 2,
+  "181": 2,
+  "184": 2,
+  "187": 2,
+  "188": 2,
+  "194": 2,
+  "20": 2,
+  "209": 2,
+  "210": 2,
+  "212": 2,
+  "215": 2,
+  "218": 2,
+  "224": 2,
+  "235": 2,
+  "236": 2,
+  "238": 2,
+  "24": 2,
+  "241": 2,
+  "245": 2,
+  "27": 2,
+  "270": 2,
+  "272": 2,
+  "274": 2,
+  "28": 2,
+  "285": 2,
+  "29": 2,
+  "307": 2,
+  "309": 2,
+  "310": 2,
+  "313": 2,
+  "318": 2,
+  "327": 2,
+  "332": 2,
+  "335": 2,
+  "344": 2,
+  "345": 2,
+  "37": 2,
+  "43": 2,
+  "51": 2,
+  "6": 2,
+  "66": 2,
+  "78": 2,
+  "84": 2,
+  "87": 2,
+  "88": 2,
+  "90": 2,
+  "96": 2,
+  "98": 2,
+  "1": 3,
+  "10": 3,
+  "108": 3,
+  "126": 3,
+  "137": 3,
+  "14": 3,
+  "145": 3,
+  "146": 3,
+  "154": 3,
+  "158": 3,
+  "164": 3,
+  "169": 3,
+  "173": 3,
+  "178": 3,
+  "186": 3,
+  "199": 3,
+  "2": 3,
+  "201": 3,
+  "205": 3,
+  "206": 3,
+  "207": 3,
+  "213": 3,
+  "216": 3,
+  "219": 3,
+  "222": 3,
+  "228": 3,
+  "242": 3,
+  "249": 3,
+  "25": 3,
+  "250": 3,
+  "253": 3,
+  "256": 3,
+  "261": 3,
+  "265": 3,
+  "276": 3,
+  "279": 3,
+  "284": 3,
+  "287": 3,
+  "290": 3,
+  "291": 3,
+  "292": 3,
+  "294": 3,
+  "295": 3,
+  "298": 3,
+  "3": 3,
+  "301": 3,
+  "303": 3,
+  "305": 3,
+  "308": 3,
+  "311": 3,
+  "315": 3,
+  "316": 3,
+  "319": 3,
+  "322": 3,
+  "325": 3,
+  "328": 3,
+  "336": 3,
+  "347": 3,
+  "350": 3,
+  "36": 3,
+  "41": 3,
+  "47": 3,
+  "50": 3,
+  "60": 3,
+  "63": 3,
+  "69": 3,
+  "74": 3,
+  "80": 3,
+  "89": 3,
+  "93": 3,
+  "100": 4,
+  "115": 4,
+  "116": 4,
+  "12": 4,
+  "120": 4,
+  "124": 4,
+  "130": 4,
+  "150": 4,
+  "155": 4,
+  "161": 4,
+  "162": 4,
+  "166": 4,
+  "17": 4,
+  "175": 4,
+  "182": 4,
+  "183": 4,
+  "185": 4,
+  "192": 4,
+  "196": 4,
+  "197": 4,
+  "200": 4,
+  "202": 4,
+  "204": 4,
+  "221": 4,
+  "223": 4,
+  "226": 4,
+  "227": 4,
+  "229": 4,
+  "231": 4,
+  "244": 4,
+  "254": 4,
+  "258": 4,
+  "263": 4,
+  "264": 4,
+  "266": 4,
+  "267": 4,
+  "271": 4,
+  "278": 4,
+  "297": 4,
+  "299": 4,
+  "302": 4,
+  "31": 4,
+  "312": 4,
+  "317": 4,
+  "326": 4,
+  "33": 4,
+  "330": 4,
+  "331": 4,
+  "339": 4,
+  "340": 4,
+  "341": 4,
+  "343": 4,
+  "38": 4,
+  "40": 4,
+  "42": 4,
+  "46": 4,
+  "5": 4,
+  "56": 4,
+  "64": 4,
+  "65": 4,
+  "7": 4,
+  "70": 4,
+  "79": 4,
+  "81": 4,
+  "82": 4,
+  "85": 4,
+  "86": 4,
+  "92": 4,
+  "94": 4,
+  "97": 4,
+  "102": 5,
+  "105": 5,
+  "106": 5,
+  "109": 5,
+  "11": 5,
+  "114": 5,
+  "118": 5,
+  "119": 5,
+  "123": 5,
+  "127": 5,
+  "13": 5,
+  "135": 5,
+  "142": 5,
+  "143": 5,
+  "147": 5,
+  "148": 5,
+  "15": 5,
+  "152": 5,
+  "165": 5,
+  "167": 5,
+  "168": 5,
+  "171": 5,
+  "177": 5,
+  "195": 5,
+  "217": 5,
+  "220": 5,
+  "225": 5,
+  "230": 5,
+  "233": 5,
+  "234": 5,
+  "240": 5,
+  "243": 5,
+  "255": 5,
+  "259": 5,
+  "26": 5,
+  "260": 5,
+  "268": 5,
+  "269": 5,
+  "273": 5,
+  "280": 5,
+  "282": 5,
+  "288": 5,
+  "289": 5,
+  "293": 5,
+  "300": 5,
+  "320": 5,
+  "321": 5,
+  "323": 5,
+  "329": 5,
+  "333": 5,
+  "34": 5,
+  "342": 5,
+  "349": 5,
+  "4": 5,
+  "44": 5,
+  "45": 5,
+  "48": 5,
+  "57": 5,
+  "59": 5,
+  "61": 5,
+  "67": 5,
+  "68": 5,
+  "72": 5,
+  "73": 5,
+  "75": 5,
+  "76": 5,
+  "8": 5,
+  "83": 5,
+  "95": 5,
+  "99": 5
+ }
+}
