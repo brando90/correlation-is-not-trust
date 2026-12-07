@@ -1,7 +1,7 @@
 # Experiment 14 (as of 2026-12-01): Graded Theorem-Weakening Severity Ladder & `Gate_all` Reachability (`ENTAIL_MED3` vs. `H1_SINGLE`)
 
 **Date:** `2026-12-01` (as of `2026-12-01`)
-**Status:** preregistered (`PREREG.md` written before any model call; awaiting Stage 1 QA & commit before execution)
+**Status:** done, all six configurations complete (as of 2026-12-07); results in [results.md](results.md): H14-gate-reachable SUPPORTED, H14-nonceiling-weak SUPPORTED (descriptive replication)
 
 ## Overview
 Resolves two core questions for the written thesis on fresh `K = 4` Lean-verified batches (`seed = 20261201`, `414` target items across `106` batches = `32` criterion + `74` property batches):
@@ -13,4 +13,4 @@ Resolves two core questions for the written thesis on fresh `K = 4` Lean-verifie
 **Cost and time:** `$0.00` extra spend. Frontier arms need `106` (`H1_SINGLE`) + `318` (`ENTAIL_MED3`) = `424` calls per judge, `848` for two, before retries. Estimated `6-12 h` wall (`1` GPU + `2` plan lanes; expect `2` or more quota windows; frontier arms may be partial and are then reported in `excluded_partial`); this estimate is not verified, and `3` quota windows would mean roughly `10-15 h`.
 
 - **Preregistration:** [`PREREG.md`](PREREG.md)
-- **Planned outputs (Stage 2):** `scripts/build_exp14_batches.py`, `scripts/run_exp14_judges.py`, `scripts/analysis.py`, `tests/test_exp14.py`, `results/scores_<config>.csv`, `results/summary.json`, figures (`ax.grid(True)`), and `results.md`.
+- **Outputs:** scripts/, tests/test_exp14.py, results/scores_<config>.csv, results/summary.json, figures (ax.grid(True)), results.md, DONE.md.

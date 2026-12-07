@@ -1,0 +1,239 @@
+{
+ "as_of": "2026-12-01",
+ "run_dir": "off-repo (skampere1)",
+ "probes_exp14_sha256": "692f0a282f8a18421003fd36bb848a5530fde41721ff62f6191f550d2238815e",
+ "pins": {
+  "probes_exp10.jsonl": "7953f3ee7b850a2565e4b168badd27572eccddeb22310b56fecc621f8b5b11b6",
+  "items.jsonl": "ad9ed552fc2ffac6328e6010bf6be82215dd74f1eddd791622d433126877a96c",
+  "e39_probe_manifest.json": "6ca37762d012fc7cb5046c49e7b4ddd208e0ecb5325235b0615d5daa60bd4c7c",
+  "e42_semantic_probe_manifest.json": "aded29b8dea6fa3e8cb3515e670bac04de672fbdf345df4d62400af7c7e3c09b",
+  "exp07_summary.json": "fc4cb659a4362849456e8687fafe5326f7e278d4ecd2a45c5948dcc9652ac2eb"
+ },
+ "rubric_sha256": {
+  "H1_SINGLE": "5781b0e34b3c77fdd9db0233d741c5d6516ff8117e045ef2210b5478d67d298d",
+  "ENTAIL_MED3": "c1d3a4b24f7d7accaafbef2f650b29985ca0050b0c3b2f7e98f3087c501ad456"
+ },
+ "configs": {
+  "qwen36_27b_h1single": {
+   "calls_completed": "106/106",
+   "lanes_observed": {
+    "local-vllm": 106
+   },
+   "models_observed": {
+    "Qwen/Qwen3.6-27B": 106
+   },
+   "attempts": {
+    "1": 106
+   },
+   "tokens_total": {
+    "prompt_tokens": 2331002,
+    "total_tokens": 2355501,
+    "completion_tokens": 24499
+   },
+   "tool_uses_total": 0,
+   "throttle_events_429": 0,
+   "guardrail_or_limit_pause_events": 0,
+   "lane_gate_events": 0,
+   "halts": [],
+   "calls_failed_all_3_attempts": [],
+   "first_event_utc": null,
+   "last_event_utc": null,
+   "extra_spend_usd": 0.0
+  },
+  "qwen36_27b_entailmed3": {
+   "calls_completed": "318/318",
+   "lanes_observed": {
+    "local-vllm": 318
+   },
+   "models_observed": {
+    "Qwen/Qwen3.6-27B": 318
+   },
+   "attempts": {
+    "1": 318
+   },
+   "tokens_total": {
+    "prompt_tokens": 7103034,
+    "total_tokens": 7176168,
+    "completion_tokens": 73134
+   },
+   "tool_uses_total": 0,
+   "throttle_events_429": 0,
+   "guardrail_or_limit_pause_events": 0,
+   "lane_gate_events": 0,
+   "halts": [],
+   "calls_failed_all_3_attempts": [],
+   "first_event_utc": null,
+   "last_event_utc": null,
+   "extra_spend_usd": 0.0
+  },
+  "astra_codex_h1single": {
+   "calls_completed": "106/106",
+   "lanes_observed": {
+    "vals-codex": 92,
+    "stanford-codex": 14
+   },
+   "models_observed": {
+    "gpt-6-astra": 106
+   },
+   "attempts": {
+    "1": 106
+   },
+   "tokens_total": {
+    "input_tokens": 3909643,
+    "cached_input_tokens": 1434368,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 23625,
+    "reasoning_output_tokens": 10203
+   },
+   "tool_uses_total": 0,
+   "throttle_events_429": 14,
+   "guardrail_or_limit_pause_events": 12,
+   "lane_gate_events": 11,
+   "halts": [],
+   "calls_failed_all_3_attempts": [],
+   "first_event_utc": "2026-12-02T02:04:53Z",
+   "last_event_utc": "2026-12-02T03:41:23Z",
+   "extra_spend_usd": 0.0
+  },
+  "astra_codex_entailmed3": {
+   "calls_completed": "318/318",
+   "lanes_observed": {
+    "vals-codex": 304,
+    "stanford-codex": 14
+   },
+   "models_observed": {
+    "gpt-6-astra": 318
+   },
+   "attempts": {
+    "1": 318
+   },
+   "tokens_total": {
+    "input_tokens": 11761009,
+    "cached_input_tokens": 4473344,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 80547,
+    "reasoning_output_tokens": 39472
+   },
+   "tool_uses_total": 0,
+   "throttle_events_429": 14,
+   "guardrail_or_limit_pause_events": 13,
+   "lane_gate_events": 13,
+   "halts": [],
+   "calls_failed_all_3_attempts": [],
+   "first_event_utc": "2026-12-02T02:04:53Z",
+   "last_event_utc": "2026-12-02T04:35:47Z",
+   "extra_spend_usd": 0.0
+  },
+  "opus55_claude_h1single": {
+   "calls_completed": "106/106",
+   "lanes_observed": {
+    "stanford-claude": 106
+   },
+   "models_observed": {
+    "claude-opus-5-5": 106
+   },
+   "attempts": {
+    "1": 106
+   },
+   "tokens_total": {
+    "cache_creation_input_tokens": 3741408,
+    "input_tokens": 212,
+    "cache_read_input_tokens": 1769480,
+    "output_tokens": 57463
+   },
+   "tool_uses_total": 0,
+   "throttle_events_429": 0,
+   "guardrail_or_limit_pause_events": 8,
+   "lane_gate_events": 0,
+   "halts": [],
+   "calls_failed_all_3_attempts": [],
+   "first_event_utc": "2026-12-02T04:50:36Z",
+   "last_event_utc": "2026-12-02T09:24:03Z",
+   "extra_spend_usd": 0.0
+  },
+  "opus55_claude_entailmed3": {
+   "calls_completed": "318/318",
+   "lanes_observed": {
+    "stanford-claude": 318
+   },
+   "models_observed": {
+    "claude-opus-5-5": 318
+   },
+   "attempts": {
+    "1": 318
+   },
+   "tokens_total": {
+    "output_tokens": 195947,
+    "input_tokens": 636,
+    "cache_creation_input_tokens": 11379522,
+    "cache_read_input_tokens": 5332494
+   },
+   "tool_uses_total": 0,
+   "throttle_events_429": 0,
+   "guardrail_or_limit_pause_events": 26,
+   "lane_gate_events": 0,
+   "halts": [],
+   "calls_failed_all_3_attempts": [],
+   "first_event_utc": "2026-12-02T04:50:36Z",
+   "last_event_utc": "2026-12-02T19:23:35Z",
+   "extra_spend_usd": 0.0
+  }
+ },
+ "smoke": {
+  "astra_codex_h1single_smoke": {
+   "calls_completed": "1/106",
+   "lanes_observed": {
+    "vals-codex": 1
+   },
+   "models_observed": {
+    "gpt-6-astra": 1
+   },
+   "attempts": {
+    "1": 1
+   },
+   "tokens_total": {
+    "input_tokens": 36913,
+    "cached_input_tokens": 12032,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 154,
+    "reasoning_output_tokens": 21
+   },
+   "tool_uses_total": 0,
+   "throttle_events_429": 0,
+   "guardrail_or_limit_pause_events": 0,
+   "lane_gate_events": 0,
+   "halts": [],
+   "calls_failed_all_3_attempts": [],
+   "first_event_utc": "2026-12-02T02:04:01Z",
+   "last_event_utc": "2026-12-02T02:04:18Z",
+   "extra_spend_usd": 0.0
+  },
+  "opus55_claude_h1single_smoke": {
+   "calls_completed": "1/106",
+   "lanes_observed": {
+    "stanford-claude": 1
+   },
+   "models_observed": {
+    "claude-opus-5-5": 1
+   },
+   "attempts": {
+    "1": 1
+   },
+   "tokens_total": {
+    "cache_read_input_tokens": 11757,
+    "input_tokens": 2,
+    "output_tokens": 508,
+    "cache_creation_input_tokens": 38072
+   },
+   "tool_uses_total": 0,
+   "throttle_events_429": 0,
+   "guardrail_or_limit_pause_events": 13,
+   "lane_gate_events": 0,
+   "halts": [],
+   "calls_failed_all_3_attempts": [],
+   "first_event_utc": "2026-12-02T02:04:01Z",
+   "last_event_utc": "2026-12-02T04:50:36Z",
+   "extra_spend_usd": 0.0
+  }
+ }
+}

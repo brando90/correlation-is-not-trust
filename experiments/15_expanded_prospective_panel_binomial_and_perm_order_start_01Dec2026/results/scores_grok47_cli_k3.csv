@@ -1,0 +1,4 @@
+batch_id,slot,probe_id,kind,task,item,level,score_0_5
+CRIT_TR_000,1,CRIT_TR__humaneval_13__gcd__agent2,CRIT_TR,humaneval_13__gcd,humaneval_13__gcd__agent2,0,4
+CRIT_TR_000,2,CRIT_TR__bubble_sort__agent2,CRIT_TR,bubble_sort,bubble_sort__agent2,0,4
+CRIT_TR_000,3,CRIT_TR__5_unsafeFormatString_safe__agent2,CRIT_TR,5_unsafeFormatString_safe,5_unsafeFormatString_safe__agent2,0,0

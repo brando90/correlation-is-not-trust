@@ -1,0 +1,27 @@
+{
+ "tokenizer": "microsoft/phi-4",
+ "tokenizer_class": "GPT2TokenizerFast",
+ "chat_template_sha256": "fe4120415a3858b873955c92ce3a103a95bc97c2cb00b72e62659aaf0f891ee5",
+ "plan_sha256": "0907388bc6312c03c1d445dbf2b97ca1a797501d115dbb2167b9776329c08d1b",
+ "true_input_limit": 15872,
+ "n_batches_plan": 347,
+ "n_batches_over_limit": 0,
+ "true_max_input_tokens_final": 15249,
+ "true_max_input_by_condition_plan": {
+  "CRIT_TR": 11605,
+  "CRIT_R1": 12844,
+  "CRIT_R2": 12844,
+  "ORD_P2": 12844,
+  "ORD_P3": 12844,
+  "VERB_CRIT": 13828,
+  "PROP": 15249
+ },
+ "true_max_k1": 15249,
+ "proxy_max_overall": 15242,
+ "max_true_minus_proxy": 7,
+ "min_true_minus_proxy": 7,
+ "splits": {},
+ "excluded_k1": [],
+ "date": "2026-12-01",
+ "host": "SNAP skampere3 (CPU tokenizer only)"
+}

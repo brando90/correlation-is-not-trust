@@ -1,0 +1,14 @@
+H15-binomial-panel=Untestable m_beat=2 k_fail=2 cp95=[0.15811388300841897, 1.0]
+H15-ati9=Untestable k_B=2 cp95=[0.15811388300841897, 1.0]
+H15-latin-order=Mixed
+H15-phi4-recovery=Supported (648/648 judgments, 0 HTTP 400 context overflows, true max input 15249 + 512 <= 16384)
+astra_codex_k3: n=648/648 primary=True RPS=0.1337 [0.1162, 0.1526] dCONST=-0.0402 [-0.0706, -0.0141] beats=True A=True triggered=['V_weak', 'V_overc'] ATI9min=0.368421052631579
+opus55_claude_k3: n=0/648 primary=False RPS=NA dCONST=NA beats=None A=None triggered=None ATI9min=None
+grok47_cli_k3: n=3/648 primary=False RPS=NA dCONST=NA beats=None A=None triggered=None ATI9min=None
+qwen36_27b_stoch_k3: n=648/648 primary=True RPS=0.1539 [0.1356, 0.1728] dCONST=-0.0200 [-0.0409, -0.0041] beats=True A=True triggered=['V_weak', 'V_rep_crit', 'V_overc', 'V_ord_latin', 'V_verb_crit'] ATI9min=0.5222222222222221
+qwen3_32b_awq_k3: n=0/648 primary=False RPS=NA dCONST=NA beats=None A=None triggered=None ATI9min=None
+qwen3_coder_30b_k3: n=648/648 primary=True RPS=0.1732 [0.1451, 0.2009] dCONST=-0.0007 [-0.0216, 0.0163] beats=False A=True triggered=['V_weak', 'V_overc', 'V_vac', 'V_ms', 'V_ord_latin', 'V_verb_crit'] ATI9min=0.22807017543859653
+qwen3_14b_k3: n=648/648 primary=True RPS=0.1923 [0.1490, 0.2443] dCONST=0.0184 [-0.0127, 0.0591] beats=False A=True triggered=['V_weak', 'V_overc', 'V_vac', 'V_ms'] ATI9min=0.052631578947368474
+qwen35_9b_k3: n=648/648 primary=True RPS=0.1721 [0.1414, 0.2067] dCONST=-0.0018 [-0.0058, 0.0026] beats=False A=True triggered=['V_weak', 'V_rep_crit', 'V_overc', 'V_ms', 'V_rn', 'V_ord_latin', 'V_verb_crit'] ATI9min=0.15555555555555556
+qwen25_7b_k3: n=648/648 primary=True RPS=0.1740 [0.1434, 0.2096] dCONST=0.0001 [-0.0004, 0.0007] beats=False A=True triggered=['V_weak', 'V_overc', 'V_vac', 'V_ms'] ATI9min=0.0
+phi4_14b_k3: n=648/648 primary=True RPS=0.1737 [0.1444, 0.2080] dCONST=-0.0002 [-0.0022, 0.0018] beats=False A=True triggered=['V_weak', 'V_overc', 'V_vac', 'V_ms'] ATI9min=0.1351351351351351

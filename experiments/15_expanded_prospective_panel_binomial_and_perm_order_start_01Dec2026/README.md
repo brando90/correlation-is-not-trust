@@ -1,7 +1,7 @@
 # Experiment 15 (as of 2026-12-01): Expanded `10`-Judge Prospective Panel (`K <= 3` Context-Safe Batches, Clopper-Pearson Binomial CI, & `3 x 3` Latin-Square Order Audit)
 
 **Date:** `2026-12-01` (as of `2026-12-01`)
-**Status:** preregistered (`PREREG.md` written before any model call; awaiting Stage 1 QA & commit before execution)
+**Status:** partial, results in [`results.md`](results.md) (as of 2026-12-07): `7/10` configurations complete; `H15-binomial-panel` and `H15-ati9` Untestable (`m_beat = 2`), `H15-latin-order` Mixed, `H15-phi4-recovery` Supported
 
 ## Overview
 Settles prospective panel size, `microsoft/phi-4` `16k`-context overflow (`cl100k_base` LPT token-balanced `K <= 3` batches + `> 15,200`-token recursive splitting + `--max-tokens 512`; the gate is a recount with the true `microsoft/phi-4` tokenizer and chat template on `skampere3` so every batch has `input + 512 <= 16,384`, splitting further if not; `cl100k_base` is only a proxy), stochastic `V_rep`, and batch-order vs. neighbor confounding across `10` distinct judge LLM checkpoints (`gpt-6-astra`, `claude-opus-5-5`, `grok-4.7`, `Qwen/Qwen3.6-27B`, `Qwen/Qwen3-32B-AWQ`, `Qwen/Qwen3-Coder-30B-A3B-Instruct`, `Qwen/Qwen3-14B`, `Qwen/Qwen3.5-9B`, `Qwen/Qwen2.5-7B-Instruct`, and `microsoft/phi-4`) on `K <= 3` context-safe batches (`648` judgments per configuration, `seed = 20261201`):
