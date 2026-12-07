@@ -48,8 +48,14 @@ EXP07_DIR = REPO_ROOT / "experiments/07_proper_scores_are_not_trust_and_amortize
 EXP10_DIR = REPO_ROOT / "experiments/10_prospective_zero_exposure_multi_property_and_order_invariance"
 EXP11_DIR = REPO_ROOT / "experiments/11_open_weight_gpu_judge_panel_on_exp10_probes"
 
-# Host paths (skampere2 mirrors skampere1 byte-identically under the same relative layout).
-HOST_ROOT = Path("/lfs/skampere2/0/brando9")
+# Host paths (auto-select skampere1 or skampere2 mirror under the same relative layout, or EXP12_HOST_ROOT override).
+import os
+HOST_ROOT = next(
+    (p for p in (Path(os.environ["EXP12_HOST_ROOT"]) if "EXP12_HOST_ROOT" in os.environ else None,
+                 Path("/lfs/skampere1/0/brando9"), Path("/lfs/skampere2/0/brando9"))
+     if p is not None and p.is_dir()),
+    Path("/lfs/skampere1/0/brando9"),
+)
 ITEMS_JSONL = HOST_ROOT / "veribench_e39/experiments/100_karpathy_recipe_tc_judge_search_human_train_val_test/inputs/items.jsonl"
 E39_DIR = HOST_ROOT / "cert-judge_e39/experiments/39_label_free_proxy_index_train_val_test_over_judge_families/results"
 E42_DIR = HOST_ROOT / "cert-judge_e42/experiments/42_semantic_weakening_overconstraint_vacuity_probes_on_e39_judges/results"

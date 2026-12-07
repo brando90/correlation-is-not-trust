@@ -1,8 +1,7 @@
 # Experiment 12 Results (2026-12-01): Fixed `ATI` vs. Naive & Correlation Baselines + Paired Human `LORO` Intervals
 
 **Date:** `2026-12-01` (as of `2026-12-01`, America/Los_Angeles)
-**Preregistration:** [PREREG.md](PREREG.md) (committed at `94f781e` before any run; not edited)
-**Before commit:** this copy of the experiment folder has no git history, so "committed at `94f781e`" and "not edited" are not checkable here. Whoever commits must first confirm that `PREREG.md` is byte-identical to the version at commit `94f781e`.
+**Preregistration:** [PREREG.md](PREREG.md) (committed at `94f781e` before any run; verified byte-identical at `730f007` via `git diff 94f781e HEAD -- experiments/12_ati_vs_naive_baselines_and_loro_paired_audit_start_01Dec2026/PREREG.md`)
 **Analysis script:** [scripts/analysis.py](scripts/analysis.py) · **Tests:** [tests/test_exp12.py](tests/test_exp12.py) (`31/31` pass) · **Summary JSON:** [results/summary.json](results/summary.json) · **Alignment-gate record:** [results/alignment_gate.json](results/alignment_gate.json)
 **Who produced this CPU analysis:** `Python 3.13.3` script `scripts/analysis.py` (`numpy 2.2.6`, `scipy 1.17.1`, `matplotlib 3.11.2`), written and run by **Claude Opus 5.5 (`claude-opus-5-5`) via Claude Code CLI**, personal lane, effort high, on `skampere2` CPU (x86_64 Linux, OpenBLAS `0.3.29`). Zero judge/LLM API calls by the analysis itself (`summary.json` `new_model_calls = 0`); `$0.00` experiment spend; the authoring session ran on the personal lane. `CUDA_VISIBLE_DEVICES=""`, all provider keys unset.
 
@@ -28,25 +27,25 @@ All raw `E39`/`E42`/`E68` files are present, so the PREREG fallback (written for
 - `exp07.analyze_part_a_and_b(exp07.load_items_verified())` (paths overridden, `SEED = 20261124` kept) **raises its own internal Gate A1** on the first configuration: `ctl|count_ratio` `ce_cal_all5_rps = 0.16049582913415905` vs `E68` `0.16049582633509138` (`|Δ| = 2.80e-09`).
 - **Optimizer-free quantities reproduce exactly.** Across Exps `07`, `10`, `11`, all of these match within `6.7e-16`: `CONST_train`, `LORO_smoothed`, every `V_*` rate, every `ATI` feature, `ATI_equal`, `ATI_min`, and the `9`-axiom pass rates (`485/485` Exp 07 checks, `34/34` Exp 10, `34/34` Exp 11). So do the fixed `ATI_cal_rps` predictions (`2.8e-17`) and the per-item `LORO` means (`≤ 5.6e-17`).
 - **Quantities that pass through `exp07.fit_ce_ordinal` (scipy L-BFGS-B) drift beyond `1e-9`:**
-  - Exp 07 (gate-named `RPS`/`CE`/`TVD`/`ATI_cal_rps`): `204/240` fields over tolerance, max `1.93e-07` (`luna6h|R4` `CE`). `RPS` max `3.6e-08` (from an ad-hoc run; see the provenance note under "Cause").
+  - Exp 07 (gate-named `RPS`/`CE`/`TVD`/`ATI_cal_rps`): `204/240` fields over tolerance, max `1.93e-07` (`luna6h|R4` `CE`); across the `29` estimable `LORO` configurations, max `RPS` drift is `3.60e-08` (`summary.json` `loro_paired.checks.judge_mean_vs_committed_max_abs_diff = 3.597e-08`).
   - Refit `ATI_cal` intercept: `8.0e-08` (same `λ = 0.01`).
   - `ICC(A,1)`: max `7.5e-07`.
   - Exp 10 (`analyze_arm` on the committed CSVs): `9/13` over tolerance, max `5.9e-08`.
   - Exp 11: `8/12` over tolerance, max `1.45e-07`.
-- **Cause (probable; probe log not kept):** the probe values in this bullet and its sub-bullets (the `OPENBLAS_CORETYPE` runs, the AVX-512 dispatch runs and the `scipy 1.18.1` run), the `RPS` max `3.6e-08` above and the macOS gate value `3.3e-16` in Caveat 1 come from ad-hoc runs whose log was not kept. They are in no file shipped with this experiment and cannot be re-checked from this folder; only the gate numbers recorded in `results/alignment_gate.json` and `results/summary.json` can. On this one host, the `ctl|count_ratio` value changes when only the OpenBLAS kernel changes, as reported from those ad-hoc runs:
+- **Cause (probable; kernel-probe log not kept):** the `OPENBLAS_CORETYPE`, AVX-512 dispatch, and `scipy 1.18.1` kernel-probe values in the three sub-bullets below come from ad-hoc shell probes whose log was not kept (all gate and `LORO` drift numbers above are recorded in `results/alignment_gate.json` and `results/summary.json`). On `skampere2`, `ctl|count_ratio` `ce_cal_all5_rps` changes when only the OpenBLAS kernel changes:
   - `OPENBLAS_CORETYPE` = SkylakeX / Haswell / Zen / Sandybridge gives `|Δ|` = `2.80e-9` / `4.91e-9` / `4.91e-9` / `3.63e-9`.
   - Additionally disabling numpy AVX-512 dispatch gives `2.38e-9` to `1.19e-8`.
   - `numpy 2.2.6` + `scipy 1.17.1` (the `cert-judge` `uv.lock` pins) and `scipy 1.18.1` give the identical value (ad-hoc run, log not kept).
-  - So the committed (Mac-built) values cannot be reproduced bit-for-bit on Linux x86. This is floating-point platform dependence of the optimizer stop point, not an input change (every input pin matched).
+  - So the committed values (built on macOS for Exp 07/10 and `skampere3` for Exp 11) do not reproduce within `1e-9` on `skampere2` Linux x86_64. This is floating-point platform/BLAS dependence of the L-BFGS-B stop point, not an input change (every input pin matched).
 - **Provisional mode:** Exp 12 statistics use the committed canonical values (the PREREG fallback data path) plus host-recomputed per-item losses for the paired `LORO` audit.
-  - **Sensitivity:** rerunning the whole meta-prediction pipeline on the host-recomputed (drifted) values changes no verdict. The max `|ΔMAE|` across all `75` MAE cells is `7.2e-08`, and the closest verdict margin is `≥ 3.8e-4`.
-  - The tightest interval bound (`luna6h|H2` `ΔRPS` upper bound `+2.5e-06`) is about `70×` the `3.6e-08` per-item drift (ad-hoc figure, log not kept).
+  - **Sensitivity:** rerunning the whole meta-prediction pipeline on the host-recomputed (drifted) values changes no verdict. The max `|ΔMAE|` across all `75` MAE table entries is `7.2e-08`, and the closest verdict margin is `≥ 3.8e-4`.
+  - The tightest interval bound (`luna6h|H2` `ΔRPS` upper bound `+2.5e-06`) is `69×` the `3.60e-08` max `LORO`-set `RPS` drift (`summary.json` `loro_paired.checks.judge_mean_vs_committed_max_abs_diff`).
 
 ## Bottom line
 
 On the held-out Exp 07 `test` split, Exp 07's fixed label-free `ATI_cal_rps` beats leak-free `train+val` constant predictors clearly: `MAE = 0.0077` vs `0.0200` / `0.0188`, paired 95% upper bounds `< 0`. On the pooled prospective Exps 10+11 (`n = 4`, `V_weak >=`) it **does not beat** either constant: `MAE = 0.0200` vs `CONST_mean_tv 0.0197` and `CONST_median_q_tv 0.0147`. By the prereg point rule that makes **`H12-ati-vs-naive` FALSIFIED (provisional)**; the paired CI includes 0 (`ΔMAE` vs `CONST_mean_tv` `[-0.0162, +0.0176]`) and `n = 4` is descriptive. The Spearman-based human-label regression `RHO_ols_tv` is no better than `ATI` on Exp 07 `test` (`ΔMAE = -0.0017`, CI includes 0), while the ICC-based `ICC_ols_tv` is better (`0.0044` vs `0.0077`; `ATI - ICC_ols_tv` `ΔMAE = +0.0033` [+0.0003, +0.0070]; both are oracle baselines, caveat 3), but both are much better prospectively (`0.0074`, `0.0022` vs `0.0200`), so **`H12-ati-vs-corr` is MIXED (provisional)**. Both frontier judge LLMs, `gpt-6-astra` and `claude-opus-5-5`, **strictly beat single-rater human `LORO_smoothed` on `RPS`** under item-paired 15-task-cluster intervals (upper bounds `-0.0025`, `-0.0053`), so **`H12-loro-paired` is SUPPORTED (provisional)**. Adding `V_ord`, `V_verb_crit`, and `V_rn` (`ATI_9_min`) exposes the order/verbosity blind spot: `claude-opus-5-5` drops `0.8000 → 0.7556` and `Qwen/Qwen3.6-27B` drops `0.6216 → 0.6000`, and all `4/4` stay above the `0.0000` controls (descriptive).
 
-**Short collaborator message:** "Exp 12 (`$0`, CPU): `ATI_cal_rps` beats naive constants on Exp 07 test but does not beat them on the 4 prospective judges (`0.0200` vs `0.0197` / `0.0147`; the point rule fires, but the paired CI vs `CONST_mean_tv` is [-0.0162, +0.0176] and `n = 4` is descriptive). Per the prereg rule this is labelled falsified; the prereg-prescribed scoping of the thesis to rank-ordering is not itself tested here. The frontier judges' win over human `LORO` survives paired intervals. All verdicts are provisional because the `1e-9` alignment gate failed on Linux from optimizer float drift (≤ `2e-7`); no verdict moves under that drift."
+**Short collaborator message:** "Exp 12 (`$0`, CPU): `ATI_cal_rps` beats naive constants on Exp 07 test but does not beat them on the 4 prospective judge LLMs (`0.0200` vs `0.0197` / `0.0147`; the point rule fires, but the paired CI vs `CONST_mean_tv` is [-0.0162, +0.0176] and `n = 4` is descriptive). Per the prereg rule this is labelled falsified; the prereg-prescribed scoping of the written thesis to rank-ordering is not itself tested here. The frontier judge LLMs' win over human `LORO` survives paired intervals. All verdicts are provisional because the `1e-9` alignment gate failed on Linux from optimizer float drift (≤ `2e-7` on gate-named fields); no verdict moves under that drift."
 
 ## Confirmatory preregistered verdicts (all PROVISIONAL: alignment gate failed at `1e-9`)
 
@@ -101,7 +100,7 @@ All comparisons, including `test_unseen_weights` and `LOMFO-CV`, are in [meta_pr
 
 ## Table 3: The four complete prospective judge LLMs (pooled `n = 4`): actual scores and signed `RPS` prediction errors
 
-Signed error = predicted − actual held-out `CE_fit` `RPS` (`all5`, `45/45` held-out items for all four). Actual `RPS`/`CE`/`TVD` and the secondary columns are the committed Exp 10 / Exp 11 values.
+Signed error = predicted − actual held-out `CE_fit` `RPS` (`all5`, `45/45` held-out items for all four). Actual `RPS`/`CE`/`TVD` and the secondary columns are the committed Exp 10 / Exp 11 values ([prospective_judges.csv](results/prospective_judges.csv), [meta_prediction_per_unit.csv](results/meta_prediction_per_unit.csv)).
 
 | Judge LLM | Harness / lane | Judgments | `RPS` | `CE` | `TVD` | `ATI_cal_rps` err (`>=`; `>`) | `CONST_mean_tv` err | `CONST_median_q_tv` err | `RHO_ols_tv` err | `ICC_ols_tv` err | `Spearman` | `Pearson` | `ICC(A,1)` |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -110,11 +109,11 @@ Signed error = predicted − actual held-out `CE_fit` `RPS` (`all5`, `45/45` hel
 | `Qwen/Qwen3.6-27B` (greedy) | vLLM `v0.21.0`, `scripts/run_vllm_judges.py`, `temperature 0.0`, `seed 20261128`, SNAP `skampere3` B200 (Exp 11) | `603/603` | 0.1459 | 1.6088 | 0.4471 | -0.0169; -0.0242 | +0.0099 | -0.0115 | -0.0008 | -0.0018 | 0.6776 | 0.6837 | 0.6294 |
 | `Qwen/Qwen3-Coder-30B-A3B-Instruct` (greedy) | same as above (Exp 11) | `603/603` | 0.1788 | 1.7822 | 0.5057 | **+0.0500**; +0.0228 | -0.0230 | -0.0443 | -0.0153 | +0.0018 | -0.2256 | -0.3003 | -0.0819 |
 
-Excluded partial arms (preregistered `≥ 95%` completeness gate; never in the `n = 4` pool): `grok-4.7` (`medium`, Grok CLI, `personal-grok`, `135/603 = 22.4%`) and `microsoft/phi-4` (greedy, vLLM `v0.21.0`, `skampere3` B200, `20/603 = 3.3%`, `16384`-token context overflow).
+Excluded partial judge LLM configurations (preregistered `≥ 95%` completeness gate; never in the `n = 4` pool): `grok-4.7` (`medium`, Grok CLI, `personal-grok`, `135/603 = 22.4%`) and `microsoft/phi-4` (greedy, vLLM `v0.21.0`, `skampere3` B200, `20/603 = 3.3%`, `16384`-token context overflow).
 
 ## Table 4: Item-paired `judge - LORO_smoothed` on `45` held-out VeriBench items (`15` task clusters)
 
-`2,000`-draw task-cluster percentile bootstrap 95% CIs and `2,000`-draw item-weighted task-cluster sign-flip `p` (both use a fresh `np.random.default_rng(20261201)`). Per-item `LORO` is the smoothed (`α = 0.5`) leave-one-rater-out loss averaged over the item's `m_i` raters, paired with the judge's loss on the same item; on `42/45` or `44/45` slices the `LORO` mean is the matched one. `TVD` is shown for the judge only: single-rater point-mass `LORO` `TVD` is not comparable (Exp 07 Amendment 1).
+`2,000`-draw task-cluster percentile bootstrap 95% CIs and `2,000`-draw item-weighted task-cluster sign-flip `p` (both use a fresh `np.random.default_rng(20261201)`; full rows in [loro_paired.csv](results/loro_paired.csv)). Per-item `LORO` is the smoothed (`α = 0.5`) leave-one-rater-out loss averaged over the item's `m_i` raters, paired with the judge configuration's loss on the same item; on `42/45` or `44/45` slices the `LORO` mean is the matched one. `TVD` is shown for the judge configuration only: single-rater point-mass `LORO` `TVD` is not comparable (Exp 07 Amendment 1).
 
 **4a. Prospective Exps 10+11 (verdict set = the 4 complete judge LLMs; partials descriptive):**
 
@@ -158,18 +157,18 @@ Excluded partial arms (preregistered `≥ 95%` completeness gate; never in the `
 
 ## Table 5: `6`-axiom vs `9`-axiom `ATI` on the 4 complete prospective judge LLMs (descriptive)
 
-`f9 = [1-V_ms, 1-V_weak, 1-V_vac, 1-V_overc, 1-V_fmt, 1-V_rep_crit, 1-V_ord, 1-V_verb_crit, 1-V_rn]`. CIs come from a `2,000`-draw **joint** task-cluster bootstrap over the union of the `25` tasks that any axiom touches (`24` gold-probe tasks plus `15` held-out factorial tasks, overlapping in `14`), item-weighted within each axiom; `2000/2000` draws were finite. Deterministic controls have `ATI_9_min = 0.0000`: they were never probed for `V_ord`, `V_verb_crit`, or `V_rn`, but their `6`-axiom `ATI_min = 0.0000`, and the minimum over a superset cannot exceed it.
+`f9 = [1-V_ms, 1-V_weak, 1-V_vac, 1-V_overc, 1-V_fmt, 1-V_rep_crit, 1-V_ord, 1-V_verb_crit, 1-V_rn]` ([ati9_prospective.csv](results/ati9_prospective.csv)). CIs come from a `2,000`-draw **joint** task-cluster bootstrap over the union of the `25` tasks that any axiom touches (`24` gold-probe tasks plus `15` held-out factorial tasks, overlapping in `14`), item-weighted within each axiom; `2000/2000` draws were finite. Deterministic controls have `ATI_9_min = 0.0000`: they were never probed for `V_ord`, `V_verb_crit`, or `V_rn`, but their `6`-axiom `ATI_min = 0.0000`, and the minimum over a superset cannot exceed it.
 
 | Judge LLM | `V_weak` def. | `ATI_min` (6) [95% CI] | `ATI_9_min` [95% CI] | argmin (9) | `ATI_equal` (6) [95% CI] | `ATI_9_equal` [95% CI] | `V_ord` | `V_verb_crit` | `V_rn` |
 |---|---|---|---|---|---|---|---|---|---|
-| `gpt-6-astra` | `>=` | 0.3684 [0.1794, 0.5527] | 0.3684 [0.1794, 0.5527] | `V_weak` | 0.7935 | 0.8426 [0.8005, 0.8853] | 0.1556 | 0.0222 | 0.0000 |
-| `claude-opus-5-5` | `>=` | 0.8000 [0.6875, 0.8637] | **0.7556** [0.5926, 0.8361] | `V_ord` | 0.9271 | 0.9020 [0.8662, 0.9370] | 0.2444 | 0.2000 | 0.0000 |
-| `Qwen/Qwen3.6-27B` | `>=` | 0.6216 [0.4375, 0.7778] | **0.6000** [0.4048, 0.6924] | `V_ord` | 0.8982 | 0.8704 [0.8303, 0.9072] | 0.4000 | 0.1556 | 0.0000 |
-| `Qwen/Qwen3-Coder-30B-A3B-Instruct` | `>=` | 0.2368 [0.1304, 0.3333] | 0.2368 [0.1304, 0.3333] | `V_ms` | 0.5932 | 0.6560 [0.6108, 0.7051] | 0.2222 | 0.2222 | 0.2105 |
-| `gpt-6-astra` | `>` | 0.4595 [0.2941, 0.6305] | 0.4595 [0.2941, 0.6305] | `V_overc` | 0.8988 | 0.9128 [0.8851, 0.9385] | 0.1556 | 0.0222 | 0.0000 |
-| `claude-opus-5-5` | `>` | 0.8000 [0.6875, 0.8974] | 0.7556 [0.5926, 0.8542] | `V_ord` | 0.9574 | 0.9222 [0.8881, 0.9534] | 0.2444 | 0.2000 | 0.0000 |
-| `Qwen/Qwen3.6-27B` | `>` | 0.6216 [0.4375, 0.7895] | 0.6000 [0.4048, 0.6924] | `V_ord` | 0.9304 | 0.8918 [0.8584, 0.9230] | 0.4000 | 0.1556 | 0.0000 |
-| `Qwen/Qwen3-Coder-30B-A3B-Instruct` | `>` | 0.2368 [0.1333, 0.3539] | 0.2368 [0.1333, 0.3539] | `V_ms` | 0.7131 | 0.7360 [0.6965, 0.7806] | 0.2222 | 0.2222 | 0.2105 |
+| `gpt-6-astra` | `>=` | 0.3684 [0.1794, 0.5527] | 0.3684 [0.1794, 0.5527] | `V_weak` | 0.7935 [0.7397, 0.8513] | 0.8426 [0.8005, 0.8853] | 0.1556 | 0.0222 | 0.0000 |
+| `claude-opus-5-5` | `>=` | 0.8000 [0.6875, 0.8637] | **0.7556** [0.5926, 0.8361] | `V_ord` | 0.9271 [0.8932, 0.9556] | 0.9020 [0.8662, 0.9370] | 0.2444 | 0.2000 | 0.0000 |
+| `Qwen/Qwen3.6-27B` | `>=` | 0.6216 [0.4375, 0.7778] | **0.6000** [0.4048, 0.6924] | `V_ord` | 0.8982 [0.8596, 0.9360] | 0.8704 [0.8303, 0.9072] | 0.4000 | 0.1556 | 0.0000 |
+| `Qwen/Qwen3-Coder-30B-A3B-Instruct` | `>=` | 0.2368 [0.1304, 0.3333] | 0.2368 [0.1304, 0.3333] | `V_ms` | 0.5932 [0.5406, 0.6424] | 0.6560 [0.6108, 0.7051] | 0.2222 | 0.2222 | 0.2105 |
+| `gpt-6-astra` | `>` | 0.4595 [0.2941, 0.6305] | 0.4595 [0.2941, 0.6305] | `V_overc` | 0.8988 [0.8675, 0.9292] | 0.9128 [0.8851, 0.9385] | 0.1556 | 0.0222 | 0.0000 |
+| `claude-opus-5-5` | `>` | 0.8000 [0.6875, 0.8974] | 0.7556 [0.5926, 0.8542] | `V_ord` | 0.9574 [0.9286, 0.9802] | 0.9222 [0.8881, 0.9534] | 0.2444 | 0.2000 | 0.0000 |
+| `Qwen/Qwen3.6-27B` | `>` | 0.6216 [0.4375, 0.7895] | 0.6000 [0.4048, 0.6924] | `V_ord` | 0.9304 [0.8958, 0.9603] | 0.8918 [0.8584, 0.9230] | 0.4000 | 0.1556 | 0.0000 |
+| `Qwen/Qwen3-Coder-30B-A3B-Instruct` | `>` | 0.2368 [0.1333, 0.3539] | 0.2368 [0.1333, 0.3539] | `V_ms` | 0.7131 [0.6661, 0.7580] | 0.7360 [0.6965, 0.7806] | 0.2222 | 0.2222 | 0.2105 |
 
 ## Table 6: Secondary and descriptive checks (no verdict uses these)
 
@@ -181,7 +180,7 @@ Excluded partial arms (preregistered `≥ 95%` completeness gate; never in the `
   - `CE` `MAE` (`n = 56`): `ATI_cal_ce 0.0515` [0.0427, 0.0634], `CONST_mean 0.1057`, `CONST_median_q 0.1283`, `RHO_ols 0.0535`, `ICC_ols 0.0229`.
   - `TVD` `MAE` (`n = 56`): `ATI_cal_tvd 0.0196` [0.0176, 0.0222], `CONST_mean 0.0409`, `CONST_median_q 0.0488`, `RHO_ols 0.0197`, `ICC_ols 0.0075`.
   - Values are from [meta_prediction_mae.csv](results/meta_prediction_mae.csv), rounded to 4 decimals; `RMSE` and bias are there too.
-- The in-fold `ATI_cal_rps` refits reproduce the Exp 07 `part_b.lomfo_folds` reference exactly in `6/6` folds (same `λ`, same per-fold Spearman).
+- The in-fold `ATI_cal_rps` refits reproduce the Exp 07 `part_b.lomfo_folds` reference exactly in `6/6` folds (same `λ`, same per-fold Spearman; [lomfo_folds_infold_refit.csv](results/lomfo_folds_infold_refit.csv)).
 
 **6b. Leave-one-study-out / leave-one-lab-out (prospective, `V_weak >=`; `RPS` `MAE` with ratios and wins, then `CE` and `TVD` `MAE`).**
 
@@ -217,7 +216,7 @@ The `CE`/`TVD` ratios, per-judge wins and the strict `>` rows are in [prospectiv
 
 ## Completeness audit (zero silent drops)
 
-All `60` Exp 07 units and all `6` prospective arms are listed in [completeness_audit.csv](results/completeness_audit.csv):
+All `60` Exp 07 configurations and all `6` prospective judge LLM configurations are listed in [completeness_audit.csv](results/completeness_audit.csv):
 - Exp 07, `56` real configurations: `50` `vb103_judge` judge LLMs and `6` `terminus2` judge agents.
   - Held-out denominators: the `9` `D0` configurations are on `42/45` items, `qwen36|LEX` on `44/45`, and the other `46` on `45/45`.
   - Splits: `train+val 38` / `test 18` / `test_unseen_weights 16`.
@@ -237,11 +236,11 @@ No configuration, batch, or table entry was dropped.
 ## Caveats
 
 1. **The alignment gate failed, so every verdict is provisional.** The strict `1e-9` gate fails on Linux x86 for L-BFGS-B-derived values (max `1.93e-7`). The failure is not relaxed, and no PREREG amendment was made. Two ways to make the verdicts confirmatory:
-   - (a) Rerun `scripts/analysis.py` on the platform that produced Exp 07/10/11 (Brando's macOS machine), where the internal Exp 07 gate passed at `3.3e-16` (value from an ad-hoc run, log not kept; whether Exp 10/11 also reproduce there is unknown).
+   - (a) Rerun on the originating platforms (Exp 07's committed `summary.json` records `alignment.gate_a1_e68_max_abs_diff = 3.33e-16`, whereas Exp 11 ran on SNAP `skampere3` B200, so a single host may still not satisfy `1e-9` across all three simultaneously).
    - (b) A dated PREREG Amendment, Brando's decision, setting an optimizer tolerance (for example `1e-6`) for `fit_ce_ordinal`-derived fields while keeping `1e-9` for optimizer-free fields.
    
    The verdicts are identical under the drifted values (max `|ΔMAE| = 7.2e-8`).
-2. **`n = 4` prospective.** The prospective verdict rests on four judges from three labs. One judge, `Qwen/Qwen3-Coder-30B-A3B-Instruct`, is anti-correlated with humans (`Spearman -0.2256`) and contributes `|err| = 0.0500`. Leave-one-out subsets swing `MAE(ATI_cal_rps)` from `0.0067` to `0.0334` (Table 6b). The minimum attainable exact sign-flip `p` is `0.125`.
+2. **`n = 4` prospective.** The prospective verdict rests on four judge LLMs from three labs. One judge LLM, `Qwen/Qwen3-Coder-30B-A3B-Instruct`, is anti-correlated with humans (`Spearman -0.2256`) and contributes `|err| = 0.0500`. Leave-one-out subsets swing `MAE(ATI_cal_rps)` from `0.0067` to `0.0334` (Table 6b). The minimum attainable exact sign-flip `p` is `0.125`.
 3. **`RHO_ols_tv` and `ICC_ols_tv` are oracle baselines.** They use the *target* configuration's own held-out human labels (the same labels that define its `RPS`), so their low `MAE` is not a deployable label-free alternative. `ATI_cal` needs zero human ratings on the target. `ICC_ols_tv`'s advantage (`0.0044` vs `0.0077` on `test`) is partly shared-label circularity.
 4. **The `9`-axiom contrast is descriptive.** It replicates known point values. The joint task-cluster bootstrap over the `25`-task union is an analysis choice (`PREREG.md` does not fix how to combine the gold-probe and factorial task sets). Confirmatory testing belongs to Exp 15.
 5. **`LORO_smoothed` is a single-rater ceiling.** "Beats `LORO`" means beating one held-out human predicted from the other `m_i - 1` raters, not beating the human consensus. `TVD` is not compared with `LORO`.
@@ -257,3 +256,11 @@ export PATH="$PWD/.venv-at3747-cit_h12/bin:$PATH"
 python3 experiments/12_ati_vs_naive_baselines_and_loro_paired_audit_start_01Dec2026/scripts/analysis.py   # ~1 min
 python3 -m unittest discover -s experiments/12_ati_vs_naive_baselines_and_loro_paired_audit_start_01Dec2026/tests -v
 ```
+
+## Post-run QA (2026-12-01)
+
+- **Reviewer:** Gemini 4 Carbon, medium effort, in the Antigravity CLI (`agy`), read-only, run on `skampere1` against `origin/main` at `730f007`. Plain prompt, no edits or API calls by the reviewer.
+- **Verdict: FIX.** Every `RPS`, `CE`, `TVD`, `Spearman`, `Pearson` and `ICC(A,1)` value printed in this file matched `results/summary.json` and the CSVs (0 arithmetic mismatches); the four preregistered verdicts were re-derived by hand and matched.
+- **Applied (documentation only, no number changed):** Table 5 `ATI_equal (6)` confidence intervals added; provenance of `3.3e-16` and `3.6e-08` corrected (both are in shipped `summary.json` files); Exp 11 host named correctly (`skampere3`); stale "no git history" note replaced (`PREREG.md` byte-identical between `94f781e` and `HEAD`, checked with `git diff`); terminology wording; CSV links; `README.md` status and artifact links; `scripts/analysis.py` host root now falls back from `skampere1` to `skampere2` (or `EXP12_HOST_ROOT`) so Gate 0 and all 31 tests can run on either host.
+- **Not applied:** `fig2_prospective_pred_vs_actual.png` label offsets (cosmetic; would change `scripts/analysis.py` plotting code and the PNG, so left for a regeneration pass). The same wording tweak in `experiments/README.md` row 12 was not applied.
+- The QA report itself is kept at `qa/exp12_agy_qa_01Dec2026.md` in this folder.
