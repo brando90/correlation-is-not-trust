@@ -1279,14 +1279,22 @@ def fig_prospective(path: Path, meta: dict[str, Any], pro_rows: list[dict[str, A
     for ax, m in zip(axes, METRICS):
         lo = min(min(u[f"actual_{m}"] for u in units), min(u[f"pred_{p}_{m}"] for u in units for p in PREDICTORS))
         hi = max(max(u[f"actual_{m}"] for u in units), max(u[f"pred_{p}_{m}"] for u in units for p in PREDICTORS))
-        pad = 0.05 * (hi - lo)
+        pad = 0.08 * (hi - lo)
         ax.plot([lo - pad, hi + pad], [lo - pad, hi + pad], color=TEXT_SECONDARY, linewidth=1.0, linestyle="--", label="y = x")
         for p in PREDICTORS:
             ax.scatter([u[f"actual_{m}"] for u in units], [u[f"pred_{p}_{m}"] for u in units], s=46, marker=markers[p],
                        color=COLORS[p], edgecolor=SURFACE, linewidth=1.5, label=f"{p}_{m}", zorder=3)
+        offsets = {
+            "gpt-6-astra": (-6, 6, "right"),
+            "claude-opus-5-5": (0, -10, "center"),
+            "Qwen/Qwen3.6-27B": (6, -3, "left"),
+            "Qwen/Qwen3-Coder-30B-A3B-Instruct": (6, -16, "left"),
+        }
         for u in units:
-            ax.annotate(u["unit"], (u[f"actual_{m}"], u[f"pred_ATI_cal_{m}"]), fontsize=6.5, color=TEXT_SECONDARY,
-                        xytext=(4, 4), textcoords="offset points")
+            dx, dy, ha = offsets.get(u["unit"], (4, 4, "left"))
+            short = u["unit"].replace("Qwen/", "").replace("Coder-", "Coder-\n")
+            ax.annotate(short, (u[f"actual_{m}"], u[f"pred_ATI_cal_{m}"]), fontsize=6.5, color=TEXT_SECONDARY,
+                        xytext=(dx, dy), textcoords="offset points", ha=ha)
         ax.set_xlabel(f"Actual held-out {m.upper()} (CE_fit, all5)", fontsize=8.5, color=TEXT_PRIMARY)
         ax.set_ylabel(f"Predicted {m.upper()}", fontsize=8.5, color=TEXT_PRIMARY)
         ax.set_title(f"Prospective Exps 10+11 (n=4, V_weak >=): {m.upper()}", fontsize=10, color=TEXT_PRIMARY)
