@@ -61,3 +61,12 @@ As of 12-01-2026 (verdict rows record committed runs through `3d89f0e` on `11-30
   - Feature vector `f = [1 - V_ms, 1 - V_weak, 1 - V_vac, 1 - V_overc, 1 - V_fmt, 1 - V_rep]`.
   - `ATI_equal = mean(f)`; `ATI_min = min(f)`.
   - `ATI_cal_rps = -0.3243815102746981 + 0.08651905771475626*(1 - V_ms) + 0.037800392019577016*(1 - V_weak) + 0.04472010260420843*(1 - V_vac) + 0.0*(1 - V_overc) + 0.014916917226453462*(1 - V_fmt) + 0.020240969802894818*(1 - V_rep)` (pred `RPS = -ATI_cal_rps`).
+
+
+## Update 12-14-2026 (honest framing, H2 narrowed, Exp 19 preregistered)
+
+- **H1 descriptive: CONFIRMED** (unchanged numbers above). **H1 selection: INCONCLUSIVE** (Exp 18). Robust claim: human metrics cannot separate the top-two judges (paired ΔRPS 0.008 [-0.009, 0.054]) whose Lean decisions differ (0.286 [0.167, 0.408]).
+- **H2 narrowed to between-rater disagreement.** Checked the private VeriBench human items (items.jsonl sha ad9ed552…a96c): 75 items, 75 distinct candidate_sha256, 0 repeats; DICES-350 has no repeat ratings either. So no within-rater test-retest or within-rater property test is possible on existing data; the Exp 03 P1 re-read is a cross-rubric/strictness change, not test-retest. Within-rater H2 needs new data (repeated items and gold-vs-defect pairs shown to the same rater).
+- **ATI demoted to exploratory** (Exp 12: does not beat naive constants on prospective judges).
+- **Manuscript** (paper_latex_and_notes/AAAI_2027_CorrelationIsNotTrust) rewritten to this framing: new abstract/intro, new Section 6b (Exps 11–19), H2 section narrowed, "ten studies" wording removed. Compiled on the box TinyTeX (SNAP texlive lacks newtxtext.sty): AAAI 11 pages, arXiv 13 pages, 0 undefined references.
+- **Exp 19** (forced-choice pairwise, strict-inversion loss, Lean 245 + RewardBench 611 pairs) preregistered (0930d71) and queued on SNAP.

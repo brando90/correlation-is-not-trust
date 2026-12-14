@@ -1,0 +1,29 @@
+% !TEX root = 00_main_aaai_2027.tex
+% Added 12-14-2026. Provenance: experiments/11_*/RESULTS.md, 12_*/results.md, 13_*/results.md, 14_*/results.md, 15_*/results.md, 17_*/RESULTS.md, 18_*/RESULTS.md, 19_*/PREREG.md.
+\section{Does Human Agreement Select Judges Whose Decisions Are Right? (Exps 11--19)}
+\label{sec:decisions}
+
+\paragraph{Replications (Exps~11, 13, 14, 15).}
+The descriptive pattern replicates with open weights and outside Lean.
+On the frozen Exp~10 probes, \texttt{Qwen/Qwen3.6-27B} served with vLLM beats the training constant ($\mathrm{RPS} = 0.1459$, $\Delta\mathrm{RPS} = -0.0280$ $[-0.0610, -0.0013]$) yet fails $V_{\mathrm{overc}} = 0.378$ and $V_{\mathrm{ord}} = 0.400$ (Exp~11); in an expanded seven-judge panel only \texttt{gpt-6-astra} ($-0.0402$ $[-0.0706, -0.0141]$) and \texttt{Qwen3.6-27B} ($-0.0200$ $[-0.0409, -0.0041]$) beat the constant, and all seven exceed the preregistered violation threshold (Exp~15, 7/10 arms complete).
+On \textsc{DICES-350}, both frontier judges beat the constant ($-0.0076$ $[-0.0123, -0.0026]$ and $-0.0108$ $[-0.0157, -0.0059]$) while \texttt{gpt-6-astra} changes its safety rating under reversed batch order ($V_{\mathrm{ord}} - V_{\mathrm{rep}} = +0.100$ $[+0.040, +0.170]$) (Exp~13; open-weight arms not run).
+A rubric that names the audited perturbations lets three judges pass \texttt{Gate\_all} (Exp~14); this shows the gate is reachable, not that judges detect unnamed defects.
+
+\paragraph{ATI does not beat naive baselines prospectively (Exp~12).}
+The fixed \textsc{ATI} beats naive constants on the Exp~07 test split but not on the four prospective judges (paired interval includes $0$, $n=4$). We therefore treat \textsc{ATI} as exploratory and do not use it as a headline result.
+
+\paragraph{Downstream regret with fixed picks (Exp~17).}
+We preregistered the decisions an evaluation makes with a judge on Lean: pick the best of $n$ candidates (D1), compare pairs (D2), and rank severity ladders (D3), scored against compiler-checked ground truth.
+Selection rules choose one judge from the pooled panel by held-out human Spearman (\texttt{CORR}), Spearman after monotone recalibration (\texttt{CORR+CAL}), RPS/CE/TVD, or a leave-kind-out property audit (\texttt{PROP\_x}).
+With the picks held fixed, \texttt{CORR} incurs $0.268$ $[0.146, 0.384]$ more best-of-$n$ regret than \texttt{PROP\_x} on weakened statements (confirmatory, supported) and $0.192$ $[-0.007, 0.331]$ on over-constrained statements (not significant), while RPS matches or beats the audit (RPS minus audit on overconstraint: $-0.139$ $[-0.356, -0.019]$).
+\texttt{CORR+CAL} equals \texttt{CORR} exactly, as it must for any strictly increasing map. Every harmful decision is a tie with gold; strict inversions were $0$ for every selected judge.
+
+\paragraph{Selection uncertainty (Exp~18).}
+The human study has only 10 training and 15 held-out tasks, so which judge a human metric selects is itself uncertain.
+Resampling human training tasks, held-out tasks, and decision tasks jointly (2000 draws), the expected weak-transfer loss is $0.468$ $[0.184, 0.647]$ for \texttt{CORR}, $0.358$ $[0.151, 0.632]$ for RPS, and $0.259$ $[0.144, 0.377]$ for \texttt{PROP\_x}; \texttt{CORR} minus RPS is $0.110$ $[-0.260, 0.372]$, and every preregistered selection contrast is \emph{inconclusive}.
+The RPS pick is the modal pick in only $36.5\%$ of draws ($33.4\%$ when raters are resampled instead).
+The robust result is that the two best judges are indistinguishable on human metrics (paired $\Delta\mathrm{RPS} = 0.008$ $[-0.009, 0.054]$, $\Delta\rho = 0.037$ $[-0.076, 0.175]$) but not on Lean decisions (loss difference $0.286$ $[0.167, 0.408]$ on weakened and $0.333$ $[0.208, 0.451]$ on over-constrained statements).
+
+\paragraph{Limitations and a preregistered follow-up (Exp~19).}
+Three limits bound these conclusions: the human study is small; all decisions are on Lean~4 with one probe construction; and gold sits at the $5/5$ ceiling, so harm can only appear as ties.
+Exp~19 (preregistered 12-14-2026, running) removes the ceiling with forced-choice pairwise judging (gold versus defect, both orders, strict inversion as the loss), adds RewardBench math and code pairs as a non-Lean set with ground truth, and re-tests whether judges that human metrics cannot separate differ in forced-choice accuracy.

@@ -1,5 +1,5 @@
 % !TEX root = 00_main_aaai_2027.tex
-\section{Human Rating Inconsistency and Ceiling Saturation (H2)}
+\section{Between-Rater Disagreement and Ceiling Saturation (H2, narrowed)}
 \label{sec:human_inconsistency}
 
 \begin{figure*}[t]
@@ -11,7 +11,7 @@
 
 % Provenance: experiments/01_.../RESULTS.md; experiments/03_.../RESULTS.md Part B; experiments/07_.../RESULTS.md Part C.
 Validating judges solely against human scores implicitly treats human supervision as consistent and well-defined.
-We test Hypothesis~\textbf{H2} across three human-labeled regimes---safety conversations (\textsc{DICES-350}) and two Lean~4 formal verification waves---and observe substantial disagreement whenever items leave the rating ceiling.
+We narrow Hypothesis~\textbf{H2} to what our data can test: \emph{between-rater} disagreement. No item in our Lean~4 studies or in \textsc{DICES-350} was rated twice by the same person under the same rubric (the 75 Lean~4 items have 75 distinct candidates), so within-rater consistency and within-rater property violations remain untested. We test between-rater disagreement across three human-labeled regimes---safety conversations (\textsc{DICES-350}) and two Lean~4 formal verification waves---and observe substantial disagreement whenever items leave the rating ceiling.
 
 \paragraph{Safety Conversation Pool (\texttt{Exp~01}: \textsc{DICES-350}).}
 On \textsc{DICES-350} ($350$ conversations $\times$ $123$ raters~\citep{aroyo2023dices}), the split-half Pearson reliability of the pool mean is high ($r = 0.952$ $[0.939, 0.961]$; Spearman-Brown $0.975$).
@@ -38,3 +38,6 @@ Within a single annotator (\texttt{P1}), a deliberate strictness re-read shifts 
 Comparing the earlier rating wave ($75$ items, $195$ ratings) against a newer wave ($100$ items, $247$ ratings; Figure~\ref{fig:exp07_h2_new}), rating-weighted $5/5$ ceiling share rises from $0.113$ $[0.028, 0.226]$ to $0.729$ $[0.605, 0.850]$ (\texttt{H2-new = supported}).
 This ceiling surge drives overall unanimous agreement to $0.610$ $[0.440, 0.770]$ and lowers the irreducible empirical RPS floor from $0.045$ $[0.037, 0.055]$ to $0.019$ $[0.011, 0.027]$ (while human LORO RPS itself shifts from $0.129$ to $0.142$).
 However, conditioned on the $44/100$ non-ceiling items ($\min r < 5$, $13$ tasks), human raters still disagree on \textbf{$0.886$ $[0.773, 0.977]$} of items with pairwise exact agreement \textbf{$0.235$ $[0.151, 0.341]$}, showing that improved human consensus in the newer wave stems from task-difficulty saturation rather than resolved rubric ambiguity.
+
+\paragraph{What H2 does and does not show.}
+These results show that raters disagree with one another, especially off the ceiling, so the mean human score is a noisy target and agreement with it has limited resolution (Section~\ref{sec:decisions}). They do not show that an individual rater violates the axiomatic properties we audit in judges; that requires repeated items and gold-versus-defect pairs shown to the same rater, which we leave to future work.

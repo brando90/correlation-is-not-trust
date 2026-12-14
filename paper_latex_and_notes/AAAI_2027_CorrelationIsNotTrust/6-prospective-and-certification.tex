@@ -30,7 +30,7 @@ Under both the preregistered strict-inequality definition ($V_{\mathrm{weak\_str
 \label{fig:exp07_ati}
 \end{figure}
 
-\paragraph{Amortized Out-of-Family and Prospective \textsc{ATI} Certification (\texttt{Exp~07}, \texttt{Exp~10}).}
+\paragraph{Exploratory: label-free ATI.} The \textsc{ATI} results below are exploratory. A later preregistered audit (Exp~12) found that the fixed \textsc{ATI} does not beat naive constant predictors on the four prospective judges, so we do not rely on it for any claim. \paragraph{Amortized Out-of-Family and Prospective \textsc{ATI} Certification (\texttt{Exp~07}, \texttt{Exp~10}).}
 Because human annotation is costly, we test whether label-free property indices predict judge quality out-of-family (\texttt{Exp~07}, Figure~\ref{fig:exp07_ati}) and out-of-lab (\texttt{Exp~10}).
 On Experiment~07's canonical held-out split ($n=18$), Spearman correlation with $-\mathrm{RPS}$ reaches \textbf{$0.690$ $[0.318, 0.881]$} ($p = 0.0020$, within-family $p = 0.0004$, RPS regret $0.0022$) for parameter-free \texttt{ATI\_equal}, \textbf{$0.681$ $[0.276, 0.897]$} ($p = 0.0032$) for \texttt{ATI\_min}, and \textbf{$0.676$ $[0.247, 0.887]$} ($p = 0.0022$, regret $0.0013$) for \texttt{ATI\_cal\_rps}.
 Across six-fold zero-weight-overlap \texttt{LOMFO-CV} ($n=56$), out-of-fold Spearman is \textbf{$0.721$ $[0.586, 0.806]$} (\texttt{ATI\_equal}, mean regret $0.0154$) and \textbf{$0.750$ $[0.608, 0.843]$} (\texttt{ATI\_min}, mean regret $0.0093$).

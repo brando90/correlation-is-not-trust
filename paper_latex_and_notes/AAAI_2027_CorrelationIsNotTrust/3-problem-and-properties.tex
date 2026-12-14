@@ -8,8 +8,9 @@ We formalize two primary scientific hypotheses and an amortized certification hy
 \paragraph{Primary Hypotheses.}
 \begin{itemize}
 \item \textbf{Hypothesis H1 (Alignment does not imply trust):} A judge LLM, judge agent, or heuristic metric can attain high rank correlation with humans ($\rho \ge 0.70$)---or outperform baseline constant forecasts and human leave-one-rater-out (LORO) benchmarks under strictly proper scoring rules (\texttt{H1-proper})---while still violating basic axiomatic trustworthiness properties.
-\item \textbf{Hypothesis H2 (Human targets are inconsistent):} Human raters exhibit substantial cross-rater disagreement, low single-rater agreement, and sensitivity to rubric wording and strictness, placing a structural ceiling on human-fitted validation.
-\item \textbf{Certification Hypothesis (\textsc{ATI} / Idea~3):} A label-free Axiomatic Trust Index computed solely from compiler-verified and perturbation probes predicts out-of-family judge proper accuracy and rejects degenerate deterministic controls.
+\item \textbf{Hypothesis H2 (Human targets are inconsistent; narrowed to between-rater disagreement):} Human raters exhibit substantial cross-rater disagreement, low single-rater agreement, and sensitivity to rubric wording and strictness, placing a structural ceiling on human-fitted validation.
+\item \textbf{Selection Hypothesis (Exps~17--19):} Choosing a judge by human agreement leads to worse downstream evaluation decisions (best-of-$n$, pairwise, ladder ranking against compiler-checked truth) than choosing by a property audit. \emph{Status: inconclusive (Section~\ref{sec:decisions}).}
+\item \textbf{Certification Hypothesis (\textsc{ATI} / Idea~3; exploratory, not supported prospectively by Exp~12):} A label-free Axiomatic Trust Index computed solely from compiler-verified and perturbation probes predicts out-of-family judge proper accuracy and rejects degenerate deterministic controls.
 \end{itemize}
 
 \paragraph{Axiomatic Failure Rates ($V_* \in [0, 1]$, Lower Is Better).}

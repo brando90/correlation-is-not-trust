@@ -1,18 +1,15 @@
 % !TEX root = 00_main_aaai_2027.tex
 \begin{abstract}
 \noindent
-% CS197 move 1: problem motivation (failure mode) -- high human correlation hides axiomatic judge failures.
-LLM judges that match or surpass human agreement on benchmark ratings routinely fail elementary trustworthiness axioms when candidate solutions undergo minimal specification, implementation, or ordering perturbations.
-% CS197 move 2: assumption (setup bit) -- community validates judges solely via human correlation or proper-score fit.
-Standard judge validation treats human correlation---or even strictly proper distributional accuracy against human ratings---as sufficient evidence of reliability.
-% CS197 move 3: contribution (bit flip) -- axiomatic property testing is required alongside human alignment, and label-free property indices predict out-of-family judge quality.
-We demonstrate across ten preregistered studies on formal Lean~4 code verification and human safety ratings that human alignment neither certifies formal invariance nor targets a noise-free standard.
-% CS197 move 4: instantiation (bit flip instantiation) -- audit suite (renaming, weakening, vacuity, overconstraint, bug, repeat, order, verbosity) and label-free Axiomatic Trust Index (ATI).
-We audit single-call judge LLMs and tool-using judge agents across nine axiomatic failure modes ($V_{\mathrm{weak}}$, $V_{\mathrm{rep}}$, $V_{\mathrm{bug}}$, $V_{\mathrm{equiv}}$, $V_{\mathrm{overc}}$, $V_{\mathrm{ord}}$, $V_{\mathrm{verb}}$, $V_{\mathrm{rn}}$, $V_{\mathrm{vac}}$) and evaluate a label-free Axiomatic Trust Index ($\mathrm{ATI}$).
-% CS197 move 5a: retrospective evaluation -- 22/22 high-rho and 29/29 CONST_train-beating proper-score configs fail, plus human ceiling (H2).
-Among 56 logged Lean~4 judge configurations, all 22/22 with held-out expert Spearman $\rho \ge 0.70$ and all 29/29 calibrated judges beating the training constant on ranked probability score (RPS; 24/24 matching human leave-one-rater-out at $\mathrm{RPS} \le 0.1469$) still violate theorem weakening ($V_{\mathrm{weak}}$), repeat stability ($V_{\mathrm{rep}}$), or both.
-% CS197 move 5b: prospective zero-exposure evaluation -- two independent labs beat human LORO yet fail orthogonal axes, plus H2 human disagreement and ATI MAE.
-In zero-exposure prospective audits of 513 Lean-verified probes (603 judgments per complete judge LLM), \texttt{gpt-6-astra} ($\mathrm{RPS} = 0.1334$) and \texttt{claude-opus-5-5} ($\mathrm{RPS} = 0.1324$) both outperform humans yet fail orthogonal axes ($V_{\mathrm{weak}} = 0.632$, $V_{\mathrm{overc}} = 0.541$ vs.\ repeat/order/verbosity flips of 20.0\%--24.4\%), human five-rater exact agreement in the primary wave stands at 0.294 (with 88.6\% disagreement on non-ceiling items in a newer 100-item wave), and a not-refit $\mathrm{ATI}_{\mathrm{cal\_rps}}$ predicts prospective RPS with $\mathrm{MAE} = 0.0067$ (0.0100 under strict inequality).
-% CS197 move 6: implication (north star) -- shifting judge validation from correlation alone to dual distributional + axiomatic certification.
-These findings argue for moving judge validation from human correlation alone to joint proper-score calibration and automated axiomatic certification.
+% Honest framing (12-14-2026): descriptive H1 confirmed; selection consequences inconclusive; robust claim = human metrics cannot separate judges that Lean decisions separate.
+LLM judges are usually validated by how well their scores agree with human ratings, through rank correlation or, more recently, strictly proper scores such as the ranked probability score (RPS).
+We ask whether that agreement is evidence that a judge is trustworthy for the decisions an evaluation actually makes.
+On Lean~4 formal code verification, where compiler-checked perturbations give ground truth that does not depend on human raters, the descriptive answer is no.
+All 22/22 logged judge configurations with held-out expert Spearman $\rho \ge 0.70$ and all 29/29 calibrated configurations that beat the training constant on RPS violate theorem weakening ($V_{\mathrm{weak}}$) or repeat stability ($V_{\mathrm{rep}}$).
+In a zero-exposure prospective audit of 513 probes, two frontier judges and one open-weight judge beat the constant on RPS ($\Delta\mathrm{RPS} = -0.041$ $[-0.072, -0.013]$, $-0.042$ $[-0.077, -0.012]$, $-0.028$ $[-0.061, -0.001]$) yet score weakened or over-constrained statements like gold ($V_{\mathrm{weak}} = 0.632$, $V_{\mathrm{overc}} = 0.541$ and $0.378$) or change their score when the batch is reordered ($V_{\mathrm{ord}} = 0.244$, $0.400$).
+Whether this harms judge selection is less clear.
+With the selected judges held fixed, choosing by human correlation costs $0.27$ $[0.15, 0.38]$ extra Lean best-of-$n$ regret on weakened statements relative to a leave-kind-out property audit, but once we resample which judge the human metrics would pick, every selection-rule contrast is inconclusive (correlation minus RPS: $0.11$ $[-0.26, 0.37]$).
+The finding that survives is narrower: our human study (10 training and 15 held-out tasks) cannot separate the two best judges (paired $\Delta\mathrm{RPS} = 0.008$ $[-0.009, 0.054]$, $\Delta\rho = 0.037$ $[-0.076, 0.175]$), even though their Lean decisions differ (best-of-$n$ loss difference $0.286$ $[0.167, 0.408]$).
+Human raters also disagree with one another (Lean exact agreement $0.294$ $[0.237, 0.353]$); we could not test within-rater consistency because no item was rated twice.
+We recommend pairing human-agreement metrics with decision-level property audits, and we preregister a ceiling-free forced-choice follow-up.
 \end{abstract}
