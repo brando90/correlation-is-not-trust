@@ -50,6 +50,8 @@ def load_items():
     raw = open(ITEMS, "rb").read()
     assert hashlib.sha256(raw).hexdigest() == SHA, "items.jsonl sha256 mismatch"
     items = [json.loads(l) for l in raw.decode().splitlines() if l.strip()]
+    for it in items:  # same reduction as Exp 07 load_items_verified
+        it["all5_ratings"] = [int(round(float(it[p]))) for p in ("p1", "p2", "p3", "p4", "p5") if it[p] is not None]
     return {it["item"]: it for it in items}
 
 
