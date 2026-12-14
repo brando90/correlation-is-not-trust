@@ -100,3 +100,7 @@ No new judge calls. The judge LLMs are those of Exps 10/11/14/15 (named above wi
 ## Cost estimate
 
 `$0` (CPU reanalysis of committed files). No SNAP GPU, no API.
+
+## Amendment 1 (2026-12-13, after the first run; metadata only)
+
+The `ce_fit_slope_positive` sanity flag compared calibrated and raw Spearman at tolerance `1e-9`, but the committed calibrated Spearman for Exps 10/11 is rounded to 6 decimals, so the flag was spuriously `False` for those four configs. The tolerance is now `1e-5`. No loss, pick, interval or verdict depends on this flag (verified by diffing `results/summary.json` before and after). Raised by the agy results QA.

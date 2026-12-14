@@ -326,7 +326,7 @@ def main():
     cfgs = load_panel()
     names_all = sorted(cfgs)
     # CORR+CAL sanity: the CE_fit map is strictly increasing iff its slope is positive, i.e. cal and raw Spearman agree.
-    slope_ok = {n: (np.isfinite(cfgs[n]["cal_spearman"]) and abs(cfgs[n]["cal_spearman"] - cfgs[n]["raw_spearman"]) < 1e-9) for n in names_all}
+    slope_ok = {n: (np.isfinite(cfgs[n]["cal_spearman"]) and abs(cfgs[n]["cal_spearman"] - cfgs[n]["raw_spearman"]) < 1e-5) for n in names_all}  # Amendment 1 (2026-12-13): 1e-9 -> 1e-5, committed cal_spearman is rounded to 6 d.p.; metadata flag only
     panels = {
         "POOLED_H1": [n for n in names_all if cfgs[n]["rubric"] == "H1"],
         "POOLED_ALL17": names_all,
