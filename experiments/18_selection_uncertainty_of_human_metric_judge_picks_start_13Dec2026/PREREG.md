@@ -55,3 +55,14 @@ No new judge calls. Judge LLMs as in Exps 10/11/14/15 (listed in Exp 17 RESULTS.
 ## Cost
 
 $0 (CPU). No GPU, no API.
+
+## Amendment 1 (2026-12-13, before any bootstrap draw; commit 4d7b09e)
+
+The parity-only pass showed that `items.jsonl` stores ratings as `p1..p5`, not `all5_ratings`. `load_items` now applies Exp 07's `p1..p5 -> all5_ratings` reduction. After this, full-sample parity is exact (|diff| < 5e-7) for all 17 configs.
+
+## Amendment 2 (2026-12-14, after the first full run; raised by agy results QA)
+
+1. Bug fix in the secondary rater-resampling branch: the first run drew rater resamples from one RNG stream config by config, so configs did not share the same per-item resample (not paired, against this PREREG). Now one per-item resample is drawn per bootstrap draw and shared by all configs and all copies of an item. Both variants were rerun; the primary branch has no rater resampling and its draws are unchanged.
+2. `verdict()` used "at least one win" for PARTIAL; the PREREG says exactly one. Fixed (it changes no verdict in this run, because no primary win occurred).
+3. Wording: `PROP_x` is leave-kind-out only for the confirmatory `D1_weak_xfer`/`D1_overc_xfer`; the secondary `D1`, `D2`, `D3_weak` use the full six-property `PROP` (in-sample on tasks and kinds), as in Exp 17.
+4. Git provenance: commits 3170d9f, 4d7b09e, 5300b93, 65d49c8 and e7d5454 were pushed from Brando Miranda's SNAP account, whose global git identity is a placeholder ("YourName"). History is not rewritten; later commits use a repo-local identity.

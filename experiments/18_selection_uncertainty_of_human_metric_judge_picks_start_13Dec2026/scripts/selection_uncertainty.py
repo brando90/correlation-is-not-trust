@@ -85,7 +85,7 @@ def setup():
         tri = sorted(i for i in tr if i in items and items[i]["split"] == "train")
         hoi = sorted(i for i in r1 if i in items and items[i]["split"] in ("val", "test"))
         human[n] = dict(tr_s=np.array([tr[i] / 5.0 for i in tri]), tr_R=[items[i]["all5_ratings"] for i in tri],
-                        tr_task=[items[i]["task"] for i in tri],
+                        tr_task=[items[i]["task"] for i in tri], tr_item=tri, ho_item=hoi,
                         ho_s=np.array([r1[i] / 5.0 for i in hoi]), ho_R=[items[i]["all5_ratings"] for i in hoi],
                         ho_task=[items[i]["task"] for i in hoi])
     tr_tasks = sorted({it["task"] for it in items.values() if it["split"] == "train"})
@@ -103,16 +103,16 @@ def setup():
     return items, cfgs17, names, human, tr_tasks, ho_tasks, panels, dec
 
 
-def stats_for(h, mtr, mho, rng_r=None):
+def stats_for(h, mtr, mho, rr=None):
     """Human-side metrics of one config under task multiplicities mtr/mho (dict task -> count)."""
     ix = np.repeat(np.arange(len(h["tr_task"])), [mtr.get(t, 0) for t in h["tr_task"]])
     jx = np.repeat(np.arange(len(h["ho_task"])), [mho.get(t, 0) for t in h["ho_task"]])
     if len(ix) < 3 or len(jx) < 3:
         return dict(spearman=np.nan, rps=np.nan, ce=np.nan, tvd=np.nan)
     trR = [h["tr_R"][i] for i in ix]; hoR = [h["ho_R"][j] for j in jx]
-    if rng_r is not None:
-        trR = [list(rng_r.choice(r, size=len(r), replace=True)) for r in trR]
-        hoR = [list(rng_r.choice(r, size=len(r), replace=True)) for r in hoR]
+    if rr is not None:  # Amendment 2: one shared per-item rater resample per draw (paired across configs)
+        trR = [rr[h["tr_item"][i]] for i in ix]
+        hoR = [rr[h["ho_item"][j]] for j in jx]
     fit = e07.fit_ce_ordinal(h["tr_s"][ix], trR)
     L = e07.per_item_losses(fit(h["ho_s"][jx]), hoR)
     sp = e07.spearman_corr(list(h["ho_s"][jx] * 5.0), [float(np.mean(r)) for r in hoR])
@@ -149,13 +149,16 @@ def eval_panel(P, S, names_all, w):
 
 def one_draw(b):
     rng = np.random.default_rng([SEED, b])
-    rng_r = np.random.default_rng([SEED, b, 7]) if RATER else None
+    rr = None
+    if RATER:
+        rng_r = np.random.default_rng([SEED, b, 7])
+        rr = {k: list(rng_r.choice(v, size=len(v), replace=True)) for k, v in sorted(G["ratings"].items())}
     mtr = defaultdict(int); mho = defaultdict(int)
     for t in rng.choice(len(G["tr_tasks"]), len(G["tr_tasks"]), replace=True):
         mtr[G["tr_tasks"][t]] += 1
     for t in rng.choice(len(G["ho_tasks"]), len(G["ho_tasks"]), replace=True):
         mho[G["ho_tasks"][t]] += 1
-    S = {n: stats_for(G["human"][n], mtr, mho, rng_r) for n in G["names"]}
+    S = {n: stats_for(G["human"][n], mtr, mho, rr) for n in G["names"]}
     res = {"S": S}
     for p, P in G["dec"].items():
         T = len(P["tasks"])
@@ -190,7 +193,7 @@ def verdict(c_by_panel, key):
         v = "REFUTED"
     elif prim.count("win") == 2 and "loss" not in rep:
         v = "CONFIRMED"
-    elif prim.count("win") >= 1:
+    elif prim.count("win") == 1:  # Amendment 2: PREREG says exactly one
         v = "PARTIAL"
     else:
         v = "INCONCLUSIVE"
@@ -200,7 +203,8 @@ def verdict(c_by_panel, key):
 def main():
     t0 = time.time()
     items, cfgs17, names, human, tr_tasks, ho_tasks, panels, dec = setup()
-    state = dict(names=names, human=human, tr_tasks=tr_tasks, ho_tasks=ho_tasks, dec=dec)
+    state = dict(names=names, human=human, tr_tasks=tr_tasks, ho_tasks=ho_tasks, dec=dec,
+                 ratings={k: v["all5_ratings"] for k, v in items.items()})
     init(state)
     # parity gate (full sample)
     full_m_tr = {t: 1 for t in tr_tasks}; full_m_ho = {t: 1 for t in ho_tasks}
