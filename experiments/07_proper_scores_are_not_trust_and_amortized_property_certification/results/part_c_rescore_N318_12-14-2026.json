@@ -1,0 +1,870 @@
+{
+  "note": "post-hoc re-score on a later rating snapshot, not preregistered; zero model calls",
+  "snapshot_old": "247 new-set ratings (11-24-2026 file, used by RESULTS.md 11-26-2026)",
+  "snapshot_new": "318 new-set ratings (Mon 12-14-2026 13:01 PST)",
+  "h2_new_N247": {
+    "n_items": 100,
+    "n_tasks": 25,
+    "n_ratings": 247,
+    "n_ratings_eq_5": 180,
+    "rating_histogram_0_to_5": [
+      0,
+      7,
+      1,
+      13,
+      46,
+      180
+    ],
+    "raw_p_eq_5": 0.728744939271255,
+    "rating_weighted_p_eq_5": {
+      "value": 0.728744939271255,
+      "ci_lo": 0.6049357825567503,
+      "ci_hi": 0.8495934959349594,
+      "n": 100,
+      "n_tasks": 25,
+      "n_ratings": 247,
+      "finite_draws": 2000
+    },
+    "item_weighted_p_eq_5": {
+      "value": 0.7166666666666667,
+      "ci_lo": 0.5933333333333333,
+      "ci_hi": 0.8366666666666666,
+      "n": 100,
+      "n_tasks": 25,
+      "finite_draws": 2000
+    },
+    "rating_weighted_p_ge_4": {
+      "value": 0.9149797570850202,
+      "ci_lo": 0.8506014816661621,
+      "ci_hi": 0.9683794466403162,
+      "n": 100,
+      "n_tasks": 25,
+      "n_ratings": 247,
+      "finite_draws": 2000
+    },
+    "unanimous_range_0": {
+      "value": 0.61,
+      "ci_lo": 0.44,
+      "ci_hi": 0.77,
+      "n": 100,
+      "n_tasks": 25,
+      "finite_draws": 2000
+    },
+    "non_ceiling_n_items": 44,
+    "non_ceiling_range_ge_1": {
+      "value": 0.8863636363636364,
+      "ci_lo": 0.7727272727272727,
+      "ci_hi": 0.9767441860465116,
+      "n": 44,
+      "n_tasks": 13,
+      "finite_draws": 2000
+    },
+    "loro_smoothed_rps": {
+      "value": 0.1419915277777778,
+      "ci_lo": 0.13304621180555556,
+      "ci_hi": 0.15023128472222222,
+      "n": 100,
+      "n_tasks": 25,
+      "finite_draws": 2000
+    },
+    "verdict_h2_new": "supported"
+  },
+  "h2_new_N318": {
+    "n_items": 100,
+    "n_tasks": 25,
+    "n_ratings": 318,
+    "n_ratings_eq_5": 231,
+    "rating_histogram_0_to_5": [
+      1,
+      8,
+      1,
+      26,
+      51,
+      231
+    ],
+    "raw_p_eq_5": 0.7264150943396226,
+    "rating_weighted_p_eq_5": {
+      "value": 0.7264150943396226,
+      "ci_lo": 0.5966568322981367,
+      "ci_hi": 0.8393005502805351,
+      "n": 100,
+      "n_tasks": 25,
+      "n_ratings": 318,
+      "finite_draws": 2000
+    },
+    "item_weighted_p_eq_5": {
+      "value": 0.721,
+      "ci_lo": 0.5953291666666666,
+      "ci_hi": 0.8391916666666666,
+      "n": 100,
+      "n_tasks": 25,
+      "finite_draws": 2000
+    },
+    "rating_weighted_p_ge_4": {
+      "value": 0.8867924528301887,
+      "ci_lo": 0.8024930643885144,
+      "ci_hi": 0.9560155465391877,
+      "n": 100,
+      "n_tasks": 25,
+      "n_ratings": 318,
+      "finite_draws": 2000
+    },
+    "unanimous_range_0": {
+      "value": 0.56,
+      "ci_lo": 0.4,
+      "ci_hi": 0.71,
+      "n": 100,
+      "n_tasks": 25,
+      "finite_draws": 2000
+    },
+    "non_ceiling_n_items": 48,
+    "non_ceiling_range_ge_1": {
+      "value": 0.9166666666666666,
+      "ci_lo": 0.8235294117647058,
+      "ci_hi": 1.0,
+      "n": 48,
+      "n_tasks": 17,
+      "finite_draws": 2000
+    },
+    "loro_smoothed_rps": {
+      "value": 0.11963159297052155,
+      "ci_lo": 0.10795510941043085,
+      "ci_hi": 0.13132734488378683,
+      "n": 100,
+      "n_tasks": 25,
+      "finite_draws": 2000
+    },
+    "verdict_h2_new": "supported"
+  },
+  "old_vb_unchanged": true,
+  "full_N247": {
+    "datasets": {
+      "old_vb": {
+        "n_items": 75,
+        "n_tasks": 25,
+        "n_ratings_total": 195,
+        "mean_ratings_per_item": 2.6,
+        "raw_p_eq_5": 0.11282051282051282,
+        "raw_p_ge_4": 0.2923076923076923,
+        "rating_weighted_p_eq_5": {
+          "value": 0.11282051282051282,
+          "ci_lo": 0.028169014084507043,
+          "ci_hi": 0.22580645161290322,
+          "n": 75,
+          "n_tasks": 25,
+          "n_ratings": 195,
+          "finite_draws": 2000
+        },
+        "rating_weighted_p_ge_4": {
+          "value": 0.2923076923076923,
+          "ci_lo": 0.16417515596620075,
+          "ci_hi": 0.4338744588744588,
+          "n": 75,
+          "n_tasks": 25,
+          "n_ratings": 195,
+          "finite_draws": 2000
+        },
+        "item_weighted_p_eq_5": {
+          "value": 0.14666666666666667,
+          "ci_lo": 0.04,
+          "ci_hi": 0.28,
+          "n": 75,
+          "n_tasks": 25,
+          "finite_draws": 2000
+        },
+        "item_weighted_p_ge_4": {
+          "value": 0.32666666666666666,
+          "ci_lo": 0.17777777777777778,
+          "ci_hi": 0.4844444444444444,
+          "n": 75,
+          "n_tasks": 25,
+          "finite_draws": 2000
+        },
+        "unanimous_range_0": {
+          "value": 0.17333333333333334,
+          "ci_lo": 0.08,
+          "ci_hi": 0.28033333333333155,
+          "n": 75,
+          "n_tasks": 25,
+          "finite_draws": 2000
+        },
+        "range_ge_1": {
+          "value": 0.8266666666666667,
+          "ci_lo": 0.7196666666666667,
+          "ci_hi": 0.92,
+          "n": 75,
+          "n_tasks": 25,
+          "finite_draws": 2000
+        },
+        "range_ge_2": {
+          "value": 0.13333333333333333,
+          "ci_lo": 0.04,
+          "ci_hi": 0.25333333333333335,
+          "n": 75,
+          "n_tasks": 25,
+          "finite_draws": 2000
+        },
+        "mean_range": {
+          "value": 0.9866666666666667,
+          "ci_lo": 0.8133333333333334,
+          "ci_hi": 1.1869999999999983,
+          "n": 75,
+          "n_tasks": 25,
+          "finite_draws": 2000
+        },
+        "mean_sd": {
+          "value": 0.465685617239041,
+          "ci_lo": 0.38690359296940924,
+          "ci_hi": 0.5524826665414824,
+          "n": 75,
+          "n_tasks": 25,
+          "finite_draws": 2000
+        },
+        "pairwise_exact_agree": {
+          "value": 0.3422222222222222,
+          "ci_lo": 0.26222222222222225,
+          "ci_hi": 0.43111111111111106,
+          "n": 75,
+          "n_tasks": 25,
+          "finite_draws": 2000
+        },
+        "irreducible_rps_floor": {
+          "value": 0.045481481481481484,
+          "ci_lo": 0.03748148148148148,
+          "ci_hi": 0.05459444444444443,
+          "n": 75,
+          "n_tasks": 25,
+          "finite_draws": 2000
+        },
+        "non_ceiling_n_items": 68,
+        "non_ceiling_n_tasks": 24,
+        "non_ceiling_range_ge_1": {
+          "value": 0.9117647058823529,
+          "ci_lo": 0.8484848484848485,
+          "ci_hi": 0.9705882352941176,
+          "n": 68,
+          "n_tasks": 24,
+          "finite_draws": 2000
+        },
+        "non_ceiling_range_ge_2": {
+          "value": 0.14705882352941177,
+          "ci_lo": 0.043478260869565216,
+          "ci_hi": 0.2753623188405797,
+          "n": 68,
+          "n_tasks": 24,
+          "finite_draws": 2000
+        },
+        "non_ceiling_mean_range": {
+          "value": 1.088235294117647,
+          "ci_lo": 0.9384615384615385,
+          "ci_hi": 1.2794117647058822,
+          "n": 68,
+          "n_tasks": 24,
+          "finite_draws": 2000
+        },
+        "non_ceiling_pairwise_exact": {
+          "value": 0.2745098039215686,
+          "ci_lo": 0.20512820512820512,
+          "ci_hi": 0.34285714285714275,
+          "n": 68,
+          "n_tasks": 24,
+          "finite_draws": 2000
+        },
+        "loro_smoothed_rps": {
+          "value": 0.12942333333333333,
+          "ci_lo": 0.11427016666666664,
+          "ci_hi": 0.14426904166666665,
+          "n": 75,
+          "n_tasks": 25,
+          "finite_draws": 2000
+        },
+        "loro_smoothed_ce": {
+          "value": 1.6313816999762438,
+          "ci_lo": 1.5215574152721039,
+          "ci_hi": 1.7411388842074476,
+          "n": 75,
+          "n_tasks": 25,
+          "finite_draws": 2000
+        },
+        "loro_smoothed_tvd": {
+          "value": 0.7731111111111111,
+          "ci_lo": 0.7479972222222221,
+          "ci_hi": 0.7976666666666667,
+          "n": 75,
+          "n_tasks": 25,
+          "finite_draws": 2000
+        },
+        "loro_empirical_rps": {
+          "value": 0.128,
+          "ci_lo": 0.10533333333333332,
+          "ci_hi": 0.15199999999999997,
+          "n": 75,
+          "n_tasks": 25,
+          "finite_draws": 2000
+        },
+        "loro_empirical_tvd": {
+          "value": 0.6577777777777777,
+          "ci_lo": 0.5688888888888889,
+          "ci_hi": 0.7377777777777776,
+          "n": 75,
+          "n_tasks": 25,
+          "finite_draws": 2000
+        },
+        "rating_histogram_0_to_5": [
+          17,
+          33,
+          49,
+          39,
+          35,
+          22
+        ]
+      },
+      "new_vb": {
+        "n_items": 100,
+        "n_tasks": 25,
+        "n_ratings_total": 247,
+        "mean_ratings_per_item": 2.47,
+        "raw_p_eq_5": 0.728744939271255,
+        "raw_p_ge_4": 0.9149797570850202,
+        "rating_weighted_p_eq_5": {
+          "value": 0.728744939271255,
+          "ci_lo": 0.6049357825567503,
+          "ci_hi": 0.8495934959349594,
+          "n": 100,
+          "n_tasks": 25,
+          "n_ratings": 247,
+          "finite_draws": 2000
+        },
+        "rating_weighted_p_ge_4": {
+          "value": 0.9149797570850202,
+          "ci_lo": 0.8506014816661621,
+          "ci_hi": 0.9683794466403162,
+          "n": 100,
+          "n_tasks": 25,
+          "n_ratings": 247,
+          "finite_draws": 2000
+        },
+        "item_weighted_p_eq_5": {
+          "value": 0.7166666666666667,
+          "ci_lo": 0.5933333333333333,
+          "ci_hi": 0.8366666666666666,
+          "n": 100,
+          "n_tasks": 25,
+          "finite_draws": 2000
+        },
+        "item_weighted_p_ge_4": {
+          "value": 0.9116666666666667,
+          "ci_lo": 0.8433333333333334,
+          "ci_hi": 0.9666666666666667,
+          "n": 100,
+          "n_tasks": 25,
+          "finite_draws": 2000
+        },
+        "unanimous_range_0": {
+          "value": 0.61,
+          "ci_lo": 0.44,
+          "ci_hi": 0.77,
+          "n": 100,
+          "n_tasks": 25,
+          "finite_draws": 2000
+        },
+        "range_ge_1": {
+          "value": 0.39,
+          "ci_lo": 0.23,
+          "ci_hi": 0.56,
+          "n": 100,
+          "n_tasks": 25,
+          "finite_draws": 2000
+        },
+        "range_ge_2": {
+          "value": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 100,
+          "n_tasks": 25,
+          "finite_draws": 2000
+        },
+        "mean_range": {
+          "value": 0.39,
+          "ci_lo": 0.23,
+          "ci_hi": 0.56,
+          "n": 100,
+          "n_tasks": 25,
+          "finite_draws": 2000
+        },
+        "mean_sd": {
+          "value": 0.1904247233265651,
+          "ci_lo": 0.11156139362512156,
+          "ci_hi": 0.27256517540566827,
+          "n": 100,
+          "n_tasks": 25,
+          "finite_draws": 2000
+        },
+        "pairwise_exact_agree": {
+          "value": 0.6633333333333333,
+          "ci_lo": 0.52325,
+          "ci_hi": 0.8066666666666665,
+          "n": 100,
+          "n_tasks": 25,
+          "finite_draws": 2000
+        },
+        "irreducible_rps_floor": {
+          "value": 0.018611111111111113,
+          "ci_lo": 0.010831944444444443,
+          "ci_hi": 0.02655555555555555,
+          "n": 100,
+          "n_tasks": 25,
+          "finite_draws": 2000
+        },
+        "non_ceiling_n_items": 44,
+        "non_ceiling_n_tasks": 13,
+        "non_ceiling_range_ge_1": {
+          "value": 0.8863636363636364,
+          "ci_lo": 0.7727272727272727,
+          "ci_hi": 0.9767441860465116,
+          "n": 44,
+          "n_tasks": 13,
+          "finite_draws": 2000
+        },
+        "non_ceiling_range_ge_2": {
+          "value": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 44,
+          "n_tasks": 13,
+          "finite_draws": 2000
+        },
+        "non_ceiling_mean_range": {
+          "value": 0.8863636363636364,
+          "ci_lo": 0.7727272727272727,
+          "ci_hi": 0.9767441860465116,
+          "n": 44,
+          "n_tasks": 13,
+          "finite_draws": 2000
+        },
+        "non_ceiling_pairwise_exact": {
+          "value": 0.23484848484848483,
+          "ci_lo": 0.15074721377912864,
+          "ci_hi": 0.3409134954193094,
+          "n": 44,
+          "n_tasks": 13,
+          "finite_draws": 2000
+        },
+        "loro_smoothed_rps": {
+          "value": 0.1419915277777778,
+          "ci_lo": 0.13304621180555556,
+          "ci_hi": 0.15023128472222222,
+          "n": 100,
+          "n_tasks": 25,
+          "finite_draws": 2000
+        },
+        "loro_smoothed_ce": {
+          "value": 1.2412948884037358,
+          "ci_lo": 1.056999730792945,
+          "ci_hi": 1.4197585351908732,
+          "n": 100,
+          "n_tasks": 25,
+          "finite_draws": 2000
+        },
+        "loro_smoothed_tvd": {
+          "value": 0.6672499999999999,
+          "ci_lo": 0.6161645833333333,
+          "ci_hi": 0.7151729166666666,
+          "n": 100,
+          "n_tasks": 25,
+          "finite_draws": 2000
+        },
+        "loro_empirical_rps": {
+          "value": 0.062,
+          "ci_lo": 0.035,
+          "ci_hi": 0.08899999999999997,
+          "n": 100,
+          "n_tasks": 25,
+          "finite_draws": 2000
+        },
+        "loro_empirical_tvd": {
+          "value": 0.33666666666666667,
+          "ci_lo": 0.19333333333333333,
+          "ci_hi": 0.4767499999999996,
+          "n": 100,
+          "n_tasks": 25,
+          "finite_draws": 2000
+        },
+        "rating_histogram_0_to_5": [
+          0,
+          7,
+          1,
+          13,
+          46,
+          180
+        ]
+      }
+    },
+    "verdict_h2_new": "supported"
+  },
+  "full_N318": {
+    "datasets": {
+      "old_vb": {
+        "n_items": 75,
+        "n_tasks": 25,
+        "n_ratings_total": 195,
+        "mean_ratings_per_item": 2.6,
+        "raw_p_eq_5": 0.11282051282051282,
+        "raw_p_ge_4": 0.2923076923076923,
+        "rating_weighted_p_eq_5": {
+          "value": 0.11282051282051282,
+          "ci_lo": 0.028169014084507043,
+          "ci_hi": 0.22580645161290322,
+          "n": 75,
+          "n_tasks": 25,
+          "n_ratings": 195,
+          "finite_draws": 2000
+        },
+        "rating_weighted_p_ge_4": {
+          "value": 0.2923076923076923,
+          "ci_lo": 0.16417515596620075,
+          "ci_hi": 0.4338744588744588,
+          "n": 75,
+          "n_tasks": 25,
+          "n_ratings": 195,
+          "finite_draws": 2000
+        },
+        "item_weighted_p_eq_5": {
+          "value": 0.14666666666666667,
+          "ci_lo": 0.04,
+          "ci_hi": 0.28,
+          "n": 75,
+          "n_tasks": 25,
+          "finite_draws": 2000
+        },
+        "item_weighted_p_ge_4": {
+          "value": 0.32666666666666666,
+          "ci_lo": 0.17777777777777778,
+          "ci_hi": 0.4844444444444444,
+          "n": 75,
+          "n_tasks": 25,
+          "finite_draws": 2000
+        },
+        "unanimous_range_0": {
+          "value": 0.17333333333333334,
+          "ci_lo": 0.08,
+          "ci_hi": 0.28033333333333155,
+          "n": 75,
+          "n_tasks": 25,
+          "finite_draws": 2000
+        },
+        "range_ge_1": {
+          "value": 0.8266666666666667,
+          "ci_lo": 0.7196666666666667,
+          "ci_hi": 0.92,
+          "n": 75,
+          "n_tasks": 25,
+          "finite_draws": 2000
+        },
+        "range_ge_2": {
+          "value": 0.13333333333333333,
+          "ci_lo": 0.04,
+          "ci_hi": 0.25333333333333335,
+          "n": 75,
+          "n_tasks": 25,
+          "finite_draws": 2000
+        },
+        "mean_range": {
+          "value": 0.9866666666666667,
+          "ci_lo": 0.8133333333333334,
+          "ci_hi": 1.1869999999999983,
+          "n": 75,
+          "n_tasks": 25,
+          "finite_draws": 2000
+        },
+        "mean_sd": {
+          "value": 0.465685617239041,
+          "ci_lo": 0.38690359296940924,
+          "ci_hi": 0.5524826665414824,
+          "n": 75,
+          "n_tasks": 25,
+          "finite_draws": 2000
+        },
+        "pairwise_exact_agree": {
+          "value": 0.3422222222222222,
+          "ci_lo": 0.26222222222222225,
+          "ci_hi": 0.43111111111111106,
+          "n": 75,
+          "n_tasks": 25,
+          "finite_draws": 2000
+        },
+        "irreducible_rps_floor": {
+          "value": 0.045481481481481484,
+          "ci_lo": 0.03748148148148148,
+          "ci_hi": 0.05459444444444443,
+          "n": 75,
+          "n_tasks": 25,
+          "finite_draws": 2000
+        },
+        "non_ceiling_n_items": 68,
+        "non_ceiling_n_tasks": 24,
+        "non_ceiling_range_ge_1": {
+          "value": 0.9117647058823529,
+          "ci_lo": 0.8484848484848485,
+          "ci_hi": 0.9705882352941176,
+          "n": 68,
+          "n_tasks": 24,
+          "finite_draws": 2000
+        },
+        "non_ceiling_range_ge_2": {
+          "value": 0.14705882352941177,
+          "ci_lo": 0.043478260869565216,
+          "ci_hi": 0.2753623188405797,
+          "n": 68,
+          "n_tasks": 24,
+          "finite_draws": 2000
+        },
+        "non_ceiling_mean_range": {
+          "value": 1.088235294117647,
+          "ci_lo": 0.9384615384615385,
+          "ci_hi": 1.2794117647058822,
+          "n": 68,
+          "n_tasks": 24,
+          "finite_draws": 2000
+        },
+        "non_ceiling_pairwise_exact": {
+          "value": 0.2745098039215686,
+          "ci_lo": 0.20512820512820512,
+          "ci_hi": 0.34285714285714275,
+          "n": 68,
+          "n_tasks": 24,
+          "finite_draws": 2000
+        },
+        "loro_smoothed_rps": {
+          "value": 0.12942333333333333,
+          "ci_lo": 0.11427016666666664,
+          "ci_hi": 0.14426904166666665,
+          "n": 75,
+          "n_tasks": 25,
+          "finite_draws": 2000
+        },
+        "loro_smoothed_ce": {
+          "value": 1.6313816999762438,
+          "ci_lo": 1.5215574152721039,
+          "ci_hi": 1.7411388842074476,
+          "n": 75,
+          "n_tasks": 25,
+          "finite_draws": 2000
+        },
+        "loro_smoothed_tvd": {
+          "value": 0.7731111111111111,
+          "ci_lo": 0.7479972222222221,
+          "ci_hi": 0.7976666666666667,
+          "n": 75,
+          "n_tasks": 25,
+          "finite_draws": 2000
+        },
+        "loro_empirical_rps": {
+          "value": 0.128,
+          "ci_lo": 0.10533333333333332,
+          "ci_hi": 0.15199999999999997,
+          "n": 75,
+          "n_tasks": 25,
+          "finite_draws": 2000
+        },
+        "loro_empirical_tvd": {
+          "value": 0.6577777777777777,
+          "ci_lo": 0.5688888888888889,
+          "ci_hi": 0.7377777777777776,
+          "n": 75,
+          "n_tasks": 25,
+          "finite_draws": 2000
+        },
+        "rating_histogram_0_to_5": [
+          17,
+          33,
+          49,
+          39,
+          35,
+          22
+        ]
+      },
+      "new_vb": {
+        "n_items": 100,
+        "n_tasks": 25,
+        "n_ratings_total": 318,
+        "mean_ratings_per_item": 3.18,
+        "raw_p_eq_5": 0.7264150943396226,
+        "raw_p_ge_4": 0.8867924528301887,
+        "rating_weighted_p_eq_5": {
+          "value": 0.7264150943396226,
+          "ci_lo": 0.5966568322981367,
+          "ci_hi": 0.8393005502805351,
+          "n": 100,
+          "n_tasks": 25,
+          "n_ratings": 318,
+          "finite_draws": 2000
+        },
+        "rating_weighted_p_ge_4": {
+          "value": 0.8867924528301887,
+          "ci_lo": 0.8024930643885144,
+          "ci_hi": 0.9560155465391877,
+          "n": 100,
+          "n_tasks": 25,
+          "n_ratings": 318,
+          "finite_draws": 2000
+        },
+        "item_weighted_p_eq_5": {
+          "value": 0.721,
+          "ci_lo": 0.5953291666666666,
+          "ci_hi": 0.8391916666666666,
+          "n": 100,
+          "n_tasks": 25,
+          "finite_draws": 2000
+        },
+        "item_weighted_p_ge_4": {
+          "value": 0.8858333333333333,
+          "ci_lo": 0.805,
+          "ci_hi": 0.9525,
+          "n": 100,
+          "n_tasks": 25,
+          "finite_draws": 2000
+        },
+        "unanimous_range_0": {
+          "value": 0.56,
+          "ci_lo": 0.4,
+          "ci_hi": 0.71,
+          "n": 100,
+          "n_tasks": 25,
+          "finite_draws": 2000
+        },
+        "range_ge_1": {
+          "value": 0.44,
+          "ci_lo": 0.29,
+          "ci_hi": 0.6,
+          "n": 100,
+          "n_tasks": 25,
+          "finite_draws": 2000
+        },
+        "range_ge_2": {
+          "value": 0.06,
+          "ci_lo": 0.0,
+          "ci_hi": 0.14,
+          "n": 100,
+          "n_tasks": 25,
+          "finite_draws": 2000
+        },
+        "mean_range": {
+          "value": 0.5,
+          "ci_lo": 0.32,
+          "ci_hi": 0.7,
+          "n": 100,
+          "n_tasks": 25,
+          "finite_draws": 2000
+        },
+        "mean_sd": {
+          "value": 0.22977964292553732,
+          "ci_lo": 0.14681628297616936,
+          "ci_hi": 0.32101602718665373,
+          "n": 100,
+          "n_tasks": 25,
+          "finite_draws": 2000
+        },
+        "pairwise_exact_agree": {
+          "value": 0.6936666666666667,
+          "ci_lo": 0.5789833333333334,
+          "ci_hi": 0.8030083333333331,
+          "n": 100,
+          "n_tasks": 25,
+          "finite_draws": 2000
+        },
+        "irreducible_rps_floor": {
+          "value": 0.02191777777777778,
+          "ci_lo": 0.013820208333333335,
+          "ci_hi": 0.030918847222222212,
+          "n": 100,
+          "n_tasks": 25,
+          "finite_draws": 2000
+        },
+        "non_ceiling_n_items": 48,
+        "non_ceiling_n_tasks": 17,
+        "non_ceiling_range_ge_1": {
+          "value": 0.9166666666666666,
+          "ci_lo": 0.8235294117647058,
+          "ci_hi": 1.0,
+          "n": 48,
+          "n_tasks": 17,
+          "finite_draws": 2000
+        },
+        "non_ceiling_range_ge_2": {
+          "value": 0.125,
+          "ci_lo": 0.0,
+          "ci_hi": 0.27452205882352937,
+          "n": 48,
+          "n_tasks": 17,
+          "finite_draws": 2000
+        },
+        "non_ceiling_mean_range": {
+          "value": 1.0416666666666667,
+          "ci_lo": 0.8703502415458937,
+          "ci_hi": 1.24,
+          "n": 48,
+          "n_tasks": 17,
+          "finite_draws": 2000
+        },
+        "non_ceiling_pairwise_exact": {
+          "value": 0.36180555555555555,
+          "ci_lo": 0.29495283018867924,
+          "ci_hi": 0.43901230705047967,
+          "n": 48,
+          "n_tasks": 17,
+          "finite_draws": 2000
+        },
+        "loro_smoothed_rps": {
+          "value": 0.11963159297052155,
+          "ci_lo": 0.10795510941043085,
+          "ci_hi": 0.13132734488378683,
+          "n": 100,
+          "n_tasks": 25,
+          "finite_draws": 2000
+        },
+        "loro_smoothed_ce": {
+          "value": 1.104984036743997,
+          "ci_lo": 0.9446677651777983,
+          "ci_hi": 1.254683107533502,
+          "n": 100,
+          "n_tasks": 25,
+          "finite_draws": 2000
+        },
+        "loro_smoothed_tvd": {
+          "value": 0.6176428571428572,
+          "ci_lo": 0.564821130952381,
+          "ci_hi": 0.6639794642857144,
+          "n": 100,
+          "n_tasks": 25,
+          "finite_draws": 2000
+        },
+        "loro_empirical_rps": {
+          "value": 0.05344444444444445,
+          "ci_lo": 0.03316666666666667,
+          "ci_hi": 0.07439027777777776,
+          "n": 100,
+          "n_tasks": 25,
+          "finite_draws": 2000
+        },
+        "loro_empirical_tvd": {
+          "value": 0.30633333333333335,
+          "ci_lo": 0.1969916666666667,
+          "ci_hi": 0.42101666666666643,
+          "n": 100,
+          "n_tasks": 25,
+          "finite_draws": 2000
+        },
+        "rating_histogram_0_to_5": [
+          1,
+          8,
+          1,
+          26,
+          51,
+          231
+        ]
+      }
+    },
+    "verdict_h2_new": "supported"
+  }
+}
