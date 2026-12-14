@@ -47,3 +47,19 @@ $0 (SNAP GPUs when idle, open weights, public RewardBench). No API, no Cursor cl
 ## QA
 
 Design QA after commit by agy (Gemini) and Cursor agent CLI (reviewers only); changes before the first judge call are amendments.
+
+
+## Amendment 1 (2026-12-14, ~00:30 PT, before any judge call)
+
+Design QA by agy (Gemini) and Cursor agent CLI (grok-4.7-high) flagged problems that could make a result uninterpretable. Both queues were stopped before any GPU was acquired, so no judge call had been made. Consensus changes:
+
+1. **Primary Lean endpoint is `CORE = WEAK ∪ OVERC ∪ VAC` (132 pairs).** `MS_GOLD` (76) and `BUG` (37, outside the statement-coverage construct) are reported as separate strata only, because they could otherwise dominate the pooled rate (both reviewers).
+2. **Validity.** Per-judge rates (and `H19-strict`) use that judge's own valid pairs; paired judge contrasts use the pairs valid for both judges in the pair. Common-valid across the whole panel (which `phi-4`'s 16k context would shrink) is a sensitivity analysis only. Invalid counts are reported (agy 1; Cursor 4).
+3. **Margins instead of "nonzero".** `H19-strict` is SUPPORTED only if Qwen3.6-27B's `CORE` strict-inversion interval lower bound is > 0.05. A lower bound in (0, 0.05] is reported as "nonzero, below margin". A co-primary `H19-strict-panel` uses the per-pair mean strict-inversion rate across the completed primary judges (at least 4), on pairs common-valid among them, with the same 0.05 margin (Cursor 7; agy 7).
+4. **`H19-sep` has one pre-declared pair and an equivalence test.** That pair is the two primary-panel judges with the lowest full-data held-out human `RPS` (fixed by existing data, before Exp 19). SUPPORTED only if the paired human `ΔRPS` 90% interval lies inside ±0.02 (TOST; 0.02 is about half the margin by which the best judges beat `CONST_train`) **and** the paired `CORE` forced-choice accuracy difference 95% interval excludes 0. The earlier criterion, where the human interval merely includes 0, is kept only as a descriptive count, because it is non-detection, not equivalence (both reviewers).
+5. **`H19-mislead`** uses Holm-adjusted two-sided bootstrap p-values for the Lean `CORE` accuracy contrasts across all judge pairs with human metrics (agy 6).
+6. **Position bias** is reported per judge as `P(pick first)`, along with `flip` and `cc`/`ci`. Note that `acc = 0.5 + 0.5(cc - ci)` exactly, so a position-locked judge scores chance (0.5) and does not inflate accuracy differences (Cursor 1; agy 4).
+7. **Decoding.** max_tokens 512 from the first attempt and 1024 on the third (the 64-token first attempt could truncate). Thinking stays off. Batch concurrency (16 workers) is kept for throughput; greedy outputs may vary slightly with batch composition, which we state as a reproducibility limitation (Cursor 8).
+8. **Framing of `H19-sep` / `H19-mislead`.** These test whether 0..5-rubric human validation of a model predicts that model's forced-choice decisions. The human-side runs used different decoding and a different format, so a positive result is about validation transfer, not about a single fixed system (agy 5; Cursor 5 asked for a greedy rescoring of the human items, which is deferred and named as a limitation).
+9. **Partial runs.** Confirmatory verdicts need the named judges (Qwen3.6-27B, and both members of the primary pair) to complete; otherwise they are NOT RUN, and other results are descriptive.
+10. The Lean prompt already states the criterion (correct, not weakened, not vacuous, not over-constrained, not buggy, not missing properties), so Cursor point 2 needs no change; the reference stays hidden.

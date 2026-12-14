@@ -107,7 +107,7 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--port", type=int, default=8019)
     ap.add_argument("--workers", type=int, default=16)
-    ap.add_argument("--max-tokens", type=int, default=64)
+    ap.add_argument("--max-tokens", type=int, default=512)  # Amendment 1: 512 from the first attempt
     ap.add_argument("--limit", type=int, default=0)
     a = ap.parse_args()
     cfg = CONFIGS[a.config]
@@ -131,7 +131,7 @@ def main():
         text, ch, err = None, None, None
         for att in range(3):
             try:
-                text = call(a.port, cfg, prompt_for(pr, o), a.max_tokens if att < 2 else 512)
+                text = call(a.port, cfg, prompt_for(pr, o), a.max_tokens if att < 2 else 1024)
                 ch = parse(text)
                 if ch:
                     break
