@@ -1,6 +1,6 @@
 # Exp 17: downstream-decision regret of judge-selection rules (start 2026-12-13)
 
-**Date:** 2026-12-13 (America/Los_Angeles). **Status:** complete 2026-12-13 ([PREREG.md](PREREG.md), [RESULTS.md](RESULTS.md)). H17-regret PARTIAL (PROP beats CORR on weakened statements, null on over-constrained; ties with gold only); H17-rps REFUTED (RPS selection matches or beats the property audit); CORR+CAL = CORR exactly.
+**Date:** 2026-12-13 (America/Los_Angeles). **Status:** complete 2026-12-13 ([PREREG.md](PREREG.md), [RESULTS.md](RESULTS.md)). With picks held fixed: H17-regret PARTIAL, H17-rps REFUTED, CORR+CAL = CORR exactly, all harm is ties with gold. Superseded for the selection question by Exp 18, where both contrasts become INCONCLUSIVE once human-side selection uncertainty is included.
 
 **Question:** Does choosing a judge LLM by human correlation (or by a proper score such as `RPS`) instead of by a property audit lead to worse **eval decisions**, scored against Lean-verified ground truth?
 

@@ -7,6 +7,13 @@
 Date: 12-01-2026
 As of 12-01-2026 (verdict rows record committed runs through `3d89f0e` on `11-30-2026`, Exps `01–11`).
 
+## Update 12-14-2026: overall verdicts after Exps 12–18 (Grok Bot executor, mega-QA by agy + Cursor)
+
+- **H1, descriptive (judges that correlate highly with humans, or beat `CONST_train` on `RPS`/`CE`/`TVD`, still violate axiomatic properties): CONFIRMED** on Lean 4 judging. Exp 07: `29/29` configs that beat `CONST_train` `RPS` (0.1739) fail `V_weak` or `V_rep`. Exp 10 (prospective): `gpt-6-astra` `RPS = 0.1334` (`ΔRPS = -0.0405 [-0.0716, -0.0128]`, p = 0.0225) with `V_weak = 0.632`, `V_overc = 0.541`; `claude-opus-5-5` `RPS = 0.1324` (`ΔRPS = -0.0415 [-0.0765, -0.0115]`) with `V_rep = 0.200`, `V_ord = 0.244`. Exp 11: `Qwen3.6-27B` `ΔRPS = -0.0280 [-0.0610, -0.0013]` with `V_ord = 0.400`, `V_overc = 0.378`. Exp 15 replicates for `gpt-6-astra` K=3.
+- **H1, eval-decision / judge-selection part (does picking a judge by human correlation or a proper score lead to worse Lean-grounded eval decisions than a property audit?): INCONCLUSIVE.** Exp 17 with fixed picks: `H17-regret` PARTIAL, `H17-rps` REFUTED, `CORR+CAL = CORR` exactly, all harm is ties with gold (strict inversions 0). Exp 18 with human-side selection uncertainty: all selection contrasts INCONCLUSIVE. What survives (Exp 18, SUPPORTED): human metrics cannot separate the two top judges (paired `ΔRPS = 0.008 [-0.009, 0.054]`, `ΔSpearman = 0.037 [-0.076, 0.175]`) while their Lean best-of-n loss differs by `0.286 [0.167, 0.408]` (weakened) and `0.333 [0.208, 0.451]` (over-constrained); the `RPS` pick is modal in only 36.5% of draws.
+- **H2 (humans violate the same properties): INCONCLUSIVE as stated.** Cross-rater noise is supported (Exp 01 binary agreement `0.732 [0.355, 0.876]`; Exp 03 5-rater exact agreement `0.294 [0.237, 0.353]`; Exp 07 non-ceiling disagreement `0.886 [0.773, 0.977]`), but no within-rater property probe (weakening, repeat, order) has been run on humans. The "`H2` supported" lines below refer to cross-rater noise only.
+- Exps 12–16 verdicts are in `experiments/README.md` (Exp 12 provisional, ATI-vs-naive falsified; Exp 13 DICES frontier arms only; Exp 14 graded weakening; Exp 15 partial 7/10 arms; Exp 16 pointer).
+
 ## Scope & Sibling Repo Boundary
 
 - **Core question (`brando90/correlation-is-not-trust`):** Do LLM judges that correlate highly with humans—or even beat humans on strictly proper scoring rules (`RPS`, `CE`) and distribution distance (`TVD`)—still fail foundational axiomatic trust properties? And do humans themselves fail consistency properties (`H2`)?
