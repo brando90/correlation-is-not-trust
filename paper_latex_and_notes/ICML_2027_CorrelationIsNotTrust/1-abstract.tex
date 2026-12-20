@@ -1,0 +1,13 @@
+\begin{abstract}
+\noindent
+LLM judges are usually validated by agreement with human ratings, measured by proper scores such as the ranked probability score (RPS) and cross-entropy (CE), by total variation distance (TVD), or by rank correlation.
+We ask whether that agreement shows a judge is trustworthy for the decisions an evaluation makes, using compiler-checked perturbations of Lean~4 formalizations as rater-independent ground truth.
+Descriptively, it does not: all 29/29 calibrated configurations that beat the training constant on RPS, and all 22/22 with held-out expert Spearman $\rho \ge 0.70$, violate theorem weakening or repeat stability.
+Three zero-exposure judges beat the constant on RPS ($\Delta\mathrm{RPS}$ $-0.041$ $[-0.072,-0.013]$, $-0.042$ $[-0.076,-0.011]$, $-0.028$ $[-0.061,-0.001]$) yet tie weakened or over-constrained statements with gold or change scores under reordering.
+These failures are ties or instability, not strict preferences for defects.
+Whether this harms judge selection is inconclusive: with picks fixed, correlation costs $0.27$ $[0.15,0.38]$ more best-of-$n$ regret than a property audit, but every contrast is inconclusive once selection uncertainty is resampled (correlation minus RPS $0.11$ $[-0.26,0.37]$).
+Our small human study (15 held-out tasks) does not detect a difference between the two best judges ($\Delta\mathrm{RPS}=0.008$ $[-0.009,0.054]$, a bootstrap mean; full-sample difference $0.001$; equivalence not established), whose Lean best-of-$n$ losses differ by $0.286$ $[0.167,0.408]$ (bootstrap mean; full-sample difference $0.285$).
+A preregistered ceiling-free forced-choice follow-up (7 open-weight judges) finds few strict Lean inversions (0--2.3\% of core pairs per judge; panel mean 0.63\% $[0.13, 1.27]$) but order flips up to 47.7\%. The best human-agreement judge, \texttt{Qwen3.6-27B}, has 0/132 Lean inversions and 1.5\% flips; on RewardBench math every judge strictly prefers a wrong solution on 4.3--15.2\% of pairs (descriptive; see Section~\ref{sec:decisions}).
+Human raters disagree with each other (Lean exact agreement $0.294$); within-rater consistency is untested.
+We recommend pairing human-agreement metrics with decision-level property audits.
+\end{abstract}

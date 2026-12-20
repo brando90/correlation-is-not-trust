@@ -1,0 +1,25 @@
+\section{Retrospective Audits and Causal Mechanism Diagnosis}
+\label{sec:retrospective}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/exp07_fig1_proper_vs_axioms.png}
+\caption{\textbf{Calibrated proper-score winners still fail core axiomatic checks.} Across 56 logged Lean~4 judge configurations (\CertBenchmark{}, \texttt{Exp~07}), all 29/29 configurations beating the training constant \texttt{CONST\_train} on ranked probability score ($\mathrm{RPS} = 0.1739$), all 27/27 beating \texttt{CONST\_train} on \texttt{RPS}, \texttt{CE}, and \texttt{TVD}, and all 24/24 matching or beating human leave-one-rater-out ($\mathrm{LORO}$ $\mathrm{RPS} \le 0.1469$) still trigger $V_{\mathrm{weak}} \ge 0.20$ or $V_{\mathrm{rep}} \ge 0.20$ (95\% task-cluster CI lower bound $> 0.05$).}
+\label{fig:exp07_proper_vs_axioms}
+\end{figure*}
+
+\paragraph{Human-Correlation Audit (\texttt{Exp~03}: $22/22$ High-$\rho$ Failures).}
+Across 56 real configurations on Lean~4 theorem formalizations (50 single-call\ifdefined\isarxiv\ (\texttt{vb103\_judge})\fi\ judge LLMs and 6 \texttt{terminus2} judge agents across six model families), 22 configurations reach held-out Spearman $\rho \ge 0.70$ against the 3-expert panel (0.700--0.880, $n=42\text{--}45$ items across 15 tasks).
+Every single one of these top performers (22/22) violates at least one preregistered axiomatic property ($\ge 0.20$ with 95\% CI lower bound $> 0.05$).
+Specifically, \texttt{gem31h|H2} achieves the highest expert correlation ($\rho = 0.880$ $[0.697, 0.947]$) yet accepts $38.6\%$ $[24.6\%, 54.4\%]$ of weakened theorems (\texttt{V\_weak}); \texttt{t2\_qwen|H2} ($\rho = 0.870$) and \texttt{t2\_sonnet5|H2} ($\rho = 0.864$) achieve low weakening yet fail repeat stability ($V_{\mathrm{rep}} = 0.297$ and $0.333$).
+Even when excluding \texttt{V\_bug}, \textbf{22/22 (100\%) high-correlation configurations fail \texttt{V\_weak} ($12/22$), \texttt{V\_rep} ($18/22$), or both}, and none triggers solely on \texttt{V\_bug}.
+Meanwhile, the deterministic heuristic \texttt{ctl|count\_ratio} reaches $\rho = 0.565$ $[0.071, 0.854]$ despite $1.000$ violation rates on \texttt{V\_bug}, \texttt{V\_weak}, \texttt{V\_vac}, and \texttt{V\_overc}.
+
+\paragraph{Extension to Strictly Proper Scores (\texttt{Exp~07}: $29/29$ and $24/24$ Failures).}
+Ordinal calibration (\texttt{fit\_ce\_ordinal} on 30 training items / 10 tasks) does not resolve these violations (Figure~\ref{fig:exp07_proper_vs_axioms}).
+On held-out items (\texttt{n=42\text{--}45}), 29/56 configurations beat \texttt{CONST\_train} on RPS ($0.1739$ $[0.1424, 0.2085]$), 27 beat \texttt{CONST\_train} jointly on RPS, CE, and TVD, and 24 match or beat human LORO ($\mathrm{RPS} \le 0.1469$ $[0.1254, 0.1687]$).
+For example, \texttt{qwen36|H2} reaches $\mathrm{RPS}=0.1275$ $[0.1051, 0.1521]$ ($p = 0.0125$) and $\mathrm{ICC}(A,1)=0.834$, yet exhibits $V_{\mathrm{rep}}=0.507$ $[0.370, 0.644]$, producing post-calibration predictive shifts up to $\mathrm{rep\_cal\_tvd}=0.088$ ($0.137$ and $0.612$ expected points for \texttt{qwen36|R4}).
+Crucially, strictly monotone calibration preserves exact ordering: $V_{\mathrm{weak\_cal}} = V_{\mathrm{weak}}$ holds identically for 29/29 positively oriented configurations.
+
+\paragraph{Specification-coverage equivalences, gaming, and rubric mechanism (Exps~04, 06, 09).}
+Deployed specification-coverage judges also change scores across kernel-proved equivalent targets ($V_{\mathrm{equiv}} = 0.750$ for \texttt{M1}), and statement-only rubrics drive bug ties: switching to an implementation-equivalence rubric (\texttt{RUBRIC\_I}) cuts $V_{\mathrm{bug}}$ from $0.568$ to $0.108$ (Exp~06). Details and figures are in the supplement.

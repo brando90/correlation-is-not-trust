@@ -1,0 +1,54 @@
+% TLDR: ICML 2027 manuscript of "Correlation Is Not Trust" (canonical paper build since 12-20-2026; replaces the AAAI-27 build, which is kept in ../AAAI_2027_CorrelationIsNotTrust for history).
+% Build: make submission (anonymous) and make preprint (named authors, for SDR/arXiv).
+\documentclass{article}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\usepackage{url}
+\input{math_commands}
+\newcommand{\RepoBenchmark}{\textsc{VeriBench}}
+\newcommand{\CertBenchmark}{\textsc{CertJudge}}
+\usepackage[preprint]{icml2027}
+
+\icmltitlerunning{Correlation Is Not Trust}
+
+\begin{document}
+
+\twocolumn[
+  \icmltitle{Correlation Is Not Trust:\\
+  LLM Judges That Match Human Ratings Still Fail Axiomatic Properties}
+
+  \begin{icmlauthorlist}
+    \icmlauthor{Brando Miranda}{stanford}
+    \icmlauthor{Sanmi Koyejo}{stanford}
+  \end{icmlauthorlist}
+  \icmlaffiliation{stanford}{Stanford University, Stanford, CA, USA}
+  \icmlcorrespondingauthor{Brando Miranda}{brando9@stanford.edu}
+  \icmlkeywords{LLM judges, proper scoring rules, axiomatic properties, formal verification, Lean}
+  \vskip 0.3in
+]
+
+\printAffiliationsAndNotice{}
+
+\input{1-abstract}
+\input{2-introduction}
+\input{3-problem-and-properties}
+\input{4-retrospective-and-mechanism}
+\input{5-human-inconsistency}
+\input{6-prospective-and-certification}
+\input{6b-downstream-decisions}
+\input{7-related-work-and-discussion}
+
+\bibliography{00_main}
+\bibliographystyle{icml2027}
+
+\newpage
+\appendix
+\input{8-appendix-protocol-and-ledger}
+\input{9-appendix-controls-and-prospective}
+\input{10-supplementary}
+
+\end{document}

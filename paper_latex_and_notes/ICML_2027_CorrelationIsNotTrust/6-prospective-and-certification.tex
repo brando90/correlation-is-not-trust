@@ -1,0 +1,24 @@
+\section{Zero-Exposure Prospective Audit and Amortized Property Certification}
+\label{sec:prospective}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/exp10_fig1_prospective_heatmap.png}
+\caption{\textbf{Zero-exposure prospective judge LLMs beat human LORO on RPS yet fail orthogonal axioms (\texttt{Exp~10}).} Across 513 Lean-verified probes (603 judgments per complete configuration), \texttt{gpt-6-astra} ($\mathrm{RPS} = 0.1334$) fails semantic checks ($V_{\mathrm{weak}} = 0.632$, $V_{\mathrm{overc}} = 0.541$, $V_{\mathrm{bug}} = 0.838$) while \texttt{claude-opus-5-5} ($\mathrm{RPS} = 0.1324$) fails repeat, batch-order, and verbosity invariance ($20.0\%\text{--}24.4\%$).}
+\label{fig:exp10_heatmap}
+\end{figure*}
+
+Retrospective harvests risk implicit tuning on logged prompt families.
+We therefore evaluate fresh, zero-exposure judge configurations in Experiment~10 alongside amortized out-of-family and prospective \textsc{ATI} certification across Experiments~07 and~10.
+
+\paragraph{Zero-Exposure Prospective Audit (\texttt{Exp~10}: \texttt{H10-proper = SUPPORTED}).}
+Using a sealed $513$-probe Lean~4 suite ($603$ total judgments per configuration across 121 task-disjoint batches of size $\le 5$, under the same statement-coverage rubric and a pre-committed $\ge 95\%$ completeness gate), two independent lab families complete evaluation (\$0.00 extra spend):
+\begin{itemize}
+\item \textbf{\texttt{gpt-6-astra}} (\texttt{medium} effort, Codex CLI \texttt{--sandbox read-only}, $603/603 = 100.0\%$): achieves held-out calibrated $\mathrm{RPS} = 0.1334$ $[0.1138, 0.1545]$ ($\Delta\mathrm{RPS} = -0.0405$ vs.\ \texttt{CONST\_train}, $p = 0.0225$; $\mathrm{ICC}(A,1) = 0.7855$; Spearman $0.8392$) and $0.000$ violations on $V_{\mathrm{ms}}$, $V_{\mathrm{vac}}$, $V_{\mathrm{fmt}}$, and $V_{\mathrm{rn}}$ ($V_{\mathrm{rep\_crit}} = 0.067$), yet fails semantic axioms \textbf{$V_{\mathrm{weak}} = 0.632$ $[0.439, 0.807]$}, \textbf{$V_{\mathrm{overc}} = 0.541$ $[0.378, 0.703]$}, and \textbf{$V_{\mathrm{bug}} = 0.838$ $[0.588, 1.000]$}.
+\item \textbf{\texttt{claude-opus-5-5}} (\texttt{default} effort, Claude Code CLI \texttt{--tools ''}, $585/603 = 97.0\%$): achieves nearly identical $\mathrm{RPS} = 0.1324$ $[0.1128, 0.1539]$ ($\Delta\mathrm{RPS} = -0.0415$, $p = 0.0235$; $\mathrm{ICC}(A,1) = 0.8119$; Spearman $0.8058$) with sharper semantics ($V_{\mathrm{weak}} = 0.182$ $[0.093, 0.273]$, $V_{\mathrm{overc}} = 0.056$, $V_{\mathrm{bug}} = 0.500$), yet fails stochastic and surface stability: \textbf{$V_{\mathrm{rep\_crit}} = 0.200$ $[0.111, 0.311]$}, \textbf{$V_{\mathrm{ord}} = 0.244$ $[0.111, 0.400]$}, and \textbf{$V_{\mathrm{verb\_crit}} = 0.200$ $[0.111, 0.311]$}.
+\end{itemize}
+A third planned configuration, \texttt{grok-4.7} (\texttt{medium} effort, Grok CLI), halted at $135/603$ ($22.4\%$) under free-tier quota and was excluded from primary confirmatory inference (matched subset $\mathrm{RPS}=0.1304$, $V_{\mathrm{rep\_crit}}=0.033$, $V_{\mathrm{ord}}=0.080$, $V_{\mathrm{verb\_crit}}=0.150$).
+In the controlled factorial on all $45$ held-out items (\texttt{H10-order = MIXED}, \texttt{H10-verb = MIXED}), neither reversed ordering nor compiler-verified block-comment padding ($+1{,}913$ chars, identical non-comment tokens on $45/45$) produces systematic directional inflation above repeat noise ($p \ge 0.12$), even though \texttt{claude-opus-5-5} flips $24.4\%$ and $20.0\%$ of individual scores (Figure~\ref{fig:exp10_heatmap}).
+Under both the preregistered strict-inequality definition ($V_{\mathrm{weak\_strict\_gt}} = 0.000$ because \texttt{ID1} saturates $5/5$ on $100\%$ of golds) and the Experiment~03/07 \texttt{\textgreater{}=} alignment, \textbf{\texttt{H10-proper} is supported} (2/2 fail core non-bug axioms while beating \texttt{CONST\_train} and human LORO).
+
+\paragraph{Exploratory: label-free ATI.} The label-free Axiomatic Trust Index (\textsc{ATI}) is exploratory: it correlates with $-\mathrm{RPS}$ across held-out families (Exp~07), but a later preregistered audit (Exp~12) found no prospective advantage over naive constant baselines. Details are in the supplement.

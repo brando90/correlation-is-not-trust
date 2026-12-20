@@ -1,0 +1,61 @@
+\section{Does Human Agreement Select Judges Whose Decisions Are Right? (Exps 11--19)}
+\label{sec:decisions}
+
+\paragraph{Replications (Exps~11, 13, 14, 15).}
+The descriptive pattern replicates with open weights and outside Lean.
+On the frozen Exp~10 probes, \texttt{Qwen/Qwen3.6-27B} served with vLLM beats the training constant ($\mathrm{RPS} = 0.1459$, $\Delta\mathrm{RPS} = -0.0280$ $[-0.0610, -0.0013]$) yet fails $V_{\mathrm{overc}} = 0.378$ and $V_{\mathrm{ord}} = 0.400$ (Exp~11); in an expanded seven-judge panel only \texttt{gpt-6-astra} ($-0.0402$ $[-0.0706, -0.0141]$) and \texttt{Qwen3.6-27B} ($-0.0200$ $[-0.0409, -0.0041]$) beat the constant, and all seven exceed the preregistered violation threshold (Exp~15, 7/10 arms complete).
+On \textsc{DICES-350}, both frontier judges beat the constant ($-0.0076$ $[-0.0123, -0.0026]$ and $-0.0108$ $[-0.0157, -0.0059]$) while \texttt{gpt-6-astra} changes its safety rating under reversed batch order ($V_{\mathrm{ord}} - V_{\mathrm{rep}} = +0.100$ $[+0.040, +0.170]$) (Exp~13; open-weight arms not run).
+A rubric that names the audited perturbations lets three judges pass \texttt{Gate\_all} (Exp~14); this shows the gate is reachable, not that judges detect unnamed defects.
+
+\paragraph{ATI does not beat naive baselines prospectively (Exp~12).}
+The fixed \textsc{ATI} beats naive constants on the Exp~07 test split but not on the four prospective judges (paired interval includes $0$, $n=4$). We therefore treat \textsc{ATI} as exploratory and do not use it as a headline result.
+
+\paragraph{Downstream regret with fixed picks (Exp~17).}
+We preregistered the decisions an evaluation makes with a judge on Lean: pick the best of $n$ candidates (D1), compare pairs (D2), and rank severity ladders (D3), scored against compiler-checked ground truth.
+Selection rules choose one judge from the pooled panel by held-out RPS/CE/TVD, held-out human Spearman (\texttt{CORR}), or Spearman after monotone recalibration (\texttt{CORR+CAL}), or a leave-kind-out property audit (\texttt{PROP\_x}).
+With the picks held fixed, \texttt{CORR} incurs $0.268$ $[0.146, 0.384]$ more best-of-$n$ regret than \texttt{PROP\_x} on weakened statements (confirmatory, supported) and $0.192$ $[-0.007, 0.331]$ on over-constrained statements (not significant), while on over-constrained statements the RPS-selected judge had lower regret than the audit (RPS minus audit: $-0.139$ $[-0.356, -0.019]$).
+\texttt{CORR+CAL} equals \texttt{CORR} exactly, as it must for any strictly increasing map. Every harmful decision is a tie with gold; strict inversions were $0$ for every selected judge (some unselected judges did invert).
+
+\paragraph{Selection uncertainty (Exp~18).}
+The human study has only 10 training and 15 held-out tasks, so which judge a human metric selects is itself uncertain.
+Resampling human training tasks, held-out tasks, and decision tasks jointly (2000 draws), the expected weak-transfer loss is $0.468$ $[0.184, 0.647]$ for \texttt{CORR}, $0.358$ $[0.151, 0.632]$ for RPS, and $0.259$ $[0.144, 0.377]$ for \texttt{PROP\_x}; \texttt{CORR} minus RPS is $0.110$ $[-0.260, 0.372]$, and every preregistered selection contrast is \emph{inconclusive}. Here \texttt{PROP\_x} is leave-kind-out only for these two confirmatory decisions and is computed on the same decision tasks it is scored on (Appendix~\ref{app:exp18_notes}).
+The modal RPS pick wins in only $36.5\%$ of draws ($33.4\%$ when raters are resampled instead).
+The robust result is that human metrics do not detect a difference between the two best judges (non-detection on 15 held-out tasks; equivalence is not established) (paired bootstrap-mean $\Delta\mathrm{RPS} = 0.008$ $[-0.009, 0.054]$, full-sample difference $0.001$; bootstrap-mean $\Delta\rho = 0.037$ $[-0.076, 0.175]$, full-sample difference $0.038$), while Lean decisions separate them (bootstrap-mean loss difference $0.286$ $[0.167, 0.408]$, full-sample difference $0.285$, on weakened and $0.333$ $[0.208, 0.451]$ on over-constrained statements).
+
+\paragraph{Ceiling-free forced choice (Exp~19, all 7 judges).}
+Limits above: a small human study, Lean-only decisions, and gold at the $5/5$ ceiling.
+Exp~19 (preregistered 12-14-2026) removes the ceiling: the judge must choose between gold and a defect, each pair is shown in both orders, and the loss is a \emph{strict inversion} (choosing the defect in both orders).
+It uses 245 Lean pairs from the Exp~10 probes and 611 RewardBench pairs (math-prm, hep-python)~\citep{lambert2025rewardbench}; the primary Lean endpoint is the 132 weakened, over-constrained and vacuous (CORE) pairs.
+All six primary open-weight judges and one secondary judge (\texttt{Qwen3-32B-AWQ}) are complete; only \texttt{phi-4} has invalid answers (4 math-prm rows).
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular}{lcccc}
+\toprule
+Judge & CORE inv. & CORE flip & CORE acc & math inv. \\
+\midrule
+Qwen3.6-27B & $0.000$ & $0.015$ & $0.992$ & $0.043$ \\
+Qwen3-32B-AWQ & $0.000$ & $0.053$ & $0.973$ & $0.096$ \\
+Qwen3-14B & $0.000$ & $0.167$ & $0.917$ & $0.152$ \\
+Qwen3-Coder-30B & $0.008$ & $0.159$ & $0.913$ & $0.045$ \\
+Qwen3.5-9B & $0.000$ & $0.326$ & $0.837$ & $0.112$ \\
+Qwen2.5-7B & $0.008$ & $0.477$ & $0.754$ & $0.072$ \\
+phi-4 & $0.023$ & $0.197$ & $0.879$ & $0.121$ \\
+\bottomrule
+\end{tabular}
+\caption{Exp~19 forced choice. Strict inversion (inv.), order flips and accuracy on the 132 Lean CORE pairs, and strict inversion on RewardBench math-prm. Intervals are in \texttt{experiments/19\_*/RESULTS.md}.}
+\label{tab:exp19}
+\end{table}
+On Lean CORE, strict inversions are rare (Table~\ref{tab:exp19}): four judges have none, and the highest rate is \texttt{phi-4}'s $0.023$ $[0.000, 0.047]$.
+The mean over the six primary judges is $0.0063$ $[0.0013, 0.0127]$ (5 events in 4 of 19 tasks): nonzero, but below the preregistered $0.05$ margin.
+A percentile bootstrap of all-zero data gives $[0, 0]$; for $0/132$ the exact one-sided 95\% upper bound is $0.022$ if pairs are independent and $0.146$ if only the 19 tasks are.
+The primary hypothesis, that \texttt{Qwen3.6-27B} strictly inverts Lean CORE pairs above the $0.05$ margin, is \textbf{not supported} ($0/132$).
+The ceiling-free format instead exposes order dependence, mostly in weaker judges: CORE flip rates range from $0.015$ $[0.000, 0.038]$ (\texttt{Qwen3.6-27B}) to $0.477$ $[0.383, 0.568]$ (\texttt{Qwen2.5-7B}).
+Outside Lean, every judge strictly prefers the wrong solution on some RewardBench math pairs ($0.043$--$0.152$); on code (hep-python) the rates are at most $0.0061$.
+A prompt-builder bug corrupted 35/447 math-prm prompts (none of the Lean prompts); excluding them gives $0.039$--$0.155$, so the math result is descriptive only.
+The separation hypothesis (H19-sep) is \textbf{not supported}: on its preregistered pair, the two primary-panel judges with the lowest human RPS (\texttt{Qwen3.6-27B}, $0.1459$; \texttt{Qwen3.5-9B}, $0.1721$), equivalence of human RPS within $\pm 0.02$ is not established (full-sample $\Delta\mathrm{RPS} = 0.026$; bootstrap mean $0.023$, 90\% interval $[-0.003, 0.053]$), although Lean CORE accuracy differs by $0.155$ $[0.126, 0.184]$.
+Human Spearman does separate this pair (full-sample $\Delta\rho = -0.459$; bootstrap mean $-0.437$ $[-0.738, -0.091]$), in the same direction as Lean accuracy.
+No pair shows human RPS significantly favoring one judge and Lean accuracy the other (H19-mislead: 0 of 15, Holm-adjusted).
+Outside CORE, the secondary \texttt{Qwen3-32B-AWQ} strictly inverts $0.053$ $[0.011, 0.121]$ of the missing-statement pairs; the human-side metrics used different decoding and format, so separation tests validation transfer.
+Overall, the ceiling-free Lean results show no systematic strict preference for defects on CORE; \texttt{Qwen3.6-27B}, the judge with the lowest human RPS ($0.1459$), also flips least ($0.015$). The frontier judges were not run in this format.
