@@ -75,3 +75,26 @@ Per-kind Lean CORE: OVERC and VAC have 0 strict inversions for every judge. The 
 ## Takeaway for H1
 
 Removing the ceiling does not turn the 0..5 ties into strict preferences for defective Lean formalizations. Across four open-weight judges, Lean CORE strict inversions are at most 0.8%, and no judge's interval excludes 0. The ceiling-free Lean weakness is instead **order dependence**: Qwen2.5-7B flips on 47.7% of CORE pairs, Qwen3-Coder-30B on 15.9%, Qwen3-32B-AWQ on 5.3%, Qwen3.6-27B on 1.5%. Outside Lean, all four judges strictly prefer the wrong math solution on 4.3–9.6% of RewardBench math-prm pairs, and every interval excludes 0. The descriptive H1 failures (ties and order instability) therefore remain the supported claim; "judges strictly prefer defects" is not supported on Lean for these judges.
+
+
+## Update 12-20-2026 ~01:00 CST: phi-4 added (5 of 7 judges)
+
+`choices_phi4_14b.csv` (md5 8ae2ee3f…, skampere1 A100 GPU 7, run exit 0): 1712 rows, 856 pairs, both orders, no duplicates, `picked_good` consistent. **4 invalid rows**, all RewardBench math-prm, probably prompts over phi-4's 16k context, so phi-4 has 854 valid pairs (445 math-prm).
+
+| phi-4 | strict inversion ci | acc | flip |
+|---|---|---|---|
+| Lean CORE (132) | 0.023 [0.000, 0.047] | 0.879 [0.830, 0.921] | 0.197 [0.128, 0.273] |
+| Lean all (245) | 0.016 [0.004, 0.032] | 0.861 [0.831, 0.891] | 0.245 [0.197, 0.289] |
+| Lean BUG | 0.027 [0.000, 0.086] | 0.689 [0.595, 0.795] | 0.568 [0.375, 0.744] |
+| RB math-prm (445) | 0.121 [0.092, 0.153] | 0.778 [0.746, 0.808] | 0.202 [0.164, 0.240] |
+| RB hep-python (164) | 0.006 [0.000, 0.018] | 0.976 [0.957, 0.991] | 0.037 [0.012, 0.067] |
+
+phi-4 human-side metrics (`e15_phi4_14b_k3`): RPS 0.1737, CE 1.7557, TVD 0.5032, Spearman −0.1291. P(pick first) 0.494.
+
+**Verdicts with 5 judges:**
+- H19-strict: NOT SUPPORTED (unchanged).
+- **H19-strict-panel: NONZERO BELOW 0.05 MARGIN.** 4 of 6 primary judges are done; the panel mean Lean CORE strict inversion is 0.0095 [0.0019, 0.0191], so the lower bound is above 0 but not above 0.05.
+- H19-sep: NOT RUN (preregistered pair Qwen3.6-27B vs Qwen3.5-9B; Qwen3.5-9B pending).
+- H19-mislead: NOT SUPPORTED (0 of 6 pairs, Holm).
+- Descriptive: 2 of 6 pairs have human RPS and Spearman intervals that include 0 while Lean CORE accuracy differs: phi-4 vs Qwen2.5-7B (ΔRPS −0.001 [−0.009, 0.003], Δacc 0.125 [0.065, 0.184]) and Qwen2.5-7B vs Qwen3-Coder-30B. This is non-detection, not equivalence.
+- Rank correlation across the 4 judges with human metrics, −RPS vs Lean CORE accuracy: 0.40 (p = 0.60, n = 4), descriptive only.
