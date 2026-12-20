@@ -24,11 +24,11 @@ Resampling human training tasks, held-out tasks, and decision tasks jointly (200
 The modal RPS pick wins in only $36.5\%$ of draws ($33.4\%$ when raters are resampled instead).
 The robust result is that human metrics do not detect a difference between the two best judges (non-detection on 15 held-out tasks; equivalence is not established) (paired $\Delta\mathrm{RPS} = 0.008$ $[-0.009, 0.054]$, $\Delta\rho = 0.037$ $[-0.076, 0.175]$), while Lean decisions separate them (loss difference $0.286$ $[0.167, 0.408]$ on weakened and $0.333$ $[0.208, 0.451]$ on over-constrained statements).
 
-\paragraph{Ceiling-free forced choice (Exp~19, partial: 4 of 7 judges).}
+\paragraph{Ceiling-free forced choice (Exp~19, all 7 judges).}
 Limits above: a small human study, Lean-only decisions, and gold at the $5/5$ ceiling.
 Exp~19 (preregistered 12-14-2026) removes the ceiling: the judge must choose between gold and a defect, each pair is shown in both orders, and the loss is a \emph{strict inversion} (choosing the defect in both orders).
 It uses 245 Lean pairs from the Exp~10 probes and 611 RewardBench pairs (math-prm, hep-python); the primary Lean endpoint is the 132 weakened, over-constrained and vacuous (CORE) pairs.
-Four open-weight judges are complete, all with 0 invalid answers: \texttt{Qwen3.6-27B} (the only one that beats \texttt{CONST\_train} on RPS: $0.1459$, $\Delta\mathrm{RPS} = -0.028$ $[-0.061, -0.001]$, sign-flip $p = 0.104$), \texttt{Qwen3-32B-AWQ} (secondary; no human metrics), \texttt{Qwen3-Coder-30B} (RPS $0.1788$) and \texttt{Qwen2.5-7B} (RPS $0.1740$, about equal to \texttt{CONST\_train} $0.1739$).
+All six primary open-weight judges and one secondary judge (\texttt{Qwen3-32B-AWQ}) are complete; only \texttt{phi-4} has invalid answers (4 math-prm rows).
 \begin{table}[t]
 \centering
 \small
@@ -38,20 +38,23 @@ Judge & CORE ci & CORE flip & CORE acc & math ci \\
 \midrule
 Qwen3.6-27B & $0.000$ & $0.015$ & $0.992$ & $0.043$ \\
 Qwen3-32B-AWQ & $0.000$ & $0.053$ & $0.973$ & $0.096$ \\
+Qwen3-14B & $0.000$ & $0.167$ & $0.917$ & $0.152$ \\
 Qwen3-Coder-30B & $0.008$ & $0.159$ & $0.913$ & $0.045$ \\
+Qwen3.5-9B & $0.000$ & $0.326$ & $0.837$ & $0.112$ \\
 Qwen2.5-7B & $0.008$ & $0.477$ & $0.754$ & $0.072$ \\
+phi-4 & $0.023$ & $0.197$ & $0.879$ & $0.121$ \\
 \bottomrule
 \end{tabular}
-\caption{Exp~19 forced choice (partial). Strict inversion (ci), order flips and accuracy on the 132 Lean CORE pairs, and strict inversion on 447 RewardBench math-prm pairs. Intervals are in the text and in \texttt{experiments/19\_*/RESULTS.md}.}
+\caption{Exp~19 forced choice. Strict inversion (ci), order flips and accuracy on the 132 Lean CORE pairs, and strict inversion on RewardBench math-prm. Intervals are in \texttt{experiments/19\_*/RESULTS.md}.}
 \label{tab:exp19}
 \end{table}
-On Lean CORE, strict inversions are rare: $0/132$ for \texttt{Qwen3.6-27B} and \texttt{Qwen3-32B-AWQ}, and $0.008$ $[0.000, 0.023]$ (one pair) for \texttt{Qwen3-Coder-30B} and for \texttt{Qwen2.5-7B}.
-A percentile bootstrap of all-zero data gives $[0, 0]$; for $0/132$ the exact one-sided 95\% upper bound is $0.022$ if pairs are independent and $0.146$ if only the 19 tasks are, so a CORE rate above the $0.05$ margin is not excluded at the task level.
-Across all 245 Lean pairs, including the missing-theorem and bug strata, the rates are $0.000$, $0.016$ $[0.003, 0.039]$, $0.024$ $[0.004, 0.051]$ and $0.029$ $[0.004, 0.063]$; \texttt{Qwen3-32B-AWQ} reaches $0.053$ $[0.011, 0.121]$ on missing-theorem pairs and \texttt{Qwen2.5-7B} $0.108$ $[0.000, 0.293]$ on bug pairs.
-The preregistered primary hypothesis, that \texttt{Qwen3.6-27B} strictly inverts Lean CORE pairs at a rate whose interval clears $0.05$, is \textbf{not supported}.
-The ceiling-free format instead exposes order dependence, mostly in weaker judges: CORE flip rates are $0.015$ $[0.000, 0.038]$, $0.053$ $[0.015, 0.092]$, $0.159$ $[0.114, 0.203]$ and $0.477$ $[0.383, 0.568]$.
-Outside Lean, every completed judge strictly prefers the wrong solution on some RewardBench math pairs ($0.043$ $[0.025, 0.063]$, $0.096$ $[0.069, 0.123]$, $0.045$ $[0.027, 0.065]$, $0.072$ $[0.049, 0.096]$); on code (hep-python) the rates are at most $1/164 = 0.0061$.
-The separation hypothesis (H19-sep) is \textbf{not run}: its preregistered pair is the two primary-panel judges with the lowest human RPS, \texttt{Qwen3.6-27B} and \texttt{Qwen3.5-9B} ($0.1721$), and \texttt{Qwen3.5-9B} is still pending.
-Descriptively, \texttt{Qwen2.5-7B} and \texttt{Qwen3-Coder-30B} are not detectably different on human RPS ($\Delta\mathrm{RPS} = -0.005$ $[-0.035, 0.018]$) or Spearman ($\Delta\rho = -0.419$ $[-0.875, 0.041]$), yet differ in Lean CORE accuracy by $0.159$ $[0.117, 0.210]$; for \texttt{Qwen3.6-27B} versus \texttt{Qwen3-Coder-30B}, human RPS does not separate them ($\Delta\mathrm{RPS} = -0.029$ $[-0.082, 0.006]$) but Spearman does ($\Delta\rho = 0.472$ $[0.115, 0.817]$), in the same direction as Lean accuracy ($0.079$ $[0.054, 0.102]$).
-No pair shows human RPS significantly favoring one judge and Lean accuracy the other (H19-mislead: 0 of 3).
-Overall, the ceiling-free Lean results show no strict preference for defects by the judge that beats the constant, consistent with the descriptive H1 reading; frontier judges were not run in this format, and three judges (\texttt{phi-4}, \texttt{Qwen3-14B}, \texttt{Qwen3.5-9B}) are pending.
+On Lean CORE, strict inversions are rare (Table~\ref{tab:exp19}): four judges have none, and the highest rate is \texttt{phi-4}'s $0.023$ $[0.000, 0.047]$.
+The mean over the six primary judges is $0.0063$ $[0.0013, 0.0127]$: nonzero, but below the preregistered $0.05$ margin (panel hypothesis: nonzero below margin).
+A percentile bootstrap of all-zero data gives $[0, 0]$; for $0/132$ the exact one-sided 95\% upper bound is $0.022$ if pairs are independent and $0.146$ if only the 19 tasks are.
+The primary hypothesis, that \texttt{Qwen3.6-27B} strictly inverts Lean CORE pairs above the $0.05$ margin, is \textbf{not supported} ($0/132$).
+The ceiling-free format instead exposes order dependence, mostly in weaker judges: CORE flip rates range from $0.015$ $[0.000, 0.038]$ (\texttt{Qwen3.6-27B}) to $0.477$ $[0.383, 0.568]$ (\texttt{Qwen2.5-7B}).
+Outside Lean, every judge strictly prefers the wrong solution on some RewardBench math pairs ($0.043$--$0.152$); on code (hep-python) the rates are at most $0.0061$.
+The separation hypothesis (H19-sep) is \textbf{not supported}: on its preregistered pair, the two primary-panel judges with the lowest human RPS (\texttt{Qwen3.6-27B}, $0.1459$; \texttt{Qwen3.5-9B}, $0.1721$), equivalence of human RPS within $\pm 0.02$ is not established ($\Delta\mathrm{RPS} = 0.023$, 90\% interval $[-0.003, 0.053]$), although Lean CORE accuracy differs by $0.155$ $[0.126, 0.184]$.
+Human Spearman does separate this pair ($\Delta\rho = -0.437$ $[-0.738, -0.091]$), in the same direction as Lean accuracy.
+No pair shows human RPS significantly favoring one judge and Lean accuracy the other (H19-mislead: 0 of 15, Holm-adjusted).
+Overall, the ceiling-free Lean results show no systematic strict preference for defects, consistent with the descriptive H1 reading based on ties and order instability; the frontier judges were not run in this format.

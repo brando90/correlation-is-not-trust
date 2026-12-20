@@ -82,3 +82,11 @@ As of 12-01-2026 (verdict rows record committed runs through `3d89f0e` on `11-30
   - Verdicts: H19-strict NOT SUPPORTED; H19-strict-panel NOT RUN (3/6 primary judges; descriptive panel mean 0.005 [0.000, 0.013]); H19-sep NOT RUN (corrected: the preregistered primary pair is Qwen3.6-27B vs Qwen3.5-9B, the two lowest primary-panel human RPS, 0.1459 and 0.1721; Qwen3.5-9B pending. The script had ranked completed judges only and picked Qwen2.5-7B; that contrast is descriptive: human ΔRPS 0.024, 90% [-0.001, 0.053]; Lean CORE Δacc -0.239 [-0.288, -0.189]); H19-mislead NOT SUPPORTED (0/3).
   - Zero-event caveat: bootstrap [0, 0] for 0/132; exact one-sided 95% upper bound 0.022 (pairs independent) or 0.146 (19 tasks).
 - **Exp 07 Part C post-hoc re-score** (86a8feb, 318-rating snapshot of 12-14-2026): P(r==5) 0.726 [0.597, 0.839] vs 0.729 [0.605, 0.850]; non-ceiling disagreement 0.917 [0.824, 1.000] on 48/100 items; H2-new unchanged (supported).
+
+## Update 12-20-2026 (Exp 19 complete, all 7 judges)
+
+- Complete: all 6 primary judges + secondary Qwen3-32B-AWQ. phi-4 has 4 invalid math-prm rows; others 0.
+- Human-side: Qwen3.5-9B RPS 0.1721, CE 1.7467, TVD 0.5009, Spearman 0.2188; Qwen3-14B RPS 0.1923, CE 1.8563, TVD 0.5151, Spearman -0.2111.
+- Lean CORE strict inversion: Qwen3.5-9B 0.000, Qwen3-14B 0.000, phi-4 0.023 [0.000, 0.047]; panel mean (6 primary) 0.0063 [0.0013, 0.0127]. CORE flips: Qwen3.5-9B 0.326 [0.263, 0.383], Qwen3-14B 0.167 [0.105, 0.227], phi-4 0.197 [0.128, 0.273].
+- RewardBench math-prm strict inversion: Qwen3.5-9B 0.112 [0.085, 0.141], Qwen3-14B 0.152 [0.119, 0.186], phi-4 0.121 [0.092, 0.153].
+- Verdicts: H19-strict NOT SUPPORTED; H19-strict-panel NONZERO BELOW 0.05 MARGIN; H19-sep NOT SUPPORTED (preregistered pair Qwen3.6-27B vs Qwen3.5-9B: ΔRPS 0.023, 90% [-0.003, 0.053], equivalence within ±0.02 not established; ΔSpearman -0.437 [-0.738, -0.091]; Lean CORE Δacc -0.155 [-0.184, -0.126]); H19-mislead NOT SUPPORTED (0/15).
