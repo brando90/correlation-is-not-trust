@@ -70,3 +70,15 @@ As of 12-01-2026 (verdict rows record committed runs through `3d89f0e` on `11-30
 - **ATI demoted to exploratory** (Exp 12: does not beat naive constants on prospective judges).
 - **Manuscript** (paper_latex_and_notes/AAAI_2027_CorrelationIsNotTrust) rewritten to this framing: new abstract/intro, new Section 6b (Exps 11–19), H2 section narrowed, "ten studies" wording removed. Compiled on the box TinyTeX (SNAP texlive lacks newtxtext.sty): AAAI 11 pages, arXiv 13 pages, 0 undefined references.
 - **Exp 19** (forced-choice pairwise, strict-inversion loss, Lean 245 + RewardBench 611 pairs) preregistered (0930d71) and queued on SNAP.
+
+
+## Update 12-20-2026 (Exp 19 partial: 4 judges; Exp 07 Part C re-score)
+
+- **Exp 19** (forced-choice, strict-inversion loss). Complete: `qwen36_27b`, `qwen3_coder_30b`, `qwen25_7b`, `qwen3_32b_awq` (secondary); each 856 pairs x 2 orders, 0 invalid. Pending: `phi4_14b`, `qwen3_14b`, `qwen35_9b`.
+  - Human-side metrics of the same weights: Qwen3.6-27B RPS 0.1459, CE 1.6088, TVD 0.4471, Spearman 0.6776; Qwen2.5-7B RPS 0.1740, CE 1.7547, TVD 0.5023, Spearman -0.2706; Qwen3-Coder-30B RPS 0.1788, CE 1.7822, TVD 0.5057, Spearman 0.2256.
+  - Lean CORE strict inversion: Qwen3.6-27B 0.000 [0.000, 0.000] (0/132), Qwen3-32B-AWQ 0.000, Qwen3-Coder-30B 0.008 [0.000, 0.023], Qwen2.5-7B 0.008 [0.000, 0.023]. Lean all: 0.000, 0.016 [0.003, 0.039], 0.024 [0.004, 0.051], 0.029 [0.004, 0.063].
+  - Lean CORE order flips: 0.015 [0.000, 0.038], 0.053 [0.015, 0.092], 0.159 [0.114, 0.203], 0.477 [0.383, 0.568]. Lean CORE accuracy: 0.992 [0.981, 1.000], 0.973 [0.954, 0.992], 0.913 [0.891, 0.935], 0.754 [0.708, 0.801].
+  - RewardBench math-prm strict inversion: 0.043 [0.025, 0.063], 0.096 [0.069, 0.123], 0.045 [0.027, 0.065], 0.072 [0.049, 0.096]. hep-python: <= 0.006.
+  - Verdicts: H19-strict NOT SUPPORTED; H19-strict-panel NOT RUN (3/6 primary judges; descriptive panel mean 0.005 [0.000, 0.013]); H19-sep NOT RUN (corrected: the preregistered primary pair is Qwen3.6-27B vs Qwen3.5-9B, the two lowest primary-panel human RPS, 0.1459 and 0.1721; Qwen3.5-9B pending. The script had ranked completed judges only and picked Qwen2.5-7B; that contrast is descriptive: human ΔRPS 0.024, 90% [-0.001, 0.053]; Lean CORE Δacc -0.239 [-0.288, -0.189]); H19-mislead NOT SUPPORTED (0/3).
+  - Zero-event caveat: bootstrap [0, 0] for 0/132; exact one-sided 95% upper bound 0.022 (pairs independent) or 0.146 (19 tasks).
+- **Exp 07 Part C post-hoc re-score** (86a8feb, 318-rating snapshot of 12-14-2026): P(r==5) 0.726 [0.597, 0.839] vs 0.729 [0.605, 0.850]; non-ceiling disagreement 0.917 [0.824, 1.000] on 48/100 items; H2-new unchanged (supported).

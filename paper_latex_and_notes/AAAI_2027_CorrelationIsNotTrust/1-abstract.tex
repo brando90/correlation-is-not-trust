@@ -1,16 +1,14 @@
 % !TEX root = 00_main_aaai_2027.tex
 \begin{abstract}
 \noindent
-% Honest framing (12-14-2026): descriptive H1 confirmed; selection consequences inconclusive; robust claim = human metrics cannot separate judges that Lean decisions separate.
-LLM judges are usually validated by how well their scores agree with human ratings, through rank correlation or, more recently, strictly proper scores such as the ranked probability score (RPS).
-We ask whether that agreement is evidence that a judge is trustworthy for the decisions an evaluation actually makes.
-On Lean~4 formal code verification, where compiler-checked perturbations give ground truth that does not depend on human raters, the descriptive answer is no.
-All 22/22 logged judge configurations with held-out expert Spearman $\rho \ge 0.70$ and all 29/29 calibrated configurations that beat the training constant on RPS violate theorem weakening ($V_{\mathrm{weak}}$) or repeat stability ($V_{\mathrm{rep}}$).
-In a zero-exposure prospective audit of 513 probes, two frontier judges and one open-weight judge beat the constant on RPS ($\Delta\mathrm{RPS} = -0.041$ $[-0.072, -0.013]$, $-0.042$ $[-0.077, -0.012]$, $-0.028$ $[-0.061, -0.001]$) yet each fails a property: \texttt{gpt-6-astra} scores weakened and over-constrained statements like gold ($V_{\mathrm{weak}} = 0.632$, $V_{\mathrm{overc}} = 0.541$), \texttt{claude-opus-5-5} changes its score under repetition or batch reordering ($V_{\mathrm{rep}} = 0.200$, $V_{\mathrm{ord}} = 0.244$), and \texttt{Qwen3.6-27B} does both ($V_{\mathrm{overc}} = 0.378$, $V_{\mathrm{ord}} = 0.400$).
-These failures are ties with gold or score instability, not strict preferences for defects: under the $0$--$5$ rubric gold sits at the ceiling, and no selected judge ever scored a defect above gold.
-Whether this harms judge selection is less clear.
-With the selected judges held fixed, choosing by human correlation costs $0.27$ $[0.15, 0.38]$ extra Lean best-of-$n$ regret on weakened statements relative to a leave-kind-out property audit, but once we resample which judge the human metrics would pick, every selection-rule contrast is inconclusive (correlation minus RPS: $0.11$ $[-0.26, 0.37]$).
-The finding that survives is narrower: our small human study (10 training and 15 held-out tasks) does not detect a difference between the two best judges (paired $\Delta\mathrm{RPS} = 0.008$ $[-0.009, 0.054]$, $\Delta\rho = 0.037$ $[-0.076, 0.175]$; equivalence is not established), even though their Lean decisions clearly differ (best-of-$n$ loss difference $0.286$ $[0.167, 0.408]$).
-Human raters also disagree with one another (Lean exact agreement $0.294$ $[0.237, 0.353]$); we could not test within-rater consistency because no item was rated twice.
-Human-agreement metrics computed on a few dozen items therefore lack the resolution to choose between judges for formal evaluation, and we recommend pairing them with decision-level property audits.
+LLM judges are usually validated by agreement with human ratings, measured by strictly proper scores such as the ranked probability score (RPS), cross-entropy (CE) and total variation distance (TVD), or by rank correlation.
+We ask whether that agreement shows a judge is trustworthy for the decisions an evaluation makes, using compiler-checked perturbations of Lean~4 formalizations as rater-independent ground truth.
+Descriptively, it does not: all 29/29 calibrated configurations that beat the training constant on RPS, and all 22/22 with held-out expert Spearman $\rho \ge 0.70$, violate theorem weakening or repeat stability.
+Three zero-exposure judges beat the constant on RPS ($\Delta\mathrm{RPS}$ $-0.041$ $[-0.072,-0.013]$, $-0.042$ $[-0.076,-0.011]$, $-0.028$ $[-0.061,-0.001]$) yet tie weakened or over-constrained statements with gold or change scores under reordering.
+These failures are ties or instability, not strict preferences for defects.
+Whether this harms judge selection is inconclusive: with picks fixed, correlation costs $0.27$ $[0.15,0.38]$ more best-of-$n$ regret than a property audit, but every contrast is inconclusive once selection uncertainty is resampled (correlation minus RPS $0.11$ $[-0.26,0.37]$).
+Our small human study (15 held-out tasks) does not detect a difference between the two best judges ($\Delta\mathrm{RPS}=0.008$ $[-0.009,0.054]$; equivalence not established), whose Lean losses differ by $0.286$ $[0.167,0.408]$.
+A preregistered ceiling-free forced-choice follow-up (4 of 7 judges) finds few strict Lean inversions (0--0.8\% of core pairs) but order flips up to 47.7\%, and 4.3--9.6\% strict inversions on RewardBench math.
+Human raters disagree with each other (Lean exact agreement $0.294$); within-rater consistency is untested.
+We recommend pairing human-agreement metrics with decision-level property audits.
 \end{abstract}

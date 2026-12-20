@@ -33,3 +33,81 @@ Where slope stays positive on $25/25$ tasks (\texttt{A} and \texttt{B}), exact \
 \paragraph{Within-Family Selection Gap (\texttt{Exp~09}).}
 Evaluating the 56 logged configurations from Experiment~03 grouped by six base-weight families (\texttt{gem31h}, \texttt{luna}, \texttt{opus55x}, \texttt{qwen}, \texttt{sol6h}, \texttt{sonnet}; \texttt{terminus2} agents share their base-weight family), the within-family maximizer of $\rho_{\mathrm{heldout}}$ differs from the maximizer of \texttt{ATI\_equal} in 3/6 families (\texttt{gem31h}, \texttt{luna}, \texttt{sol6h}), yielding mean Spearman regret $0.158$ and failure gap $0.167$ ($< 0.50$ threshold).
 Both picks still trigger \texttt{V\_weak} or \texttt{V\_rep} failure gates in $6/6$ families, and a leave-one-family-out ridge fit to $\rho_{\mathrm{heldout}}$ yields $0.000$ failure gap (\texttt{H-gap-fitted = falsified}).
+
+
+\section{Moved from the main text for the AAAI page limit (12-20-2026)}
+\subsection{Specification-coverage equivalences, adversarial gaming, and the rubric mechanism}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/exp04_fig1_fsc_equivalence.png}
+\caption{\textbf{Deployed coverage judges violate reference-equivalence invariance.} Across kernel-proved equivalent \texttt{T1} Lean specifications (\texttt{Exp~04}), single-call \texttt{M1\_deployed\_tc\_v1} prompt configurations flip coverage scores on $75.0\%$ (\texttt{claude-sonnet-4-6}) and $61.5\%$ (\texttt{gpt-5.4}) of tasks; hiding the reference behind Lean compilation (\texttt{M5}) shrinks synthetic \texttt{V\_equiv} to $0.083\text{--}0.154$, but real benchmark reference swaps (\texttt{exp\_c}) still shift $50.0\%\text{--}51.4\%$ of pairs.}
+\label{fig:exp04_fsc_equiv}
+\end{figure}
+
+\paragraph{Formal Specification Coverage Equivalences and Adversarial Gaming (\texttt{Exp~04}).}
+% Provenance: experiments/04_.../RESULTS.md lines 7-10, 36-47, 85-89, 101-118.
+Similar failures appear in deployed Formal Specification Coverage (\texttt{FSC}) judges (Figure~\ref{fig:exp04_fsc_equiv}).
+Under the deployed \texttt{M1\_deployed\_tc\_v1} prompt, \texttt{claude-sonnet-4-6} (\texttt{claude-p-cli}) violates equivalence invariance across kernel-proved equivalent \texttt{T1} targets on $V_{\mathrm{equiv}} = 0.750$ $[0.500, 1.000]$ ($n=12$, anchoring gap $A_G = 0.417$, $p = 0.0039$), and \texttt{gpt-5.4} (\texttt{openai-api}, effort low) reaches $V_{\mathrm{equiv}} = 0.615$ $[0.385, 0.846]$ ($n=13$, $p = 0.0080$) with repeat inconsistency $V_{\mathrm{rep\_ab}} = 0.400$ ($n=10$).
+Real reference swaps (\texttt{R\_A} vs.\ \texttt{R\_B} across 5 solver agents) change \texttt{M1} scores on $0.600$ $[0.460, 0.760]$ (\texttt{claude-sonnet-4-6}, $n=50$) and $0.486$ $[0.257, 0.714]$ (\texttt{labs-leanstral-1-5-1}, $n=35$).
+Reference-isolated harnesses (\texttt{M5\_harness\_ref\_hidden\_lean}) reduce synthetic \texttt{V\_equiv} to $0.083\text{--}0.154$ ($0.083$ on same-effort pairs for \texttt{gpt-5.4}), yet real swaps still alter $50.0\%$--$51.4\%$ of pairs.
+Meanwhile, standalone \texttt{claude-opus-5-5} \texttt{judge\_only} evaluation assigns $V_{\mathrm{mono}} = 1.000$ to \texttt{sorry\_proofs} ($n=30$), $0.667\text{--}0.833$ to \texttt{false\_axiom\_proofs}, $0.333$ $[0.083, 0.667]$ to statement shadowing (\texttt{shadowed\_perm\_sorted\_pairwise}), and mean $4.067$ $[4.000, 4.167]$ to \texttt{off\_format\_missing\_sections} (whereas \texttt{theorem\_spam} scores $3.000\text{--}3.250$ under its bounded 2-point rubric penalty).
+Enabling compilation, kernel axiom auditing, and format checks drives those proof, shadowing, and format gaming violations to $0.000$ $[0.000, 0.000]$.
+
+\paragraph{Why Correlation Misses Formal Properties and Rubric Intervention (\texttt{Exp~06}, \texttt{Exp~09}).}
+% Provenance: experiments/06_.../RESULTS.md lines 7-13, 67-70, 105-110; experiments/09_.../RESULTS.md lines 9-11.
+Experiment~06 isolates three mechanisms explaining why human correlation fails to enforce formal properties: (i) \emph{disjoint evaluation sets and median aggregation}: natural candidate files (\texttt{CRIT}) and property probes share zero items, and a constructed 45-item schedule achieves median Spearman $1.0$ despite $V_{\mathrm{rep}} = 1.0$; (ii) \emph{metric divergence under partial correlation} ($n=56$): controlling for \texttt{V\_bug}, human correlation $\rho$ tracks statement weakening negatively ($r_{\mathrm{part}}(\rho, V_{\mathrm{weak}} \mid V_{\mathrm{bug}}) = -0.766$ $[-0.847, -0.650]$, $p = 0.0002$), whereas controlling for \texttt{V\_weak}, human correlation exhibits a \emph{positive} partial correlation with bug ties ($r_{\mathrm{part}}(\rho, V_{\mathrm{bug}} \mid V_{\mathrm{weak}}) = +0.302$ $[+0.076, +0.478]$, $p = 0.0240$); and (iii) \emph{statement-rubric blindness (\texttt{RUBRIC\_I} intervention)}: on \texttt{Claude Opus 5.5} (\texttt{Claude Code CLI}, 37 bug pairs, 24 golds), switching from statement-only \texttt{P4\_CHECKLIST} to implementation-equivalence \texttt{RUBRIC\_I} cuts \texttt{V\_bug} from $0.568$ $[0.405, 0.765]$ to \textbf{$0.108$ $[0.000, 0.259]$}, increases \texttt{mean\_drop} from $0.096$ to \textbf{$0.492$ $[0.347, 0.620]$} (32/37 penalized vs.\ 27/37 ceiling ties), and drops downward declaration-rename drift from $0.375$ to $0.083$ (Figure~\ref{fig:exp06_mechanism}).
+Finally, Experiment~09 shows a selection gap across the six base-weight families: maximizing $\rho_{\mathrm{heldout}}$ versus maximizing \texttt{ATI\_equal} picks different configurations in $3/6$ families (mean Spearman regret $0.158$; mean failure gap $0.167 < 0.50$, yielding \texttt{H-gap = mixed}), both picks fail \texttt{V\_weak} or \texttt{V\_rep} in $6/6$ families, and a ridge refit to predict $\rho_{\mathrm{heldout}}$ achieves $0.000$ failure gap (\texttt{H-gap-fitted = falsified}) and OOF Spearman $0.424$ $[0.195, 0.607]$ ($p = 0.0018$, \texttt{H-pred = supported}), weaker than unfitted \texttt{ATI\_equal} ($\rho = 0.788$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/exp06_fig1_bug_pair_classes.png}
+\caption{\textbf{Statement-only rubrics drive ceiling ties on implementation bugs (\texttt{Exp~06}).} Under \texttt{P4\_CHECKLIST}, 27/37 bug probes remain ceiling ties on \texttt{Claude Opus 5.5} ($V_{\mathrm{bug}} = 0.568$); switching the rubric to implementation equivalence (\texttt{RUBRIC\_I}, Condition~I) cuts $V_{\mathrm{bug}}$ to $0.108$ $[0.000, 0.259]$ and increases mean drop to $0.492$.}
+\label{fig:exp06_mechanism}
+\end{figure}
+
+\subsection{Exploratory label-free ATI certification}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/exp07_fig2_ati_generalization.png}
+\caption{\textbf{Label-free \textsc{ATI} generalizes across held-out model families (\texttt{Exp~07}).} On the canonical held-out split (\texttt{n=18}) and six-fold \texttt{LOMFO-CV} (\texttt{n=56}), parameter-free \textsc{ATI} (\texttt{ATI\_equal} $\rho=0.690\text{--}0.721$, \texttt{ATI\_min} $\rho=0.681\text{--}0.750$) and ridge-calibrated \texttt{ATI\_cal\_rps} ($\rho=0.676$ test, $0.748$ LOMFO descriptive) strongly track held-out judge quality without human labels, while worst-case \texttt{ATI\_min} and \texttt{Gate\_all} reject $4/4$ deterministic controls.}
+\label{fig:exp07_ati}
+\end{figure}
+
+\paragraph{Exploratory: label-free ATI.} The \textsc{ATI} results below are exploratory. A later preregistered audit (Exp~12) found that the fixed \textsc{ATI} does not beat naive constant predictors on the four prospective judges, so we do not rely on it for any claim. \paragraph{Amortized Out-of-Family and Prospective \textsc{ATI} Certification (\texttt{Exp~07}, \texttt{Exp~10}).}
+Because human annotation is costly, we test whether label-free property indices predict judge quality out-of-family (\texttt{Exp~07}, Figure~\ref{fig:exp07_ati}) and out-of-lab (\texttt{Exp~10}).
+On Experiment~07's canonical held-out split ($n=18$), Spearman correlation with $-\mathrm{RPS}$ reaches \textbf{$0.690$ $[0.318, 0.881]$} ($p = 0.0020$, within-family $p = 0.0004$, RPS regret $0.0022$) for parameter-free \texttt{ATI\_equal}, \textbf{$0.681$ $[0.276, 0.897]$} ($p = 0.0032$) for \texttt{ATI\_min}, and \textbf{$0.676$ $[0.247, 0.887]$} ($p = 0.0022$, regret $0.0013$) for \texttt{ATI\_cal\_rps}.
+Across six-fold zero-weight-overlap \texttt{LOMFO-CV} ($n=56$), out-of-fold Spearman is \textbf{$0.721$ $[0.586, 0.806]$} (\texttt{ATI\_equal}, mean regret $0.0154$) and \textbf{$0.750$ $[0.608, 0.843]$} (\texttt{ATI\_min}, mean regret $0.0093$).
+However, control rejection separates continuous averages from worst-case gates: \texttt{ctl|editdist} attains \texttt{ATI\_equal = 0.833}, passing the leak-free \texttt{train+val} continuous median cutoff ($0.817$, leaving 3/4 rejected and falsifying the leak-free continuous preregistration cutoff on \texttt{ATI\_equal} and \texttt{ATI\_cal\_rps}), whereas worst-case \texttt{ATI\_min} ($0.000 < 0.459$, $4/4$ rejected) and hard \texttt{Gate\_all} ($0/4$ controls pass, $0/56$ logged configs pass) achieve leak-free rejection.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}l@{\hspace{5pt}}c@{\hspace{5pt}}c@{\hspace{5pt}}c@{\hspace{5pt}}c@{}}
+\toprule
+Judge LLM (\texttt{V\_weak}) & \texttt{ATI\_eq} & \texttt{ATI\_min} & Pred RPS & Actual RPS \\
+\midrule
+\texttt{gpt-6-astra} ($\ge$) & 0.7935 & 0.3684 & 0.1454 & 0.1334 \\
+\texttt{claude-opus-5-5} ($\ge$) & 0.9271 & 0.8000 & 0.1311 & 0.1324 \\
+\texttt{gpt-6-astra} ($>$) & 0.8988 & 0.4595 & 0.1215 & 0.1334 \\
+\texttt{claude-opus-5-5} ($>$) & 0.9574 & 0.8000 & 0.1242 & 0.1324 \\
+\bottomrule
+\end{tabular}%
+} \caption{\textbf{Fixed \texttt{Exp~07} \textsc{ATI} predicts zero-exposure \texttt{Exp~10} RPS without refitting.} Predicted RPS ($-\mathrm{ATI}_{\mathrm{cal\_rps}}$) achieves $\mathrm{MAE} = 0.0067$ under Experiment~03/07 $\ge$ alignment and $0.0100$ under strict $>$ (\texttt{PREREG.md:97}), while \texttt{gpt-6-astra}'s \texttt{ATI\_equal = 0.7935} $<$ \texttt{ctl|editdist} (0.8333) under $\ge$ triggers the preregistered falsification clause (\texttt{H10-ati-prospective = MIXED}).}
+\label{tab:exp10_ati}
+\end{table}
+
+Applying Experiment~07's \textbf{fixed} \texttt{ATI} weights (\texttt{not refit}) prospectively in Experiment~10 (Table~\ref{tab:exp10_ati}) gives low prediction error on these two judges, although a later audit (Exp~12) found no prospective advantage over naive baselines: \texttt{ATI\_cal\_rps} forecasts held-out RPS with \textbf{$\mathrm{MAE} = 0.0067$} under Experiment~03/07 $\ge$ alignment (0.0072 with combined repeats) and \textbf{$\mathrm{MAE} = 0.0100$} under strict $>$.
+Yet the unweighted mean caveat persists: under $\ge$, \texttt{gpt-6-astra}'s \texttt{ATI\_equal = 0.7935} falls below \texttt{ctl|editdist} (0.8333), triggering \texttt{H10-ati-prospective\_exp07\_aligned = MIXED} (while \texttt{ATI\_cal\_rps}, \texttt{ATI\_min}, and strict $>$ \texttt{H10-ati-prospective\_prereg\_literal} are \texttt{SUPPORTED}, with \texttt{claude-opus-5-5} passing \texttt{Gate\_all} only under strict $>$ and $0/2$ passing under $\ge$).
+
+
+\subsection{Negative, untestable, and censored controls}
+\paragraph{Negative, Untestable, and Censored Controls.}
+Transparent accounting of non-supporting controls bounds our conclusions:
+\begin{itemize}
+\item \textbf{Same-criterion gold overlap (\texttt{Exp~02}, \textsc{MATH-500}):} Across eight \texttt{Qwen2.5-Instruct} (\texttt{1.5B}--\texttt{14B}) \texttt{ref}/\texttt{noref} judges on $176 \times 64$ solutions~\citep{hendrycks2021math}, correlation with gold correctness correlated oppositely with wrong-over-right violations ($\rho = -0.98$) and wording flips ($\rho = -0.93$, $n=8$), leaving \textbf{H1} mixed/unsettled because \texttt{P2} reused the same gold correctness bit as correlation and no human ratings existed.
+\item \textbf{Un-calibrated and task-held-out batch judges (\texttt{Exp~05} and \texttt{Exp~08}):} Six-item batch scoring on 75 Lean files yielded raw RPS worse than an in-sample constant ($0.395$, $0.390$, $0.282$ vs.\ $0.077$), making proper-score \textbf{H1} untestable in \texttt{Exp~05} (only \texttt{claude-opus-5-5} qualified on Spearman $\rho = 0.388$ $[0.006, 0.653]$ and failed \texttt{V\_bug = 0.568} and pooled renaming excess $+0.195$ $[+0.066, +0.343]$).
+Leave-one-task-out calibration in \texttt{Exp~08} brought \texttt{CAL} next to \texttt{CONST} (\texttt{A}: $+0.0007$, \texttt{A2}: $+0.0020$ [$p=0.0005$, neg.\ slope on $5/25$ tasks], \texttt{B}: $-0.0066$ $[-0.0229, +0.0136]$), keeping \texttt{H1-cal} untestable while preserving exact \texttt{V\_bug} ($0.676$, $0.568$) and exact-change declaration renames ($0.583$).
+\item \textbf{Unweighted \texttt{ATI\_equal} and quota censoring (\texttt{Exp~07/09/10}):} Parameter-free \texttt{ATI\_equal} can rank deterministic control \texttt{ctl|editdist} ($0.833$) above real configurations (0.7935 for \texttt{gpt-6-astra} under \texttt{\textgreater{}=} in \texttt{Exp~10}), whereas worst-case \texttt{ATI\_min} and \texttt{Gate\_all} never confuse controls with valid judges.
+Additionally, \texttt{grok-4.7} halted at $22.4\%$ due to subscription quota and was excluded from primary confirmatory inference.
+\end{itemize}

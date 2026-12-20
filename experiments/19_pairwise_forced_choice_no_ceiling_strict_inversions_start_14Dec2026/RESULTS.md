@@ -1,4 +1,4 @@
-# Exp 19 RESULTS: 4 of 7 judges (partial), updated 12-20-2026
+# Exp 19 RESULTS: 4 of 7 judges (partial), updated 12-20-2026, with H19-sep correction
 
 **Date:** 2026-12-20 (America/Chicago). **Status:** partial. Four judges finished on skampere1 A100s, all exit 0, invalid 0:
 - `qwen36_27b`: 2026-12-16, GPU 5.
@@ -57,7 +57,7 @@ Per-kind Lean CORE: OVERC and VAC have 0 strict inversions for every judge. The 
 
 | Pair | Δ Lean CORE acc (a − b) | Δ human RPS (a − b) | Δ Spearman (a − b) |
 |---|---|---|---|
-| Qwen2.5-7B vs Qwen3.6-27B (**primary pair**) | −0.239 [−0.288, −0.189] | 0.024 [−0.007, 0.060]; 90% 0.024 [−0.001, 0.053] | −0.902 [−1.118, −0.637] |
+| Qwen2.5-7B vs Qwen3.6-27B (descriptive; not the preregistered pair) | −0.239 [−0.288, −0.189] | 0.024 [−0.007, 0.060]; 90% 0.024 [−0.001, 0.053] | −0.902 [−1.118, −0.637] |
 | Qwen2.5-7B vs Qwen3-Coder-30B | −0.159 [−0.210, −0.117] | −0.005 [−0.035, 0.018] | −0.419 [−0.875, 0.041] |
 | Qwen3.6-27B vs Qwen3-Coder-30B | 0.079 [0.054, 0.102] | −0.029 [−0.082, 0.006] | 0.472 [0.115, 0.817] |
 | Qwen3.6-27B vs Qwen3-32B-AWQ | 0.019 [0.004, 0.038] | n/a | n/a |
@@ -68,7 +68,7 @@ Per-kind Lean CORE: OVERC and VAC have 0 strict inversions for every judge. The 
 
 - **H19-strict: NOT SUPPORTED.** Qwen3.6-27B has 0/132 Lean CORE strict inversions.
 - **H19-strict-panel: NOT RUN.** Only 3 of 6 primary judges are done; descriptively the panel mean is 0.005 [0.000, 0.013].
-- **H19-sep: NOT SUPPORTED.** The primary pair is the two judges with the lowest human RPS, Qwen3.6-27B and Qwen2.5-7B. Their human RPS is not equivalent within ±0.02 (90% interval [−0.001, 0.053]), although their Lean CORE accuracy differs clearly (−0.239 [−0.288, −0.189]).
+- **H19-sep: NOT RUN** (corrected 12-20-2026 after mega-QA). Amendment 1 fixes the primary pair as the two primary-panel judges with the lowest full-data human RPS. Over the whole primary panel those are Qwen3.6-27B (0.1459) and Qwen3.5-9B (0.1721); phi-4 is 0.1737 and Qwen2.5-7B 0.1740. `scripts/analysis.py` had ranked only the completed judges, which wrongly picked Qwen3.6-27B vs Qwen2.5-7B and reported NOT SUPPORTED (commit 781a963). The script now ranks the whole primary panel, and since Qwen3.5-9B has not finished, H19-sep is NOT RUN. The Qwen3.6-27B vs Qwen2.5-7B contrast is descriptive only: Δ human RPS 0.024 [−0.007, 0.060] (90% [−0.001, 0.053]), Δ Spearman −0.902 [−1.118, −0.637], Lean CORE Δacc −0.239 [−0.288, −0.189].
 - **H19-mislead: NOT SUPPORTED** (0 of 3 pairs, Holm-adjusted).
 - Descriptive: 1 of 3 pairs (Qwen2.5-7B vs Qwen3-Coder-30B) has human RPS and Spearman intervals that include 0, while its Lean CORE accuracy differs (−0.159 [−0.210, −0.117]). This is non-detection, not equivalence.
 

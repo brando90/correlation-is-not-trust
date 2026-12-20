@@ -1268,7 +1268,7 @@
    ],
    "rb_code": []
   },
-  "H19-sep": "NOT SUPPORTED (pair ('qwen25_7b', 'qwen36_27b'); human RPS equivalent within \u00b10.02: False; Lean core acc diff excludes 0: True)",
+  "H19-sep": "NOT RUN",
   "H19-mislead": "NOT SUPPORTED (0 of 3 pairs, Holm-adjusted Lean contrasts)",
   "descriptive_nondetect_pairs": "1 of 3"
  },
@@ -1331,8 +1331,46 @@
    "tvd": 0.5057150754206913
   }
  },
+ "human_full_primary_panel": {
+  "qwen36_27b": {
+   "spearman": 0.6775838887431435,
+   "rps": 0.14591334633731046,
+   "ce": 1.6087893531632806,
+   "tvd": 0.4470565218984234
+  },
+  "qwen3_coder_30b": {
+   "spearman": 0.2255989164623134,
+   "rps": 0.1787880332899394,
+   "ce": 1.782171672630435,
+   "tvd": 0.5057150754206913
+  },
+  "qwen3_14b": {
+   "spearman": -0.21106118176462774,
+   "rps": 0.19226585056989395,
+   "ce": 1.8562569000618736,
+   "tvd": 0.5151342376456529
+  },
+  "qwen35_9b": {
+   "spearman": 0.21879793732075603,
+   "rps": 0.17207175166328179,
+   "ce": 1.7466815260528739,
+   "tvd": 0.5009474677066433
+  },
+  "qwen25_7b": {
+   "spearman": -0.2706427393167802,
+   "rps": 0.17402506476230487,
+   "ce": 1.7547359138360217,
+   "tvd": 0.5023188405797101
+  },
+  "phi4_14b": {
+   "spearman": -0.129075767981849,
+   "rps": 0.17366890720559136,
+   "ce": 1.7556894964057421,
+   "tvd": 0.503239303039641
+  }
+ },
  "primary_pair": [
   "qwen36_27b",
-  "qwen25_7b"
+  "qwen35_9b"
  ]
 }

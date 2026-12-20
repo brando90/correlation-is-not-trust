@@ -19,18 +19,18 @@ In contrast to validating judges by human alignment alone, we propose that trust
 Notice that this question is orthogonal to which training or selection objective best matches human ratings (for example, cross-entropy versus correlation~\citep{gneiting2007strictly}): we ask whether matching human ratings---even optimally under strictly proper losses---guarantees trustworthy behavior when inputs are perturbed.
 
 % CS197 move 4 (rewritten 12-14-2026): instantiation across Exps 01--18; ATI is no longer a headline.
-We test this across a series of preregistered experiments (Exps~01--18, including partial and negative results) on Lean~4 formal code verification (\RepoBenchmark{}) and the public \textsc{DICES-350} safety ratings~\citep{aroyo2023dices}.
+We test this across a series of preregistered experiments (Exps~01--19, including partial and negative results) on Lean~4 formal code verification (\RepoBenchmark{}) and the public \textsc{DICES-350} safety ratings~\citep{aroyo2023dices}.
 We define compiler-checked property tests that need no human labels: multiset reordering ($V_{\mathrm{ms}}$), specification weakening ($V_{\mathrm{weak}}$), vacuous truth ($V_{\mathrm{vac}}$), overconstraint ($V_{\mathrm{overc}}$), implementation bugs ($V_{\mathrm{bug}}$), renaming ($V_{\mathrm{rn}}$), formatting ($V_{\mathrm{fmt}}$), verbosity ($V_{\mathrm{verb}}$), batch order ($V_{\mathrm{ord}}$), repeat stability ($V_{\mathrm{rep}}$), and reference equivalence ($V_{\mathrm{equiv}}$).
 We then ask two questions of increasing strength: does a judge that agrees with humans still violate these properties (descriptive), and does choosing judges by human agreement lead to worse evaluation decisions than choosing by a property audit (selection)?
 
 % CS197 move 5: evaluation summary.
 The descriptive claim holds.
 Among 56 logged Lean~4 judge configurations, all 22/22 reaching held-out expert $\rho \ge 0.70$ violate $V_{\mathrm{weak}}$, $V_{\mathrm{rep}}$, or both; after task-disjoint ordinal calibration all 29/29 configurations beating the training constant on RPS still fail $V_{\mathrm{weak}}$ or $V_{\mathrm{rep}}$.
-In a zero-exposure prospective audit, \texttt{gpt-6-astra} and \texttt{claude-opus-5-5} beat the constant ($\Delta\mathrm{RPS} = -0.041$ $[-0.072, -0.013]$ and $-0.042$ $[-0.077, -0.012]$) but fail different properties ($V_{\mathrm{weak}} = 0.632$ and $V_{\mathrm{overc}} = 0.541$ versus $V_{\mathrm{ord}} = 0.244$ and $V_{\mathrm{rep}} = 0.200$), and the open-weight \texttt{Qwen3.6-27B} replicates the pattern ($\Delta\mathrm{RPS} = -0.028$ $[-0.061, -0.001]$; $V_{\mathrm{overc}} = 0.378$, $V_{\mathrm{ord}} = 0.400$).
+In a zero-exposure prospective audit, \texttt{gpt-6-astra} and \texttt{claude-opus-5-5} beat the constant ($\Delta\mathrm{RPS} = -0.041$ $[-0.072, -0.013]$ and $-0.042$ $[-0.076, -0.011]$) but fail different properties ($V_{\mathrm{weak}} = 0.632$ and $V_{\mathrm{overc}} = 0.541$ versus $V_{\mathrm{ord}} = 0.244$ and $V_{\mathrm{rep}} = 0.200$), and the open-weight \texttt{Qwen3.6-27B} replicates the pattern ($\Delta\mathrm{RPS} = -0.028$ $[-0.061, -0.001]$; $V_{\mathrm{overc}} = 0.378$, $V_{\mathrm{ord}} = 0.400$).
 The selection claim is not established.
 Holding the selected judges fixed, choosing by human correlation costs $0.27$ $[0.15, 0.38]$ extra best-of-$n$ regret on weakened Lean statements versus a leave-kind-out property audit, but choosing by RPS does as well as the audit, and all contrasts become inconclusive once we resample which judge each human metric would select (Section~\ref{sec:decisions}).
 What survives that resampling is that our human metrics do not detect a difference between the two best judges (paired $\Delta\mathrm{RPS} = 0.008$ $[-0.009, 0.054]$; this is non-detection on 15 held-out tasks, not equivalence) while their Lean decisions differ by $0.286$ $[0.167, 0.408]$ in best-of-$n$ loss.
-Every harmful decision we observed was a tie with gold, because gold sits at the $5/5$ ceiling; strict preferences for a defect were never observed under the $0$--$5$ rubric.
+Every harmful decision made by the judges selected in Exps~17--18 was a tie with gold, because gold sits at the $5/5$ ceiling; strict preferences for a defect under the $0$--$5$ rubric occurred only for unselected judges.
 
 % CS197 move 6: implications + contributions.
 Our contributions are:

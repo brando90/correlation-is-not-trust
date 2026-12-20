@@ -1,6 +1,6 @@
 # Exp 19: forced-choice pairwise judging without the 0..5 ceiling (start 2026-12-14)
 
-**Date:** 2026-12-14 (America/Los_Angeles). **Status:** pre-registered ([PREREG.md](PREREG.md)); queued on SNAP (runs when a GPU is idle); results in `RESULTS.md` when run.
+**Date:** 2026-12-14 (America/Los_Angeles). **Status:** partial, 4/7 judges complete (12-20-2026); see [RESULTS.md](RESULTS.md). `phi-4`, `Qwen3-14B`, `Qwen3.5-9B` running/queued on SNAP.
 
 **Question:** When the judge must choose between gold and a defect (no ties possible), do open-weight judges that beat `CONST_train` on proper scores strictly prefer defective Lean formalizations or wrong math/code answers, and can human-agreement metrics tell apart judges whose forced-choice decisions differ?
 

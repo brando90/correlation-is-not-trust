@@ -104,12 +104,16 @@ def main():
         pm = [np.mean([J[c]["pairs"][i]["ci"] for c in panel]) for i in common]
         S["panel_mean_ci_core"] = dict(boot_mean(pm, [J[panel[0]]["pairs"][i]["cluster"] for i in common]), judges=panel)
     hum = {c: HUMAN[c] for c in cfgs if c in HUMAN}; human_draws = None
+    # Fix 12-20-2026 (mega-QA): the preregistered H19-sep pair is fixed by existing human data over the whole primary panel,
+    # including judges whose Exp 19 run has not finished; their human metrics are loaded too.
+    hum_all = {c: HUMAN[c] for c in PRIMARY_PANEL if c in HUMAN}
     if hum and os.environ.get("EXP19_NO_HUMAN") != "1":
         spec = importlib.util.spec_from_file_location("e18", glob.glob(os.path.join(ROOT, "experiments/18_*/scripts/selection_uncertainty.py"))[0])
         e18 = importlib.util.module_from_spec(spec); spec.loader.exec_module(e18)
         items, cfgs17, names, human, tr_tasks, ho_tasks, panels, dec = e18.setup()
         rng = np.random.default_rng([SEED, 19]); human_draws = []
         S["human_full"] = {c: e18.stats_for(human[h], {t: 1 for t in tr_tasks}, {t: 1 for t in ho_tasks}) for c, h in hum.items()}
+        S["human_full_primary_panel"] = {c: e18.stats_for(human[h], {t: 1 for t in tr_tasks}, {t: 1 for t in ho_tasks}) for c, h in hum_all.items() if h in human}
         for b in range(B):
             mtr = defaultdict(int); mho = defaultdict(int)
             for t in rng.choice(len(tr_tasks), len(tr_tasks)): mtr[tr_tasks[t]] += 1
@@ -144,7 +148,7 @@ def main():
     S["verdicts"]["H19-strict-panel"] = "NOT RUN (<4 primary judges)" if (pm is None or len(panel) < 4) else ("SUPPORTED" if pm["ci_lo"] > MARGIN_CI else ("NONZERO BELOW 0.05 MARGIN" if pm["ci_lo"] > 0 else "NOT SUPPORTED"))
     S["verdicts"]["strict_ci_lo_gt0_by_set"] = {sn: [c for c in cfgs if S["per_judge"][c].get(sn, {}).get("ci", {}).get("ci_lo", 0) > 0] for sn in ("lean_core", "lean_MS_GOLD", "lean_BUG", "rb_math", "rb_code")}
     if human_draws:
-        top = sorted(hum, key=lambda c: S["human_full"][c]["rps"])[:2]
+        top = sorted(S.get("human_full_primary_panel", hum), key=lambda c: S.get("human_full_primary_panel", S["human_full"])[c]["rps"])[:2]
         S["primary_pair"] = top
         missing = [c for c in top if c not in J]
         key = tuple(sorted(top)); v = recs.get(key)
