@@ -32,10 +32,10 @@ All six primary open-weight judges and one secondary judge (\texttt{Qwen3-32B-AW
 \begin{table}[t]
 \centering
 \small
-\setlength{\tabcolsep}{3pt}
+\setlength{\tabcolsep}{2pt}
 \begin{tabular}{lcccc}
 \toprule
-Judge & CORE ci & CORE flip & CORE acc & math ci \\
+Judge & CORE inv. & CORE flip & CORE acc & math inv. \\
 \midrule
 Qwen3.6-27B & $0.000$ & $0.015$ & $0.992$ & $0.043$ \\
 Qwen3-32B-AWQ & $0.000$ & $0.053$ & $0.973$ & $0.096$ \\
@@ -46,7 +46,7 @@ Qwen2.5-7B & $0.008$ & $0.477$ & $0.754$ & $0.072$ \\
 phi-4 & $0.023$ & $0.197$ & $0.879$ & $0.121$ \\
 \bottomrule
 \end{tabular}
-\caption{Exp~19 forced choice. Strict inversion (ci), order flips and accuracy on the 132 Lean CORE pairs, and strict inversion on RewardBench math-prm. Intervals are in \texttt{experiments/19\_*/RESULTS.md}.}
+\caption{Exp~19 forced choice. Strict inversion (inv.), order flips and accuracy on the 132 Lean CORE pairs, and strict inversion on RewardBench math-prm. Intervals are in \texttt{experiments/19\_*/RESULTS.md}.}
 \label{tab:exp19}
 \end{table}
 On Lean CORE, strict inversions are rare (Table~\ref{tab:exp19}): four judges have none, and the highest rate is \texttt{phi-4}'s $0.023$ $[0.000, 0.047]$.
@@ -60,4 +60,4 @@ The separation hypothesis (H19-sep) is \textbf{not supported}: on its preregiste
 Human Spearman does separate this pair (full-sample $\Delta\rho = -0.459$; bootstrap mean $-0.437$ $[-0.738, -0.091]$), in the same direction as Lean accuracy.
 No pair shows human RPS significantly favoring one judge and Lean accuracy the other (H19-mislead: 0 of 15, Holm-adjusted).
 Outside CORE, the secondary \texttt{Qwen3-32B-AWQ} strictly inverts $0.053$ $[0.011, 0.121]$ of the missing-statement pairs; the human-side metrics used different decoding and format, so separation tests validation transfer.
-Overall, the ceiling-free Lean results show no systematic strict preference for defects on CORE; the flips concentrate in judges that do not beat the constant on human RPS, while \texttt{Qwen3.6-27B}, the only one that does, flips on $0.015$ of CORE pairs. The frontier judges were not run in this format.
+Overall, the ceiling-free Lean results show no systematic strict preference for defects on CORE; \texttt{Qwen3.6-27B}, the judge with the lowest human RPS ($0.1459$), also flips least ($0.015$). The frontier judges were not run in this format.
