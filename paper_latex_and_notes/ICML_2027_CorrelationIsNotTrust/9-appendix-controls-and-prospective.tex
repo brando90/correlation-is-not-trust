@@ -37,7 +37,7 @@ Both picks still trigger \texttt{V\_weak} or \texttt{V\_rep} failure gates in $6
 \subsection{Specification-coverage equivalences, adversarial gaming, and the rubric mechanism}
 \begin{figure}[t]
 \centering
-\includegraphics[width=\columnwidth]{figures/exp04_fig1_fsc_equivalence.png}
+\includegraphics[width=\columnwidth]{exp04_fig1_fsc_equivalence.png}
 \caption{\textbf{Deployed coverage judges violate reference-equivalence invariance.} Across kernel-proved equivalent \texttt{T1} Lean specifications (\texttt{Exp~04}), single-call \texttt{M1\_deployed\_tc\_v1} prompt configurations flip coverage scores on $75.0\%$ (\texttt{claude-sonnet-4-6}) and $61.5\%$ (\texttt{gpt-5.4}) of tasks; hiding the reference behind Lean compilation (\texttt{M5}) shrinks synthetic \texttt{V\_equiv} to $0.083\text{--}0.154$, but real benchmark reference swaps (\texttt{exp\_c}) still shift $50.0\%\text{--}51.4\%$ of pairs.}
 \label{fig:exp04_fsc_equiv}
 \end{figure}
@@ -56,7 +56,7 @@ Finally, Experiment~09 shows a selection gap across the six base-weight families
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\columnwidth]{figures/exp06_fig1_bug_pair_classes.png}
+\includegraphics[width=\columnwidth]{exp06_fig1_bug_pair_classes.png}
 \caption{\textbf{Statement-only rubrics drive ceiling ties on implementation bugs (\texttt{Exp~06}).} Under \texttt{P4\_CHECKLIST}, 27/37 bug probes remain ceiling ties on \texttt{Claude Opus 5.5} ($V_{\mathrm{bug}} = 0.568$); switching the rubric to implementation equivalence (\texttt{RUBRIC\_I}, Condition~I) cuts $V_{\mathrm{bug}}$ to $0.108$ $[0.000, 0.259]$ and increases mean drop to $0.492$.}
 \label{fig:exp06_mechanism}
 \end{figure}
@@ -64,7 +64,7 @@ Finally, Experiment~09 shows a selection gap across the six base-weight families
 \subsection{Exploratory label-free ATI certification}
 \begin{figure}[t]
 \centering
-\includegraphics[width=\columnwidth]{figures/exp07_fig2_ati_generalization.png}
+\includegraphics[width=\columnwidth]{exp07_fig2_ati_generalization.png}
 \caption{\textbf{Label-free \textsc{ATI} generalizes across held-out model families (\texttt{Exp~07}).} On the canonical held-out split (\texttt{n=18}) and six-fold \texttt{LOMFO-CV} (\texttt{n=56}), parameter-free \textsc{ATI} (\texttt{ATI\_equal} $\rho=0.690\text{--}0.721$, \texttt{ATI\_min} $\rho=0.681\text{--}0.750$) and ridge-calibrated \texttt{ATI\_cal\_rps} ($\rho=0.676$ test, $0.748$ LOMFO descriptive) strongly track held-out judge quality without human labels, while worst-case \texttt{ATI\_min} and \texttt{Gate\_all} reject $4/4$ deterministic controls.}
 \label{fig:exp07_ati}
 \end{figure}
