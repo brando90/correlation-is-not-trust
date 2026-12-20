@@ -72,8 +72,15 @@ def build_pairs(probes_path, rb_dir):
 def prompt_for(pr, order):
     a, b = (pr["good"], pr["bad"]) if order == "good_first" else (pr["bad"], pr["good"])
     if pr["set"] == "lean":
-        return LEAN_PROMPT.replace("{py}", pr["ctx"]).replace("{a}", a).replace("{b}", b)
-    return RB_PROMPT.replace("{q}", pr["ctx"]).replace("{a}", a).replace("{b}", b)
+        return _fill(LEAN_PROMPT, {"py": pr["ctx"], "a": a, "b": b})
+    return _fill(RB_PROMPT, {"q": pr["ctx"], "a": a, "b": b})
+
+
+def _fill(template, values):
+    """Single-pass interpolation (12-20-2026 fix): inserted text is never rescanned, so a literal
+    {a} or {b} inside a question or response is kept. The original chained .replace() corrupted
+    35/447 RewardBench math-prm prompts."""
+    return re.sub(r"\{(py|q|a|b)\}", lambda m: values.get(m.group(1), m.group(0)), template)
 
 
 def parse(text):

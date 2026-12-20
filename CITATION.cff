@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this software or research results, please cite this repository."
 type: dataset
-abstract: "Judges that match or beat human agreement (rank correlation or RPS/CE/TVD) still violate compiler-checked properties on Lean 4 verification (descriptive H1 confirmed). Whether selecting judges by human agreement causes worse downstream decisions is inconclusive once selection uncertainty is included; human metrics cannot separate judges whose Lean decisions differ. H2 is narrowed to between-rater disagreement."
+abstract: "Judges that match or beat human agreement (RPS/CE/TVD or rank correlation) still violate compiler-checked properties on Lean 4 verification (descriptive H1 confirmed). Whether selecting judges by human agreement causes worse downstream decisions is inconclusive once selection uncertainty is included; human metrics do not detect differences between judges whose Lean decisions differ. H2 is narrowed to between-rater disagreement."
 title: "Correlation Is Not Trust: LLM Judges That Match Human Ratings Still Fail Axiomatic Properties"
 authors:
   - family-names: Miranda
@@ -14,7 +14,7 @@ authors:
 repository-code: "https://github.com/brando90/correlation-is-not-trust"
 url: "https://github.com/brando90/correlation-is-not-trust"
 license: Apache-2.0
-date-released: "2026-12-14"
+date-released: 2026-12-20
 keywords:
   - llm-as-a-judge
   - trustworthy-evaluation

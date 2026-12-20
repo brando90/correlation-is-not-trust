@@ -36,8 +36,8 @@ Each `results/choices_<cfg>.csv` has 1712 judgments = 856 pairs x 2 orders. All 
 
 ## Preregistered pair for H19-sep: Qwen3.6-27B vs Qwen3.5-9B
 
-- Δ human RPS (Qwen3.5-9B − Qwen3.6-27B): 0.023 [−0.009, 0.059]; 90% interval 0.023 [−0.003, 0.053], which is not inside ±0.02, so equivalence is not established.
-- Δ Spearman: −0.437 [−0.738, −0.091]. Spearman separates the pair, in the same direction as Lean accuracy.
+- Δ human RPS (Qwen3.5-9B − Qwen3.6-27B): full-sample 0.0262; bootstrap mean 0.023 [−0.009, 0.059]; 90% interval [−0.003, 0.053], which is not inside ±0.02, so equivalence is not established.
+- Δ Spearman: full-sample −0.4588; bootstrap mean −0.437 [−0.738, −0.091]. Spearman separates the pair, in the same direction as Lean accuracy.
 - Δ Lean CORE accuracy: −0.155 [−0.184, −0.126].
 
 ## Verdicts
@@ -51,3 +51,12 @@ Each `results/choices_<cfg>.csv` has 1712 judgments = 856 pairs x 2 orders. All 
 ## Takeaway for H1
 
 Removing the 5/5 ceiling does not reveal judges that strictly prefer defective Lean formalizations. Lean CORE strict inversions are 0–2.3% per judge, and the panel mean is 0.63%. The ceiling-free Lean weakness is order dependence: CORE flip rates range from 1.5% (Qwen3.6-27B) to 47.7% (Qwen2.5-7B). Outside Lean, every judge strictly prefers the wrong math solution on 4.3–15.2% of RewardBench math-prm pairs. Descriptive H1 (ties with gold and order instability despite good human agreement) stands; a strong "judges prefer defects" reading is not supported on Lean. On the preregistered pair, human RPS does not detectably separate two judges whose Lean forced-choice accuracy differs by 0.155, but Spearman does separate them.
+
+## Post-hoc notes (12-20-2026, final mega-QA)
+
+- **RewardBench prompt-builder bug.** `scripts/run_pairwise_vllm.py` built prompts with chained `.replace()` calls, so a literal `{a}` or `{b}` inside a math question or response was replaced by a candidate response. Checked against the public RewardBench filtered split: 35 of 447 math-prm pairs are affected (33 of the 445 common-valid math pairs); 0 of 164 hep-python pairs and, checked on SNAP against the private probes (counts only), 0 of 245 Lean pairs. Strict-inversion rates on math-prm, all common-valid pairs vs excluding the affected ones: Qwen3.6-27B 0.043 vs 0.039, Qwen3-Coder-30B 0.045 vs 0.044, Qwen2.5-7B 0.072 vs 0.063, Qwen3-32B-AWQ 0.097 vs 0.100, Qwen3.5-9B 0.110 vs 0.109, phi-4 0.121 vs 0.124, Qwen3-14B 0.153 vs 0.155. The math result is unchanged in substance and stays descriptive: math-prm has no human-agreement validation in this study. The builder now interpolates in one pass. The affected pairs were not rerun.
+- **Other Lean strata.** On the 76 MS_GOLD pairs, strict inversion is 0.053 [0.011, 0.121] for the secondary Qwen3-32B-AWQ (the only non-CORE Lean stratum with CI lower bound > 0), 0.066 [0.000, 0.145] for Qwen3-Coder-30B and 0.026 [0.000, 0.063] for Qwen2.5-7B; the other four judges have 0. BUG pairs: at most 0.108 (Qwen2.5-7B).
+- **Panel events.** The panel mean 0.0063 = 5 events / 792 judge-pair slots, from 4 of 19 tasks; its nonzero lower bound comes from resampling those few clusters.
+- **Bootstrap means.** Point estimates printed as 0.023 (ΔRPS) and −0.437 (ΔSpearman) for the H19-sep pair are means of the bootstrap draws; the full-sample values are 0.0262 and −0.4588.
+- **Decoding.** Per Amendment 1 item 8, the human-side metrics come from 0..5 rubric runs with different decoding and format, so H19-sep and H19-mislead test validation transfer.
+- **Partial-analysis rule.** The PREREG said that if fewer than 4 primary judges completed by 2026-12-14 12:00 PT, the analysis would run on what completed and be labeled partial. Four judges were done by then; the last three (Qwen3-14B, Qwen3.5-9B, phi-4) finished on 12-20-2026.

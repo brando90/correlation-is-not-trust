@@ -1,4 +1,4 @@
-# State of Evidence: Correlation Is Not Trust (12-01-2026)
+# State of Evidence: Correlation Is Not Trust (updated 12-20-2026)
 
 **Doc link:** <https://github.com/brando90/correlation-is-not-trust/blob/main/docs/STATE_OF_EVIDENCE.md>
 
@@ -6,6 +6,15 @@
 
 Date: 12-01-2026
 As of 12-01-2026 (verdict rows record committed runs through `3d89f0e` on `11-30-2026`, Exps `01–11`).
+
+## Update 12-20-2026 (final full-paper mega-QA; current verdicts)
+
+- **H1 descriptive: CONFIRMED** on Lean 4 judging (numbers unchanged). Judges that match or beat human agreement, by RPS/CE/TVD or by rank correlation, still tie weakened/over-constrained statements with gold or change scores under reordering. Under the 0..5 rubric, harm from Exp 17's fixed best-of-n selections is ties with gold; strict inversions are near zero under Exp 18 reselection.
+- **H1 selection: INCONCLUSIVE** (Exp 18). What survives: human metrics do not detect a difference between the two top judges (paired bootstrap-mean ΔRPS 0.008 [-0.009, 0.054]; full-sample difference 0.001) whose Lean best-of-n losses differ by 0.286 [0.167, 0.408]. Non-detection, not equivalence.
+- **H2: narrowed** to between-rater disagreement; within-rater consistency is untested.
+- **Exp 19 (complete, 7/7 judges):** Lean CORE strict inversions 0–2.3% per judge; six-primary panel mean 0.0063 [0.0013, 0.0127] (5 events in 4 of 19 tasks), nonzero but below the 0.05 margin. H19-strict, H19-sep (preregistered pair Qwen3.6-27B vs Qwen3.5-9B; full-sample ΔRPS 0.0262, bootstrap mean 0.023, 90% [-0.003, 0.053]) and H19-mislead (0/15) are NOT SUPPORTED. Descriptive: 6/15 pairs are human-metric non-detections while Lean accuracy differs. Qwen3.6-27B, the only Exp 19 judge beating CONST_train on RPS, has 0/132 CORE inversions and 0.015 flips; flips reach 0.477 for Qwen2.5-7B. Secondary Qwen3-32B-AWQ strictly inverts 0.053 [0.011, 0.121] of MS_GOLD pairs.
+- **RewardBench prompt-builder bug (found by final QA):** chained string replacement corrupted 35/447 math-prm prompts; 0/245 Lean and 0/164 hep-python prompts. Excluding affected pairs, math-prm strict inversion is 0.039–0.155 (vs 0.043–0.152). Math results are descriptive only. Builder fixed; affected pairs not rerun.
+- Earlier blocks below are kept as history; where they say Exp 19 is queued, partial or pending, the complete update applies.
 
 ## Update 12-14-2026: overall verdicts after Exps 12–18 (Grok Bot executor, mega-QA by agy + Cursor)
 
@@ -69,10 +78,10 @@ As of 12-01-2026 (verdict rows record committed runs through `3d89f0e` on `11-30
 - **H2 narrowed to between-rater disagreement.** Checked the private VeriBench human items (items.jsonl sha ad9ed552…a96c): 75 items, 75 distinct candidate_sha256, 0 repeats; DICES-350 has no repeat ratings either. So no within-rater test-retest or within-rater property test is possible on existing data; the Exp 03 P1 re-read is a cross-rubric/strictness change, not test-retest. Within-rater H2 needs new data (repeated items and gold-vs-defect pairs shown to the same rater).
 - **ATI demoted to exploratory** (Exp 12: does not beat naive constants on prospective judges).
 - **Manuscript** (paper_latex_and_notes/AAAI_2027_CorrelationIsNotTrust) rewritten to this framing: new abstract/intro, new Section 6b (Exps 11–19), H2 section narrowed, "ten studies" wording removed. Compiled on the box TinyTeX (SNAP texlive lacks newtxtext.sty): AAAI 11 pages, arXiv 13 pages, 0 undefined references.
-- **Exp 19** (forced-choice pairwise, strict-inversion loss, Lean 245 + RewardBench 611 pairs) preregistered (0930d71) and queued on SNAP.
+- **Exp 19** (forced-choice pairwise, strict-inversion loss, Lean 245 + RewardBench 611 pairs) preregistered (0930d71) and queued on SNAP (superseded: Exp 19 is complete, see the last update).
 
 
-## Update 12-20-2026 (Exp 19 partial: 4 judges; Exp 07 Part C re-score)
+## Update 12-20-2026 (Exp 19 partial: 4 judges; Exp 07 Part C re-score) — SUPERSEDED for Exp 19 by the complete 7-judge update below
 
 - **Exp 19** (forced-choice, strict-inversion loss). Complete: `qwen36_27b`, `qwen3_coder_30b`, `qwen25_7b`, `qwen3_32b_awq` (secondary); each 856 pairs x 2 orders, 0 invalid. Pending: `phi4_14b`, `qwen3_14b`, `qwen35_9b`.
   - Human-side metrics of the same weights: Qwen3.6-27B RPS 0.1459, CE 1.6088, TVD 0.4471, Spearman 0.6776; Qwen2.5-7B RPS 0.1740, CE 1.7547, TVD 0.5023, Spearman -0.2706; Qwen3-Coder-30B RPS 0.1788, CE 1.7822, TVD 0.5057, Spearman 0.2256.

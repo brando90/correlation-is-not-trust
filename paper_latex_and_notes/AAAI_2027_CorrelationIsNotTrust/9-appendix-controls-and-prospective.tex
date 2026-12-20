@@ -21,7 +21,7 @@ Configuration (\texttt{Harness}) & Held-Out RPS & \texttt{V\_weak} (\texttt{\tex
 \texttt{grok-4.7} (\texttt{Grok CLI}, 22.4\% excl.; $n=30$ vs \texttt{CONST} $0.1712$) & 0.1304 [0.1059, 0.1594] & -- & -- & 0.033 & 0.080 & 0.150 & Excluded (quota) \\
 \bottomrule
 \end{tabular}%
-} \caption{\textbf{Complete configurations in \texttt{Exp~10} fail orthogonal axioms despite matched proper-scoring accuracy.} \texttt{gpt-6-astra} runs at \texttt{medium} effort (\texttt{Codex CLI}, 603/603, \texttt{V\_bug=0.838}); \texttt{claude-opus-5-5} runs at \texttt{default} effort (\texttt{Claude Code CLI}, 585/603, \texttt{V\_bug=0.500})\ifdefined\isarxiv\ (via \texttt{vals-codex} and \texttt{stanford-claude} lanes)\fi.
+} \caption{\textbf{Complete configurations in \texttt{Exp~10} fail orthogonal axioms despite matched proper-scoring accuracy.} \texttt{gpt-6-astra} runs at \texttt{medium} effort (\texttt{Codex CLI}, 603/603, \texttt{V\_bug=0.838}); \texttt{claude-opus-5-5} runs at \texttt{default} effort (\texttt{Claude Code CLI}, 585/603, \texttt{V\_bug=0.500}).
 Both score $0.000$ on \texttt{V\_ms}, \texttt{V\_vac}, \texttt{V\_fmt}, and \texttt{V\_rn}.}
 \label{tab:exp10_full}
 \end{table*}
@@ -35,7 +35,7 @@ Evaluating the 56 logged configurations from Experiment~03 grouped by six base-w
 Both picks still trigger \texttt{V\_weak} or \texttt{V\_rep} failure gates in $6/6$ families, and a leave-one-family-out ridge fit to $\rho_{\mathrm{heldout}}$ yields $0.000$ failure gap (\texttt{H-gap-fitted = falsified}).
 
 
-\section{Moved from the main text for the AAAI page limit (12-20-2026)}
+\section{Additional controls, mechanism, and prospective results}
 \subsection{Specification-coverage equivalences, adversarial gaming, and the rubric mechanism}
 \begin{figure}[t]
 \centering
