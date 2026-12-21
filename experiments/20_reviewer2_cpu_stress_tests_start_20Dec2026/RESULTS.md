@@ -21,29 +21,6 @@
 
 ## 20A — Same Weights, Different Rubric (Exp 14 TOST)
 
-Paired task-cluster bootstrap (`B = 2000`, `10` human train tasks, `15` held-out human tasks; `19` Lean tasks). Proper scores (`RPS, CE`) and distribution distance (`TVD`) precede Spearman (`$\rho_{\text{raw}}# RESULTS 20 (2026-12-20): Reviewer 2 CPU Stress Tests (Exps 20A–20E)
-
-- **PREREG commit (before execution):** `d570a11` (`PREREG.md`)
-- **Status:** All 5 zero-GPU registered retrospective stress tests complete (`SEED = 20261220`, `B = 2000`, `$0.00` API spend).
-- **Retrospective disclosure:** All five sub-studies reanalyze already-collected outputs from Exps 03, 07, 10, 11, 14, 15, 17, 18, and 19. Private human ratings (`items.jsonl`) were read in place on `skampere1` and never written to the repository.
-- **Metric reporting order:** Proper scoring rules (**RPS, CE**) and distribution distance (**TVD**, not a proper scoring rule) are reported before Spearman/Pearson throughout.
-
----
-
-## Summary Table of Verdicts
-
-| Sub-study | Question | Verdict | Headline Result |
-|---|---|---|---|
-| **20A** | Same weights, different rubric (Exp 14 TOST $\pm 0.02$ on human RPS vs weakening loss) | **PARTIAL (2/3 TOST; 3/3 loss drop; 3rd model favors violating rubric 92.8%)** | `gpt-6-astra` ($\Delta\mathrm{RPS}=+0.0042$, 90% CI $[-0.0077, +0.0181]$) and `Qwen3.6-27B` ($\Delta\mathrm{RPS}=-0.0050$, 90% CI $[-0.0163, +0.0049]$) pass TOST $\pm 0.02$ while `D1_weak_xfer` drops `0.531 -> 0.000` and `0.211 -> 0.000`. For `claude-opus-5-5`, $\Delta\mathrm{RPS}=+0.0058$ $[-0.0007, +0.0240]$ (human RPS picks violating `H1_SINGLE` in **92.8%** of resamples!) while `D1_weak_xfer` drops `0.289 -> 0.000`. |
-| **20B** | Order-averaging deployment policy + pointwise vs pairwise on 132 Lean CORE pairs | **SUPPORTED** (`H20B-order-avg` & `H20B-pw-vs-pt`) | `Qwen3.6-27B` two-order abstention achieves **0.000** Lean CORE strict inversion (upper endpoint of the two-sided 95% pair-level Clopper--Pearson interval, `0.028`, assuming independent pairs) at **98.5%** coverage (`0.008` random-tie-break loss); on `math-prm`, all 7 judges retain strict inversions **0.038–0.152** (95% CI lo $\ge 0.020$) and random-tie-break loss **0.129–0.308**. Pointwise 0–5 loss exceeds order-averaged pairwise loss (95% CI $> 0$) for **5/6** primary judges. |
-| **20C** | Strictly held-out task-split selection rules (`R = 200` disjoint outer splits) | **POOL-DEPENDENT (Null in `POOLED_H1`; Large win in `POOLED_ALL17`)** | Within `POOLED_H1`, task-disjoint `PROP_lko` ties/trails `RPS` (`D1_weak_xfer`: $+0.018$ $[-0.084, +0.186]$; `D1_overc_xfer`: $-0.107$ $[-0.367, +0.170]$). In `POOLED_ALL17` (when `ENTAIL_MED3` is in the pool), `PROP_disjoint_lko` cuts held-out test-task `D1_weak_xfer` loss from **0.272 to 0.047** ($\Delta = +0.225\ [+0.075, +0.434]$ in `full_cv`; $+0.208\ [+0.075, +0.367]$ in `canon_human`); nested `HUMAN+PROP` achieves **0.051**. |
-| **20D** | H1 base-rate & family-clustered dose-response re-analysis (Exp 03, 56 LLM configs, 6 base families) | **PARTIAL** (`H20D-dose-response`; corrected 12-21-2026 final QA: continuous `V_rep` slope excludes 0) | All **56/56** fail `Gate_all` (34/34 low-$\rho$, 22/22 high-$\rho$). For `V_weak`, higher $\rho$ significantly lowers failure: **12/22 vs 29/34** at Exp 03's `>0.20` cut (Fisher $p=0.015$, family-clustered logit $\hat\beta_\rho = -5.615\ [-10.477, -0.752]$, $p=0.024$; at `>0.15`, $\hat\beta_\rho = -6.009\ [-11.754, -0.265]$, family-boot $[-15.940, -1.309]$). For `V_rep > 0.25`, slope has a CI including 0 ($\hat\beta_\rho = -1.092\ [-4.184, +2.000]$, $p=0.489$). |
-| **20E** | Human-side power & MDE curve ($n_{\text{ho}} \in \{15..240\}$) vs Lean probe power | **SUPPORTED** (`H20E-power`) | Separating top-2 `POOLED_H1` judges on human $\Delta\mathrm{RPS}=0.00094$ at 80% power requires **~$2,271$ held-out human tasks** (at $n_{\text{ho}}=240$, power is still **14.6%**, MDE `0.0029`). Compiler-checked Lean `D1_weak_xfer` ($\Delta L = 0.285$) reaches **82.4% power at $n=8$** and **91.3% at $n=10$ tasks**. At current $n_{\text{ho}}=15$, Exp 18's `CORR-RPS` MDE is **0.452**. |
-
----
-
-## 20A — Same Weights, Different Rubric (Exp 14 TOST)
-
 Paired task-cluster bootstrap (`B = 2000`, `10` human train tasks, `15` held-out human tasks; `19` Lean tasks). ):
 
 | Model (same weights) | Human $\Delta\mathrm{RPS}$ (ENTAIL $-$ H1) [90% CI] | TOST $\pm 0.02$ | Human $\Delta\mathrm{CE}$ | Human $\Delta\mathrm{TVD}$ | Human $\Delta\rho_{\text{raw}}$ | $P(\text{RPS picks H1})$ | `D1_weak_xfer` (H1 $\to$ ENTAIL) | $\Delta L_{\text{weak}}$ [95% CI] |
