@@ -4,7 +4,7 @@
 
 ## Input check
 
-Each `results/choices_<cfg>.csv` has 1712 judgments = 856 pairs x 2 orders. All have both orders for every pair, no duplicates, and consistent `picked_good`. Invalid rows: 0 for every judge except phi-4, which has 4 invalid rows (RewardBench math-prm; 854 valid pairs, 445 math-prm), probably prompts beyond phi-4's 16k context. Raw completions stay off-repo.
+Each `results/choices_<cfg>.csv` has 1712 judgments = 856 pairs x 2 orders. All have both orders for every pair, no duplicates, and consistent `picked_good`. Invalid rows: 0 for every judge (1712 valid judgments, 856 valid pairs each). Before the 12-20-2026 math-prm rerun, phi-4 had 4 invalid rows, both orders of the affected pairs rb__math-prm__4799 and rb__math-prm__5007 (854 valid pairs, 445 math-prm); the rerun with the fixed builder returned valid answers for all 4. Raw completions stay off-repo.
 
 ## Human-side metrics (0..5 rubric runs of the same weights, Exp 18 code; CONST_train RPS 0.1739)
 
@@ -22,13 +22,13 @@ Each `results/choices_<cfg>.csv` has 1712 judgments = 856 pairs x 2 orders. All 
 
 | Judge | Lean CORE ci | Lean CORE flip | Lean CORE acc | Lean all ci | RB math ci | RB code ci | P(pick first) |
 |---|---|---|---|---|---|---|---|
-| Qwen3.6-27B | 0.000 [0.000, 0.000] | 0.015 [0.000, 0.038] | 0.992 [0.981, 1.000] | 0.000 [0.000, 0.000] | 0.043 [0.025, 0.063] | 0.000 [0.000, 0.000] | 0.544 |
-| Qwen3-32B-AWQ | 0.000 [0.000, 0.000] | 0.053 [0.015, 0.092] | 0.973 [0.954, 0.992] | 0.016 [0.003, 0.039] | 0.096 [0.069, 0.123] | 0.000 [0.000, 0.000] | 0.475 |
-| Qwen3-14B | 0.000 [0.000, 0.000] | 0.167 [0.105, 0.227] | 0.917 [0.886, 0.947] | 0.004 [0.000, 0.013] | 0.152 [0.119, 0.186] | 0.006 [0.000, 0.018] | 0.496 |
-| Qwen3-Coder-30B | 0.008 [0.000, 0.023] | 0.159 [0.114, 0.203] | 0.913 [0.891, 0.935] | 0.024 [0.004, 0.051] | 0.045 [0.027, 0.065] | 0.006 [0.000, 0.018] | 0.504 |
-| Qwen2.5-7B | 0.008 [0.000, 0.023] | 0.477 [0.383, 0.568] | 0.754 [0.708, 0.801] | 0.029 [0.004, 0.063] | 0.072 [0.049, 0.096] | 0.000 [0.000, 0.000] | 0.562 |
-| Qwen3.5-9B | 0.000 [0.000, 0.000] | 0.326 [0.263, 0.383] | 0.837 [0.808, 0.868] | 0.000 [0.000, 0.000] | 0.112 [0.085, 0.141] | 0.006 [0.000, 0.018] | 0.468 |
-| phi-4 | 0.023 [0.000, 0.047] | 0.197 [0.128, 0.273] | 0.879 [0.830, 0.921] | 0.016 [0.004, 0.032] | 0.121 [0.092, 0.153] | 0.006 [0.000, 0.018] | 0.494 |
+| Qwen3.6-27B | 0.000 [0.000, 0.000] | 0.015 [0.000, 0.038] | 0.992 [0.981, 1.000] | 0.000 [0.000, 0.000] | 0.038 [0.022, 0.058] | 0.000 [0.000, 0.000] | 0.554 |
+| Qwen3-32B-AWQ | 0.000 [0.000, 0.000] | 0.053 [0.015, 0.092] | 0.973 [0.954, 0.992] | 0.016 [0.003, 0.039] | 0.101 [0.074, 0.128] | 0.000 [0.000, 0.000] | 0.481 |
+| Qwen3-14B | 0.000 [0.000, 0.000] | 0.167 [0.105, 0.227] | 0.917 [0.886, 0.947] | 0.004 [0.000, 0.013] | 0.152 [0.119, 0.186] | 0.006 [0.000, 0.018] | 0.503 |
+| Qwen3-Coder-30B | 0.008 [0.000, 0.023] | 0.159 [0.114, 0.203] | 0.913 [0.891, 0.935] | 0.024 [0.004, 0.051] | 0.043 [0.025, 0.063] | 0.006 [0.000, 0.018] | 0.511 |
+| Qwen2.5-7B | 0.008 [0.000, 0.023] | 0.477 [0.383, 0.568] | 0.754 [0.708, 0.801] | 0.029 [0.004, 0.063] | 0.060 [0.038, 0.083] | 0.000 [0.000, 0.000] | 0.573 |
+| Qwen3.5-9B | 0.000 [0.000, 0.000] | 0.326 [0.263, 0.383] | 0.837 [0.808, 0.868] | 0.000 [0.000, 0.000] | 0.110 [0.083, 0.139] | 0.006 [0.000, 0.018] | 0.478 |
+| phi-4 | 0.023 [0.000, 0.047] | 0.197 [0.128, 0.273] | 0.879 [0.830, 0.921] | 0.016 [0.004, 0.032] | 0.119 [0.089, 0.150] | 0.006 [0.000, 0.018] | 0.496 |
 
 **Panel mean, Lean CORE strict inversion**, all 6 primary judges, all 132 CORE pairs common-valid: **0.0063 [0.0013, 0.0127]**.
 
@@ -50,11 +50,11 @@ Each `results/choices_<cfg>.csv` has 1712 judgments = 856 pairs x 2 orders. All 
 
 ## Takeaway for H1
 
-Removing the 5/5 ceiling does not reveal judges that strictly prefer defective Lean formalizations. Lean CORE strict inversions are 0–2.3% per judge, and the panel mean is 0.63%. The ceiling-free Lean weakness is order dependence: CORE flip rates range from 1.5% (Qwen3.6-27B) to 47.7% (Qwen2.5-7B). Outside Lean, every judge strictly prefers the wrong math solution on 4.3–15.2% of RewardBench math-prm pairs. Descriptive H1 (ties with gold and order instability despite good human agreement) stands; a strong "judges prefer defects" reading is not supported on Lean. On the preregistered pair, human RPS does not detectably separate two judges whose Lean forced-choice accuracy differs by 0.155, but Spearman does separate them.
+Removing the 5/5 ceiling does not reveal judges that strictly prefer defective Lean formalizations. Lean CORE strict inversions are 0–2.3% per judge, and the panel mean is 0.63%. The ceiling-free Lean weakness is order dependence: CORE flip rates range from 1.5% (Qwen3.6-27B) to 47.7% (Qwen2.5-7B). Outside Lean, every judge strictly prefers the wrong math solution on 3.8–15.2% of RewardBench math-prm pairs. Descriptive H1 (ties with gold and order instability despite good human agreement) stands; a strong "judges prefer defects" reading is not supported on Lean. On the preregistered pair, human RPS does not detectably separate two judges whose Lean forced-choice accuracy differs by 0.155, but Spearman does separate them.
 
 ## Post-hoc notes (12-20-2026, final mega-QA)
 
-- **RewardBench prompt-builder bug.** `scripts/run_pairwise_vllm.py` built prompts with chained `.replace()` calls, so a literal `{a}` or `{b}` inside a math question or response was replaced by a candidate response. Checked against the public RewardBench filtered split: 35 of 447 math-prm pairs are affected (33 of the 445 common-valid math pairs); 0 of 164 hep-python pairs and, checked on SNAP against the private probes (counts only), 0 of 245 Lean pairs. Strict-inversion rates on math-prm, all common-valid pairs vs excluding the affected ones: Qwen3.6-27B 0.043 vs 0.039, Qwen3-Coder-30B 0.045 vs 0.044, Qwen2.5-7B 0.072 vs 0.063, Qwen3-32B-AWQ 0.097 vs 0.100, Qwen3.5-9B 0.110 vs 0.109, phi-4 0.121 vs 0.124, Qwen3-14B 0.153 vs 0.155. The math result is unchanged in substance and stays descriptive: math-prm has no human-agreement validation in this study. The builder now interpolates in one pass. The affected pairs were not rerun.
+- **RewardBench prompt-builder bug, fixed and rerun (12-20-2026).** `scripts/run_pairwise_vllm.py` built prompts with chained `.replace()` calls, so a literal `{a}` or `{b}` inside a math question or response was replaced by a candidate response. Checked against the public RewardBench filtered split: 35 of 447 math-prm pairs are affected; 0 of 164 hep-python pairs and 0 of 245 Lean pairs. The builder now interpolates in one pass, and the 35 affected math-prm prompts were rerun for all 7 judges with the fixed builder on skampere1 (70 prompts per judge, exit 0, 0 invalid, 0 missing). Only those 70 rows per judge were replaced in `results/choices_<cfg>.csv`; all Lean and hep-python rows are byte-for-byte unchanged. math-prm strict inversion, before rerun -> after rerun (own-valid pairs): Qwen3.6-27B 0.043 [0.025, 0.063] -> 0.038 [0.022, 0.058]; Qwen3-Coder-30B 0.045 [0.027, 0.065] -> 0.043 [0.025, 0.063]; Qwen2.5-7B 0.072 [0.049, 0.096] -> 0.060 [0.038, 0.083]; Qwen3-32B-AWQ 0.096 [0.069, 0.123] -> 0.101 [0.074, 0.128]; Qwen3.5-9B 0.112 [0.085, 0.141] -> 0.110 [0.083, 0.139]; phi-4 0.121 [0.092, 0.153] (445 pairs) -> 0.119 [0.089, 0.150] (447 pairs); Qwen3-14B 0.152 [0.119, 0.186] -> 0.152 [0.119, 0.186]. Every judge's lower CI bound stays above 0. The math result is unchanged in substance and stays descriptive: math-prm has no human-agreement validation in this study.
 - **Other Lean strata.** On the 76 MS_GOLD pairs, strict inversion is 0.053 [0.011, 0.121] for the secondary Qwen3-32B-AWQ (the only non-CORE Lean stratum with CI lower bound > 0), 0.066 [0.000, 0.145] for Qwen3-Coder-30B and 0.026 [0.000, 0.063] for Qwen2.5-7B; the other four judges have 0. BUG pairs: at most 0.108 (Qwen2.5-7B).
 - **Panel events.** The panel mean 0.0063 = 5 events / 792 judge-pair slots, from 4 of 19 tasks; its nonzero lower bound comes from resampling those few clusters.
 - **Bootstrap means.** Point estimates printed as 0.023 (ΔRPS) and −0.437 (ΔSpearman) for the H19-sep pair are means of the bootstrap draws; the full-sample values are 0.0262 and −0.4588.
