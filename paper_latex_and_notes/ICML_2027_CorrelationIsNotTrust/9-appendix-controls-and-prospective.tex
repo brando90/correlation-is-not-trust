@@ -6,21 +6,20 @@ Table~\ref{tab:exp10_full} details held-out proper scoring, axiomatic checks, an
 
 \begin{table*}[t]
 \centering
-\scriptsize
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}lccccccc@{}}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}p{4.0cm}ccccccp{3.0cm}@{}}
 \toprule
-Configuration (\texttt{Harness}) & Held-Out RPS & \texttt{V\_weak} (\texttt{\textgreater{}=}) & \texttt{V\_overc} & \texttt{V\_rep\_crit} & \texttt{V\_ord} & \texttt{V\_verb\_crit} & \texttt{Gate\_all} (\texttt{\textgreater{}=} / \texttt{\textgreater{}}) \\
+Configuration (\texttt{Harness}) & Held-Out RPS [95\% CI] & $V_{\mathrm{weak}}$ (\texttt{\textgreater{}=}) & $V_{\mathrm{overc}}$ & $V_{\mathrm{rep}}$ & $V_{\mathrm{ord}}$ & $V_{\mathrm{verb}}$ & \texttt{Gate\_all} (\texttt{\textgreater{}=} / \texttt{\textgreater{}}) \\
 \midrule
 \texttt{CONST\_train} (baseline) & 0.1739 [0.1424, 0.2085] & -- & -- & -- & -- & -- & -- \\
 \texttt{Human LORO} (smoothed) & 0.1469 [0.1254, 0.1687] & -- & -- & -- & -- & -- & -- \\
-\texttt{gpt-6-astra} (\texttt{Codex CLI}) & 0.1334 [0.1138, 0.1545] & \textbf{0.632} & \textbf{0.541} & 0.067 & 0.156 & 0.022 & FAIL (\texttt{weak, overc}) / FAIL (\texttt{overc}) \\
+\texttt{gpt-6-astra} (\texttt{Codex CLI}) & 0.1334 [0.1138, 0.1545] & \textbf{0.632} & \textbf{0.541} & 0.067 & 0.156 & 0.022 & FAIL (\texttt{weak,overc}) / FAIL (\texttt{overc}) \\
 \texttt{claude-opus-5-5} (\texttt{Claude CLI}) & 0.1324 [0.1128, 0.1539] & 0.182 & 0.056 & \textbf{0.200} & \textbf{0.244} & \textbf{0.200} & FAIL (\texttt{weak=0.182}) / \textbf{PASS} (0/6) \\
 \texttt{grok-4.7} (\texttt{Grok CLI}, 22.4\% excl.; $n=30$ vs \texttt{CONST} $0.1712$) & 0.1304 [0.1059, 0.1594] & -- & -- & 0.033 & 0.080 & 0.150 & Excluded (quota) \\
 \bottomrule
-\end{tabular}%
-} \caption{\textbf{Complete configurations in \texttt{Exp~10} fail orthogonal axioms despite matched proper-scoring accuracy.} \texttt{gpt-6-astra} runs at \texttt{medium} effort (\texttt{Codex CLI}, 603/603, \texttt{V\_bug=0.838}); \texttt{claude-opus-5-5} runs at \texttt{default} effort (\texttt{Claude Code CLI}, 585/603, \texttt{V\_bug=0.500}).
-Both score $0.000$ on \texttt{V\_ms}, \texttt{V\_vac}, \texttt{V\_fmt}, and \texttt{V\_rn}.}
+\end{tabular}
+\caption{\textbf{Complete configurations in \texttt{Exp~10} fail orthogonal axioms despite matched proper-scoring accuracy.} \texttt{gpt-6-astra} runs at \texttt{medium} effort (\texttt{Codex CLI}, 603/603, \texttt{V\_bug=0.838}); \texttt{claude-opus-5-5} runs at \texttt{default} effort (\texttt{Claude Code CLI}, 585/603, \texttt{V\_bug=0.500}). Columns $V_{\mathrm{rep}}$ and $V_{\mathrm{verb}}$ report \texttt{V\_rep\_crit} and \texttt{V\_verb\_crit}. Both score $0.000$ on \texttt{V\_ms}, \texttt{V\_vac}, \texttt{V\_fmt}, and \texttt{V\_rn}.}
 \label{tab:exp10_full}
 \end{table*}
 

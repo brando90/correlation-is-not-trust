@@ -5,9 +5,9 @@ Table~\ref{tab:master_ledger} summarizes preregistered Experiments~01--10 (Exper
 
 \begin{table*}[t]
 \centering
-\scriptsize
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}clp{4.1cm}p{4.9cm}l@{}}
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}cp{2.3cm}p{3.4cm}p{6.8cm}p{2.9cm}@{}}
 \toprule
 Exp & Focus & Setup / Models & Headline Metrics (\texttt{[95\% CI]}; Exp~01: rater/split-half intervals) & Verdict \\
 \midrule
@@ -22,8 +22,8 @@ Exp & Focus & Setup / Models & Headline Metrics (\texttt{[95\% CI]}; Exp~01: rat
 09 & Selection gap & 56 configs / 6 families (\texttt{Exp~03}) & $\arg\max\rho$ vs \texttt{ATI\_eq} differ $3/6$ (\texttt{fail gap=0.167}); $\rho$-ridge 0.000 ($0.424$) & H-gap mix; fit fals.; pred supp. \\
 10 & Prospective zero-exp. & 513 Lean probes, 603 judg./config & \texttt{gpt-6-astra} RPS $0.1334$ (\texttt{V\_weak} $0.632$, \texttt{V\_overc} $0.541$); \texttt{opus55} RPS $0.1324$ (\texttt{V\_rep/ord/verb} $0.20\text{--}0.244$); \texttt{ATI} MAE $0.0067$ & H10-prop supp.; ord/verb mix; ATI mix/supp. \\
 \bottomrule
-\end{tabular}%
-} \caption{\textbf{Master preregistered ledger across Experiments 01--10.} Confirmatory runs used task-cluster bootstrap intervals, except Exp~01, whose intervals are across individual raters or split-half rater partitions; ($2{,}000\text{--}10{,}000$ draws) and \$0.00 extra out-of-pocket spend beyond authorized subscriptions.}
+\end{tabular}
+\caption{\textbf{Master preregistered ledger across Experiments 01--10.} Confirmatory runs used task-cluster bootstrap intervals ($2{,}000\text{--}10{,}000$ draws), except Exp~01, whose intervals are across individual raters or split-half rater partitions, with \$0.00 extra out-of-pocket spend beyond authorized subscriptions.}
 \label{tab:master_ledger}
 \end{table*}
 

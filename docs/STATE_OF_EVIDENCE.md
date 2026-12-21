@@ -44,7 +44,7 @@ As of 12-20-2026 (verdict rows record committed runs through Exps `01–20`; bas
 
 ## Verified Preregistered Verdict Table (Exps 01–11)
 
-| Exp | Folder | Landed (`main`) | Scope & Spend | Headline Numbers (`[95% CI]`) | Verdict | Source |
+| Exp | Folder | Landed (`main`) | Scope & Spend | Headline Numbers (`[95% CI]`; Exp 01: across-rater / split-half intervals) | Verdict | Source |
 |---|---|---|---|---|---|---|
 | **01** | `01_human_inconsistency_dices350` | `11-24-2026` | DICES-350 (`350` items, `123` raters, `$0`) | Split-half mean `r = 0.952 [0.939, 0.961]`; single rater vs pool `r = 0.479 [0.089, 0.671]`; binary agreement `0.732 [0.355, 0.876]` (`< 0.80`); `k=3/5/10/25` `r = 0.69/0.78/0.86/0.93` | `H2` cross-rater **supported** (within-rater not tested) | [01/RESULTS.md](../experiments/01_human_inconsistency_dices350/RESULTS.md) |
 | **02** | `02_judge_properties_qwen_math_wording_and_monotonicity` | `11-24-2026` | `Qwen2.5-Instruct` `1.5B–14B` (`ref`/`noref`), `MATH-500` (`176x64`), `$0` | `ref` `C = 0.701–0.775`, `P2 = 0.062–0.085`, `P1 = 0.043–0.100`; `noref` `C = 0.303–0.480`, `P2 = 0.233–0.318`, `P1 = 0.131–0.238`; `Spearman(C, P2) = -0.98`, `Spearman(C, P1) = -0.93` (`n=8`) | **Mixed / no claim** (`P2` shares gold bit with `C`; no human labels) | [02/RESULTS.md](../experiments/02_judge_properties_qwen_math_wording_and_monotonicity/RESULTS.md) |
