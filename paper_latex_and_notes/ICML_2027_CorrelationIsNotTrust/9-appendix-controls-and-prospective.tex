@@ -117,12 +117,12 @@ Second, a loader fix made before any bootstrap draw maps the stored \texttt{p1..
 A later fix (Amendment~2) made the secondary rater-resampling variant draw one shared per-item rater resample per bootstrap draw, so that configurations are paired; the primary variant has no rater resampling and its draws are unchanged.
 
 \subsection{Reviewer 2 CPU Stress Tests (Exp~20, Retrospective)}\label{app:exp20}
-All five sub-studies were registered in \texttt{experiments/20\_*/PREREG.md} prior to running any script (seed $20261220$, $B=2{,}000$, \$0.00 spend) and explicitly disclose prior exposure to Exps~03--19 point estimates. Proper scores (\texttt{RPS, CE, TVD}) precede Spearman throughout.
+All five sub-studies were registered in \texttt{experiments/20\_*/PREREG.md} prior to running any script (seed $20261220$, $B=2{,}000$, \$0.00 spend) and explicitly disclose prior exposure to Exps~03--19 point estimates. Proper scores (\texttt{RPS, CE, TVD}) precede Spearman throughout. Notes from final QA (12-21-2026): the \texttt{Exp~20C} intervals are 2.5--97.5\% ranges across $R=200$ repeated task splits, not population confidence intervals; the \texttt{Exp~20B} bound $0.028$ is the upper endpoint of a two-sided 95\% Clopper--Pearson interval for 0/132 pairs, not task-cluster adjusted; for \texttt{Exp~20D}, the preregistered continuous \texttt{V\_rep} slope is $-0.236$ $[-0.425,-0.047]$, so \texttt{H20D} is only partial; \texttt{Exp~20E} power figures are fixed-calibration, normal-approximation plug-in extrapolations, and its executed top-2 pair (\texttt{e10\_opus55\_claude} vs.\ \texttt{e14\_astra\_codex\_h1single}) differs from the preregistered pair (\texttt{e14\_opus55\_claude\_h1single} vs.\ \texttt{e10\_opus55\_claude}).
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.92\textwidth]{fig1_20a_rubric_tost.png}
-\caption{\textbf{Same weights, different rubric (\texttt{Exp~20A}, Exp~14 TOST).} Left: paired human $\Delta\mathrm{RPS}$ (\texttt{ENTAIL\_MED3} $-$ \texttt{H1\_SINGLE}, 90\% task-cluster CI) lies inside $\pm 0.02$ for \texttt{gpt-6-astra} and \texttt{Qwen3.6-27B}, while on \texttt{claude-opus-5-5} human RPS favors the violating \texttt{H1\_SINGLE} rubric in $92.7\%$ of resamples. Right: compiler-checked \texttt{D1\_weak\_xfer} loss drops to $0.000$ for all three models (95\% CIs strictly $>0$).}
+\caption{\textbf{Same weights, different rubric (\texttt{Exp~20A}, Exp~14 TOST).} Left: paired human $\Delta\mathrm{RPS}$ (\texttt{ENTAIL\_MED3} $-$ \texttt{H1\_SINGLE}, 90\% task-cluster CI) lies inside $\pm 0.02$ for \texttt{gpt-6-astra} and \texttt{Qwen3.6-27B}, while on \texttt{claude-opus-5-5} human RPS favors the violating \texttt{H1\_SINGLE} rubric in $92.8\%$ of resamples. Right: compiler-checked \texttt{D1\_weak\_xfer} loss drops to $0.000$ for all three models (95\% CIs strictly $>0$).}
 \label{fig:exp20a_tost}
 \end{figure*}
 
@@ -133,30 +133,30 @@ All five sub-studies were registered in \texttt{experiments/20\_*/PREREG.md} pri
 \label{fig:exp20e_power}
 \end{figure*}
 
-\begin{table}[t]
+\begin{table*}[t]
 \centering
 \scriptsize
 \setlength{\tabcolsep}{2.5pt}
-\resizebox{\columnwidth}{!}{%
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lccccccc@{}}
 \toprule
 Model & $\Delta\mathrm{RPS}$ [90\% CI] & TOST & $\Delta\mathrm{CE}$ & $\Delta\mathrm{TVD}$ & $\Delta\rho$ & $P(\text{H1})$ & $\Delta L_{\mathrm{weak}}$ [95\% CI] \\
 \midrule
 \texttt{gpt-6-astra} & $+0.0042$ $[-0.0077, +0.0181]$ & Pass & $+0.0236$ & $+0.0116$ & $-0.0081$ & 66.9\% & $+0.531$ $[+0.392, +0.650]$ \\
 \texttt{Qwen3.6-27B} & $-0.0050$ $[-0.0163, +0.0049]$ & Pass & $-0.0284$ & $-0.0112$ & $-0.0162$ & 23.3\% & $+0.211$ $[+0.088, +0.342]$ \\
-\texttt{claude-opus-5-5} & $+0.0058$ $[-0.0007, +0.0240]$ & Fail & $+0.0365$ & $+0.0212$ & $-0.0799$ & 92.7\% & $+0.289$ $[+0.167, +0.407]$ \\
+\texttt{claude-opus-5-5} & $+0.0058$ $[-0.0007, +0.0240]$ & Fail & $+0.0365$ & $+0.0212$ & $-0.0799$ & 92.8\% & $+0.289$ $[+0.167, +0.407]$ \\
 \bottomrule
 \end{tabular}%
 }
 \caption{\textbf{Exp~20A (same weights, different rubric):} paired human proper scores (\texttt{ENTAIL\_MED3} $-$ \texttt{H1\_SINGLE}), probability human RPS selects the violating rubric \texttt{H1\_SINGLE}, and \texttt{D1\_weak\_xfer} loss reduction (all drop to $0.000$).}
 \label{tab:exp20a}
-\end{table}
+\end{table*}
 
-\begin{table}[t]
+\begin{table*}[t]
 \centering
 \scriptsize
 \setlength{\tabcolsep}{2.5pt}
-\resizebox{\columnwidth}{!}{%
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lcccccc@{}}
 \toprule
 Panel \& Decision (tr/te) & \texttt{RPS} & \texttt{CORR} & \texttt{PROP\_lko} & \texttt{HP\_fix} & \texttt{HP\_nest} & \texttt{RPS}$-$\texttt{PROP\_lko} [95\% int.] \\
@@ -170,13 +170,13 @@ Panel \& Decision (tr/te) & \texttt{RPS} & \texttt{CORR} & \texttt{PROP\_lko} & 
 }
 \caption{\textbf{Exp~20C (strictly task-disjoint outer splits, $R=200$, \texttt{full\_cv}):} all calibration fits and property audits use training tasks only; evaluation is strictly on held-out test tasks.}
 \label{tab:exp20c}
-\end{table}
+\end{table*}
 
-\begin{table}[t]
+\begin{table*}[t]
 \centering
 \scriptsize
 \setlength{\tabcolsep}{2.5pt}
-\resizebox{\columnwidth}{!}{%
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lcccccc@{}}
 \toprule
 Judge (Lean CORE, 132 pairs) & 2-ord RT & Cov. & Cond. Err & Strict Inv & PT loss & PT$-$PW [95\% CI] \\
@@ -193,4 +193,4 @@ Judge (Lean CORE, 132 pairs) & 2-ord RT & Cov. & Cond. Err & Strict Inv & PT los
 }
 \caption{\textbf{Exp~20B (order-averaging policy \& pointwise vs.\ pairwise on 132 Lean CORE pairs):} 2-order random-tie-break loss (RT), abstention coverage, conditional error, strict inversion rate, pointwise 0--5 loss (PT), and paired PT$-$PW difference (5/6 significant).}
 \label{tab:exp20b}
-\end{table}
+\end{table*}
