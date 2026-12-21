@@ -57,7 +57,7 @@ Finally, Experiment~09 shows a selection gap across the six base-weight families
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{exp06_fig1_bug_pair_classes.png}
-\caption{\textbf{Statement-only rubrics drive ceiling ties on implementation bugs (\texttt{Exp~06}).} Under \texttt{P4\_CHECKLIST}, 27/37 bug probes remain ceiling ties on \texttt{Claude Opus 5.5} ($V_{\mathrm{bug}} = 0.568$); switching the rubric to implementation equivalence (\texttt{RUBRIC\_I}, Condition~I) cuts $V_{\mathrm{bug}}$ to $0.108$ $[0.000, 0.259]$ and increases mean drop to $0.492$.}
+\caption{\textbf{Statement-only rubrics drive ceiling ties on implementation bugs (\texttt{Exp~06}).} Under \texttt{P4\_CHECKLIST}, 27/37 bug probes remain ceiling ties within a $0.05$ score tolerance on \texttt{Claude Opus 5.5} (while exact-inequality $V_{\mathrm{bug}} = 21/37 = 0.568$); switching the rubric to implementation equivalence (\texttt{RUBRIC\_I}, Condition~I) cuts $V_{\mathrm{bug}}$ to $0.108$ $[0.000, 0.259]$ and increases mean drop to $0.492$.}
 \label{fig:exp06_mechanism}
 \end{figure}
 
@@ -115,3 +115,82 @@ For the secondary decisions (\texttt{D1}, \texttt{D2}, \texttt{D3\_weak}) it is 
 In every case \texttt{PROP\_x} is computed on the same resampled decision tasks on which it is scored and uses no human data, so unlike the human-metric rules it is not exposed to human-side resampling noise.
 Second, a loader fix made before any bootstrap draw maps the stored \texttt{p1..p5} ratings to the Exp~07 \texttt{all5\_ratings} reduction (Amendment~1); after it, full-sample parity with the committed values held for all 17 configurations.
 A later fix (Amendment~2) made the secondary rater-resampling variant draw one shared per-item rater resample per bootstrap draw, so that configurations are paired; the primary variant has no rater resampling and its draws are unchanged.
+
+\subsection{Reviewer 2 CPU Stress Tests (Exp~20, Retrospective)}\label{app:exp20}
+All five sub-studies were registered in \texttt{experiments/20\_*/PREREG.md} prior to running any script (seed $20261220$, $B=2{,}000$, \$0.00 spend) and explicitly disclose prior exposure to Exps~03--19 point estimates. Proper scores (\texttt{RPS, CE, TVD}) precede Spearman throughout.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig1_20a_rubric_tost.png}
+\caption{\textbf{Same weights, different rubric (\texttt{Exp~20A}, Exp~14 TOST).} Left: paired human $\Delta\mathrm{RPS}$ (\texttt{ENTAIL\_MED3} $-$ \texttt{H1\_SINGLE}, 90\% task-cluster CI) lies inside $\pm 0.02$ for \texttt{gpt-6-astra} and \texttt{Qwen3.6-27B}, while on \texttt{claude-opus-5-5} human RPS favors the violating \texttt{H1\_SINGLE} rubric in $92.7\%$ of resamples. Right: compiler-checked \texttt{D1\_weak\_xfer} loss drops to $0.000$ for all three models (95\% CIs strictly $>0$).}
+\label{fig:exp20a_tost}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig2_20e_power_mde.png}
+\caption{\textbf{Human-side power and MDE curve vs.\ compiler-checked Lean probes (\texttt{Exp~20E}).} Left: statistical power ($\alpha=0.05$) as a function of evaluation tasks $n$; separating the top-2 \texttt{POOLED\_H1} judges on human $\Delta\mathrm{RPS} = 0.00094$ reaches only $14.6\%$ power at $n_{\mathrm{ho}}=240$ ($\approx 2{,}271$ tasks needed for $80\%$ power), whereas Lean \texttt{D1\_weak\_xfer} ($\Delta L = 0.285$) exceeds $80\%$ power at $n=8$ tasks ($91.3\%$ at $n=10$). Right: 80\%-power MDE for human $|\Delta\mathrm{RPS}|$ vs.\ $n_{\mathrm{ho}}$.}
+\label{fig:exp20e_power}
+\end{figure*}
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Model & $\Delta\mathrm{RPS}$ [90\% CI] & TOST & $\Delta\mathrm{CE}$ & $\Delta\mathrm{TVD}$ & $\Delta\rho$ & $P(\text{H1})$ & $\Delta L_{\mathrm{weak}}$ [95\% CI] \\
+\midrule
+\texttt{gpt-6-astra} & $+0.0042$ $[-0.0077, +0.0181]$ & Pass & $+0.0236$ & $+0.0116$ & $-0.0081$ & 66.9\% & $+0.531$ $[+0.392, +0.650]$ \\
+\texttt{Qwen3.6-27B} & $-0.0050$ $[-0.0163, +0.0049]$ & Pass & $-0.0284$ & $-0.0112$ & $-0.0162$ & 23.3\% & $+0.211$ $[+0.088, +0.342]$ \\
+\texttt{claude-opus-5-5} & $+0.0058$ $[-0.0007, +0.0240]$ & Fail & $+0.0365$ & $+0.0212$ & $-0.0799$ & 92.7\% & $+0.289$ $[+0.167, +0.407]$ \\
+\bottomrule
+\end{tabular}%
+}
+\caption{\textbf{Exp~20A (same weights, different rubric):} paired human proper scores (\texttt{ENTAIL\_MED3} $-$ \texttt{H1\_SINGLE}), probability human RPS selects the violating rubric \texttt{H1\_SINGLE}, and \texttt{D1\_weak\_xfer} loss reduction (all drop to $0.000$).}
+\label{tab:exp20a}
+\end{table}
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Panel \& Decision (tr/te) & \texttt{RPS} & \texttt{CORR} & \texttt{PROP\_lko} & \texttt{HP\_fix} & \texttt{HP\_nest} & \texttt{RPS}$-$\texttt{PROP\_lko} [95\% int.] \\
+\midrule
+\texttt{POOLED\_H1} \texttt{D1\_weak} (9/10) & 0.284 & 0.343 & 0.267 & 0.272 & 0.267 & $+0.018$ $[-0.084, +0.186]$ \\
+\texttt{POOLED\_H1} \texttt{D1\_overc} (9/10) & 0.072 & 0.154 & 0.179 & 0.058 & 0.067 & $-0.107$ $[-0.367, +0.170]$ \\
+\texttt{POOLED\_ALL17} \texttt{D1\_weak} (10/9) & 0.272 & 0.318 & \textbf{0.047} & 0.257 & \textbf{0.051} & $\mathbf{+0.225\ [+0.075, +0.434]}$ \\
+\texttt{POOLED\_ALL17} \texttt{D1\_overc} (10/9) & 0.082 & 0.146 & \textbf{0.000} & 0.060 & 0.035 & $+0.082$ $[0.000, +0.334]$ \\
+\bottomrule
+\end{tabular}%
+}
+\caption{\textbf{Exp~20C (strictly task-disjoint outer splits, $R=200$, \texttt{full\_cv}):} all calibration fits and property audits use training tasks only; evaluation is strictly on held-out test tasks.}
+\label{tab:exp20c}
+\end{table}
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Judge (Lean CORE, 132 pairs) & 2-ord RT & Cov. & Cond. Err & Strict Inv & PT loss & PT$-$PW [95\% CI] \\
+\midrule
+\texttt{Qwen3.6-27B} & 0.008 & 0.985 & 0.000 & 0.000 & 0.095 & $+0.087$ $[+0.050, +0.128]$ \\
+\texttt{Qwen3-Coder-30B} & 0.087 & 0.841 & 0.009 & 0.008 & 0.280 & $+0.193$ $[+0.147, +0.239]$ \\
+\texttt{phi-4} & 0.121 & 0.803 & 0.028 & 0.023 & 0.337 & $+0.216$ $[+0.169, +0.263]$ \\
+\texttt{Qwen3.5-9B} & 0.163 & 0.674 & 0.000 & 0.000 & 0.178 & $+0.015$ $[-0.031, +0.061]$ \\
+\texttt{Qwen3-14B} & 0.083 & 0.833 & 0.000 & 0.000 & 0.360 & $+0.277$ $[+0.240, +0.312]$ \\
+\texttt{Qwen2.5-7B} & 0.246 & 0.523 & 0.014 & 0.008 & 0.462 & $+0.216$ $[+0.154, +0.277]$ \\
+\texttt{Qwen3-32B-AWQ} & 0.027 & 0.947 & 0.000 & 0.000 & --- & --- \\
+\bottomrule
+\end{tabular}%
+}
+\caption{\textbf{Exp~20B (order-averaging policy \& pointwise vs.\ pairwise on 132 Lean CORE pairs):} 2-order random-tie-break loss (RT), abstention coverage, conditional error, strict inversion rate, pointwise 0--5 loss (PT), and paired PT$-$PW difference (5/6 significant).}
+\label{tab:exp20b}
+\end{table}
