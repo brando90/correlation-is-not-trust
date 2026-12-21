@@ -117,7 +117,7 @@ Second, a loader fix made before any bootstrap draw maps the stored \texttt{p1..
 A later fix (Amendment~2) made the secondary rater-resampling variant draw one shared per-item rater resample per bootstrap draw, so that configurations are paired; the primary variant has no rater resampling and its draws are unchanged.
 
 \subsection{Reviewer 2 CPU Stress Tests (Exp~20, Retrospective)}\label{app:exp20}
-All five sub-studies were registered in \texttt{experiments/20\_*/PREREG.md} prior to running any script (seed $20261220$, $B=2{,}000$, \$0.00 spend) and explicitly disclose prior exposure to Exps~03--19 point estimates. Proper scores (\texttt{RPS, CE, TVD}) precede Spearman throughout. Notes from final QA (12-21-2026): the \texttt{Exp~20C} intervals are 2.5--97.5\% ranges across $R=200$ repeated task splits, not population confidence intervals; the \texttt{Exp~20B} bound $0.028$ is the upper endpoint of a two-sided 95\% Clopper--Pearson interval for 0/132 pairs, not task-cluster adjusted; for \texttt{Exp~20D}, the preregistered continuous \texttt{V\_rep} slope is $-0.236$ $[-0.425,-0.047]$, so \texttt{H20D} is only partial; \texttt{Exp~20E} power figures are fixed-calibration, normal-approximation plug-in extrapolations, and its executed top-2 pair (\texttt{e10\_opus55\_claude} vs.\ \texttt{e14\_astra\_codex\_h1single}) differs from the preregistered pair (\texttt{e14\_opus55\_claude\_h1single} vs.\ \texttt{e10\_opus55\_claude}).
+All five sub-studies were registered in \texttt{experiments/20\_*/PREREG.md} prior to running any script (seed $20261220$, $B=2{,}000$, \$0.00 spend) and explicitly disclose prior exposure to Exps~03--19 point estimates. Proper scores (\texttt{RPS, CE}) and the distribution distance \texttt{TVD} are reported before Spearman throughout. Notes from final QA (12-21-2026): the \texttt{Exp~20C} intervals are 2.5--97.5\% ranges across $R=200$ repeated task splits, not population confidence intervals; the \texttt{Exp~20B} bound $0.028$ is the upper endpoint of a two-sided 95\% Clopper--Pearson interval for 0/132 pairs, not task-cluster adjusted; for \texttt{Exp~20D}, the preregistered continuous \texttt{V\_rep} slope is $-0.236$ $[-0.425,-0.047]$, so \texttt{H20D} is only partial; \texttt{Exp~20E} power figures are fixed-calibration, normal-approximation plug-in extrapolations, and its executed top-2 pair (\texttt{e10\_opus55\_claude} vs.\ \texttt{e14\_astra\_codex\_h1single}) differs from the preregistered pair (\texttt{e14\_opus55\_claude\_h1single} vs.\ \texttt{e10\_opus55\_claude}).
 
 \begin{figure*}[t]
 \centering
@@ -159,7 +159,7 @@ Model & $\Delta\mathrm{RPS}$ [90\% CI] & TOST & $\Delta\mathrm{CE}$ & $\Delta\ma
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lcccccc@{}}
 \toprule
-Panel \& Decision (tr/te) & \texttt{RPS} & \texttt{CORR} & \texttt{PROP\_lko} & \texttt{HP\_fix} & \texttt{HP\_nest} & \texttt{RPS}$-$\texttt{PROP\_lko} [95\% int.] \\
+Panel \& Decision (first-split tr/te) & \texttt{RPS} & \texttt{CORR} & \texttt{PROP\_lko} & \texttt{HP\_fix} & \texttt{HP\_nest} & \texttt{RPS}$-$\texttt{PROP\_lko} [95\% int.] \\
 \midrule
 \texttt{POOLED\_H1} \texttt{D1\_weak} (9/10) & 0.284 & 0.343 & 0.267 & 0.272 & 0.267 & $+0.018$ $[-0.084, +0.186]$ \\
 \texttt{POOLED\_H1} \texttt{D1\_overc} (9/10) & 0.072 & 0.154 & 0.179 & 0.058 & 0.067 & $-0.107$ $[-0.367, +0.170]$ \\

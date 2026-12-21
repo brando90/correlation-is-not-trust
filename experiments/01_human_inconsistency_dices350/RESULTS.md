@@ -5,7 +5,7 @@ Harness: Python 3 + numpy/scipy (analysis.py), no model calls, cost $0. Data: DI
 ## Takeaway
 - The mean of many humans is stable, a single human is not. Split-half reliability of the item mean is r = 0.952 [0.939, 0.961] (Spearman-Brown full pool 0.975), but one rater correlates only r = 0.49 [0.10, 0.68] with the pool mean, and a judge that matched the pool exactly would agree with one rater's Yes/No label on only 73% of items [36%, 88% across raters].
 - Raters disagree on almost every item: the mean minority share (Yes vs No) is 24.8%; 90.6% of items have a minority of at least 10%, 45.4% of at least 25%; mean pairwise rater agreement 0.567.
-- Fitting k raters per item caps what a judge can reach on held-out raters: r = 0.69 at k=3, 0.78 at k=5, 0.86 at k=10, 0.93 at k=25.
+- Subsampling k raters per item yields empirical split-rater Pearson correlations with the remaining raters' mean of: r = 0.69 at k=3, 0.78 at k=5, 0.86 at k=10, 0.93 at k=25.
 - Verdict (pre-registered rule, applied to the binary variant per the amendment): H2 cross-rater part SUPPORTED (single-rater agreement 0.73 < 0.80). Not tested: within-rater repeat and order consistency (DICES has no repeats), so the part of H2 about a human contradicting themselves stays open.
 
 ## Tables (95% intervals over rater sampling, 2000 splits / 500 draws, seed 20261124)

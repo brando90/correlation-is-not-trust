@@ -1,7 +1,7 @@
 \section{Preregistered Experimental Ledger (Exps 01--10)}
 \label{app:ledger}
 
-Table~\ref{tab:master_ledger} summarizes preregistered Experiments~01--10 (Experiments~11--19 are summarized in Section~\ref{sec:decisions} and the repository ledger) (\$0.00 extra spend beyond existing subscriptions/CPUs), recording exact sample sizes, primary metrics with 95\% task-cluster bootstrap intervals, and preregistered hypothesis outcomes.
+Table~\ref{tab:master_ledger} summarizes preregistered Experiments~01--10 (Experiments~11--19 are summarized in Section~\ref{sec:decisions} and the repository ledger) (\$0.00 extra spend beyond existing subscriptions/CPUs), recording exact sample sizes, primary metrics with 95\% task-cluster bootstrap intervals (except Exp~01, whose intervals are across individual raters or split-half rater partitions), and preregistered hypothesis outcomes.
 
 \begin{table*}[t]
 \centering
@@ -9,7 +9,7 @@ Table~\ref{tab:master_ledger} summarizes preregistered Experiments~01--10 (Exper
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}clp{4.1cm}p{4.9cm}l@{}}
 \toprule
-Exp & Focus & Setup / Models & Headline Metrics (\texttt{[95\% CI]}) & Verdict \\
+Exp & Focus & Setup / Models & Headline Metrics (\texttt{[95\% CI]}; Exp~01: rater/split-half intervals) & Verdict \\
 \midrule
 01 & Human ceiling (safety) & DICES-350, $350 \times 123$ raters, CPU & Split-half $r=0.952$; single rater $r=0.479$; binary agree $0.732$ $[0.355, 0.876]$ & H2 cross-rater supp. \\
 02 & Gold-shared pilot & \texttt{Qwen2.5-1.5B..14B}, MATH-500 & \texttt{ref} $C=0.701\text{--}0.775$, $P_2=0.062\text{--}0.085$; $\rho(C,P_2)=-0.98$ & Mixed (gold overlap) \\

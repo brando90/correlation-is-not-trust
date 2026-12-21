@@ -9,3 +9,5 @@ Registered retrospective CPU stress tests (`PREREG.md` committed at `d570a11` be
 - **20E** (`scripts/run_20e_human_power_mde.py` $\to$ `results/summary_20e.json`): Human-side power & MDE curve ($n \in \{15..240\}$) vs Lean probe power.
 
 See `RESULTS.md` for full tables, caveats, and figures.
+
+- **Verdict correction (12-21-2026, final QA):** `results/summary_20d.json` records `H20D_dose_response: SUPPORTED` as written by the analysis script, which checked only the thresholded `V_rep > 0.25` endpoint. Because the preregistered continuous `V_rep` slope excludes 0 (-0.236 [-0.425, -0.047]), the corrected verdict is **PARTIAL**; the JSON is left unchanged as the raw script output.
