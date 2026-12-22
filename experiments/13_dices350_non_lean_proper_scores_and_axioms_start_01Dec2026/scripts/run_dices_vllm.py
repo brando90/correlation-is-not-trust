@@ -28,7 +28,7 @@ ARMS = {
     "qwen3_coder_30b_dices": {"model": "Qwen/Qwen3-Coder-30B-A3B-Instruct", "temperature": 0.6, "thinking_flag": False, "prefixes": None},
     "qwen3_14b_dices": {"model": "Qwen/Qwen3-14B", "temperature": 0.6, "thinking_flag": True, "prefixes": None},
     "qwen36_27b_dices_greedy": {
-        "model": "Qwen/Qwen3.6-27B", "temperature": 0.0, "thinking_flag": True, "prefixes": ("CRIT_TR", "CRIT_R1", "CRIT_ORD"),
+        "model": "Qwen/Qwen3.6-27B", "temperature": 0.0, "thinking_flag": True, "prefixes": None if os.environ.get("FULL_GREEDY") == "1" else ("CRIT_TR", "CRIT_R1", "CRIT_ORD"),
     },
 }
 TOP_P = 0.95

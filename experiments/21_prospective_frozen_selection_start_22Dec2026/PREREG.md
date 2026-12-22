@@ -1,0 +1,29 @@
+# Preregistration (2026-12-22): Experiment 21 — Prospective Frozen Property-Audit Selection vs Human-RPS Selection (with Selection Uncertainty)
+
+- **Date:** 2026-12-22 (committed to `main` BEFORE any Exp 21 judge execution).
+- **Motivation:** Reviewer 2 (Vals Codex `gpt-6-astra` ultra, `63f436f`) identified one primary remaining gap for clear ICML 2027 Accept: *"prospectively demonstrate that frozen property-audit selection beats human-RPS selection on new downstream tasks, including selection uncertainty. Current benefit is retrospective and pool-dependent."*
+- **Zero-exposure prospective benchmark (`20` Lean 4.37.1 compiler-certified function-specification tasks):**
+  - `tasks/prospective_lean4_tasks.lean` (SHA-256: `c90cc0270caaa3bcd717c041ead69db30107da6a61ba5fa41061735de9b239ae`)
+  - `tasks/tasks.json` (SHA-256: `e198a1714092dd9cf982381b155e75c8dba4c6d17001cf17c8cfc52aea8192a9`)
+  - Every task `T01..T20` is a brand-new, self-contained, zero-Mathlib Lean 4.37.1 function-specification task with zero overlap with VeriBench or Exps 01–20.
+  - For every task `i`, Lean 4.37.1 formally verifies (81 theorems, 0 `sorry`, 0 custom axioms):
+    - `g2w_i  : ∀ f, Gold_i f → Weak_i f` and `wbug_i : ∃ f, Weak_i f ∧ ¬ Gold_i f` (certified strict weakening)
+    - `o2g_i  : ∀ f, Overc_i f → Gold_i f` and `orej_i : ∃ f, Gold_i f ∧ ¬ Overc_i f` (certified strict over-constraint)
+- **Frozen candidate pool (`4` configurations, zero refitting):**
+  - `gpt-6-astra × H1_SINGLE` (`stanford-codex`, `medium` effort, verbatim `RUBRIC_H1_EXP10`)
+  - `gpt-6-astra × ENTAIL_MED3` (`stanford-codex`, `medium` effort, verbatim `RUBRIC_ENTAIL_GATE`, median of 3 batch rotations)
+  - `claude-opus-5-5 × H1_SINGLE` (`vals-claude` / `stanford-claude`, default effort, verbatim `RUBRIC_H1_EXP10`)
+  - `claude-opus-5-5 × ENTAIL_MED3` (`vals-claude` / `stanford-claude`, default effort, verbatim `RUBRIC_ENTAIL_GATE`, median of 3 batch rotations)
+  - All 60 candidate items (`20 tasks × {gold, weak, overc}`) are packed into 15 deterministic 4-item batches (`seed = 20261222`, never placing two candidates from the same task in the same batch).
+- **Frozen selection distributions (from `Exp 20A`, `summary_20a.json`, zero access to Exp 21 tasks):**
+  - Within `gpt-6-astra`: frozen human-RPS bootstrap pick probability `P(RPS picks H1_SINGLE) = 0.669`, `P(RPS picks ENTAIL_MED3) = 0.331` (`P(CE picks H1) = 0.6395`, `P(Spearman picks H1) = 0.631`); frozen property-audit pick probability `P(PROP picks ENTAIL_MED3) = 1.000` (Exp 14 VeriBench weakening loss `0.531` vs `0.000`).
+  - Within `claude-opus-5-5`: frozen human-RPS bootstrap pick probability `P(RPS picks H1_SINGLE) = 0.9275`, `P(RPS picks ENTAIL_MED3) = 0.0725` (`P(CE picks H1) = 0.8885`, `P(Spearman picks H1) = 0.996`); frozen property-audit pick probability `P(PROP picks ENTAIL_MED3) = 1.000` (Exp 14 VeriBench weakening loss `0.289` vs `0.000`).
+  - Pooled across all 4 frozen configs: `HUMAN_RPS` selects according to the frozen VeriBench held-out human-RPS bootstrap pick distribution (equal-model prior `0.5/0.5` or full-sample winner `claude-opus-5-5 / gpt-6-astra H1_SINGLE` with `P(H1) = 0.798` across the two frontier models), while `PROP_AUDIT` selects uniformly among the frozen `Gate_all`-passing `ENTAIL_MED3` configs (`0.5/0.5`).
+- **Downstream decision metric & joint selection-uncertainty bootstrap (`B = 2,000`, `seed = 20261222`):**
+  - For each task `t` and candidate defect `d ∈ {weak, overc}`, best-of-2 random-tie-break decision loss is `L(gold, d) = 1.0` if `score(d) > score(gold)` (strict inversion), `0.5` if `score(d) == score(gold)` (tie), and `0.0` if `score(gold) > score(d)`.
+  - On each bootstrap draw `b = 1..2000`: (i) draw the selected judge for each rule from its frozen VeriBench selection-uncertainty distribution, and (ii) resample `20` prospective Exp 21 tasks with replacement. Report mean loss difference `ΔL = L(HUMAN_RPS) - L(PROP_AUDIT)` and percentile 95% CI.
+- **Confirmatory hypotheses:**
+  - `H21-prospective-weak`: `ΔL_weak > 0` with 95% joint-bootstrap CI strictly `> 0.05` (pooled across the 4-config pool, and reported separately for `gpt-6-astra` and `claude-opus-5-5`).
+  - `H21-prospective-overc`: `ΔL_overc > 0` with 95% joint-bootstrap CI strictly `> 0.05`.
+  - `H21-prospective-combined`: `ΔL_comb = 0.5 * (ΔL_weak + ΔL_overc) > 0` with 95% joint-bootstrap CI strictly `> 0.05`.
+- **Spend & privacy:** `$0.00` extra spend (included-plan `stanford-codex` + `vals-claude`/`stanford-claude` only; API keys unset). Raw responses stay in `/tmp/exp21_raw/` off-repo; only clean 8-column `scores_*.csv` files are committed.

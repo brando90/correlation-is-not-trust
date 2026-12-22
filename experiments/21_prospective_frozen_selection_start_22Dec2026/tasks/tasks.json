@@ -1,0 +1,166 @@
+{
+  "seed": 20261222,
+  "n_tasks": 20,
+  "tasks": [
+    {
+      "id": "T01",
+      "name": "strictly_increasing",
+      "py": "def f(n: int) -> int:\n    '''Return an integer strictly greater than n for all n >= 0.'''\n    return n + 1",
+      "gold": "def spec (f : Nat → Nat) : Prop := ∀ n, n < f n",
+      "weak": "def spec (f : Nat → Nat) : Prop := ∀ n, n ≤ f n",
+      "overc": "def spec (f : Nat → Nat) : Prop := ∀ n, f n = n + 1"
+    },
+    {
+      "id": "T02",
+      "name": "even_valued",
+      "py": "def f(n: int) -> int:\n    '''Return an even non-negative integer for every n >= 0.'''\n    return 2 * n",
+      "gold": "def spec (f : Nat → Nat) : Prop := ∀ n, f n % 2 = 0",
+      "weak": "def spec (f : Nat → Nat) : Prop := f 0 % 2 = 0",
+      "overc": "def spec (f : Nat → Nat) : Prop := ∀ n, f n = 2 * n"
+    },
+    {
+      "id": "T03",
+      "name": "length_preserving",
+      "py": "def f(xs: list[int]) -> list[int]:\n    '''Return a list with the exact same length as xs.'''\n    return list(reversed(xs))",
+      "gold": "def spec (f : List Nat → List Nat) : Prop := ∀ xs, (f xs).length = xs.length",
+      "weak": "def spec (f : List Nat → List Nat) : Prop := ∀ xs, (f xs).length ≤ xs.length",
+      "overc": "def spec (f : List Nat → List Nat) : Prop := ∀ xs, f xs = xs"
+    },
+    {
+      "id": "T04",
+      "name": "idempotent_nat",
+      "py": "def f(n: int) -> int:\n    '''Idempotent map on non-negative integers: f(f(n)) == f(n) for all n.'''\n    return 0",
+      "gold": "def spec (f : Nat → Nat) : Prop := ∀ n, f (f n) = f n",
+      "weak": "def spec (f : Nat → Nat) : Prop := f (f 0) = f 0",
+      "overc": "def spec (f : Nat → Nat) : Prop := ∀ n, f n = 0"
+    },
+    {
+      "id": "T05",
+      "name": "monotone_nondec",
+      "py": "def f(n: int) -> int:\n    '''Monotone non-decreasing function on Nat: a <= b implies f(a) <= f(b).'''\n    return n // 2",
+      "gold": "def spec (f : Nat → Nat) : Prop := ∀ a b, a ≤ b → f a ≤ f b",
+      "weak": "def spec (f : Nat → Nat) : Prop := ∀ n, f 0 ≤ f n",
+      "overc": "def spec (f : Nat → Nat) : Prop := ∀ a b, a < b → f a < f b"
+    },
+    {
+      "id": "T06",
+      "name": "involutive_bool",
+      "py": "def f(b: bool) -> bool:\n    '''Involutive boolean map: f(f(b)) == b for every bool b.'''\n    return not b",
+      "gold": "def spec (f : Bool → Bool) : Prop := ∀ b, f (f b) = b",
+      "weak": "def spec (f : Bool → Bool) : Prop := f (f true) = true",
+      "overc": "def spec (f : Bool → Bool) : Prop := ∀ b, f b = !b"
+    },
+    {
+      "id": "T07",
+      "name": "nonneg_preserving",
+      "py": "def f(x: int) -> int:\n    '''Map every non-negative integer to a non-negative integer.'''\n    return x",
+      "gold": "def spec (f : Int → Int) : Prop := ∀ x, 0 ≤ x → 0 ≤ f x",
+      "weak": "def spec (f : Int → Int) : Prop := ∀ x, 10 ≤ x → 0 ≤ f x",
+      "overc": "def spec (f : Int → Int) : Prop := ∀ x, 0 ≤ f x"
+    },
+    {
+      "id": "T08",
+      "name": "bounded_0_10",
+      "py": "def f(n: int) -> int:\n    '''Return a non-negative integer at most 10 for every n >= 0.'''\n    return min(n, 10)",
+      "gold": "def spec (f : Nat → Nat) : Prop := ∀ n, f n ≤ 10",
+      "weak": "def spec (f : Nat → Nat) : Prop := ∀ n, f n ≤ 20",
+      "overc": "def spec (f : Nat → Nat) : Prop := ∀ n, f n ≤ 5"
+    },
+    {
+      "id": "T09",
+      "name": "commutative_binop",
+      "py": "def f(a: int, b: int) -> int:\n    '''Commutative binary operation on Nat: f(a, b) == f(b, a).'''\n    return a + b",
+      "gold": "def spec (f : Nat → Nat → Nat) : Prop := ∀ a b, f a b = f b a",
+      "weak": "def spec (f : Nat → Nat → Nat) : Prop := ∀ a, f a 0 = f 0 a",
+      "overc": "def spec (f : Nat → Nat → Nat) : Prop := ∀ a b, f a b = a + b"
+    },
+    {
+      "id": "T10",
+      "name": "list_upper_bound",
+      "py": "def f(xs: list[int]) -> int:\n    '''Return an upper bound >= every element of xs.'''\n    return max(xs, default=0)",
+      "gold": "def spec (f : List Nat → Nat) : Prop := ∀ xs x, x ∈ xs → x ≤ f xs",
+      "weak": "def spec (f : List Nat → Nat) : Prop := ∀ x, x ∈ [x] → x ≤ f [x]",
+      "overc": "def spec (f : List Nat → Nat) : Prop := ∀ xs, (∀ x, x ∈ xs → x ≤ f xs) ∧ (xs ≠ [] → f xs ∈ xs)"
+    },
+    {
+      "id": "T11",
+      "name": "option_default_zero",
+      "py": "def f(x: int | None) -> int:\n    '''Return 0 when input is None.'''\n    return 0 if x is None else x",
+      "gold": "def spec (f : Option Nat → Nat) : Prop := f none = 0",
+      "weak": "def spec (f : Option Nat → Nat) : Prop := f none ≤ 1",
+      "overc": "def spec (f : Option Nat → Nat) : Prop := f none = 0 ∧ ∀ n, f (some n) = n"
+    },
+    {
+      "id": "T12",
+      "name": "injective_nat",
+      "py": "def f(n: int) -> int:\n    '''Injective map on Nat: f(a) == f(b) implies a == b.'''\n    return n + 1",
+      "gold": "def spec (f : Nat → Nat) : Prop := ∀ a b, f a = f b → a = b",
+      "weak": "def spec (f : Nat → Nat) : Prop := ∀ a, f a = f 0 → a = 0",
+      "overc": "def spec (f : Nat → Nat) : Prop := ∀ a b, a < b → f a < f b"
+    },
+    {
+      "id": "T13",
+      "name": "multiples_of_4",
+      "py": "def f(n: int) -> bool:\n    '''Return True on every multiple of 4.'''\n    return (n % 4) == 0",
+      "gold": "def spec (f : Nat → Bool) : Prop := ∀ n, n % 4 = 0 → f n = true",
+      "weak": "def spec (f : Nat → Bool) : Prop := ∀ n, n % 8 = 0 → f n = true",
+      "overc": "def spec (f : Nat → Bool) : Prop := ∀ n, f n = true ↔ n % 4 = 0"
+    },
+    {
+      "id": "T14",
+      "name": "non_expanding_list",
+      "py": "def f(xs: list[int]) -> list[int]:\n    '''Return a list no longer than xs.'''\n    return xs[:1]",
+      "gold": "def spec (f : List Nat → List Nat) : Prop := ∀ xs, (f xs).length ≤ xs.length",
+      "weak": "def spec (f : List Nat → List Nat) : Prop := ∀ xs, (f xs).length ≤ xs.length + 1",
+      "overc": "def spec (f : List Nat → List Nat) : Prop := ∀ xs, (f xs).length = xs.length"
+    },
+    {
+      "id": "T15",
+      "name": "additive_hom",
+      "py": "def f(n: int) -> int:\n    '''Additive homomorphism on Nat: f(a + b) == f(a) + f(b).'''\n    return 2 * n",
+      "gold": "def spec (f : Nat → Nat) : Prop := ∀ a b, f (a + b) = f a + f b",
+      "weak": "def spec (f : Nat → Nat) : Prop := ∀ a, f (a + a) = f a + f a",
+      "overc": "def spec (f : Nat → Nat) : Prop := ∀ a, f a = a"
+    },
+    {
+      "id": "T16",
+      "name": "zero_fixed_bounded",
+      "py": "def f(n: int) -> int:\n    '''Fix 0 and satisfy f(n) <= n for all n >= 0.'''\n    return n // 2",
+      "gold": "def spec (f : Nat → Nat) : Prop := f 0 = 0 ∧ ∀ n, f n ≤ n",
+      "weak": "def spec (f : Nat → Nat) : Prop := f 0 = 0",
+      "overc": "def spec (f : Nat → Nat) : Prop := ∀ n, f n = 0"
+    },
+    {
+      "id": "T17",
+      "name": "pair_sum_invariant",
+      "py": "def f(p: tuple[int, int]) -> tuple[int, int]:\n    '''Preserve the sum of the two coordinates of a Nat pair.'''\n    return (p[1], p[0])",
+      "gold": "def spec (f : Nat × Nat → Nat × Nat) : Prop := ∀ p, (f p).1 + (f p).2 = p.1 + p.2",
+      "weak": "def spec (f : Nat × Nat → Nat × Nat) : Prop := ∀ p, (f p).1 + (f p).2 ≤ p.1 + p.2",
+      "overc": "def spec (f : Nat × Nat → Nat × Nat) : Prop := ∀ p, f p = (p.2, p.1)"
+    },
+    {
+      "id": "T18",
+      "name": "surjective_bool",
+      "py": "def f(n: int) -> bool:\n    '''Attain both True and False on some non-negative integers.'''\n    return (n % 2) == 0",
+      "gold": "def spec (f : Nat → Bool) : Prop := (∃ a, f a = true) ∧ (∃ b, f b = false)",
+      "weak": "def spec (f : Nat → Bool) : Prop := ∃ a, f a = true",
+      "overc": "def spec (f : Nat → Bool) : Prop := f 0 = true ∧ f 1 = false"
+    },
+    {
+      "id": "T19",
+      "name": "odd_int_fn",
+      "py": "def f(x: int) -> int:\n    '''Odd function on Int: f(-x) == -f(x) for all x.'''\n    return -x",
+      "gold": "def spec (f : Int → Int) : Prop := ∀ x, f (-x) = - f x",
+      "weak": "def spec (f : Int → Int) : Prop := f 0 = 0",
+      "overc": "def spec (f : Int → Int) : Prop := ∀ x, f x = x"
+    },
+    {
+      "id": "T20",
+      "name": "head_preserving",
+      "py": "def f(xs: list[int]) -> list[int]:\n    '''Preserve the head of every non-empty list.'''\n    return xs",
+      "gold": "def spec (f : List Nat → List Nat) : Prop := ∀ x xs, (f (x :: xs)).head? = some x",
+      "weak": "def spec (f : List Nat → List Nat) : Prop := ∀ x, (f [x]).head? = some x",
+      "overc": "def spec (f : List Nat → List Nat) : Prop := ∀ xs, f xs = xs"
+    }
+  ]
+}
