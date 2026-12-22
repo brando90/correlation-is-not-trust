@@ -7,7 +7,7 @@
 
 ## Bottom line (Transparent Null Boundary Result)
 
-**All three confirmatory hypotheses (`H21-prospective-weak`, `H21-prospective-overc`, `H21-prospective-combined`) are `NOT SUPPORTED`.** On brand-new, self-contained **one-line** Lean 4 function specifications, both `H1_SINGLE` and `ENTAIL_MED3` easily spot weakenings (`0.000` weakening loss across all 4 frozen configs; zero ceiling ties), while over-constraining ties persist at `1.000` (`overc_loss = 0.500`) for both `gpt-6-astra` configs and drop only modestly from `0.300` to `0.200` for `claude-opus-5-5` (within-model `ΔL_overc = +0.091 [0.000, +0.200]`, `P(PROP > RPS) = 0.864`; pooled 4-config `ΔL_overc = +0.034 [-0.300, +0.375]`).
+**All three confirmatory hypotheses (`H21-prospective-weak`, `H21-prospective-overc`, `H21-prospective-combined`) are `NOT SUPPORTED`.** On brand-new, self-contained **one-line** Lean 4 function specifications, both `H1_SINGLE` and `ENTAIL_MED3` easily spot weakenings (`0.000` weakening loss across all 4 frozen configs; zero ceiling ties), while over-constraining decision loss persists at `0.500` (`1.00` tie rate) for both `gpt-6-astra` configs and drops only modestly from `0.300` (`0.60` tie rate) to `0.200` (`0.40` tie rate) for `claude-opus-5-5` (within-model `ΔL_overc = +0.091 [0.000, +0.200]`, `P(PROP > RPS) = 0.864`; pooled 4-config `ΔL_overc = +0.034 [-0.300, +0.375]`).
 
 | Hypothesis | Verdict | Pooled 4-Config `RPS - PROP` [95% joint-boot CI] | Within `gpt-6-astra` | Within `claude-opus-5-5` |
 |---|---|---|---|---|
@@ -27,4 +27,4 @@
 ## Scientific Interpretation
 1. **Why weakening was `0.000` for all configs:** Unlike multi-theorem VeriBench formalizations (where `H1_SINGLE` suffers `0.289–0.531` ceiling-tie weakening loss in Exps 14/20A), one-line synthetic function specifications make weakened postconditions immediately visible to both rubrics.
 2. **Why over-constraining stayed high (`0.500` for `gpt-6-astra`):** Both rubrics allow or fail to penalize strictly stronger specifications on one-line specs, revealing a real prospective boundary of `ENTAIL_MED3` on `gpt-6-astra`.
-3. **Implication for prospective selection:** Demonstrating prospective selection gains under selection uncertainty requires realistic multi-theorem formalization tasks where baseline rubrics exhibit non-zero ceiling-tie weakening loss, not one-line synthetic specs.
+3. **Implication for prospective selection:** Prospective selection gains did not materialize on one-line synthetic specs where baseline rubrics already achieve `0.000` weakening loss; future prospective tests should target richer multi-theorem formalization tasks where baseline ceiling ties occur.

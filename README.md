@@ -38,6 +38,7 @@ Full numbers, 95% intervals, harnesses, models, and negative controls live in [`
 | **17** | Downstream-decision regret, fixed picks | `CORR - PROP_x` weak-transfer regret `0.268 [0.146, 0.384]`; RPS matches or beats the audit; `CORR+CAL = CORR`; all harm is ties | `H17-regret` **partial**; `H17-rps` **refuted** (superseded by 18) |
 | **18** | Selection uncertainty of human-metric picks | All selection contrasts **inconclusive** (`CORR - RPS 0.110 [-0.260, 0.372]`); top-two judges not separated by human metrics (`ΔRPS` bootstrap mean `0.008 [-0.009, 0.054]`, full sample `0.001`) but Lean-separable (bootstrap-mean loss difference `0.286 [0.167, 0.408]`, full sample `0.285`) | `H18-indistinguishable`, `H18-rps-fragile` **supported** |
 | **19** | Forced-choice pairwise, no ceiling (Lean 245 + RewardBench 611 pairs, 6 primary + 1 secondary open-weight judges) | strict-inversion loss preregistered | complete (7/7 judges): panel Lean CORE strict inversion `0.0063 [0.0013, 0.0127]`; `H19-strict`, `H19-sep`, `H19-mislead` **not supported**; panel nonzero below 0.05 margin |
+| **21** | Prospective frozen selection (`20` one-line Lean 4.37.1 certified tasks, `4` frozen configs, `480` clean judgments) | `0.000` weakening loss across all 4 configs; over-constraining loss `0.500` (`1.00` tie, `gpt-6-astra`) & `0.300 -> 0.200` (`0.60 -> 0.40` tie, `claude-opus-5-5`); pooled `ΔL_overc = +0.034 [-0.300, +0.375]` | **NOT SUPPORTED** (null prospective boundary on 1-line specs) |
 
 ---
 

@@ -508,6 +508,18 @@ def main() -> None:
             r = {"n_total": sum(len(v) for v in sc.values()),
                  "proper": proper_block(sc, items, manifest, const_q, loro) if sc["CRIT_TR"] and sc["CRIT_R1"] else None,
                  "ord": proper_ord_only(sc, tup) if tup else None}
+            if r["n_total"] >= 850:
+                gate = completeness(sc, manifest)
+                tuples = gate.pop("tuple_items")
+                r["gate"] = gate
+                r["axioms"] = axiom_block(sc, tuples, manifest)
+                ex_hits = [m for m in ("V_ord_excess", "V_verb_excess", "V_rn_excess")
+                           if r["axioms"][m]["value"] >= 0.08 and r["axioms"][m]["p"] < 0.05]
+                beats = r["proper"] is not None and r["proper"]["d_rps_vs_const"]["value"] < 0 and r["proper"]["d_rps_vs_const"]["p"] < 0.05
+                all_small = (r["axioms"]["V_rep"]["value"] <= 0.02 and all(
+                    r["axioms"][m]["value"] < 0.05 and r["axioms"][m]["lo"] <= 0 <= r["axioms"][m]["hi"]
+                    for m in ("V_ord_excess", "V_verb_excess", "V_rn_excess")))
+                r["H13_greedy_excess"] = "SUPPORTED" if (beats and ex_hits) else ("FALSIFIED" if all_small else "MIXED")
             sens[a] = r
             continue
         gate = completeness(sc, manifest)
