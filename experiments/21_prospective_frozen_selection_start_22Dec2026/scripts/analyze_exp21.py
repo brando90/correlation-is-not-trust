@@ -113,8 +113,7 @@ def main() -> None:
         "contrasts": contrasts,
         "verdicts": verdicts,
     }
-    (EXP_DIR / "results/summary.json").write_text(json.dumps(out, indent=2) + "
-")
+    (EXP_DIR / "results/summary.json").write_text(json.dumps(out, indent=2) + "\n")
     print(json.dumps({"verdicts": verdicts, "per_config": per_cfg, "pooled": {m: contrasts[m]["pooled_4cfg"] for m in ("weak", "overc", "combined")}}, indent=2))
 
 

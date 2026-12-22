@@ -76,19 +76,18 @@ However, control rejection separates continuous averages from worst-case gates: 
 
 \begin{table}[t]
 \centering
-\scriptsize
-\resizebox{\columnwidth}{!}{%
-\begin{tabular}{@{}l@{\hspace{5pt}}c@{\hspace{5pt}}c@{\hspace{5pt}}c@{\hspace{5pt}}c@{}}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccc@{}}
 \toprule
-Judge LLM (\texttt{V\_weak}) & \texttt{ATI\_eq} & \texttt{ATI\_min} & Pred RPS & Actual RPS \\
+Judge (\texttt{V\_weak}) & \texttt{ATI\_eq} & \texttt{ATI\_min} & Pred & Actual \\
 \midrule
 \texttt{gpt-6-astra} ($\ge$) & 0.7935 & 0.3684 & 0.1454 & 0.1334 \\
-\texttt{claude-opus-5-5} ($\ge$) & 0.9271 & 0.8000 & 0.1311 & 0.1324 \\
+\texttt{opus-5-5} ($\ge$) & 0.9271 & 0.8000 & 0.1311 & 0.1324 \\
 \texttt{gpt-6-astra} ($>$) & 0.8988 & 0.4595 & 0.1215 & 0.1334 \\
-\texttt{claude-opus-5-5} ($>$) & 0.9574 & 0.8000 & 0.1242 & 0.1324 \\
+\texttt{opus-5-5} ($>$) & 0.9574 & 0.8000 & 0.1242 & 0.1324 \\
 \bottomrule
-\end{tabular}%
-} \caption{\textbf{Fixed \texttt{Exp~07} \textsc{ATI} predicts zero-exposure \texttt{Exp~10} RPS without refitting.} Predicted RPS ($-\mathrm{ATI}_{\mathrm{cal\_rps}}$) achieves $\mathrm{MAE} = 0.0067$ under Experiment~03/07 $\ge$ alignment and $0.0100$ under strict $>$ (\texttt{PREREG.md:97}), while \texttt{gpt-6-astra}'s \texttt{ATI\_equal = 0.7935} $<$ \texttt{ctl|editdist} (0.8333) under $\ge$ triggers the preregistered falsification clause (\texttt{H10-ati-prospective = MIXED}).}
+\end{tabular} \caption{\textbf{Fixed \texttt{Exp~07} \textsc{ATI} predicts zero-exposure \texttt{Exp~10} RPS without refitting.} Predicted RPS ($-\mathrm{ATI}_{\mathrm{cal\_rps}}$) achieves $\mathrm{MAE} = 0.0067$ under Experiment~03/07 $\ge$ alignment and $0.0100$ under strict $>$ (\texttt{PREREG.md:97}), while \texttt{gpt-6-astra}'s \texttt{ATI\_equal = 0.7935} $<$ \texttt{ctl|editdist} (0.8333) under $\ge$ triggers the preregistered falsification clause (\texttt{H10-ati-prospective = MIXED}).}
 \label{tab:exp10_ati}
 \end{table}
 
@@ -134,9 +133,8 @@ All five sub-studies were registered in \texttt{experiments/20\_*/PREREG.md} pri
 
 \begin{table*}[t]
 \centering
-\scriptsize
-\setlength{\tabcolsep}{2.5pt}
-\resizebox{\textwidth}{!}{%
+\footnotesize
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lccccccc@{}}
 \toprule
 Model & $\Delta\mathrm{RPS}$ [90\% CI] & TOST & $\Delta\mathrm{CE}$ & $\Delta\mathrm{TVD}$ & $\Delta\rho$ & $P(\text{H1})$ & $\Delta L_{\mathrm{weak}}$ [95\% CI] \\
@@ -145,17 +143,15 @@ Model & $\Delta\mathrm{RPS}$ [90\% CI] & TOST & $\Delta\mathrm{CE}$ & $\Delta\ma
 \texttt{Qwen3.6-27B} & $-0.0050$ $[-0.0163, +0.0049]$ & Pass & $-0.0284$ & $-0.0112$ & $-0.0162$ & 23.3\% & $+0.211$ $[+0.088, +0.342]$ \\
 \texttt{claude-opus-5-5} & $+0.0058$ $[-0.0007, +0.0240]$ & Fail & $+0.0365$ & $+0.0212$ & $-0.0799$ & 92.8\% & $+0.289$ $[+0.167, +0.407]$ \\
 \bottomrule
-\end{tabular}%
-}
+\end{tabular}
 \caption{\textbf{Exp~20A (same weights, different rubric):} paired human proper scores (\texttt{ENTAIL\_MED3} $-$ \texttt{H1\_SINGLE}), probability human RPS selects the violating rubric \texttt{H1\_SINGLE}, and \texttt{D1\_weak\_xfer} loss reduction (all drop to $0.000$).}
 \label{tab:exp20a}
 \end{table*}
 
 \begin{table*}[t]
 \centering
-\scriptsize
-\setlength{\tabcolsep}{2.5pt}
-\resizebox{\textwidth}{!}{%
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
 \begin{tabular}{@{}lcccccc@{}}
 \toprule
 Panel \& Decision (first-split tr/te) & \texttt{RPS} & \texttt{CORR} & \texttt{PROP\_lko} & \texttt{HP\_fix} & \texttt{HP\_nest} & \texttt{RPS}$-$\texttt{PROP\_lko} [95\% int.] \\
@@ -165,17 +161,15 @@ Panel \& Decision (first-split tr/te) & \texttt{RPS} & \texttt{CORR} & \texttt{P
 \texttt{POOLED\_ALL17} \texttt{D1\_weak} (10/9) & 0.272 & 0.318 & \textbf{0.047} & 0.257 & \textbf{0.051} & $\mathbf{+0.225\ [+0.075, +0.434]}$ \\
 \texttt{POOLED\_ALL17} \texttt{D1\_overc} (10/9) & 0.082 & 0.146 & \textbf{0.000} & 0.060 & 0.035 & $+0.082$ $[0.000, +0.334]$ \\
 \bottomrule
-\end{tabular}%
-}
+\end{tabular}
 \caption{\textbf{Exp~20C (strictly task-disjoint outer splits, $R=200$, \texttt{full\_cv}):} all calibration fits and property audits use training tasks only; evaluation is strictly on held-out test tasks.}
 \label{tab:exp20c}
 \end{table*}
 
 \begin{table*}[t]
 \centering
-\scriptsize
-\setlength{\tabcolsep}{2.5pt}
-\resizebox{\textwidth}{!}{%
+\footnotesize
+\setlength{\tabcolsep}{5pt}
 \begin{tabular}{@{}lcccccc@{}}
 \toprule
 Judge (Lean CORE, 132 pairs) & 2-ord RT & Cov. & Cond. Err & Strict Inv & PT loss & PT$-$PW [95\% CI] \\
@@ -188,8 +182,13 @@ Judge (Lean CORE, 132 pairs) & 2-ord RT & Cov. & Cond. Err & Strict Inv & PT los
 \texttt{Qwen2.5-7B} & 0.246 & 0.523 & 0.014 & 0.008 & 0.462 & $+0.216$ $[+0.154, +0.277]$ \\
 \texttt{Qwen3-32B-AWQ} & 0.027 & 0.947 & 0.000 & 0.000 & --- & --- \\
 \bottomrule
-\end{tabular}%
-}
+\end{tabular}
 \caption{\textbf{Exp~20B (order-averaging policy \& pointwise vs.\ pairwise on 132 Lean CORE pairs):} 2-order random-tie-break loss (RT), abstention coverage, conditional error, strict inversion rate, pointwise 0--5 loss (PT), and paired PT$-$PW difference (5/6 significant).}
 \label{tab:exp20b}
 \end{table*}
+
+
+\paragraph{Prospective boundary test on synthetic one-line Lean specifications (\texttt{Exp~21}).}
+To test whether frozen property-audit selection transfers prospectively under selection uncertainty to brand-new tasks outside VeriBench, we authored 20 self-contained Lean~4.37.1 function-specification tasks with machine-checked strict weakenings and over-constraints (81 theorems, 0 \texttt{sorry}) and evaluated the four frozen frontier configurations (\texttt{gpt-6-astra} and \texttt{claude-opus-5-5} $\times$ \{\texttt{H1\_SINGLE}, \texttt{ENTAIL\_MED3}\}; 480 clean judgments, 0 invalid).
+All three preregistered hypotheses (\texttt{H21-prospective-weak}, \texttt{overc}, \texttt{combined}) are \texttt{NOT SUPPORTED}: on one-line specs, all four configurations achieve $0.000$ weakening loss (no ceiling ties), while over-constraining ties remain $0.500$ for both \texttt{gpt-6-astra} configurations and fall modestly from $0.300$ to $0.200$ for \texttt{claude-opus-5-5} (pooled 4-config $\Delta L_{\mathrm{overc}} = +0.034$ $[-0.300, +0.375]$; within \texttt{claude-opus-5-5} $+0.091$ $[0.000, +0.200]$).
+This bounds the scope of Exp~20C: prospective selection gains require multi-theorem formalizations where baseline rubrics exhibit non-zero ceiling-tie weakening loss.

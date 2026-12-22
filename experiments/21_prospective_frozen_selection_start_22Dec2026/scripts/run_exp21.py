@@ -114,8 +114,8 @@ def parse_scores(text: str, n: int) -> list[int]:
 
 def call_cli(backend: str, prompt: str, out_file: Path) -> str:
     env = {k: v for k, v in os.environ.items() if k not in SCRUB}
-    if backend == "stanford_codex":
-        env["CODEX_HOME"] = os.path.expanduser("~/.codex-su")
+    if backend in ("stanford_codex", "vals_codex"):
+        env["CODEX_HOME"] = os.path.expanduser("~/.codex-vals" if backend == "vals_codex" else "~/.codex-su")
         cmd = [
             "codex", "--ask-for-approval", "never", "exec",
             "--skip-git-repo-check", "--sandbox", "read-only",
@@ -182,6 +182,7 @@ def run_config(cfg_name: str, backend: str, rubric_name: str, rubric: str, n_rot
             rows_raw.append((rec["batch_id"], rec["rot"], slot, pid, byid[pid]["task"], byid[pid]["kind"], rubric_name, sc))
 
     out_csv = EXP_DIR / "results" / f"scores_{cfg_name}.csv"
+    out_csv.parent.mkdir(parents=True, exist_ok=True)
     with out_csv.open("w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["batch_id", "rot", "slot", "probe_id", "task", "kind", "rubric", "score_0_5"])

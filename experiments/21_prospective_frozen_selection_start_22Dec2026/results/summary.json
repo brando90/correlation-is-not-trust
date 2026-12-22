@@ -1,0 +1,151 @@
+{
+  "date": "2026-12-22",
+  "seed": 20261222,
+  "B": 2000,
+  "n_tasks": 20,
+  "frozen_selection_priors": {
+    "p_rps_picks_h1_astra": 0.669,
+    "p_rps_picks_h1_opus": 0.9275
+  },
+  "per_config": {
+    "astra_h1": {
+      "weak_loss": 0.0,
+      "weak_strict_inv": 0.0,
+      "weak_tie": 0.0,
+      "overc_loss": 0.5,
+      "overc_strict_inv": 0.0,
+      "overc_tie": 1.0,
+      "combined_loss": 0.25
+    },
+    "astra_entail": {
+      "weak_loss": 0.0,
+      "weak_strict_inv": 0.0,
+      "weak_tie": 0.0,
+      "overc_loss": 0.5,
+      "overc_strict_inv": 0.0,
+      "overc_tie": 1.0,
+      "combined_loss": 0.25
+    },
+    "opus_h1": {
+      "weak_loss": 0.0,
+      "weak_strict_inv": 0.0,
+      "weak_tie": 0.0,
+      "overc_loss": 0.3,
+      "overc_strict_inv": 0.0,
+      "overc_tie": 0.6,
+      "combined_loss": 0.15
+    },
+    "opus_entail": {
+      "weak_loss": 0.0,
+      "weak_strict_inv": 0.0,
+      "weak_tie": 0.0,
+      "overc_loss": 0.2,
+      "overc_strict_inv": 0.0,
+      "overc_tie": 0.4,
+      "combined_loss": 0.1
+    }
+  },
+  "contrasts": {
+    "weak": {
+      "pooled_4cfg": {
+        "rps_mean": 0.0,
+        "prop_mean": 0.0,
+        "diff_rps_minus_prop": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_prop_beats_rps": 0.0
+      },
+      "within_gpt_6_astra": {
+        "rps_mean": 0.0,
+        "prop_mean": 0.0,
+        "diff_rps_minus_prop": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_prop_beats_rps": 0.0
+      },
+      "within_claude_opus_5_5": {
+        "rps_mean": 0.0,
+        "prop_mean": 0.0,
+        "diff_rps_minus_prop": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_prop_beats_rps": 0.0
+      }
+    },
+    "overc": {
+      "pooled_4cfg": {
+        "rps_mean": 0.387775,
+        "prop_mean": 0.3535,
+        "diff_rps_minus_prop": 0.034275,
+        "ci95": [
+          -0.3,
+          0.375
+        ],
+        "p_prop_beats_rps": 0.4485
+      },
+      "within_gpt_6_astra": {
+        "rps_mean": 0.5,
+        "prop_mean": 0.5,
+        "diff_rps_minus_prop": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_prop_beats_rps": 0.0
+      },
+      "within_claude_opus_5_5": {
+        "rps_mean": 0.29275,
+        "prop_mean": 0.20153750000000004,
+        "diff_rps_minus_prop": 0.09121249999999999,
+        "ci95": [
+          0.0,
+          0.2
+        ],
+        "p_prop_beats_rps": 0.864
+      }
+    },
+    "combined": {
+      "pooled_4cfg": {
+        "rps_mean": 0.19808125000000001,
+        "prop_mean": 0.17548750000000002,
+        "diff_rps_minus_prop": 0.02259375,
+        "ci95": [
+          -0.15,
+          0.1875
+        ],
+        "p_prop_beats_rps": 0.464
+      },
+      "within_gpt_6_astra": {
+        "rps_mean": 0.25,
+        "prop_mean": 0.25,
+        "diff_rps_minus_prop": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_prop_beats_rps": 0.0
+      },
+      "within_claude_opus_5_5": {
+        "rps_mean": 0.14552500000000002,
+        "prop_mean": 0.09996250000000001,
+        "diff_rps_minus_prop": 0.0455625,
+        "ci95": [
+          0.0,
+          0.1
+        ],
+        "p_prop_beats_rps": 0.8575
+      }
+    }
+  },
+  "verdicts": {
+    "H21-prospective-weak": "NOT SUPPORTED",
+    "H21-prospective-overc": "NOT SUPPORTED",
+    "H21-prospective-combined": "NOT SUPPORTED"
+  }
+}
