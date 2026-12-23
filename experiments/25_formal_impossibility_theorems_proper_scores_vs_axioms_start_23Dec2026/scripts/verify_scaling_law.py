@@ -143,12 +143,7 @@ def make_figure(pairs: list[dict], power_ratios: dict) -> Path:
 
     xs = [p["abs_delta_v"] for p in pairs if p["abs_delta_v"] > 0]
     ys = [p["abs_delta_rps"] for p in pairs if p["abs_delta_v"] > 0]
-    ax.scatter(xs, ys, s=65, color="#1b7837", edgecolor="black", zorder=5, label="Empirical matched contrasts")
-    for p in pairs:
-        if p["abs_delta_v"] >= 0.15:
-            short = p["pair"].split(":")[-1].replace("_", " ")[:18]
-            ax.annotate(short, (p["abs_delta_v"], p["abs_delta_rps"]),
-                        xytext=(4, 6), textcoords="offset points", fontsize=7.5)
+    ax.scatter(xs, ys, s=65, color="#1b7837", edgecolor="black", zorder=5, label=f"Empirical matched contrasts (n={len(xs)})")
     ax.set_xlabel(r"Axiomatic violation gap $|\Delta V|$", fontsize=10)
     ax.set_ylabel(r"Human proper-score gap $|\Delta\mathrm{RPS}|$", fontsize=10)
     ax.set_title("A. Quadratic Excess RPS vs. Linear Axiom Gap", fontsize=11, fontweight="bold")

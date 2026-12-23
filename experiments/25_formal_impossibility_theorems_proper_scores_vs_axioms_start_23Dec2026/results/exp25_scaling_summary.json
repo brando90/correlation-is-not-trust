@@ -127,5 +127,5 @@
   "verdict_H25_lean": "SUPPORTED",
   "verdict_H25_scaling": "SUPPORTED",
   "figure": "experiments/25_formal_impossibility_theorems_proper_scores_vs_axioms_start_23Dec2026/figures/fig_exp25_quadratic_vs_linear.pdf",
-  "elapsed_s": 2.04
+  "elapsed_s": 1.78
 }

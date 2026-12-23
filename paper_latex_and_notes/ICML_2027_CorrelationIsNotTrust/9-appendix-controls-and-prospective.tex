@@ -275,11 +275,16 @@ On the first completed model (\texttt{Qwen3.6-27B}) in \texttt{Exp~22} (\texttt{
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.48\textwidth]{fig_exp29_helpsteer2_rubric_adversarial.png}
-\hfill
-\includegraphics[width=0.48\textwidth]{fig_exp30_cross_domain_synthesis.png}
-\caption{\textbf{Left (\texttt{Exp~29}, 2/2 frontier judges):} \texttt{HS2\_FACTCHECK\_GATE} fails \texttt{H29A} on both judges (human $\Delta\mathrm{RPS}=+0.0161$ Opus, $+0.0204$ Astra; n.s.\ paired $\Delta V_{\mathrm{contradict}}$) and retains $24.7\text{--}43.6\%$ tie-inclusive violations ($0\%$ strict $>$) without demonstrated NL uplift. \textbf{Right (\texttt{Exp~30}, 2/2 frontier judges):} Descriptive 4-domain synthesis and \textsc{HelpSteer2} pairwise loss collapse ($0.250\to 0.010$ Opus, $0/99$ audited; $0.305\to 0.025$ Astra, $1/99$ audited).}
-\label{fig:exp29}\label{fig:exp30}
+\includegraphics[width=0.92\textwidth]{fig_exp29_helpsteer2_rubric_adversarial.png}
+\caption{\textbf{Non-Lean rubric patching and NL adversarial wrappers on \textsc{HelpSteer2} (\texttt{Exp~29}, 2/2 frontier judges).} \texttt{HS2\_FACTCHECK\_GATE} fails \texttt{H29A} on both judges (human $\Delta\mathrm{RPS}=+0.0161$ Opus, $+0.0204$ Astra; n.s.\ paired $\Delta V_{\mathrm{contradict}}$) and retains $24.7\text{--}43.6\%$ tie-inclusive violations ($0\%$ strict $>$) without demonstrated NL uplift.}
+\label{fig:exp29}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig_exp30_cross_domain_synthesis.png}
+\caption{\textbf{Descriptive 4-domain synthesis and \textsc{HelpSteer2} ceiling-free pairwise comparison (\texttt{Exp~30}, 2/2 frontier judges).} Two-order forced-choice pairwise judging slashes loss ($0.250\to 0.010$ Opus, $0/99$ audited; $0.305\to 0.025$ Astra, $1/99$ audited).}
+\label{fig:exp30}
 \end{figure*}
 
 \paragraph{Adversarial gaming boundary (\texttt{Exp~26}) and cross-family mitigations (\texttt{Exp~28A}).}
