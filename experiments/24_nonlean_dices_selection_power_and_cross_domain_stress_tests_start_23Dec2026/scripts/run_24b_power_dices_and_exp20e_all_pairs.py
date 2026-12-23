@@ -151,7 +151,7 @@ def lean_exp20e_all_pairs() -> dict:
     X_wk = P["L"]["D1_weak_xfer"]
 
     out = {}
-    for label, c1, c2 in pairs:
+    for idx_pair, (label, c1, c2) in enumerate(pairs):
         s1 = su.stats_for(human[c1], full_mtr, full_mho)
         s2 = su.stats_for(human[c2], full_mtr, full_mho)
         full_eff = {m: float(s2[m] - s1[m]) for m in ("rps", "ce", "tvd", "spearman")}
@@ -169,7 +169,7 @@ def lean_exp20e_all_pairs() -> dict:
 
         curve = {}
         for n_ho in NS_LEAN_HUMAN:
-            rng = np.random.default_rng(SEED + n_ho * 1000 + abs(hash(label)) % 997)
+            rng = np.random.default_rng(SEED + n_ho * 1000 + idx_pair * 37)
             diffs = np.zeros((B, 4), float)
             for b in range(B):
                 chosen = rng.integers(0, len(ho_tasks), n_ho)
@@ -197,7 +197,7 @@ def lean_exp20e_all_pairs() -> dict:
         d_task = X_wk[i2, ok] - X_wk[i1, ok]
         lean_eff = float(d_task.mean())
         lean_curve = {}
-        rng_l = np.random.default_rng(SEED + 9000 + abs(hash(label)) % 997)
+        rng_l = np.random.default_rng(SEED + 9000 + idx_pair * 37)
         for n_l in NS_LEAN_PROBE:
             means = [float(rng_l.choice(d_task, size=n_l, replace=True).mean()) for _ in range(B)]
             se_l = float(np.std(means, ddof=1))

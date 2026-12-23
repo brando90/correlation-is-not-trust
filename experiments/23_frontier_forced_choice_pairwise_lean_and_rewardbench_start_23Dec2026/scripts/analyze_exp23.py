@@ -97,11 +97,15 @@ def summarize_stratum(by_pid: dict[str, dict], kinds: set[str], seed: int) -> di
         pf_it.append((p["cluster"], pf))
     cov = 1.0 - float(np.mean([v for _, v in flip_it]))
     cond_err = float(n_ci / max(len(pairs) - sum(int(v) for _, v in flip_it), 1))
+    n_clusters = len({p["cluster"] for p in pairs})
     return {
         "n_pairs": len(pairs),
+        "n_clusters": n_clusters,
         "n_ci": n_ci,
         "ci": cluster_boot(ci_it, seed),
         "cp95_upper_pair": cp_upper_95(n_ci, len(pairs)),
+        "cp95_upper_cluster": cp_upper_95(0, n_clusters) if n_ci == 0 else None,
+        "cp95_note": "cp95_upper_pair assumes independent pairs; cp95_upper_cluster treats clusters (tasks) as independent units for zero-event strata.",
         "flip": cluster_boot(flip_it, seed + 1),
         "acc": cluster_boot(acc_it, seed + 2),
         "rt_loss": cluster_boot(rt_it, seed + 3),

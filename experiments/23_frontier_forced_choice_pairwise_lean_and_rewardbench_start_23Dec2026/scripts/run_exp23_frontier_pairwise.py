@@ -2,7 +2,7 @@
 """Exp 23 runner: Frontier forced-choice pairwise judging (Lean 245 pairs & RewardBench 611 pairs).
 
 Uses the exact Exp 19 prompt templates and fixed single-pass regex _fill interpolator.
-Hard-bans agy/llama/pi:, scrubs all 5 API keys, enforces <80% Codex quota gate,
+Hard-bans agy/llama/pi:, scrubs all 5 API keys, enforces pre-call <80% Codex native meter check (and reactive limit failover on Claude),
 writes resumable checkpoints off-repo, and exports ONLY clean per-pair choice CSVs.
 """
 from __future__ import annotations

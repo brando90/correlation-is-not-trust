@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Exp 22 frontier judge runner (Codex CLI / Claude Code CLI, $0.00 extra spend, <80% guardrail).
+"""Exp 22 frontier judge runner (Codex CLI / Claude Code CLI, $0.00 extra spend).
+Codex enforces pre-call <80% native meter check; Claude enforces reactive usage-limit failover across profiles.
 
 Hard bans: agy, llama, pi:. Scrubs all 5 API keys from child environments.
 Resumable JSONL checkpointing off-repo; exports ONLY clean 8-column score CSV to results/.

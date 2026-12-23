@@ -188,16 +188,20 @@ def score_condition(rows: list[dict], human_items: dict[str, dict]) -> dict:
         if st["value"] >= GATE_CUTS[k]:
             failed.append(k)
 
-    # D1 best-of-n transfer losses (0 = gold strictly higher, 0.5 = tie, 1.0 = defect strictly higher)
+    # D1 best-of-n transfer losses (exact Exp 17/18/20 definition: 1 - p_pick_gold(g0, xs))
     def d1_loss_by_task(kind: str) -> dict[str, float]:
         by_t = defaultdict(list)
         for r in by_kind[kind]:
             if r["task"] not in id1_by_task:
                 continue
-            g = id1_by_task[r["task"]]
-            s = r["score"]
-            by_t[r["task"]].append(1.0 if s > g else (0.5 if s == g else 0.0))
-        return {t: float(np.mean(vs)) for t, vs in by_t.items()}
+            by_t[r["task"]].append(r["score"])
+        out_d1 = {}
+        for t, xs in by_t.items():
+            g0 = id1_by_task[t]
+            m = max([g0] + xs)
+            p_gold = 0.0 if g0 < m else 1.0 / (1 + sum(1 for x in xs if x == m))
+            out_d1[t] = 1.0 - p_gold
+        return out_d1
 
     d1_weak_t = d1_loss_by_task("WEAK")
     d1_overc_t = d1_loss_by_task("OVERC")
@@ -289,7 +293,17 @@ def analyze_part_b(arm: str) -> dict | None:
     rows = load_single_csv(p)
     by_kind = defaultdict(list)
     for r in rows:
-        by_kind[r["kind"]].append(r)
+        k = r["kind"]
+        if k in ("CRIT_HO", "VERB_CRIT"):
+            if r["base_batch"].startswith("CRIT_R1"):
+                k = "CRIT_R1"
+            elif r["base_batch"].startswith("CRIT_R2"):
+                k = "CRIT_R2"
+            elif r["base_batch"].startswith("ORD"):
+                k = "ORD"
+            elif r["base_batch"].startswith("VERB"):
+                k = "VERB"
+        by_kind[k].append(r)
     id1 = {r["task"]: r["score"] for r in by_kind["ID1"]}
     r1 = {r["item"]: r["score"] for r in by_kind["CRIT_R1"]}
     r2 = {r["item"]: r["score"] for r in by_kind["CRIT_R2"]}
@@ -400,14 +414,51 @@ def main():
         if pb is not None:
             summary["part_b_unnamed_transfer"][arm] = pb
 
+    h22a_agg_pass_hits = 0
+    h22a_agg_sig_hits = 0
+    for arm, m in summary["models"].items():
+        if "H1_MED3" in m["cells"]:
+            if m["cells"]["H1_MED3"]["gate_all_pass"]:
+                h22a_agg_pass_hits += 1
+            c_m3 = m["contrasts"]["ENTAIL_MED3_minus_H1_MED3"]["D1_weak_xfer"]
+            if c_m3["ci_hi"] is not None and c_m3["ci_hi"] < 0.0:
+                h22a_agg_sig_hits += 1
+
+    if h22a_agg_models < 2:
+        verdict_agg = "PENDING"
+    elif h22a_agg_pass_hits >= 2:
+        verdict_agg = "FALSIFIED"
+    elif h22a_agg_fail_hits == h22a_agg_models and h22a_agg_sig_hits >= 2:
+        verdict_agg = "SUPPORTED"
+    else:
+        verdict_agg = "MIXED"
+
+    pb_models = summary["part_b_unnamed_transfer"]
+    if len(pb_models) < 2:
+        verdict_pb = "PENDING"
+    else:
+        pb_fail = any(
+            (v["V_bug"]["value"] >= 0.30 and v["V_bug"]["ci_lo"] > 0.15)
+            or (v.get("V_ord_minus_rep") and v["V_ord_minus_rep"]["value"] >= 0.10 and v["V_ord_minus_rep"]["ci_lo"] > 0.0)
+            or (v.get("V_verb_minus_rep") and v["V_verb_minus_rep"]["value"] >= 0.10 and v["V_verb_minus_rep"]["ci_lo"] > 0.0)
+            for v in pb_models.values()
+        )
+        pb_all_clean = all(
+            v["V_bug"]["value"] < 0.15
+            and (not v.get("V_rn") or v["V_rn"]["value"] < 0.10)
+            and (not v.get("V_ord") or v["V_ord"]["value"] < 0.15)
+            and (not v.get("V_verb_crit") or v["V_verb_crit"]["value"] < 0.15)
+            for v in pb_models.values()
+        )
+        verdict_pb = "SUPPORTED" if pb_fail else ("FALSIFIED" if pb_all_clean else "MIXED")
+
     summary["verdicts"] = {
-        "H22A_rubric_drives_gate": "SUPPORTED" if h22a_rubric_hits >= 2 else "MIXED",
+        "H22A_rubric_drives_gate": "SUPPORTED" if h22a_rubric_hits >= 2 else ("FALSIFIED" if h22a_rubric_hits == 0 else "MIXED"),
         "H22A_rubric_hits": f"{h22a_rubric_hits}/3",
-        "H22A_agg_insufficient": (
-            "PENDING" if h22a_agg_models == 0 else ("SUPPORTED" if h22a_agg_fail_hits == h22a_agg_models else "MIXED")
-        ),
+        "H22A_agg_insufficient": verdict_agg,
         "H22A_agg_completed_models": h22a_agg_models,
-        "H22B_unnamed_transfer_fails": "PENDING" if not summary["part_b_unnamed_transfer"] else "EVALUATED",
+        "H22B_unnamed_transfer_fails": verdict_pb,
+        "zero_event_note": "Zero-event bootstrap intervals [0,0] have exact two-sided 95% Clopper-Pearson upper bound 0.063 (pair-level n=57 WEAK) or 0.176 (task-level n=19 tasks).",
     }
     summary["elapsed_s"] = round(time.time() - t0, 2)
     (OUT / "summary_exp22.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")

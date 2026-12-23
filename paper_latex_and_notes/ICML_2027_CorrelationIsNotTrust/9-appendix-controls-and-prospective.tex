@@ -218,7 +218,7 @@ Model & Condition & RPS & CE & TVD & Spearman & $V_{\mathrm{weak}}$ & $V_{\mathr
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.90\textwidth]{fig1_22a_rubric_vs_agg_2x2.png}
-\caption{\textbf{Rubric wording vs.\ 3-rotation median aggregation (\texttt{Exp~22 Part~A0}).} Single-call \texttt{ENTAIL\_SINGLE} (\texttt{rot0}) already eliminates weakening loss across all three models while leaving held-out human RPS unchanged or slightly worse.}
+\caption{\textbf{Rubric wording vs.\ 3-rotation median aggregation (\texttt{Exp~22 Part~A0}).} Single-call \texttt{ENTAIL\_SINGLE} (\texttt{rot0}) reduces weakening loss near zero ($0.000\text{--}0.018$) across all three models while human RPS passes TOST $\pm 0.02$ on \texttt{gpt-6-astra}, favors violating \texttt{H1\_SINGLE} ($94.2\%$) on \texttt{claude-opus-5-5}, and slightly improves \texttt{Qwen3.6-27B}.}
 \label{fig:exp22a0}
 \end{figure*}
 
@@ -236,6 +236,6 @@ Model & Condition & RPS & CE & TVD & Spearman & $V_{\mathrm{weak}}$ & $V_{\mathr
 
 
 \paragraph{Prospective boundary test on synthetic one-line Lean specifications (\texttt{Exp~21}).}
-To test whether frozen property-audit selection transfers prospectively under selection uncertainty to brand-new tasks outside VeriBench, we authored 20 self-contained Lean~4.37.1 function-specification tasks with machine-checked strict weakenings and over-constraints (81 theorems, 0 \texttt{sorry}) and evaluated the four frozen frontier configurations (\texttt{gpt-6-astra} and \texttt{claude-opus-5-5} $\times$ \{\texttt{H1\_SINGLE}, \texttt{ENTAIL\_MED3}\}; 480 clean judgments, 0 invalid).
+To test whether frozen property-audit selection transfers prospectively under selection uncertainty to brand-new tasks outside \RepoBenchmark{}, we authored 20 self-contained Lean~4.37.1 function-specification tasks with machine-checked strict weakenings and over-constraints (81 theorems, 0 \texttt{sorry}) and evaluated the four frozen frontier configurations (\texttt{gpt-6-astra} and \texttt{claude-opus-5-5} $\times$ \{\texttt{H1\_SINGLE}, \texttt{ENTAIL\_MED3}\}; 480 clean judgments, 0 invalid).
 All three preregistered hypotheses (\texttt{H21-prospective-weak}, \texttt{overc}, \texttt{combined}) are \texttt{NOT SUPPORTED}: on one-line specs, all four configurations achieve $0.000$ weakening loss (no ceiling ties), while over-constraining decision losses remain $0.500$ ($1.00$ tie rate) for both \texttt{gpt-6-astra} configurations and fall modestly from $0.300$ ($0.60$ tie rate) to $0.200$ ($0.40$ tie rate) for \texttt{claude-opus-5-5} (pooled 4-config $\Delta L_{\mathrm{overc}} = +0.034$ $[-0.300, +0.375]$; within \texttt{claude-opus-5-5} $+0.091$ $[0.000, +0.200]$).
 This bounds the scope of Exp~20C: prospective selection gains did not materialize on one-line synthetic specs where baseline rubrics already attain $0.000$ weakening loss, indicating that prospective tests should target richer multi-theorem formalizations where baseline ceiling ties occur.

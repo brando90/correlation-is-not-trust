@@ -130,15 +130,15 @@ def main():
     seen_crit_batches = set()
     prop_pool = []
     for b in e10_batches:
+        bid = b["batch_id"]
         pids = list(b["probe_ids"])
-        kinds = {e10_probes[pid]["kind"] for pid in pids}
-        # Exact factorial batches (CRIT_R1, CRIT_R2, ORD, VERB)
-        if kinds <= {"CRIT_R1", "CRIT_R2", "ORD", "VERB"}:
+        # Exact Exp 10 factorial batches (CRIT_R1, CRIT_R2, ORD, VERB) identified by batch_id prefix
+        if bid.startswith(("CRIT_R1", "CRIT_R2", "ORD", "VERB")):
             items = [e10_probes[pid] for pid in pids]
             prompt = build_prompt_with_rubric(rubric_entail, items)
             part_b_calls.append({
-                "call_id": b["batch_id"],
-                "batch_id": b["batch_id"],
+                "call_id": bid,
+                "batch_id": bid,
                 "n_items": len(items),
                 "prompt": prompt,
                 "prompt_sha256": sha256_text(prompt),
@@ -154,7 +154,7 @@ def main():
                     for i, it in enumerate(items)
                 ],
             })
-            seen_crit_batches.add(b["batch_id"])
+            seen_crit_batches.add(bid)
 
     # Collect ID1, BUG, RN probes and pack into task-disjoint batches of size <= 5
     for pid, p in sorted(e10_probes.items()):
