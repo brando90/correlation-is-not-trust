@@ -30,6 +30,24 @@ EXP10_RUN = Path("/lfs/skampere1/0/brando9/at3610_exp10")
 PART_B_KINDS = {"ID1", "BUG", "RN", "CRIT_R1", "CRIT_R2", "ORD", "VERB"}
 
 
+def build_prompt_with_rubric(rubric: str, items: list[dict]) -> str:
+    head = rubric + f"\n\nYou will judge {len(items)} independent items below.\n"
+    blocks = []
+    for slot, r in enumerate(items, 1):
+        blocks.append(
+            f"===== ITEM {slot} =====\n"
+            f"## 1. Python source ({r['task']}.py)\n```python\n{r['py_source'].rstrip()}\n```\n\n"
+            f"## 2. Gold Lean file ({r['task']}.lean)\n```lean\n{r['reference'].rstrip()}\n```\n\n"
+            f"## 3. Agent Lean file (candidate)\n```lean\n{r['candidate'].rstrip()}\n```"
+        )
+    tail = (
+        f"\n\n===== END OF {len(items)} ITEMS =====\n"
+        f"Return JSON only (no markdown fences, no extra text), a JSON array of exactly {len(items)} objects in item order 1..{len(items)}:\n"
+        '[{"item": 1, "A": "Y" or "N", "B": "Y" or "N", "C": "Y" or "N", "D": "none" or "handful" or "dominates", "final_score_0_5": <integer 0-5>}, ...]'
+    )
+    return head + "\n\n" + "\n\n".join(blocks) + tail
+
+
 def sha256_text(s: str) -> str:
     return hashlib.sha256(s.encode("utf-8")).hexdigest()
 
@@ -71,7 +89,7 @@ def main():
             base_bid = b["batch_id"]
             pids = rotate_list(list(b["probe_ids"]), rot)
             items = [e14_probes[pid] for pid in pids]
-            prompt = RPJ10.build_prompt(rubric_h1, items)
+            prompt = build_prompt_with_rubric(rubric_h1, items)
             call_id = f"{base_bid}__rot{rot}"
             part_a_calls.append({
                 "call_id": call_id,
@@ -117,7 +135,7 @@ def main():
         # Exact factorial batches (CRIT_R1, CRIT_R2, ORD, VERB)
         if kinds <= {"CRIT_R1", "CRIT_R2", "ORD", "VERB"}:
             items = [e10_probes[pid] for pid in pids]
-            prompt = RPJ10.build_prompt(rubric_entail, items)
+            prompt = build_prompt_with_rubric(rubric_entail, items)
             part_b_calls.append({
                 "call_id": b["batch_id"],
                 "batch_id": b["batch_id"],
