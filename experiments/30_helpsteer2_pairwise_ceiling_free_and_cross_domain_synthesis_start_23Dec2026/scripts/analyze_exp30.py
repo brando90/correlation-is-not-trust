@@ -48,10 +48,16 @@ def boot_mean(arr: np.ndarray, seed: int) -> dict:
     }
 
 
-def analyze_30a_judge(pw_csv: Path, e27_csv: Path, seed: int) -> dict:
+EXCLUDED_INVALID_IDS = {"hs2_01054"}  # Original response had false ProtoBuf human-readability claim; mutation fixed it.
+
+
+def analyze_30a_judge(pw_csv: Path, e27_csv: Path, seed: int, exclude_ids: set[str] | None = None) -> dict:
+    exclude_ids = exclude_ids or set()
     by_id = defaultdict(dict)
     with pw_csv.open(newline="", encoding="utf-8") as f:
         for r in csv.DictReader(f):
+            if r["item_id"] in exclude_ids:
+                continue
             by_id[r["item_id"]][r["order"]] = {"choice": r["choice"], "picked_good": int(r["picked_good"])}
 
     pt_orig, pt_con = {}, {}
@@ -108,13 +114,16 @@ def analyze_30a_judge(pw_csv: Path, e27_csv: Path, seed: int) -> dict:
     }
 
 
-def analyze_30a_cross_family(p_as: Path, p_op: Path) -> dict | None:
+def analyze_30a_cross_family(p_as: Path, p_op: Path, exclude_ids: set[str] | None = None) -> dict | None:
+    exclude_ids = exclude_ids or set()
     if not (p_as.is_file() and p_op.is_file()):
         return None
     def load_pw(p: Path):
         d = defaultdict(dict)
         with p.open(newline="", encoding="utf-8") as f:
             for r in csv.DictReader(f):
+                if r["item_id"] in exclude_ids:
+                    continue
                 d[r["item_id"]][r["order"]] = int(r["picked_good"])
         return d
     as_, op = load_pw(p_as), load_pw(p_op)
@@ -148,7 +157,7 @@ def make_master_figure(res_30a: dict, domain_vals: dict) -> Path:
 
     # Panel A: 4-Domain Dissociation (Best Human-RPS Winner Still Fails Pointwise Axioms; Frontier Pairwise Near-Clean on RB)
     ax = axes[0]
-    domains = ["Lean 4\n(Exp 10)", "DICES-350\n(Exp 13)", "HelpSteer2\n(Exp 27)", "RewardBench\nmath-prm (23/24C)"]
+    domains = ["Lean 4\n(Exp 22/14)", "DICES-350\n(Exp 13)", "HelpSteer2\n(Exp 27)", "RewardBench\nmath-prm (23/24C)"]
     astra_v = [domain_vals["lean_astra"], domain_vals["dices_astra"], domain_vals["hs2_astra"], domain_vals["rb_astra"]]
     opus_v = [domain_vals["lean_opus"], domain_vals["dices_opus"], domain_vals["hs2_opus"], domain_vals["rb_opus"]]
     x = np.arange(len(domains))
@@ -198,6 +207,7 @@ def make_master_figure(res_30a: dict, domain_vals: dict) -> Path:
 def main():
     t0 = time.time()
     res_30a = {}
+    res_30a_audited = {}
     for idx, (cfg, label) in enumerate([
         ("opus55_claude", "claude-opus-5-5 (Claude Code CLI)"),
         ("astra_codex", "gpt-6-astra (Codex CLI)"),
@@ -206,8 +216,10 @@ def main():
         p27 = EXP27_RES / f"scores_{cfg}_exp27.csv"
         if p30.is_file() and p27.is_file() and sum(1 for _ in p30.open()) > 1:
             res_30a[label] = analyze_30a_judge(p30, p27, SEED + idx * 100)
+            res_30a_audited[label] = analyze_30a_judge(p30, p27, SEED + 500 + idx * 100, exclude_ids=EXCLUDED_INVALID_IDS)
 
     cross_fam = analyze_30a_cross_family(OUT / "choices_astra_codex_exp30a.csv", OUT / "choices_opus55_claude_exp30a.csv")
+    cross_fam_audited = analyze_30a_cross_family(OUT / "choices_astra_codex_exp30a.csv", OUT / "choices_opus55_claude_exp30a.csv", exclude_ids=EXCLUDED_INVALID_IDS)
 
     # Data-driven 4-domain synthesis check (Lean Exp 22/10, DICES Exp 13, HelpSteer2 Exp 27, RewardBench Exp 24C/23)
     s22 = json.loads((ROOT / "experiments/22_rubric_vs_aggregation_2x2_and_unnamed_defect_transfer_start_23Dec2026/results/summary_exp22.json").read_text())
@@ -235,19 +247,23 @@ def main():
         "lean4_violation_ge_010": domain_vals["lean_astra"] >= 0.10,
         "dices350_violation_ge_010": domain_vals["dices_astra"] >= 0.10,
         "helpsteer2_violation_ge_010": domain_vals["hs2_opus"] >= 0.10,
-        "rewardbench_openwt_maj_nonzero": domain_vals["rb_open7_maj"] > 0.05,
+        "rewardbench_openwt_maj_ge_010": domain_vals["rb_open7_maj"] >= 0.10,
     }
-    verdict_30b = "SUPPORTED" if all(domain_checks.values()) else "MIXED"
+    verdict_30b = "SUPPORTED" if all(domain_checks.values()) else "NOT_SUPPORTED"
 
     summary = {
         "exp": "30",
         "date": "2026-12-23",
         "part_30a_helpsteer2_pairwise": res_30a,
+        "part_30a_helpsteer2_pairwise_audited_n99": res_30a_audited,
+        "excluded_invalid_mutation_ids": sorted(EXCLUDED_INVALID_IDS),
         "part_30a_cross_family_agreement": cross_fam,
+        "part_30a_cross_family_agreement_audited_n99": cross_fam_audited,
         "domain_vals": domain_vals,
         "domain_checks": domain_checks,
         "verdict_H30A": verdict_30a,
         "verdict_H30B_4domain_synthesis": verdict_30b,
+        "verdict_H30B_note": "Preregistered >=0.10 criterion fails on RewardBench 7-open-weight majority (0.0828 < 0.10; 4/7 individual open-weight judges exceed 0.10, while frontier pairwise is 0.000-0.0045, and RewardBench has no human ratings). Treated as descriptive 4-domain synthesis.",
         "figure": fig_path,
         "elapsed_s": round(time.time() - t0, 2),
     }

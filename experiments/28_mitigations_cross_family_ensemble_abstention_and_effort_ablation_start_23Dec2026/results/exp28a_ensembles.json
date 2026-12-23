@@ -1432,7 +1432,12 @@
       "opus_strict_inv": 0.0044742729306487695,
       "astra_strict_inv": 0.0,
       "cross_family_agree_coverage": 0.9910514541387024,
+      "n_agree": 443,
       "cross_family_agree_strict_inv": 0.0,
+      "cross_family_agree_cp95": [
+        0.0,
+        0.008292467878083916
+      ],
       "n_joint_strict_inv": 0
     },
     "hep-python": {
@@ -1440,7 +1445,12 @@
       "opus_strict_inv": 0.0,
       "astra_strict_inv": 0.0,
       "cross_family_agree_coverage": 1.0,
+      "n_agree": 164,
       "cross_family_agree_strict_inv": 0.0,
+      "cross_family_agree_cp95": [
+        0.0,
+        0.022242082203801514
+      ],
       "n_joint_strict_inv": 0
     }
   },
@@ -1451,5 +1461,5 @@
     "helpsteer2_min_and_mean_preserve_RPS_le_002": true
   },
   "figure": "experiments/28_mitigations_cross_family_ensemble_abstention_and_effort_ablation_start_23Dec2026/figures/fig_exp28a_pareto.pdf",
-  "elapsed_s": 3.03
+  "elapsed_s": 2.87
 }

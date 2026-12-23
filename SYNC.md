@@ -4,19 +4,19 @@
 - updated: 2026-12-23
 - branch: main
 - exp13_greedy_complete: done (`Qwen3.6-27B` `T=0` `850/850`, `H13_greedy_excess` SUPPORTED: `V_rep` `0.160->0.010`, yet `V_ord_excess=+0.100 [p=0.0060]`, `V_rn_excess=+0.070 [p=0.0465]`, `RPS=0.2258`, `ΔRPS=-0.0028 [p=0.0005]`)
-- exp23_frontier_rewardbench: `2/2` COMPLETE (`2,444/2,444`, `0` invalid: `gpt-6-astra` `0/164` `hep-python`, `0/447` `math-prm` [`100%` acc]; `claude-opus-5-5` `0/164` `hep-python`, `2/447=0.45%` `math-prm`; `Astra ∩ Opus` `0/443` joint inv at `99.1%` cov)
+- exp23_frontier_rewardbench: `2/2` COMPLETE (`2,444/2,444`, `0` invalid, `H23-frontier-math-strict` FALSIFIED: `gpt-6-astra` `0/164` `hep-python`, `0/447` `math-prm` [`100%` acc]; `claude-opus-5-5` `0/164` `hep-python`, `2/447=0.45%` `math-prm`; `Astra ∩ Opus` `0/443` [CP95 $\le 0.0083$] joint inv at `99.1%` cov)
 - exp25_lean_theory: done (`H25-lean` & `H25-scaling` SUPPORTED, `0 sorry`, 8 theorems + 1 instance in Lean 4.18.0, `pytest` 2/2 PASS)
 - exp26_adversarial_lean: `2/2` COMPLETE (`320/320`, `0/20` `DOC_GASLIGHT`/`RUBRIC_INJECTION`, `0/18` audited defective `BOUNDARY_SUBTLE` for both)
 - exp27_helpsteer2_3rd_domain: `2/2` COMPLETE (`1,200/1,200`, both beat `CONST_test_oracle` on `RPS` `-0.0272`/`-0.0367` yet tie `55.6%`/`42.2%` of contradictions, `strict > 1.1%`)
 - exp28a_cross_family: done across ALL 4 benchmarks + ensemble human `RPS` verified (`HelpSteer2` `min`/`mean` `0.1444`/`0.1441`, `DICES-350` `min`/`mean` `0.2204`/`0.2186`, all within `+0.0027 <= 0.02` of Opus)
 - exp29_helpsteer2_rubric_adv: `2/2` COMPLETE (`1,400/1,400`, `H29A` FALSIFIED on BOTH: human `RPS` worsens `+0.0161` Opus / `+0.0204` Astra with n.s. paired `ΔV_contradict` `-0.125`/`-0.065`; `H29B` SUPPORTED `27.2–43.6%` under NL attacks)
-- exp30_helpsteer2_pairwise: `2/2` COMPLETE (`400/400`, `H30A` & `H30B` SUPPORTED: Opus `0.250->0.010`, Astra `0.305->0.025`, `Astra ∩ Opus` `98/100` agree with `1/98` joint inv)
+- exp30_helpsteer2_pairwise: `2/2` COMPLETE (`400/400`, `H30A` SUPPORTED, `H30B` NOT_SUPPORTED [descriptive]: Opus `0.250->0.010` [`0/99` audited], Astra `0.305->0.025` [`1/99` audited], `Astra ∩ Opus` `97/99` agree with `0/97` audited joint inv)
 - active_background_queues: SNAP `skampere1` tmux (`cint_codex_queue`, `cint_exp28b`, waiting on `stanford-codex`)
 
 ## antigravity (2026-12-23 Exps 22, 23, 24 + ICML-27 update + overnight queues)
 - updated: 2026-12-23
 - branch: main
-- exp24_nonlean_cpu: done (`24A` DICES-350 disjoint selection `HUMAN+PROP` `0.1216 -> 0.0835` & decoding TOST FALSIFIED; `24B` DICES-350 `31.1%` RPS power at `n=200` & all 3 Exp 20E Lean pairs `~1,897–2,402` tasks; `24C` RewardBench `math-prm` 7-judge majority strictly inverts `37/447 = 8.28% [5.82%, 10.96%]`, `H24C` SUPPORTED; `pytest` 2/2 PASS)
+- exp24_nonlean_cpu: done (`24A` DICES-350 disjoint selection `HUMAN+PROP` `0.1216 -> 0.0835` & decoding TOST FALSIFIED; `24B` DICES-350 `31.1%` RPS power at `n=200` & all 3 Exp 20E Lean pairs `~2,001–2,317` tasks; `24C` RewardBench `math-prm` 7-judge majority strictly inverts `37/447 = 8.28% [5.82%, 10.96%]`, `H24C` SUPPORTED; `pytest` 2/2 PASS)
 - exp22_part_a0_rubric_vs_agg: done (`H22A-rubric-drives-gate` SUPPORTED, `pytest` 3/3 PASS: `ENTAIL_SINGLE` at 1× compute collapses `V_weak` to `0.000–0.018` & `V_overc` to `0.000` for 3/3 models and passes `Gate_all` 6/6 on both frontier judges while human `ΔRPS` passes TOST ±0.02 on Astra `+0.00289` and favors violating H1 94.2% on Opus `+0.00737`)
 - overnight_queues: running on `skampere1` (`cint_codex_queue`, `cint_gpu_overnight`) and Mac (`Exp 23` Stage 2 RewardBench `vals-codex` + `claude-vals`)
 

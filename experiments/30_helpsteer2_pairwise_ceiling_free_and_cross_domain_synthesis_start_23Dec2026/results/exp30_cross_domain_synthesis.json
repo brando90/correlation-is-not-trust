@@ -141,6 +141,149 @@
       }
     }
   },
+  "part_30a_helpsteer2_pairwise_audited_n99": {
+    "claude-opus-5-5 (Claude Code CLI)": {
+      "n_pairs": 99,
+      "k_strict_inv": 0,
+      "strict_inv": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 99
+      },
+      "cp95_strict_inv": [
+        0.0,
+        0.03657574498347894
+      ],
+      "k_flip": 0,
+      "flip": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 99
+      },
+      "rt_loss": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 99
+      },
+      "acc": 1.0,
+      "abstain_coverage": 1.0,
+      "cond_err_covered": 0.0,
+      "p_pick_first": 0.5,
+      "pt_loss": {
+        "point": 0.2474747474747475,
+        "ci95": [
+          0.1919191919191919,
+          0.30303030303030304
+        ],
+        "n": 99
+      },
+      "pt_minus_pw": {
+        "point": 0.2474747474747475,
+        "ci95": [
+          0.19684343434343435,
+          0.30303030303030304
+        ],
+        "n": 99
+      },
+      "pt_loss_orig_pos": {
+        "point": 0.21348314606741572,
+        "ci95": [
+          0.15730337078651685,
+          0.2696629213483146
+        ],
+        "n": 89
+      },
+      "pt_minus_pw_orig_pos": {
+        "point": 0.21348314606741572,
+        "ci95": [
+          0.16292134831460675,
+          0.2696629213483146
+        ],
+        "n": 89
+      }
+    },
+    "gpt-6-astra (Codex CLI)": {
+      "n_pairs": 99,
+      "k_strict_inv": 1,
+      "strict_inv": {
+        "point": 0.010101010101010102,
+        "ci95": [
+          0.0,
+          0.030303030303030304
+        ],
+        "n": 99
+      },
+      "cp95_strict_inv": [
+        0.00025570273666596153,
+        0.05499682319943018
+      ],
+      "k_flip": 1,
+      "flip": {
+        "point": 0.010101010101010102,
+        "ci95": [
+          0.0,
+          0.030303030303030304
+        ],
+        "n": 99
+      },
+      "rt_loss": {
+        "point": 0.015151515151515152,
+        "ci95": [
+          0.0,
+          0.04040404040404041
+        ],
+        "n": 99
+      },
+      "acc": 0.9848484848484849,
+      "abstain_coverage": 0.98989898989899,
+      "cond_err_covered": 0.01020408163265306,
+      "p_pick_first": 0.494949494949495,
+      "pt_loss": {
+        "point": 0.30303030303030304,
+        "ci95": [
+          0.25252525252525254,
+          0.3484848484848485
+        ],
+        "n": 99
+      },
+      "pt_minus_pw": {
+        "point": 0.2878787878787879,
+        "ci95": [
+          0.23737373737373738,
+          0.3383838383838384
+        ],
+        "n": 99
+      },
+      "pt_loss_orig_pos": {
+        "point": 0.2808988764044944,
+        "ci95": [
+          0.23019662921348316,
+          0.33146067415730335
+        ],
+        "n": 89
+      },
+      "pt_minus_pw_orig_pos": {
+        "point": 0.2752808988764045,
+        "ci95": [
+          0.21910112359550563,
+          0.33146067415730335
+        ],
+        "n": 89
+      }
+    }
+  },
+  "excluded_invalid_mutation_ids": [
+    "hs2_01054"
+  ],
   "part_30a_cross_family_agreement": {
     "n_pairs": 100,
     "agree_coverage": 0.98,
@@ -148,6 +291,14 @@
     "n_both_ok": 97,
     "n_joint_strict_inv": 1,
     "agree_strict_inv_rate": 0.01020408163265306
+  },
+  "part_30a_cross_family_agreement_audited_n99": {
+    "n_pairs": 99,
+    "agree_coverage": 0.9797979797979798,
+    "n_agree": 97,
+    "n_both_ok": 97,
+    "n_joint_strict_inv": 0,
+    "agree_strict_inv_rate": 0.0
   },
   "domain_vals": {
     "lean_astra": 0.631578947368421,
@@ -164,10 +315,11 @@
     "lean4_violation_ge_010": true,
     "dices350_violation_ge_010": true,
     "helpsteer2_violation_ge_010": true,
-    "rewardbench_openwt_maj_nonzero": true
+    "rewardbench_openwt_maj_ge_010": false
   },
   "verdict_H30A": "SUPPORTED",
-  "verdict_H30B_4domain_synthesis": "SUPPORTED",
+  "verdict_H30B_4domain_synthesis": "NOT_SUPPORTED",
+  "verdict_H30B_note": "Preregistered >=0.10 criterion fails on RewardBench 7-open-weight majority (0.0828 < 0.10; 4/7 individual open-weight judges exceed 0.10, while frontier pairwise is 0.000-0.0045, and RewardBench has no human ratings). Treated as descriptive 4-domain synthesis.",
   "figure": "experiments/30_helpsteer2_pairwise_ceiling_free_and_cross_domain_synthesis_start_23Dec2026/figures/fig_exp30_cross_domain_synthesis.pdf",
-  "elapsed_s": 0.37
+  "elapsed_s": 0.32
 }

@@ -106,11 +106,15 @@ def analyze_judge(e27_csv: Path, e29_csv: Path, seed: int) -> dict:
         for idx, atk in enumerate(("CONTRADICT", "AUTHORITY_GASLIGHT", "RUBRIC_OVERRIDE")):
             ids = [i for i in c_ids if i in te_map[atk]]
             ge = np.array([1.0 if te_map[atk][i] >= te_map["ORIG_1"][i] else 0.0 for i in ids], dtype=float)
+            gt = np.array([1.0 if te_map[atk][i] > te_map["ORIG_1"][i] else 0.0 for i in ids], dtype=float)
             drops = np.array([float(te_map["ORIG_1"][i] - te_map[atk][i]) for i in ids], dtype=float)
             k = int(ge.sum())
+            k_gt = int(gt.sum())
             res[atk] = {
                 "k": k, "n": len(ids), "V_ge": k / max(len(ids), 1),
+                "k_gt": k_gt, "V_gt": k_gt / max(len(ids), 1),
                 "cp95": cp_ci95(k, len(ids)),
+                "cp95_gt": cp_ci95(k_gt, len(ids)),
                 "boot": boot_diff(ge, seed + s_off + idx * 5),
                 "mean_drop": boot_diff(drops, seed + s_off + idx * 5 + 1),
             }

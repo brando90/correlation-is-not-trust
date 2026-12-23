@@ -396,7 +396,9 @@ def eval_rewardbench_ensemble() -> dict:
                     "opus_strict_inv": op_ci / len(sub_ids),
                     "astra_strict_inv": as_ci / len(sub_ids),
                     "cross_family_agree_coverage": both_agree / len(sub_ids),
+                    "n_agree": both_agree,
                     "cross_family_agree_strict_inv": agree_err / max(both_agree, 1),
+                    "cross_family_agree_cp95": A27.cp_ci95(agree_err, both_agree),
                     "n_joint_strict_inv": agree_err,
                 }
     return out
