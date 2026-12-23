@@ -173,7 +173,7 @@ def main():
             packed.append([p])
     for idx, items in enumerate(packed):
         bid = f"UNNAMED_PROP_{idx:03d}"
-        prompt = RPJ10.build_prompt(rubric_entail, items)
+        prompt = build_prompt_with_rubric(rubric_entail, items)
         part_b_calls.append({
             "call_id": bid,
             "batch_id": bid,
