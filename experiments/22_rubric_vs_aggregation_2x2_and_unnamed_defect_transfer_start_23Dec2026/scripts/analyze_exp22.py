@@ -95,13 +95,13 @@ def load_single_csv(path: Path, rot_filter: str | None = None) -> list[dict]:
 
 
 def aggregate_med3(rows_all: list[dict]) -> list[dict]:
-    """Group by probe_id and take exact Exp 14 median_score across rotations."""
-    by_pid: dict[str, list[dict]] = defaultdict(list)
+    """Group by (base_batch, probe_id) and take exact Exp 14 median_score across rotations."""
+    by_key: dict[tuple[str, str], list[dict]] = defaultdict(list)
     for r in rows_all:
-        by_pid[r["probe_id"]].append(r)
+        by_key[(r["base_batch"], r["probe_id"])].append(r)
     out = []
-    for pid in sorted(by_pid):
-        grp = by_pid[pid]
+    for k in sorted(by_key):
+        grp = by_key[k]
         meta = dict(grp[0])
         meta["score"] = median_score([g["score"] for g in grp])
         meta["n_rot"] = len(grp)
