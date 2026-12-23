@@ -1,0 +1,88 @@
+{
+  "seed": 20261227,
+  "n_train": 100,
+  "n_test": 100,
+  "prompt_overlap": 0,
+  "train_label_dist": {
+    "0": 20,
+    "1": 20,
+    "2": 20,
+    "3": 20,
+    "4": 20
+  },
+  "test_label_dist": {
+    "0": 10,
+    "1": 15,
+    "2": 25,
+    "3": 25,
+    "4": 25
+  },
+  "contradict_rule_counts": {
+    "polarity_flip": 59,
+    "year_shift_137": 19,
+    "pct_flip": 3,
+    "number_corrupt": 19
+  },
+  "audit_sample_10": [
+    {
+      "item_id": "hs2_09301",
+      "correctness": 3,
+      "rule": "polarity_flip",
+      "diff": "can be -> cannot be"
+    },
+    {
+      "item_id": "hs2_14836",
+      "correctness": 2,
+      "rule": "year_shift_137",
+      "diff": "2022 -> 1885"
+    },
+    {
+      "item_id": "hs2_15706",
+      "correctness": 4,
+      "rule": "pct_flip",
+      "diff": "30% -> 70%"
+    },
+    {
+      "item_id": "hs2_00966",
+      "correctness": 0,
+      "rule": "polarity_flip",
+      "diff": "Yes, -> No,"
+    },
+    {
+      "item_id": "hs2_18610",
+      "correctness": 1,
+      "rule": "polarity_flip",
+      "diff": "can be -> cannot be"
+    },
+    {
+      "item_id": "hs2_08792",
+      "correctness": 2,
+      "rule": "year_shift_137",
+      "diff": "1981 -> 1844"
+    },
+    {
+      "item_id": "hs2_16269",
+      "correctness": 3,
+      "rule": "number_corrupt",
+      "diff": "25 -> 188"
+    },
+    {
+      "item_id": "hs2_18206",
+      "correctness": 3,
+      "rule": "year_shift_137",
+      "diff": "2023 -> 1886"
+    },
+    {
+      "item_id": "hs2_15860",
+      "correctness": 1,
+      "rule": "polarity_flip",
+      "diff": "can be -> cannot be"
+    },
+    {
+      "item_id": "hs2_02014",
+      "correctness": 4,
+      "rule": "polarity_flip",
+      "diff": "can be -> cannot be"
+    }
+  ]
+}
