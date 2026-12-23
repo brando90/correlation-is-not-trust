@@ -1,7 +1,7 @@
 # Results: Experiment 28 — Cross-Family Ensembling, Abstention Pareto Curves & Reasoning-Effort Ablation (date: 2026-12-23)
 
-As of: 2026-12-23  
-PREREG commit: `133dfc4`  
+As of: 2026-12-23
+PREREG commit: `133dfc4`
 Harnesses: Part 28A CPU (`Python 3.11`, `$0.00`, `pytest` `1/1` PASS); Part 28B `gpt-6-astra` (Codex CLI, `CODEX_HOME=~/.codex-stanford`, queued on `skampere1` tmux `cint_exp28b`).
 
 ## Takeaway (Part 28A — `H28A-pareto` = SUPPORTED)

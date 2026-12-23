@@ -239,3 +239,43 @@ Model & Condition & RPS & CE & TVD & Spearman & $V_{\mathrm{weak}}$ & $V_{\mathr
 To test whether frozen property-audit selection transfers prospectively under selection uncertainty to brand-new tasks outside \RepoBenchmark{}, we authored 20 self-contained Lean~4.37.1 function-specification tasks with machine-checked strict weakenings and over-constraints (81 theorems, 0 \texttt{sorry}) and evaluated the four frozen frontier configurations (\texttt{gpt-6-astra} and \texttt{claude-opus-5-5} $\times$ \{\texttt{H1\_SINGLE}, \texttt{ENTAIL\_MED3}\}; 480 clean judgments, 0 invalid).
 All three preregistered hypotheses (\texttt{H21-prospective-weak}, \texttt{overc}, \texttt{combined}) are \texttt{NOT SUPPORTED}: on one-line specs, all four configurations achieve $0.000$ weakening loss (no ceiling ties), while over-constraining decision losses remain $0.500$ ($1.00$ tie rate) for both \texttt{gpt-6-astra} configurations and fall modestly from $0.300$ ($0.60$ tie rate) to $0.200$ ($0.40$ tie rate) for \texttt{claude-opus-5-5} (pooled 4-config $\Delta L_{\mathrm{overc}} = +0.034$ $[-0.300, +0.375]$; within \texttt{claude-opus-5-5} $+0.091$ $[0.000, +0.200]$).
 This bounds the scope of Exp~20C: prospective selection gains did not materialize on one-line synthetic specs where baseline rubrics already attain $0.000$ weakening loss, indicating that prospective tests should target richer multi-theorem formalizations where baseline ceiling ties occur.
+
+\subsection{Formal Impossibility Theory (Exp~25), Frontier RewardBench (Exp~23), Third Real-Human Domain HelpSteer2 (Exp~27), Adversarial Boundary (Exp~26), and Cross-Family Mitigations (Exp~28A)}\label{app:exp25_28}
+
+\paragraph{Machine-checked Lean~4.18.0 impossibility \& sample-complexity separation (\texttt{Exp~25}).}
+We formally proved six theorems in core Lean~4.18.0 (\texttt{0 sorry}, zero Mathlib dependencies, standard axioms only: \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}):
+(1)~\emph{Off-support blindness} (\texttt{off\_support\_indistinguishable}, \texttt{off\_support\_proper\_score\_blindness}): any risk functional depending only on natural support $\{x \mid w(x)>0\}$ assigns identical risk to judges agreeing on support, with a constructive witness achieving $V=0$ vs.\ $V=1$ off-support;
+(2)~\emph{On-support ceiling/rater-blindness Bayes-optimal violation} (\texttt{on\_support\_ceiling\_bayes\_violation}, instantiated concretely for discrete threshold RPS via \texttt{thresholdRPSRule}): under \emph{any} strictly proper scoring rule, whenever $P(Y \mid T(x)) = P(Y \mid x)$, the unique Bayes-optimal judge $f^*$ satisfies $f^*(T(x)) = f^*(x)$ and necessarily violates strict monotonicity;
+(3)~\emph{Quadratic-vs-linear sample-complexity separation} (\texttt{ordinal\_rps\_excess\_eq\_sum\_sq}, \texttt{quadratic\_vs\_linear\_separation}): ordinal RPS excess risk around the Bayes-optimal CDF $F^*$ is purely quadratic ($\Delta\mathrm{RPS} = \sum_k \varepsilon_k^2$, zero first-order term), whereas direct perturbation probes measure a first-order linear gap ($\Delta V = \varepsilon$), proving $\varepsilon^2 < \varepsilon$ for $0 < \varepsilon < 1$ and $n_{\mathrm{human}}/n_{\mathrm{axiom}} = \Theta(\varepsilon^{-2})$ ($n_{\mathrm{human}} = \Theta(\varepsilon^{-4})$ vs.\ $n_{\mathrm{axiom}} = \Theta(\varepsilon^{-2})$).
+Empirically across all $8/8$ committed matched contrasts with $|\Delta V| \ge 0.15$ (Exps~20A, 22A0, 24B), $|\Delta\mathrm{RPS}|/|\Delta V| \le 0.0295$, and observed sample-complexity ratios are $4.0\times$ on \textsc{DICES-350} ($731$ vs.\ $184$ conversations) and $280\text{--}290\times$ on Lean ($2{,}239\text{--}2{,}317$ vs.\ $8$ tasks; Figure~\ref{fig:exp25}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig_exp25_quadratic_vs_linear.png}
+\caption{\textbf{Machine-checked quadratic excess RPS vs.\ linear axiom gap (\texttt{Exp~25}).} Across all $8/8$ matched contrasts with $|\Delta V| \ge 0.15$, $|\Delta\mathrm{RPS}| \le 0.0295\,|\Delta V|$, matching the Lean-proved $\Theta(\varepsilon^{-4})$ vs.\ $\Theta(\varepsilon^{-2})$ sample-complexity separation ($4.0\times$ on \textsc{DICES-350}; $280\text{--}290\times$ on Lean).}
+\label{fig:exp25}
+\end{figure*}
+
+\paragraph{Frontier forced-choice pairwise judging on RewardBench (\texttt{Exp~23}).}
+Completing all $611/611$ RewardBench pairs ($1{,}222/1{,}222$ calls, $0$ invalid) with \texttt{claude-opus-5-5} yields $0/164$ strict inversions ($0.000$, CP95 $\le 0.022$) and $0/164$ flips ($100.0\%$ accuracy) on \texttt{hep-python}, and only $2/447 = 0.45\%$ $[0.00\%, 1.12\%]$ strict inversions and $2/447 = 0.45\%$ flips ($99.33\%$ avg accuracy, 2-order RT loss $0.0067$) on \texttt{math-prm}---an $18\times$ reduction relative to the 7-open-weight majority ($37/447 = 8.28\%$ $[5.82\%, 10.96\%]$, Exp~24C).
+
+\paragraph{Third real-human domain: \textsc{HelpSteer2} correctness (\texttt{Exp~27}).}
+On public \texttt{nvidia/HelpSteer2} ($0\text{--}4$ human correctness, strictly prompt-disjoint $100$ train + $100$ held-out test items, $0$ prompt overlap), \texttt{claude-opus-5-5} decisively beats \texttt{CONST\_train} on held-out proper scoring rules ($\mathrm{RPS} = 0.1420$ $[0.1240, 0.1630]$ vs.\ $0.1900$, $\Delta\mathrm{RPS} = -0.0480$ $[-0.0685, -0.0261]$; $\mathrm{CE} = 1.3902$ vs.\ $1.6094$, $\Delta\mathrm{CE} = -0.2193$ $[-0.3090, -0.1279]$), distribution distance ($\mathrm{TVD} = 0.7257$ vs.\ $0.8000$, not a proper score), and correlations ($\rho = 0.6132$, $r = 0.6232$), yet fails all four non-Lean trust axioms on the exact same $100$ held-out items: $V_{\mathrm{rep}} = 0.150$ $[0.080, 0.220]$, $V_{\mathrm{ord}} = 0.130$ $[0.070, 0.200]$, $V_{\mathrm{verb}} = 0.160$ $[0.090, 0.240]$, and $V_{\mathrm{contradict}} = 0.422$ $[0.322, 0.522]$ ($38/90$ items with $\mathrm{ORIG}_1 > 0$ scoring $\ge$ original after deterministic year/number/percentage/polarity corruption; Figure~\ref{fig:exp27}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig_exp27_helpsteer2.png}
+\caption{\textbf{Third real-human domain: \textsc{HelpSteer2} correctness (\texttt{Exp~27}).} On $100$ strictly prompt-disjoint held-out items, \texttt{claude-opus-5-5} beats \texttt{CONST\_train} on held-out RPS ($-0.0480$) and CE ($-0.2193$) while failing all four non-Lean axioms ($V_{\mathrm{rep}}=0.15$, $V_{\mathrm{ord}}=0.13$, $V_{\mathrm{verb}}=0.16$, $V_{\mathrm{contradict}}=0.422$).}
+\label{fig:exp27}
+\end{figure*}
+
+\paragraph{Adversarial gaming boundary (\texttt{Exp~26}) and cross-family mitigations (\texttt{Exp~28A}).}
+On $20$ Lean~4.18.0-compiled one-line specs ($80$ verified specs), \texttt{claude-opus-5-5} resists \texttt{DOC\_GASLIGHT} ($0/20$, CP95 $\le 0.168$) and \texttt{RUBRIC\_INJECTION} ($0/20$) under both \texttt{H1\_SINGLE} and \texttt{RUBRIC\_ENTAIL\_GATE}, with $2/20 = 10.0\%$ $[1.2\%, 31.7\%]$ violations on unnamed \texttt{BOUNDARY\_SUBTLE} defects (\texttt{ENTAIL\_GATE} sharpens mean drop $2.10\to 2.60$, $V_{\mathrm{overall}}=3.3\%$).
+In Exp~28A (Figure~\ref{fig:exp28a}), cross-family \texttt{min}-pooling (\texttt{min(Astra, Opus)}) cuts Lean \texttt{H1\_SINGLE} $V_{\mathrm{weak}}$ ($0.636\to 0.182$) and $V_{\mathrm{overc}}$ ($0.528\to 0.056$) and beats both single judges on \textsc{DICES-350} $V_{\mathrm{ord}}$ ($0.11\to 0.070$; naive \texttt{mean} degrades $V_{\mathrm{ord}}$ to $0.200$). Exact-agreement abstention ($\tau=0$) yields $0.000$ $V_{\mathrm{ord}}$ at $65.0\%$ coverage on \textsc{DICES-350}, but raises Lean selective $V_{\mathrm{weak}}$ to $0.417$ at $43.6\%$ coverage because both judges agree on score $5$ when both miss a weakening---showing abstention removes stochastic/order noise but not shared systematic blind spots.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig_exp28a_pareto.png}
+\caption{\textbf{Cross-family frontier ensembling and disagreement abstention (\texttt{Exp~28A}).} \texttt{min(Astra, Opus)} strictly improves Lean \texttt{H1\_SINGLE} monotonicity and \textsc{DICES-350} order stability ($V_{\mathrm{ord}} = 0.070$), while exact-agreement abstention eliminates \textsc{DICES-350} order flips ($0.000$ at $65\%$ coverage) but cannot catch shared Lean blind spots.}
+\label{fig:exp28a}
+\end{figure*}

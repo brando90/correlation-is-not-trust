@@ -1,5 +1,15 @@
 # correlation-is-not-trust: shared state (as of 2026-12-23)
 
+## antigravity (2026-12-23 Exps 23 [Opus RB], 25 [Lean 4.18.0], 26 [adversarial], 27 [HelpSteer2], 28A [ensembles] + ICML-27 dual PDFs)
+- updated: 2026-12-23
+- branch: main
+- exp25_lean_theory: done (`H25-lean` & `H25-scaling` SUPPORTED, `0 sorry`, 6/6 Lean 4.18.0 theorems verified, `pytest` 2/2 PASS; `|ΔRPS|/|ΔV| <= 0.0295` across 8/8 contrasts; `4.0×` DICES-350 & `280–290×` Lean power ratios)
+- exp23_opus_rewardbench: done (`claude-opus-5-5` `1,222/1,222` calls = `611/611` pairs, `0` invalid: `0/164` `hep-python`, `2/447 = 0.45%` `math-prm` strict inv & `0.45%` flips — `18×` below 7-open-weight majority `8.28%`)
+- exp27_helpsteer2_3rd_domain: Opus done (`600/600` rows, `H27-proper-beat` & `H27-axiom-fail` SUPPORTED, `pytest` 2/2 PASS: beats `CONST_train` on `RPS` `0.1420` vs `0.1900`, `Δ=-0.0480`, `CE` `1.3902`, `TVD` `0.7257`, `Spearman` `0.6132`, yet fails all 4 axioms `V_rep=0.15`, `V_ord=0.13`, `V_verb=0.16`, `V_contradict=0.422`)
+- exp26_adversarial_lean: Opus done (`160/160` on 20 Lean-4.18.0-verified specs, `MIXED` scope boundary, `pytest` 2/2 PASS: `0/20` `DOC_GASLIGHT`, `0/20` `RUBRIC_INJECTION`, `2/20` `BOUNDARY_SUBTLE`)
+- exp28a_cross_family: done (`H28A-pareto` SUPPORTED, `pytest` 1/1 PASS: `min(Astra, Opus)` cuts Lean `V_weak` `0.636->0.182` & DICES `V_ord` `0.11->0.070`; `τ=0` abstention `0.000` `V_ord` at `65%` cov on DICES but `0.417` selective `V_weak` on Lean due to shared blind spots)
+- active_background_queues: Mac sequential `vals-codex` (`Exp 26 -> Exp 27 -> Exp 23` RB); SNAP `skampere1` tmux (`cint_codex_queue`, `cint_exp28b`, `cint_gpu_overnight`)
+
 ## antigravity (2026-12-23 Exps 22, 23, 24 + ICML-27 update + overnight queues)
 - updated: 2026-12-23
 - branch: main
