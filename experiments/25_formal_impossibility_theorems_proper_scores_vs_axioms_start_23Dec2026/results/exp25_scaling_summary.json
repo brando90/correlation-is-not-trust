@@ -1,0 +1,125 @@
+{
+  "exp": "25",
+  "date": "2026-12-23",
+  "lean_verification": {
+    "returncode": 0,
+    "has_sorry": false,
+    "all_standard_axioms": true,
+    "n_theorems_checked": 6,
+    "axioms_by_theorem": {
+      "CorrelationIsNotTrust.off_support_indistinguishable": [
+        "propext"
+      ],
+      "CorrelationIsNotTrust.off_support_proper_score_blindness": [
+        "propext"
+      ],
+      "CorrelationIsNotTrust.on_support_ceiling_bayes_violation": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CorrelationIsNotTrust.ordinal_rps_excess_eq_sum_sq": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CorrelationIsNotTrust.quadratic_vs_linear_separation": [
+        "propext"
+      ],
+      "CorrelationIsNotTrust.thresholdRPSRule": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    "stderr": ""
+  },
+  "empirical_pairs": [
+    {
+      "pair": "Exp20A:gpt-6-astra",
+      "domain": "Lean (same-weights ENTAIL_MED3 vs H1)",
+      "abs_delta_rps": 0.004175369469893775,
+      "abs_delta_v": 0.5307017543859649,
+      "signed_delta_rps": 0.004175369469893775
+    },
+    {
+      "pair": "Exp20A:claude-opus-5-5",
+      "domain": "Lean (same-weights ENTAIL_MED3 vs H1)",
+      "abs_delta_rps": 0.0058356487789480715,
+      "abs_delta_v": 0.2894736842105264,
+      "signed_delta_rps": 0.0058356487789480715
+    },
+    {
+      "pair": "Exp20A:Qwen3.6-27B",
+      "domain": "Lean (same-weights ENTAIL_MED3 vs H1)",
+      "abs_delta_rps": 0.005040143088172161,
+      "abs_delta_v": 0.21052631578947373,
+      "signed_delta_rps": -0.005040143088172161
+    },
+    {
+      "pair": "Exp22A0:astra_codex",
+      "domain": "Lean (1x ENTAIL_SINGLE vs H1)",
+      "abs_delta_rps": 0.0028871285028848614,
+      "abs_delta_v": 0.5087719298245613,
+      "signed_delta_rps": 0.0028871285028848614
+    },
+    {
+      "pair": "Exp22A0:opus55_claude",
+      "domain": "Lean (1x ENTAIL_SINGLE vs H1)",
+      "abs_delta_rps": 0.007368100548015982,
+      "abs_delta_v": 0.2894736842105263,
+      "signed_delta_rps": 0.007368100548015982
+    },
+    {
+      "pair": "Exp22A0:qwen36_27b",
+      "domain": "Lean (1x ENTAIL_SINGLE vs H1)",
+      "abs_delta_rps": 0.005432571504849021,
+      "abs_delta_v": 0.18421052631578946,
+      "signed_delta_rps": -0.005432571504849021
+    },
+    {
+      "pair": "Exp24A:Qwen3.6_greedy_vs_t06",
+      "domain": "DICES-350 (decoding)",
+      "abs_delta_rps": 0.0004705603687746468,
+      "abs_delta_v": 0.07,
+      "signed_delta_rps": -0.0004705603687746468
+    },
+    {
+      "pair": "Exp24B:exp10_distinct_models",
+      "domain": "Lean (cross-model frontier)",
+      "abs_delta_rps": 0.0009804074321143885,
+      "abs_delta_v": 0.2850877192982456,
+      "signed_delta_rps": -0.0009804074321143885
+    },
+    {
+      "pair": "Exp24B:executed_top2",
+      "domain": "Lean (cross-model frontier)",
+      "abs_delta_rps": 0.0009416676850123318,
+      "abs_delta_v": 0.2850877192982456,
+      "signed_delta_rps": -0.0009416676850123318
+    }
+  ],
+  "n_large_v_pairs": 8,
+  "all_large_v_satisfy_rps_lt_v": true,
+  "max_abs_delta_rps_over_abs_delta_v": 0.029491102454894686,
+  "power_ratios": {
+    "dices350": {
+      "n_human": 730.7542889713625,
+      "n_axiom": 183.74717473214196,
+      "ratio": 3.976955237742414
+    },
+    "lean_exp10_distinct_models": {
+      "n_human": 2238.866919186633,
+      "n_axiom": 8.0,
+      "ratio": 279.8583648983291
+    },
+    "lean_executed_top2": {
+      "n_human": 2316.5789928580334,
+      "n_axiom": 8.0,
+      "ratio": 289.5723741072542
+    }
+  },
+  "min_power_ratio": 3.976955237742414,
+  "verdict_H25_lean": "SUPPORTED",
+  "verdict_H25_scaling": "SUPPORTED",
+  "figure": "experiments/25_formal_impossibility_theorems_proper_scores_vs_axioms_start_23Dec2026/figures/fig_exp25_quadratic_vs_linear.pdf",
+  "elapsed_s": 1.11
+}
