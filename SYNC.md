@@ -1,4 +1,11 @@
-# correlation-is-not-trust: shared state (as of 2026-11-29)
+# correlation-is-not-trust: shared state (as of 2026-12-23)
+
+## antigravity (2026-12-23 Exps 22, 23, 24 + ICML-27 update + overnight queues)
+- updated: 2026-12-23
+- branch: main
+- exp24_nonlean_cpu: done (`24A` DICES-350 disjoint selection `HUMAN+PROP` `0.1216 -> 0.0835` & decoding TOST FALSIFIED; `24B` DICES-350 `31.1%` RPS power at `n=200` & all 3 Exp 20E Lean pairs `~1,897–2,402` tasks; `24C` RewardBench `math-prm` 7-judge majority strictly inverts `37/447 = 8.28% [5.82%, 10.96%]`, `H24C` SUPPORTED; `pytest` 2/2 PASS)
+- exp22_part_a0_rubric_vs_agg: done (`H22A-rubric-drives-gate` SUPPORTED, `pytest` 3/3 PASS: `ENTAIL_SINGLE` at 1× compute collapses `V_weak` to `0.000–0.018` & `V_overc` to `0.000` for 3/3 models and passes `Gate_all` 6/6 on both frontier judges while human `ΔRPS` passes TOST ±0.02 on Astra `+0.00289` and favors violating H1 94.2% on Opus `+0.00737`)
+- overnight_queues: running on `skampere1` (`cint_codex_queue`, `cint_gpu_overnight`) and Mac (`Exp 23` Stage 2 RewardBench `vals-codex` + `claude-vals`)
 
 ## antigravity (2026-11-29 manuscript, tech report, slides & repo parity)
 - updated: 2026-11-29

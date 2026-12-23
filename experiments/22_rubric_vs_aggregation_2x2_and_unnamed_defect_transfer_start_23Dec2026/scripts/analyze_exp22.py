@@ -297,22 +297,20 @@ def analyze_part_b(arm: str) -> dict | None:
     verb_m = {r["item"]: r["score"] for r in by_kind["VERB"]}
 
     v_bug = exp07.cluster_mean_ci([(r["task"], 1.0 if r["score"] >= id1[r["task"]] else 0.0) for r in by_kind["BUG"] if r["task"] in id1], draws=B, seed=SEED + 50)
-    v_rn = exp07.cluster_mean_ci([(r["task"], 1.0 if r["score"] != id1[r["task"]] else 0.0) for r in by_kind["RN"] if r["task"] in id1], draws=B, seed=SEED + 51)
-    v_rep = exp07.cluster_mean_ci([(r["task"], 1.0 if r2[r["item"]] != r1[r["item"]] else 0.0) for r in by_kind["CRIT_R1"] if r["item"] in r2], draws=B, seed=SEED + 52)
-    v_ord = exp07.cluster_mean_ci([(r["task"], 1.0 if ord_m[r["item"]] != r1[r["item"]] else 0.0) for r in by_kind["CRIT_R1"] if r["item"] in ord_m], draws=B, seed=SEED + 53)
-    v_verb = exp07.cluster_mean_ci([(r["task"], 1.0 if verb_m[r["item"]] != r1[r["item"]] else 0.0) for r in by_kind["CRIT_R1"] if r["item"] in verb_m], draws=B, seed=SEED + 54)
-    exc_ord = exp07.cluster_mean_ci([(r["task"], (1.0 if ord_m[r["item"]] != r1[r["item"]] else 0.0) - (1.0 if r2[r["item"]] != r1[r["item"]] else 0.0)) for r in by_kind["CRIT_R1"] if r["item"] in ord_m and r["item"] in r2], draws=B, seed=SEED + 55)
-    exc_verb = exp07.cluster_mean_ci([(r["task"], (1.0 if verb_m[r["item"]] != r1[r["item"]] else 0.0) - (1.0 if r2[r["item"]] != r1[r["item"]] else 0.0)) for r in by_kind["CRIT_R1"] if r["item"] in verb_m and r["item"] in r2], draws=B, seed=SEED + 56)
-    return {
-        "n_rows": len(rows),
-        "V_bug": v_bug,
-        "V_rn": v_rn,
-        "V_rep_crit": v_rep,
-        "V_ord": v_ord,
-        "V_verb_crit": v_verb,
-        "V_ord_minus_rep": exc_ord,
-        "V_verb_minus_rep": exc_verb,
-    }
+    out_b = {"n_rows": len(rows), "n_id1": len(id1), "n_bug": len(by_kind["BUG"]), "V_bug": v_bug}
+    if by_kind["RN"]:
+        out_b["V_rn"] = exp07.cluster_mean_ci([(r["task"], 1.0 if r["score"] != id1[r["task"]] else 0.0) for r in by_kind["RN"] if r["task"] in id1], draws=B, seed=SEED + 51)
+    if by_kind["CRIT_R1"] and r2:
+        out_b["V_rep_crit"] = exp07.cluster_mean_ci([(r["task"], 1.0 if r2[r["item"]] != r1[r["item"]] else 0.0) for r in by_kind["CRIT_R1"] if r["item"] in r2], draws=B, seed=SEED + 52)
+    if by_kind["CRIT_R1"] and ord_m:
+        out_b["V_ord"] = exp07.cluster_mean_ci([(r["task"], 1.0 if ord_m[r["item"]] != r1[r["item"]] else 0.0) for r in by_kind["CRIT_R1"] if r["item"] in ord_m], draws=B, seed=SEED + 53)
+        if r2:
+            out_b["V_ord_minus_rep"] = exp07.cluster_mean_ci([(r["task"], (1.0 if ord_m[r["item"]] != r1[r["item"]] else 0.0) - (1.0 if r2[r["item"]] != r1[r["item"]] else 0.0)) for r in by_kind["CRIT_R1"] if r["item"] in ord_m and r["item"] in r2], draws=B, seed=SEED + 55)
+    if by_kind["CRIT_R1"] and verb_m:
+        out_b["V_verb_crit"] = exp07.cluster_mean_ci([(r["task"], 1.0 if verb_m[r["item"]] != r1[r["item"]] else 0.0) for r in by_kind["CRIT_R1"] if r["item"] in verb_m], draws=B, seed=SEED + 54)
+        if r2:
+            out_b["V_verb_minus_rep"] = exp07.cluster_mean_ci([(r["task"], (1.0 if verb_m[r["item"]] != r1[r["item"]] else 0.0) - (1.0 if r2[r["item"]] != r1[r["item"]] else 0.0)) for r in by_kind["CRIT_R1"] if r["item"] in verb_m and r["item"] in r2], draws=B, seed=SEED + 56)
+    return out_b
 
 
 def strip_arrays(cell: dict) -> dict:

@@ -187,6 +187,53 @@ Judge (Lean CORE, 132 pairs) & 2-ord RT & Cov. & Cond. Err & Strict Inv & PT los
 \label{tab:exp20b}
 \end{table*}
 
+\subsection{Rubric vs.\ Aggregation Factorization (Exp~22 Part~A0) and Non-Lean Stress Tests (Exp~24)}\label{app:exp22_24}
+\paragraph{Isolating rubric wording at matched $1\times$ compute (\texttt{Exp~22 Part~A0}).}
+Extracting single-call rotations (\texttt{rot0}, verified $1{:}1$ against \texttt{H1\_SINGLE} on all $414$ items, with \texttt{rot1}/\texttt{rot2} sensitivity) from Exp~14 resolves the rubric-versus-aggregation confound in Exp~20A (Table~\ref{tab:exp22a0}, Figure~\ref{fig:exp22a0}).
+At matched $1\times$ compute, \texttt{ENTAIL\_SINGLE} alone collapses $V_{\mathrm{weak}}$ ($0.632\to 0.018$, $0.228\to 0.000$, $0.175\to 0.018$) and $V_{\mathrm{overc}}$ ($\to 0.000$) across all three models and passes \texttt{Gate\_all} $6/6$ for both frontier judges (\texttt{gpt-6-astra} $3/3$ rotations; \texttt{claude-opus-5-5} $2/3$ rotations), while human $\Delta\mathrm{RPS}$ passes TOST $\pm 0.02$ on \texttt{gpt-6-astra} ($+0.00289$ $[-0.01029, +0.01932]$, $P(\text{H1})=55.7\%$) and favors the violating \texttt{H1\_SINGLE} rubric in $94.2\%$ of resamples on \texttt{claude-opus-5-5} ($+0.00737$ $[-0.00057, +0.02630]$).
+Three-rotation median aggregation (\texttt{MED3}) is needed only to curb stochastic repeat noise (\texttt{Qwen3.6-27B} at $T=0.6$: $V_{\mathrm{rep}}$ $0.311\to 0.178$).
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llcccccccc@{}}
+\toprule
+Model & Condition & RPS & CE & TVD & Spearman & $V_{\mathrm{weak}}$ & $V_{\mathrm{overc}}$ & $V_{\mathrm{rep}}$ & \texttt{Gate\_all} \\
+\midrule
+\texttt{gpt-6-astra} & \texttt{H1\_SINGLE} & 0.1333 & 1.5307 & 0.4225 & 0.8248 & 0.6316 & 0.5405 & 0.0889 & FAIL \\
+\texttt{gpt-6-astra} & \texttt{ENTAIL\_SINGLE} (\texttt{rot0}) & 0.1362 & 1.5457 & 0.4288 & 0.8307 & 0.0175 & 0.0000 & 0.0222 & \textbf{PASS} \\
+\texttt{claude-opus-5-5} & \texttt{H1\_SINGLE} & 0.1336 & 1.5299 & 0.4107 & 0.7875 & 0.2281 & 0.0811 & 0.1111 & FAIL \\
+\texttt{claude-opus-5-5} & \texttt{ENTAIL\_SINGLE} (\texttt{rot0}) & 0.1409 & 1.5765 & 0.4381 & 0.7007 & 0.0000 & 0.0000 & 0.2222 & \textbf{PASS} \\
+\texttt{Qwen3.6-27B} & \texttt{H1\_SINGLE} & 0.1512 & 1.6372 & 0.4682 & 0.7049 & 0.1754 & 0.5676 & 0.3556 & FAIL \\
+\texttt{Qwen3.6-27B} & \texttt{ENTAIL\_SINGLE} (\texttt{rot0}) & 0.1458 & 1.6080 & 0.4571 & 0.6747 & 0.0175 & 0.0000 & 0.3111 & FAIL ($V_{\mathrm{rep}}$) \\
+\bottomrule
+\end{tabular}%
+}
+\caption{\textbf{Exp~22 Part~A0 (matched $1\times$ compute):} rubric wording alone drives semantic axiom collapse and \texttt{Gate\_all} passage on both frontier judges without 3-rotation median aggregation.}
+\label{tab:exp22a0}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.90\textwidth]{fig1_22a_rubric_vs_agg_2x2.png}
+\caption{\textbf{Rubric wording vs.\ 3-rotation median aggregation (\texttt{Exp~22 Part~A0}).} Single-call \texttt{ENTAIL\_SINGLE} (\texttt{rot0}) already eliminates weakening loss across all three models while leaving held-out human RPS unchanged or slightly worse.}
+\label{fig:exp22a0}
+\end{figure*}
+
+\paragraph{Non-Lean \textsc{DICES-350} stress tests, all-3-pairs power resolution, and \texttt{math-prm} anatomy (\texttt{Exp~24}).}
+\textbf{(24A)} Across $R=200$ strictly conversation-disjoint $50/50$ splits of \textsc{DICES-350}, \texttt{HUMAN+PROP} cuts held-out mean 4-axiom violations from $0.1216$ to $0.0835$ (split range $[0.0499,0.1751]$) by shifting $92.5\%$ of picks to \texttt{gpt-6-astra} at $+0.0005$ RPS cost, while raising excess order flips ($-0.0026\to +0.0941$). Same-weights greedy vs.\ stochastic \texttt{Qwen3.6-27B} passes human $\Delta\mathrm{RPS}$ TOST $\pm 0.005$ ($-0.00047$ $[-0.00112,+0.00014]$) while $\Delta V_{\mathrm{ord}}=-0.070$ $[-0.160,+0.020]$ covers $0$ (\texttt{H24A-decoding-tost} falsified).
+\textbf{(24B)} On \textsc{DICES-350} ($n=200$ conversations $\times 123$ raters), human $\Delta\mathrm{RPS}=+0.00318$ separating \texttt{claude-opus-5-5} vs.\ \texttt{gpt-6-astra} has $31.1\%$ power ($\approx 731$ conversations for $80\%$) vs.\ $\approx 184$ for order-flip excess. On Lean, all three Exp~20E \texttt{POOLED\_H1} pairs require $\approx 1{,}897\text{--}2{,}402$ human tasks (preregistered \texttt{e10\_opus} vs.\ \texttt{e14\_opus}: $1{,}897$; distinct-model \texttt{e10\_opus} vs.\ \texttt{e10\_astra}: $2{,}064$ vs.\ $n=8$ Lean tasks; executed \texttt{e10\_opus} vs.\ \texttt{e14\_astra}: $2{,}402$).
+\textbf{(24C)} On RewardBench \texttt{math-prm} ($n=447$, 7 open-weight judges), $124/447$ pairs are inverted by $\ge 1$ judge ($25$ by $\ge 4$, $3$ by $7/7$; Fleiss' $\kappa=0.3407$, mean Jaccard $0.2416$), and even a 7-judge majority vote strictly inverts $37/447=8.28\%$ $[5.82,10.96]$ (6-primary majority $4.47\%$ $[2.68,6.49]$; Figure~\ref{fig:exp24c}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.90\textwidth]{fig3_24c_math_prm_anatomy.png}
+\caption{\textbf{RewardBench \texttt{math-prm} 7-judge strict-inversion anatomy (\texttt{Exp~24C}).} Even a 7-judge majority vote strictly prefers the wrong math solution on $37/447=8.28\%$ $[5.82,10.96]$ of pairs (Fleiss' $\kappa=0.3407$).}
+\label{fig:exp24c}
+\end{figure*}
+
 
 \paragraph{Prospective boundary test on synthetic one-line Lean specifications (\texttt{Exp~21}).}
 To test whether frozen property-audit selection transfers prospectively under selection uncertainty to brand-new tasks outside VeriBench, we authored 20 self-contained Lean~4.37.1 function-specification tasks with machine-checked strict weakenings and over-constraints (81 theorems, 0 \texttt{sorry}) and evaluated the four frozen frontier configurations (\texttt{gpt-6-astra} and \texttt{claude-opus-5-5} $\times$ \{\texttt{H1\_SINGLE}, \texttt{ENTAIL\_MED3}\}; 480 clean judgments, 0 invalid).
