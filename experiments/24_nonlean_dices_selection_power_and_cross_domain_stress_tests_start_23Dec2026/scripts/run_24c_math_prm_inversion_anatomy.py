@@ -51,8 +51,8 @@ def load_math_choices(cfg: str) -> dict[str, dict[str, dict]]:
             pid = row["pair_id"]
             out.setdefault(pid, {})[row["order"]] = {
                 "choice": row["choice"],
-                "picked_good": int(row["picked_good"]),
-                "valid": int(row["valid"]),
+                "picked_good": int(row["picked_good"]) if row["picked_good"] in ("0", "1") else 0,
+                "valid": 1 if row["choice"] in ("A", "B") else 0,
             }
     return out
 
