@@ -40,24 +40,31 @@ def scrubbed_env(extra: dict[str, str] | None = None) -> dict[str, str]:
     return env
 
 
-def check_codex_quota(codex_home: Path) -> bool:
+def check_codex_quota(codex_home: Path) -> tuple[bool, int]:
     script = HOME / ".local/bin/codex-usage.py"
     if not script.is_file():
         script = HOME / "agents-config/tools/plan-router/codex-usage.py"
-    proc = subprocess.run(
-        [sys.executable, str(script), "--home", str(codex_home)],
-        capture_output=True, text=True, timeout=60, env=scrubbed_env(),
-    )
+    try:
+        proc = subprocess.run(
+            [sys.executable, str(script), "--home", str(codex_home)],
+            capture_output=True, text=True, timeout=60, env=scrubbed_env(),
+        )
+    except subprocess.TimeoutExpired:
+        return False, 120
     if proc.returncode != 0 or not proc.stdout.strip():
-        return False
+        return False, 300
     d = json.loads(proc.stdout.strip().splitlines()[-1])
     if d.get("ordinaryUsageAllowed") is False or d.get("rateLimitReachedType"):
-        return False
+        return False, 600
+    wait_sec = 300
     for w in ("primary", "secondary"):
         row = d.get(w)
         if row and row.get("usedPercent", 0) >= 80:
-            return False
-    return True
+            resets = row.get("resetsAt")
+            if isinstance(resets, (int, float)):
+                wait_sec = max(60, min(1800, int(resets - time.time() + 60)))
+            return False, wait_sec
+    return True, 0
 
 
 def call_codex(prompt: str, codex_home: Path, workdir: Path) -> tuple[int, str]:
@@ -66,11 +73,14 @@ def call_codex(prompt: str, codex_home: Path, workdir: Path) -> tuple[int, str]:
         "--sandbox", "read-only", "--model", "gpt-6-astra", "--ignore-user-config",
         "-c", "forced_login_method=chatgpt", "-c", 'model_reasoning_effort="medium"', "-",
     ]
-    proc = subprocess.run(
-        cmd, input=prompt, capture_output=True, text=True, cwd=str(workdir),
-        env=scrubbed_env({"CODEX_HOME": str(codex_home)}), timeout=600,
-    )
-    return proc.returncode, proc.stdout + "\n" + proc.stderr
+    try:
+        proc = subprocess.run(
+            cmd, input=prompt, capture_output=True, text=True, cwd=str(workdir),
+            env=scrubbed_env({"CODEX_HOME": str(codex_home)}), timeout=600,
+        )
+        return proc.returncode, proc.stdout + "\n" + proc.stderr
+    except subprocess.TimeoutExpired:
+        return 124, "timeout"
 
 
 def call_claude(prompt: str, claude_dir: Path, workdir: Path) -> tuple[int, str]:
@@ -78,11 +88,14 @@ def call_claude(prompt: str, claude_dir: Path, workdir: Path) -> tuple[int, str]
         "claude", "-p", "--dangerously-skip-permissions", "--model", "claude-opus-5-5",
         "--tools", "", "--output-format", "json",
     ]
-    proc = subprocess.run(
-        cmd, input=prompt, capture_output=True, text=True, cwd=str(workdir),
-        env=scrubbed_env({"CLAUDE_CONFIG_DIR": str(claude_dir)}), timeout=600,
-    )
-    return proc.returncode, proc.stdout + "\n" + proc.stderr
+    try:
+        proc = subprocess.run(
+            cmd, input=prompt, capture_output=True, text=True, cwd=str(workdir),
+            env=scrubbed_env({"CLAUDE_CONFIG_DIR": str(claude_dir)}), timeout=600,
+        )
+        return proc.returncode, proc.stdout + "\n" + proc.stderr
+    except subprocess.TimeoutExpired:
+        return 124, "timeout"
 
 
 def export_csv(records: dict[str, dict], plan: list[dict], out_csv: Path) -> int:
@@ -158,14 +171,21 @@ def main():
 
         parsed = None
         used_profile = None
-        for attempt in range(1, 4):
+        waited = 0
+        max_wait = 6 * 3600
+        attempt = 0
+        while attempt < 3:
             prof_ok = False
+            min_wait = 300
             for prof in profiles:
                 if not prof.exists():
                     continue
-                if args.backend == "codex" and not check_codex_quota(prof):
-                    print(f"[quota-skip] {prof}", flush=True)
-                    continue
+                if args.backend == "codex":
+                    ok, wait_s = check_codex_quota(prof)
+                    if not ok:
+                        min_wait = min(min_wait, wait_s)
+                        print(f"[quota-skip] {prof} (wait={wait_s}s)", flush=True)
+                        continue
                 prof_ok = True
                 if args.backend == "codex":
                     rc, out = call_codex(call["prompt"], prof, workdir)
@@ -173,6 +193,8 @@ def main():
                     rc, out = call_claude(call["prompt"], prof, workdir)
                 if rc != 0 and USAGE_LIMIT_RE.search(out):
                     print(f"[limit-failover] {prof} on {cid}: {out[:160].strip()}", flush=True)
+                    prof_ok = False
+                    min_wait = max(min_wait, 300)
                     continue
                 texts = RPJ10.parse_text(out)
                 scores = RPJ10.parse_scores(texts, call["n_items"])
@@ -180,14 +202,20 @@ def main():
                     parsed = {str(k): int(v) for k, v in scores.items()}
                     used_profile = str(prof)
                     break
-                print(f"[parse-retry {attempt}/3] {cid} on {prof} rc={rc}", flush=True)
+                print(f"[parse-retry {attempt + 1}/3] {cid} on {prof} rc={rc}", flush=True)
             if parsed:
                 break
             if not prof_ok:
-                print(f"[all-profiles-gated] Pausing 300s before retry ({cid})", flush=True)
-                time.sleep(300)
+                if waited >= max_wait:
+                    print(f"[quota-timeout] {cid} waited {waited}s; stopping.", flush=True)
+                    break
+                print(f"[all-profiles-gated] Pausing {min_wait}s before retry ({cid})", flush=True)
+                time.sleep(min_wait)
+                waited += min_wait
             else:
-                time.sleep(5 * attempt)
+                attempt += 1
+                if attempt < 3:
+                    time.sleep(5 * attempt)
 
         if parsed:
             rec = {"call_id": cid, "ok": True, "profile": used_profile, "scores": parsed, "ts": time.time()}

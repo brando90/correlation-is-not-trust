@@ -57,8 +57,8 @@ wait_for_free_gpu() {
 start_vllm() {
   local gpu=$1 model=$2 port=$3 max_len=$4 extra=$5
   log "Starting vLLM ($model) on GPU $gpu port $port (max_len=$max_len)..."
-  CUDA_VISIBLE_DEVICES="$gpu" python3 -m vllm.entrypoints.openai.api_server \
-    --model "$model" --port "$port" --max-model-len "$max_len" --max-num-seqs 64 \
+  CUDA_VISIBLE_DEVICES="$gpu" /lfs/skampere1/0/brando9/.local/bin/vllm serve "$model" \
+    --port "$port" --max-model-len "$max_len" --max-num-seqs 64 \
     --gpu-memory-utilization 0.90 $extra >> "$WORK/logs/vllm_${port}.log" 2>&1 &
   VLLM_PID=$!
   for i in $(seq 1 120); do
@@ -101,7 +101,7 @@ fi
 EXP22=$REPO/experiments/22_rubric_vs_aggregation_2x2_and_unnamed_defect_transfer_start_23Dec2026
 OUT_A=$EXP22/results/scores_qwen36_27b_h1med3_rot12.csv
 OUT_B=$EXP22/results/scores_qwen36_27b_unnamed_entail.csv
-if [ ! -f "$OUT_A" ] || [ "$(wc -l < "$OUT_A")" -lt 829 ] || [ ! -f "$OUT_B" ] || [ "$(wc -l < "$OUT_B")" -lt 250 ]; then
+if [ ! -f "$OUT_A" ] || [ "$(wc -l < "$OUT_A")" -lt 829 ] || [ ! -f "$OUT_B" ] || [ "$(wc -l < "$OUT_B")" -lt 197 ]; then
   GPU=$(wait_for_free_gpu)
   log "Job 2 (Exp 22 Qwen3.6-27B): using GPU $GPU"
   if start_vllm "$GPU" "Qwen/Qwen3.6-27B" 8022 49152 "--enforce-eager"; then

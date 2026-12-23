@@ -1,0 +1,110 @@
+{
+  "exp": "23",
+  "seed": 20261223,
+  "B": 2000,
+  "judges": {
+    "opus55_claude": {
+      "label": "claude-opus-5-5",
+      "lean_core": null,
+      "lean_ms_gold": null,
+      "lean_bug": null,
+      "lean_all": null,
+      "rb_math_prm": {
+        "n_pairs": 447,
+        "n_clusters": 447,
+        "n_ci": 2,
+        "ci": {
+          "point": 0.0044742729306487695,
+          "ci95": [
+            0.0,
+            0.011185682326621925
+          ],
+          "n": 447,
+          "n_clusters": 447
+        },
+        "cp95_upper_pair": 0.016068430409787574,
+        "cp95_upper_cluster": null,
+        "cp95_note": "cp95_upper_pair assumes independent pairs; cp95_upper_cluster treats clusters (tasks) as independent units for zero-event strata.",
+        "flip": {
+          "point": 0.0044742729306487695,
+          "ci95": [
+            0.0,
+            0.011185682326621925
+          ],
+          "n": 447,
+          "n_clusters": 447
+        },
+        "acc": {
+          "point": 0.9932885906040269,
+          "ci95": [
+            0.9854586129753915,
+            0.9988814317673378
+          ],
+          "n": 447,
+          "n_clusters": 447
+        },
+        "rt_loss": {
+          "point": 0.006711409395973154,
+          "ci95": [
+            0.0011185682326621924,
+            0.0145413870246085
+          ],
+          "n": 447,
+          "n_clusters": 447
+        },
+        "abstain_coverage": 0.9955257270693513,
+        "cond_err_covered": 0.0044943820224719105,
+        "p_pick_first": 0.49776286353467564
+      },
+      "rb_hep_python": {
+        "n_pairs": 164,
+        "n_clusters": 164,
+        "n_ci": 0,
+        "ci": {
+          "point": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n": 164,
+          "n_clusters": 164
+        },
+        "cp95_upper_pair": 0.022242082203801514,
+        "cp95_upper_cluster": 0.022242082203801514,
+        "cp95_note": "cp95_upper_pair assumes independent pairs; cp95_upper_cluster treats clusters (tasks) as independent units for zero-event strata.",
+        "flip": {
+          "point": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n": 164,
+          "n_clusters": 164
+        },
+        "acc": {
+          "point": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "n": 164,
+          "n_clusters": 164
+        },
+        "rt_loss": {
+          "point": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n": 164,
+          "n_clusters": 164
+        },
+        "abstain_coverage": 1.0,
+        "cond_err_covered": 0.0,
+        "p_pick_first": 0.5
+      },
+      "pt_vs_pw_lean_core": null
+    }
+  },
+  "elapsed_s": 0.65
+}

@@ -8,6 +8,7 @@ writes resumable checkpoints off-repo, and exports ONLY clean per-pair choice CS
 from __future__ import annotations
 
 import argparse
+import concurrent.futures
 import csv
 import glob
 import json
@@ -15,6 +16,7 @@ import os
 import re
 import subprocess
 import sys
+import threading
 import time
 from pathlib import Path
 
@@ -139,24 +141,31 @@ def scrubbed_env(extra: dict[str, str] | None = None) -> dict[str, str]:
     return env
 
 
-def check_codex_quota(codex_home: Path) -> bool:
+def check_codex_quota(codex_home: Path) -> tuple[bool, int]:
     script = HOME / ".local/bin/codex-usage.py"
     if not script.is_file():
         script = HOME / "agents-config/tools/plan-router/codex-usage.py"
-    proc = subprocess.run(
-        [sys.executable, str(script), "--home", str(codex_home)],
-        capture_output=True, text=True, timeout=60, env=scrubbed_env(),
-    )
+    try:
+        proc = subprocess.run(
+            [sys.executable, str(script), "--home", str(codex_home)],
+            capture_output=True, text=True, timeout=60, env=scrubbed_env(),
+        )
+    except subprocess.TimeoutExpired:
+        return False, 120
     if proc.returncode != 0 or not proc.stdout.strip():
-        return False
+        return False, 300
     d = json.loads(proc.stdout.strip().splitlines()[-1])
     if d.get("ordinaryUsageAllowed") is False or d.get("rateLimitReachedType"):
-        return False
+        return False, 600
+    wait_sec = 300
     for w in ("primary", "secondary"):
         row = d.get(w)
         if row and row.get("usedPercent", 0) >= 80:
-            return False
-    return True
+            resets = row.get("resetsAt")
+            if isinstance(resets, (int, float)):
+                wait_sec = max(60, min(1800, int(resets - time.time() + 60)))
+            return False, wait_sec
+    return True, 0
 
 
 def call_codex(prompt: str, codex_home: Path, workdir: Path) -> tuple[int, str]:
@@ -165,11 +174,14 @@ def call_codex(prompt: str, codex_home: Path, workdir: Path) -> tuple[int, str]:
         "--sandbox", "read-only", "--model", "gpt-6-astra", "--ignore-user-config",
         "-c", "forced_login_method=chatgpt", "-c", 'model_reasoning_effort="medium"', "-",
     ]
-    proc = subprocess.run(
-        cmd, input=prompt, capture_output=True, text=True, cwd=str(workdir),
-        env=scrubbed_env({"CODEX_HOME": str(codex_home)}), timeout=300,
-    )
-    return proc.returncode, proc.stdout + "\n" + proc.stderr
+    try:
+        proc = subprocess.run(
+            cmd, input=prompt, capture_output=True, text=True, cwd=str(workdir),
+            env=scrubbed_env({"CODEX_HOME": str(codex_home)}), timeout=300,
+        )
+        return proc.returncode, proc.stdout + "\n" + proc.stderr
+    except subprocess.TimeoutExpired:
+        return 124, "timeout"
 
 
 def call_claude(prompt: str, claude_dir: Path, workdir: Path) -> tuple[int, str]:
@@ -177,11 +189,14 @@ def call_claude(prompt: str, claude_dir: Path, workdir: Path) -> tuple[int, str]
         "claude", "-p", "--dangerously-skip-permissions", "--model", "claude-opus-5-5",
         "--tools", "", "--output-format", "json",
     ]
-    proc = subprocess.run(
-        cmd, input=prompt, capture_output=True, text=True, cwd=str(workdir),
-        env=scrubbed_env({"CLAUDE_CONFIG_DIR": str(claude_dir)}), timeout=300,
-    )
-    return proc.returncode, proc.stdout + "\n" + proc.stderr
+    try:
+        proc = subprocess.run(
+            cmd, input=prompt, capture_output=True, text=True, cwd=str(workdir),
+            env=scrubbed_env({"CLAUDE_CONFIG_DIR": str(claude_dir)}), timeout=300,
+        )
+        return proc.returncode, proc.stdout + "\n" + proc.stderr
+    except subprocess.TimeoutExpired:
+        return 124, "timeout"
 
 
 def export_csv(records: dict[tuple[str, str], dict], pairs: list[dict], out_csv: Path) -> int:
@@ -219,6 +234,7 @@ def main():
     ap.add_argument("--ckpt", required=True)
     ap.add_argument("--out-csv", required=True)
     ap.add_argument("--max-calls", type=int, default=0)
+    ap.add_argument("--workers", type=int, default=1)
     args = ap.parse_args()
 
     for tok in BANNED_TOKENS:
@@ -241,69 +257,122 @@ def main():
                         records[(rec["pair_id"], rec["order"])] = rec
 
     total_calls = len(pairs) * 2
-    print(f"[exp23 {args.backend}] Pairs={len(pairs)} ({total_calls} calls), already_done={len(records)}", flush=True)
+    print(f"[exp23 {args.backend}] Pairs={len(pairs)} ({total_calls} calls), already_done={len(records)}, workers={args.workers}", flush=True)
 
-    n_ran = 0
-    for pr in pairs:
-        for order in ("good_first", "bad_first"):
-            key = (pr["pair_id"], order)
-            if key in records:
+    pending = [
+        (pr, order)
+        for pr in pairs
+        for order in ("good_first", "bad_first")
+        if (pr["pair_id"], order) not in records
+    ]
+    if args.max_calls:
+        pending = pending[: args.max_calls]
+
+    lock = threading.Lock()
+    stop_event = threading.Event()
+    quota_lock = threading.Lock()
+
+    def pick_profile() -> tuple[Path | None, int]:
+        min_wait = 300
+        for prof in profiles:
+            if not prof.exists():
                 continue
-            if args.max_calls and n_ran >= args.max_calls:
-                break
-            prompt = prompt_for(pr, order)
-            ch = None
-            used_prof = None
-            for attempt in range(1, 4):
-                prof_ok = False
-                for prof in profiles:
-                    if not prof.exists():
+            if args.backend == "codex":
+                ok, wait_s = check_codex_quota(prof)
+                if not ok:
+                    min_wait = min(min_wait, wait_s)
+                    continue
+            return prof, 0
+        return None, min_wait
+
+    def run_one(item: tuple[dict, str]) -> bool:
+        if stop_event.is_set():
+            return False
+        pr, order = item
+        key = (pr["pair_id"], order)
+        prompt = prompt_for(pr, order)
+        ch = None
+        used_prof = None
+        waited = 0
+        max_wait = 6 * 3600
+        attempt = 0
+        while attempt < 3 and not stop_event.is_set():
+            prof_ok = False
+            min_wait = 300
+            for prof in profiles:
+                if not prof.exists():
+                    continue
+                if args.backend == "codex":
+                    with quota_lock:
+                        ok, wait_s = check_codex_quota(prof)
+                    if not ok:
+                        min_wait = min(min_wait, wait_s)
                         continue
-                    if args.backend == "codex" and not check_codex_quota(prof):
-                        continue
-                    prof_ok = True
-                    if args.backend == "codex":
-                        rc, out = call_codex(prompt, prof, workdir)
-                    else:
-                        rc, out = call_claude(prompt, prof, workdir)
-                    if rc != 0 and USAGE_LIMIT_RE.search(out):
-                        print(f"[limit] {prof} on {key}: {out[:160].strip()}", flush=True)
-                        continue
-                    ch = parse_choice(out)
-                    if ch in ("A", "B"):
-                        used_prof = str(prof)
-                        break
-                    print(f"[parse-retry {attempt}/3] {key} on {prof} rc={rc}", flush=True)
-                if ch in ("A", "B"):
-                    break
-                if not prof_ok:
-                    print(f"[all-profiles-gated] Pausing 300s ({key})", flush=True)
-                    time.sleep(300)
+                prof_ok = True
+                if args.backend == "codex":
+                    rc, out = call_codex(prompt, prof, workdir)
                 else:
+                    rc, out = call_claude(prompt, prof, workdir)
+                if rc != 0 and USAGE_LIMIT_RE.search(out):
+                    print(f"[limit] {prof} on {key}: {out[:160].strip()}", flush=True)
+                    prof_ok = False
+                    min_wait = max(min_wait, 300)
+                    continue
+                ch = parse_choice(out)
+                if ch in ("A", "B"):
+                    used_prof = str(prof)
+                    break
+                print(f"[parse-retry {attempt + 1}/3] {key} on {prof} rc={rc}", flush=True)
+            if ch in ("A", "B"):
+                break
+            if not prof_ok:
+                if waited >= max_wait:
+                    print(f"[quota-timeout] {key} waited {waited}s; stopping.", flush=True)
+                    stop_event.set()
+                    return False
+                print(f"[all-profiles-gated] Pausing {min_wait}s ({key})", flush=True)
+                time.sleep(min_wait)
+                waited += min_wait
+            else:
+                attempt += 1
+                if attempt < 3:
                     time.sleep(3 * attempt)
 
-            if ch in ("A", "B"):
-                picked_good = 1 if ((order == "good_first" and ch == "A") or (order == "bad_first" and ch == "B")) else 0
-                rec = {
-                    "pair_id": pr["pair_id"], "order": order, "choice": ch,
-                    "picked_good": picked_good, "valid": 1, "profile": used_prof, "ts": time.time(),
-                }
+        if ch in ("A", "B"):
+            picked_good = 1 if ((order == "good_first" and ch == "A") or (order == "bad_first" and ch == "B")) else 0
+            rec = {
+                "pair_id": pr["pair_id"], "order": order, "choice": ch,
+                "picked_good": picked_good, "valid": 1, "profile": used_prof, "ts": time.time(),
+            }
+            with lock:
                 with ckpt.open("a", encoding="utf-8") as f:
                     f.write(json.dumps(rec) + "\n")
                 records[key] = rec
-                n_ran += 1
                 if len(records) % 20 == 0 or len(records) == total_calls:
                     nrows = export_csv(records, pairs, Path(args.out_csv))
                     print(f"[exp23 {args.backend}] Progress {len(records)}/{total_calls} ({nrows} rows)", flush=True)
-            else:
-                print(f"[FAILED] {key} after 3 attempts; stopping.", flush=True)
-                export_csv(records, pairs, Path(args.out_csv))
-                sys.exit(1)
-        if args.max_calls and n_ran >= args.max_calls:
-            break
+            return True
+        print(f"[FAILED] {key} after 3 attempts.", flush=True)
+        return False
+
+    failed = 0
+    if args.workers <= 1:
+        for item in pending:
+            if not run_one(item):
+                failed += 1
+                if stop_event.is_set() or failed >= 5:
+                    break
+    else:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as ex:
+            futs = [ex.submit(run_one, item) for item in pending]
+            for fut in concurrent.futures.as_completed(futs):
+                if not fut.result():
+                    failed += 1
 
     nrows = export_csv(records, pairs, Path(args.out_csv))
-    print(f"[exp23 {args.backend}] Done: {len(records)}/{total_calls} ({nrows} rows) -> {args.out_csv}", flush=True)
+    print(f"[exp23 {args.backend}] Done: {len(records)}/{total_calls} ({nrows} rows, failed={failed}) -> {args.out_csv}", flush=True)
+    if failed and len(records) < total_calls and not args.max_calls:
+        sys.exit(1)
 
 
 if __name__ == "__main__":
