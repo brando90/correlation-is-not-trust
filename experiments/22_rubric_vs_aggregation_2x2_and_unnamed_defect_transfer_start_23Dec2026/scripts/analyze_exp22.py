@@ -137,7 +137,13 @@ def score_condition(rows: list[dict], human_items: dict[str, dict]) -> dict:
     """Compute human proper scores (RPS, CE, TVD, Spearman), Gate_all, and D1_weak/overc_xfer."""
     by_kind: dict[str, list[dict]] = defaultdict(list)
     for r in rows:
-        by_kind[r["kind"]].append(r)
+        k = r["kind"]
+        if k == "CRIT_HO":
+            if r["base_batch"].startswith("CRIT_R1"):
+                k = "CRIT_R1"
+            elif r["base_batch"].startswith("CRIT_R2"):
+                k = "CRIT_R2"
+        by_kind[k].append(r)
 
     # Human calibration: CRIT_TR (30 items / 10 tasks) -> CRIT_R1 (45 items / 15 tasks)
     tr_rows = sorted(by_kind["CRIT_TR"], key=lambda r: r["item"])
