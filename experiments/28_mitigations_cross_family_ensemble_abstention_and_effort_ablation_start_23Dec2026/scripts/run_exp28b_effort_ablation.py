@@ -83,15 +83,15 @@ def call_codex(prompt: str, codex_home: Path, effort: str, workdir: Path) -> tup
 
 
 def build_batches(probes_path: Path) -> list[dict]:
-    rubric = C14.load_rubrics()["H1_SINGLE"]
     probes = [json.loads(line) for line in probes_path.open(encoding="utf-8")]
+    byid = {p["probe_id"]: p for p in probes}
     selected = [p for p in probes if p["kind"] in TARGET_KINDS]
     # Pack 4 items per batch deterministically
     batches = []
     for i in range(0, len(selected), 4):
         chunk = selected[i : i + 4]
         items = []
-        prompt_items = []
+        pids = []
         for slot, p in enumerate(chunk, 1):
             items.append({
                 "slot": slot,
@@ -101,8 +101,8 @@ def build_batches(probes_path: Path) -> list[dict]:
                 "item": p.get("item", p["task"]),
                 "level": int(p.get("level") or 0),
             })
-            prompt_items.append({"slot": slot, "py_source": p["py_source"], "candidate": p["candidate"]})
-        prompt = RPJ10.build_prompt(rubric, prompt_items)
+            pids.append(p["probe_id"])
+        prompt = RPJ10.build_prompt({"probe_ids": pids}, byid)
         batches.append({"batch_id": f"EFF_{i // 4:03d}", "n_items": len(items), "items": items, "prompt": prompt})
     return batches
 
