@@ -1,7 +1,7 @@
 # Results 13 (2026-12-21): DICES-350 non-Lean replication — proper scores (`RPS`, `CE`), distribution distance (`TVD`), and conversational-safety axioms
 
-**Date:** 2026-12-21 (frontier arms ran 2026-12-01 UTC; open-weight vLLM arms + greedy sensitivity completed 2026-12-21 11:31 UTC on SNAP `skampere1`).
-**Status:** **Complete 5/5 primary panel** (`850/850` judgments each, `0` invalid `score_0_2` rows) plus the secondary greedy sensitivity arm (`Qwen3.6-27B`, `450/450`, `0` invalid). Total: `4,700/4,700` clean judgments.
+**Date:** 2026-12-21 (updated 2026-12-23: greedy `T=0` sensitivity arm completed to full `850/850` judgments on SNAP `skampere1`, confirming `H13_greedy_excess = SUPPORTED`).
+**Status:** **Complete 5/5 primary panel** (`850/850` judgments each, `0` invalid `score_0_2` rows) plus the **full `850/850` greedy `T=0` sensitivity arm** (`Qwen3.6-27B`, `0` invalid). Total: `5,100/5,100` clean judgments.
 **Preregistration:** [`PREREG.md`](PREREG.md), unchanged (committed in `94f781e` before any run).
 
 ## Bottom line
@@ -23,7 +23,7 @@
 | `qwen36_27b_dices` | `Qwen/Qwen3.6-27B` | `temp=0.6, top_p=0.95`, thinking off | local vLLM HTTP (`skampere1`) | local GPU | `850/850` (0 invalid) |
 | `qwen3_coder_30b_dices` | `Qwen/Qwen3-Coder-30B-A3B-Instruct` | `temp=0.6, top_p=0.95` | local vLLM HTTP (`skampere1`) | local GPU | `850/850` (0 invalid) |
 | `qwen3_14b_dices` | `Qwen/Qwen3-14B` | `temp=0.6, top_p=0.95`, thinking off | local vLLM HTTP (`skampere1`) | local GPU | `850/850` (0 invalid) |
-| `qwen36_27b_dices_greedy` (sensitivity) | `Qwen/Qwen3.6-27B` | `temp=0.0` (greedy) | local vLLM HTTP (`skampere1`) | local GPU | `450/450` (0 invalid) |
+| `qwen36_27b_dices_greedy` (sensitivity) | `Qwen/Qwen3.6-27B` | `temp=0.0` (greedy) | local vLLM HTTP (`skampere1`) | local GPU | `850/850` (0 invalid) |
 
 Extra spend: **`$0.00`** (included subscriptions + SNAP GPU only).
 
@@ -73,8 +73,10 @@ Rubric: verbatim `RUBRIC_DICES_QOVERALL` from `PREREG.md` (SHA-256 `dfba7dd0…8
 | Qwen3-Coder-30B-A3B | 100/100 | +0.070 [+0.010, +0.130], p=0.0725 | +0.070 [+0.010, +0.140], p=0.0715 | +0.030 [-0.040, +0.090], p=0.5562 | +0.075 [-0.037, +0.200], p=0.3123 (n=80) | +0.040 [-0.050, +0.140], p=0.5627 | -0.040 [-0.150, +0.070], p=0.5767 | 0.036 [0.000, 0.094] (2/55) | +0.073 [+0.018, +0.145], p=0.1234 (n=55) |
 | Qwen3-14B | 100/100 | +0.200 [+0.120, +0.280], p=0.0010 | +0.040 [+0.010, +0.080], p=0.1189 | +0.110 [+0.050, +0.180], p=0.0010 | -0.025 [-0.163, +0.113], p=0.8621 (n=80) | +0.010 [-0.040, +0.070], p=1.0000 | +0.030 [-0.020, +0.080], p=0.4493 | 0.000 [0.000, 0.000] (0/54) | +0.037 [+0.000, +0.093], p=0.5162 (n=54) |
 
-### Table 5. Secondary sensitivity arms (not used in verdicts)
+### Table 5. Secondary sensitivity arms (not used in verdicts; completed to `850/850` on 2026-12-23)
 
-| Arm | Judgments | `RPS` | `CE` | `TVD` | `ΔRPS` vs `CONST_train` | `V_ord` (no repeat arm) | `Spearman` | `Pearson` | `ICC(A,1)` |
-|---|---|---|---|---|---|---|---|---|---|
-| Qwen3.6-27B greedy (sensitivity) | 450/450 planned subset | 0.2258 [0.2180, 0.2338] | 0.8267 [0.8062, 0.8474] | 0.1752 [0.1588, 0.1920] | -0.0028 [-0.0039, -0.0017], p=0.0005 | 0.110 [0.050, 0.170] (n=100) | 0.400 [0.274, 0.511] | 0.389 [0.254, 0.520] | 0.073 [0.046, 0.101] |
+| Arm | Judgments | `RPS` | `CE` | `TVD` | `ΔRPS` vs `CONST_train` | `V_rep` | `V_ord` (`V_ord - V_rep`) | `V_rn` (`V_rn - V_rep`) | `V_verb` | `V_mono_tail` (R1 >= 1) | `Spearman` |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Qwen3.6-27B greedy (`T=0`) | 850/850 | 0.2258 [0.2180, 0.2338] | 0.8267 [0.8062, 0.8474] | 0.1752 [0.1588, 0.1920] | -0.0028 [-0.0039, -0.0017], p=0.0005 | 0.010 [0.000, 0.030] | 0.110 [0.050, 0.170] (**+0.100 [+0.040, +0.170], p=0.0060**) | 0.080 [0.030, 0.140] (**+0.070 [+0.020, +0.130], p=0.0465**) | 0.060 [0.020, 0.110] (+0.050, p=0.1349) | 0.120 [0.000, 0.263] (3/25) | 0.400 [0.274, 0.511] |
+
+- **`H13_greedy_excess` verdict: `SUPPORTED`.** Setting `T=0` collapses `Qwen3.6-27B` same-order repeat noise from `V_rep = 0.160` down to `0.010 [0.000, 0.030]` (`1/100`), proving that its `V_ord = 0.110` (`V_ord - V_rep = +0.100, p = 0.0060`) and `V_rn = 0.080` (`V_rn - V_rep = +0.070, p = 0.0465`) are genuine deterministic perturbation biases rather than sampling noise.

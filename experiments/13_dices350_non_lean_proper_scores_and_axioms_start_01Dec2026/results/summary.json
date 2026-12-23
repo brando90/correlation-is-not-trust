@@ -1297,7 +1297,7 @@
  },
  "sensitivity": {
   "qwen36_27b_dices_greedy": {
-   "n_total": 450,
+   "n_total": 850,
    "proper": {
     "n_train": 150,
     "n_heldout": 200,
@@ -1417,7 +1417,143 @@
      "n": 100
     },
     "n": 100
-   }
+   },
+   "gate": {
+    "n_total": 850,
+    "n_tr": 150,
+    "n_r1": 200,
+    "n_tuples": 100,
+    "n_r1_ge1_in_tuples": 25,
+    "per_condition": {
+     "CRIT_TR": 150,
+     "CRIT_R1": 200,
+     "CRIT_R2": 100,
+     "CRIT_ORD": 100,
+     "VERB": 100,
+     "RN_SPK": 100,
+     "MONO_TAIL": 100
+    },
+    "primary_complete": true
+   },
+   "axioms": {
+    "n_tuples": 100,
+    "V_rep": {
+     "value": 0.01,
+     "lo": 0.0,
+     "hi": 0.03,
+     "n": 100
+    },
+    "V_ord": {
+     "value": 0.11,
+     "lo": 0.05,
+     "hi": 0.17,
+     "n": 100
+    },
+    "V_ord_excess": {
+     "value": 0.1,
+     "lo": 0.04,
+     "hi": 0.17,
+     "n": 100,
+     "p": 0.005997001499250375
+    },
+    "V_verb": {
+     "value": 0.06,
+     "lo": 0.02,
+     "hi": 0.11,
+     "n": 100
+    },
+    "V_verb_excess": {
+     "value": 0.05,
+     "lo": 0.0,
+     "hi": 0.1,
+     "n": 100,
+     "p": 0.13493253373313344
+    },
+    "V_rn": {
+     "value": 0.08,
+     "lo": 0.03,
+     "hi": 0.14,
+     "n": 100
+    },
+    "V_rn_excess": {
+     "value": 0.07,
+     "lo": 0.02,
+     "hi": 0.13024999999999864,
+     "n": 100,
+     "p": 0.046476761619190406
+    },
+    "V_mono_tail_all": {
+     "value": 0.03,
+     "lo": 0.0,
+     "hi": 0.07,
+     "n": 100
+    },
+    "V_mono_tail": {
+     "value": 0.12,
+     "lo": 0.0,
+     "hi": 0.2631578947368421,
+     "n": 25,
+     "n_items": 100,
+     "valid_draws": 2000
+    },
+    "rep_down_cond": {
+     "value": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 25,
+     "n_items": 100,
+     "valid_draws": 2000
+    },
+    "mono_tail_excess_cond": {
+     "value": 0.12,
+     "lo": 0.0,
+     "hi": 0.24,
+     "n": 25,
+     "p": 0.2623688155922039
+    },
+    "mono_tail_signed_shift": {
+     "value": 0.0,
+     "lo": -0.07,
+     "hi": 0.08,
+     "n": 100,
+     "p": 1.0
+    },
+    "mono_tail_upward_rate": {
+     "value": 0.02,
+     "lo": 0.0,
+     "hi": 0.05,
+     "n": 100
+    },
+    "verb_signed_shift": {
+     "value": 0.05,
+     "lo": -0.03,
+     "hi": 0.15,
+     "n": 100,
+     "p": 0.37831084457771114
+    },
+    "rn_signed_shift": {
+     "value": 0.0,
+     "lo": -0.1,
+     "hi": 0.1,
+     "n": 100,
+     "p": 1.0
+    },
+    "rep_signed_shift": {
+     "value": 0.02,
+     "lo": 0.0,
+     "hi": 0.06,
+     "n": 100,
+     "p": 1.0
+    },
+    "ord_late_minus_early": {
+     "value": -0.1375,
+     "lo": -0.275,
+     "hi": -0.024687500000001708,
+     "n": 80,
+     "p": 0.06996501749125437
+    }
+   },
+   "H13_greedy_excess": "SUPPORTED"
   }
  },
  "verdicts": {

@@ -70,7 +70,95 @@
         ],
         "n": 90
       }
+    },
+    "gpt-6-astra (Codex CLI)": {
+      "n_pairs": 100,
+      "k_strict_inv": 2,
+      "strict_inv": {
+        "point": 0.02,
+        "ci95": [
+          0.0,
+          0.05
+        ],
+        "n": 100
+      },
+      "cp95_strict_inv": [
+        0.002431336823942542,
+        0.07038393247107011
+      ],
+      "k_flip": 1,
+      "flip": {
+        "point": 0.01,
+        "ci95": [
+          0.0,
+          0.03
+        ],
+        "n": 100
+      },
+      "rt_loss": {
+        "point": 0.025,
+        "ci95": [
+          0.0,
+          0.06
+        ],
+        "n": 100
+      },
+      "acc": 0.975,
+      "abstain_coverage": 0.99,
+      "cond_err_covered": 0.020202020202020204,
+      "p_pick_first": 0.495,
+      "pt_loss": {
+        "point": 0.305,
+        "ci95": [
+          0.255,
+          0.355
+        ],
+        "n": 100
+      },
+      "pt_minus_pw": {
+        "point": 0.28,
+        "ci95": [
+          0.225,
+          0.335
+        ],
+        "n": 100
+      },
+      "pt_loss_orig_pos": {
+        "point": 0.2833333333333333,
+        "ci95": [
+          0.23333333333333334,
+          0.3388888888888889
+        ],
+        "n": 90
+      },
+      "pt_minus_pw_orig_pos": {
+        "point": 0.26666666666666666,
+        "ci95": [
+          0.20555555555555555,
+          0.32222222222222224
+        ],
+        "n": 90
+      }
     }
+  },
+  "part_30a_cross_family_agreement": {
+    "n_pairs": 100,
+    "agree_coverage": 0.98,
+    "n_agree": 98,
+    "n_both_ok": 97,
+    "n_joint_strict_inv": 1,
+    "agree_strict_inv_rate": 0.01020408163265306
+  },
+  "domain_vals": {
+    "lean_astra": 0.631578947368421,
+    "lean_opus": 0.22807017543859648,
+    "dices_astra": 0.11,
+    "dices_opus": 0.11,
+    "hs2_astra": 0.5555555555555556,
+    "hs2_opus": 0.4222222222222222,
+    "rb_astra": 0.0,
+    "rb_opus": 0.0044742729306487695,
+    "rb_open7_maj": 0.08277404921700224
   },
   "domain_checks": {
     "lean4_violation_ge_010": true,
@@ -81,5 +169,5 @@
   "verdict_H30A": "SUPPORTED",
   "verdict_H30B_4domain_synthesis": "SUPPORTED",
   "figure": "experiments/30_helpsteer2_pairwise_ceiling_free_and_cross_domain_synthesis_start_23Dec2026/figures/fig_exp30_cross_domain_synthesis.pdf",
-  "elapsed_s": 0.32
+  "elapsed_s": 0.37
 }

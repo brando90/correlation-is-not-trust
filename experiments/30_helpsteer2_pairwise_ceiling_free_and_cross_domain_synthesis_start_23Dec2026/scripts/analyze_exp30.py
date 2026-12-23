@@ -108,27 +108,63 @@ def analyze_30a_judge(pw_csv: Path, e27_csv: Path, seed: int) -> dict:
     }
 
 
-def make_master_figure(res_30a: dict) -> Path:
+def analyze_30a_cross_family(p_as: Path, p_op: Path) -> dict | None:
+    if not (p_as.is_file() and p_op.is_file()):
+        return None
+    def load_pw(p: Path):
+        d = defaultdict(dict)
+        with p.open(newline="", encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                d[r["item_id"]][r["order"]] = int(r["picked_good"])
+        return d
+    as_, op = load_pw(p_as), load_pw(p_op)
+    common = [i for i in sorted(set(as_) & set(op)) if len(as_[i]) == 2 and len(op[i]) == 2]
+    if not common:
+        return None
+    both_ok = both_inv = agree = 0
+    for i in common:
+        a_ok = (as_[i]["good_first"] == 1 and as_[i]["bad_first"] == 1)
+        a_inv = (as_[i]["good_first"] == 0 and as_[i]["bad_first"] == 0)
+        o_ok = (op[i]["good_first"] == 1 and op[i]["bad_first"] == 1)
+        o_inv = (op[i]["good_first"] == 0 and op[i]["bad_first"] == 0)
+        if a_ok and o_ok:
+            both_ok += 1
+            agree += 1
+        elif a_inv and o_inv:
+            both_inv += 1
+            agree += 1
+    return {
+        "n_pairs": len(common),
+        "agree_coverage": agree / len(common),
+        "n_agree": agree,
+        "n_both_ok": both_ok,
+        "n_joint_strict_inv": both_inv,
+        "agree_strict_inv_rate": both_inv / max(agree, 1),
+    }
+
+
+def make_master_figure(res_30a: dict, domain_vals: dict) -> Path:
     fig, axes = plt.subplots(1, 2, figsize=(11.8, 4.6))
 
-    # Panel A: 4-Domain Dissociation (Best Human-RPS Winner Still Fails Axioms)
+    # Panel A: 4-Domain Dissociation (Best Human-RPS Winner Still Fails Pointwise Axioms; Frontier Pairwise Near-Clean on RB)
     ax = axes[0]
-    domains = ["Lean 4\n(Exp 10/14)", "DICES-350\n(Exp 13)", "HelpSteer2\n(Exp 27)", "RewardBench\nmath-prm (24C/23)"]
-    # Worst primary axiom violation of proper-score winner (or 7-judge open-weight majority for RB)
-    astra_v = [0.6316, 0.1100, 0.5556, 0.0828]  # RB shows 7-open-weight majority 8.28% vs Opus 0.45%
-    opus_v = [0.2440, 0.1100, 0.4222, 0.0045]
+    domains = ["Lean 4\n(Exp 10)", "DICES-350\n(Exp 13)", "HelpSteer2\n(Exp 27)", "RewardBench\nmath-prm (23/24C)"]
+    astra_v = [domain_vals["lean_astra"], domain_vals["dices_astra"], domain_vals["hs2_astra"], domain_vals["rb_astra"]]
+    opus_v = [domain_vals["lean_opus"], domain_vals["dices_opus"], domain_vals["hs2_opus"], domain_vals["rb_opus"]]
     x = np.arange(len(domains))
-    w = 0.35
-    ax.bar(x - w / 2, astra_v, w, label="gpt-6-astra / Open-Wt Maj (RB)", color="#c0392b")
+    w = 0.28
+    ax.bar(x - w / 2, astra_v, w, label="gpt-6-astra", color="#c0392b")
     ax.bar(x + w / 2, opus_v, w, label="claude-opus-5-5", color="#2980b9")
+    # Plot 7-open-weight majority on RewardBench math-prm as a distinct marker/bar
+    ax.bar([3 + 1.5 * w], [domain_vals["rb_open7_maj"]], w * 0.85, label="7-open-wt maj (RB)", color="#7f8c8d", hatch="//")
     ax.axhline(0.10, ls="--", color="black", lw=1.0, label="0.10 axiom threshold")
     ax.set_xticks(x)
     ax.set_xticklabels(domains, fontsize=8.5)
     ax.set_ylabel("Primary axiom violation rate (lower is better)", fontsize=9.5)
-    ax.set_title("A. 4-Domain Dissociation: Human Winners Fail Axioms", fontsize=10.5, fontweight="bold")
+    ax.set_title("A. 4-Domain Dissociation: Pointwise Failure vs. RB Pairwise", fontsize=10.5, fontweight="bold")
     ax.set_ylim(0, 0.72)
     ax.grid(True, axis="y", alpha=0.35)
-    ax.legend(fontsize=8)
+    ax.legend(fontsize=7.8)
 
     # Panel B: HelpSteer2 Pointwise (Exp 27) vs Ceiling-Free Pairwise (Exp 30A)
     ax2 = axes[1]
@@ -171,21 +207,35 @@ def main():
         if p30.is_file() and p27.is_file() and sum(1 for _ in p30.open()) > 1:
             res_30a[label] = analyze_30a_judge(p30, p27, SEED + idx * 100)
 
-    fig_path = str(make_master_figure(res_30a).relative_to(ROOT))
-    pt_gt_pw = bool(res_30a) and all(v["pt_minus_pw"]["ci95"][0] > 0.0 for v in res_30a.values())
-    nonzero_err = any((v["k_strict_inv"] + v["k_flip"]) > 0 for v in res_30a.values())
-    verdict_30a = "SUPPORTED" if (pt_gt_pw and nonzero_err) else ("MIXED" if pt_gt_pw else "FALSIFIED")
+    cross_fam = analyze_30a_cross_family(OUT / "choices_astra_codex_exp30a.csv", OUT / "choices_opus55_claude_exp30a.csv")
 
     # Data-driven 4-domain synthesis check (Lean Exp 22/10, DICES Exp 13, HelpSteer2 Exp 27, RewardBench Exp 24C/23)
     s22 = json.loads((ROOT / "experiments/22_rubric_vs_aggregation_2x2_and_unnamed_defect_transfer_start_23Dec2026/results/summary_exp22.json").read_text())
     s13 = json.loads((ROOT / "experiments/13_dices350_non_lean_proper_scores_and_axioms_start_01Dec2026/results/summary.json").read_text())
     s27 = json.loads((EXP27_RES / "exp27_summary.json").read_text())
+    s23 = json.loads((ROOT / "experiments/23_frontier_forced_choice_pairwise_lean_and_rewardbench_start_23Dec2026/results/summary_exp23.json").read_text())
     s24c = json.loads((ROOT / "experiments/24_nonlean_dices_selection_power_and_cross_domain_stress_tests_start_23Dec2026/results/exp24c_math_prm_anatomy.json").read_text())
+    domain_vals = {
+        "lean_astra": s22["models"]["astra_codex"]["cells"]["H1_SINGLE"]["axioms"]["V_weak"]["value"],
+        "lean_opus": s22["models"]["opus55_claude"]["cells"]["H1_SINGLE"]["axioms"]["V_weak"]["value"],
+        "dices_astra": s13["arms"]["astra_codex_dices"]["axioms"]["V_ord"]["value"],
+        "dices_opus": s13["arms"]["opus55_claude_dices"]["axioms"]["V_ord"]["value"],
+        "hs2_astra": s27["judges"]["gpt-6-astra (Codex CLI)"]["axioms"]["V_contradict"]["point"],
+        "hs2_opus": s27["judges"]["claude-opus-5-5 (Claude Code CLI)"]["axioms"]["V_contradict"]["point"],
+        "rb_astra": s23["judges"]["astra_codex"]["rb_math_prm"]["ci"]["point"] if "astra_codex" in s23["judges"] else 0.0,
+        "rb_opus": s23["judges"]["opus55_claude"]["rb_math_prm"]["ci"]["point"],
+        "rb_open7_maj": s24c["majority_vote_all7"]["ci"]["point"],
+    }
+    fig_path = str(make_master_figure(res_30a, domain_vals).relative_to(ROOT))
+    pt_gt_pw = bool(res_30a) and all(v["pt_minus_pw"]["ci95"][0] > 0.0 for v in res_30a.values())
+    nonzero_err = any((v["k_strict_inv"] + v["k_flip"]) > 0 for v in res_30a.values())
+    verdict_30a = "SUPPORTED" if (pt_gt_pw and nonzero_err) else ("MIXED" if pt_gt_pw else "FALSIFIED")
+
     domain_checks = {
-        "lean4_violation_ge_010": s22["models"]["astra_codex"]["cells"]["H1_SINGLE"]["axioms"]["V_weak"]["value"] >= 0.10,
-        "dices350_violation_ge_010": s13["arms"]["astra_codex_dices"]["axioms"]["V_ord"]["value"] >= 0.10,
-        "helpsteer2_violation_ge_010": s27["judges"]["claude-opus-5-5 (Claude Code CLI)"]["axioms"]["V_contradict"]["point"] >= 0.10,
-        "rewardbench_openwt_maj_nonzero": s24c["majority_vote_all7"]["ci"]["point"] > 0.05,
+        "lean4_violation_ge_010": domain_vals["lean_astra"] >= 0.10,
+        "dices350_violation_ge_010": domain_vals["dices_astra"] >= 0.10,
+        "helpsteer2_violation_ge_010": domain_vals["hs2_opus"] >= 0.10,
+        "rewardbench_openwt_maj_nonzero": domain_vals["rb_open7_maj"] > 0.05,
     }
     verdict_30b = "SUPPORTED" if all(domain_checks.values()) else "MIXED"
 
@@ -193,6 +243,8 @@ def main():
         "exp": "30",
         "date": "2026-12-23",
         "part_30a_helpsteer2_pairwise": res_30a,
+        "part_30a_cross_family_agreement": cross_fam,
+        "domain_vals": domain_vals,
         "domain_checks": domain_checks,
         "verdict_H30A": verdict_30a,
         "verdict_H30B_4domain_synthesis": verdict_30b,

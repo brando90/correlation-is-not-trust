@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import csv
 import json
+import sys
 import time
 from collections import defaultdict
 from pathlib import Path
@@ -18,10 +19,13 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
+from scipy.stats import spearmanr
 
 HERE = Path(__file__).resolve().parent
 EXP = HERE.parent
 ROOT = EXP.parents[1]
+sys.path.insert(0, str(ROOT / "experiments/27_third_domain_helpsteer2_human_proper_scores_vs_axioms_start_23Dec2026/scripts"))
+import analyze_exp27 as A27  # noqa: E402
 OUT = EXP / "results"
 OUT.mkdir(parents=True, exist_ok=True)
 FIG_DIR = EXP / "figures"
@@ -219,7 +223,11 @@ def eval_dices_ensemble() -> dict:
         "min_minus_astra": cluster_boot(d_min_as, SEED + 450),
         "min_minus_opus": cluster_boot(d_min_op, SEED + 451),
     }
-    return {"n_items_ho": len(items_ho), "modes": modes, "abstention": abst, "paired_min_V_ord": paired_min_ord}
+    res = {"n_items_ho": len(items_ho), "modes": modes, "abstention": abst, "paired_min_V_ord": paired_min_ord}
+    p_dices_rps = OUT / "exp28a_dices_ensemble_rps.json"
+    if p_dices_rps.is_file():
+        res["human_proper_scores"] = json.loads(p_dices_rps.read_text(encoding="utf-8"))
+    return res
 
 
 def eval_helpsteer2_ensemble() -> dict:
@@ -230,13 +238,32 @@ def eval_helpsteer2_ensemble() -> dict:
         return {}
 
     def load_hs(p: Path):
-        out = {}
-        for r in csv.DictReader(p.open(newline="", encoding="utf-8")):
-            out[(r["probe_kind"], r["item_id"])] = int(r["score_0_4"])
-        return out
+        tr, te, y_tr, y_te = {}, {}, {}, {}
+        with p.open(newline="", encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                iid = r["item_id"]
+                if r["split"] == "train":
+                    tr[iid] = int(r["score_0_4"])
+                    y_tr[iid] = int(r["human_correctness"])
+                else:
+                    te[(r["probe_kind"], iid)] = int(r["score_0_4"])
+                    y_te[iid] = int(r["human_correctness"])
+        return tr, te, y_tr, y_te
 
-    sa, sb = load_hs(p_as), load_hs(p_op)
+    tr_a, sa, y_tr_map, y_te_map = load_hs(p_as)
+    tr_b, sb, _, _ = load_hs(p_op)
+    tr_ids = sorted(set(tr_a) & set(tr_b))
     te_ids = sorted({i for k, i in sa if k == "ORIG_1" and ("ORIG_1", i) in sb})
+    y_tr = np.array([y_tr_map[i] for i in tr_ids], dtype=int)
+    y_te = np.array([y_te_map[i] for i in te_ids], dtype=int)
+
+    # Constant baselines (train & test-oracle)
+    counts = np.bincount(y_tr, minlength=A27.K).astype(float) + 0.5
+    p_const = np.tile(counts / counts.sum(), (len(te_ids), 1))
+    rps_const = A27.item_rps(p_const, y_te)
+    te_counts = np.bincount(y_te, minlength=A27.K).astype(float)
+    p_const_te = np.tile(te_counts / te_counts.sum(), (len(te_ids), 1))
+    rps_const_te = A27.item_rps(p_const_te, y_te)
 
     def combine(mode: str, a: int, b: int) -> float:
         if mode == "astra":
@@ -252,7 +279,17 @@ def eval_helpsteer2_ensemble() -> dict:
         raise ValueError(mode)
 
     modes = {}
+    rps_by_mode = {}
     for idx, mode in enumerate(("astra", "opus", "min", "mean", "max")):
+        s_tr = np.array([combine(mode, tr_a[i], tr_b[i]) for i in tr_ids], dtype=float)
+        s_te = np.array([combine(mode, sa[("ORIG_1", i)], sb[("ORIG_1", i)]) for i in te_ids], dtype=float)
+        a_hat, cuts_hat = A27.fit_ce_ordinal(s_tr, y_tr)
+        p_cal = A27.ordinal_probs(s_te, a_hat, cuts_hat)
+        rps_m = A27.item_rps(p_cal, y_te)
+        ce_m = A27.item_ce(p_cal, y_te)
+        tvd_m = A27.item_tvd(p_cal, y_te)
+        rps_by_mode[mode] = rps_m
+
         v_rep, v_ord, v_verb, v_con = [], [], [], []
         for it in te_ids:
             o = combine(mode, sa[("ORIG_1", it)], sb[("ORIG_1", it)])
@@ -266,11 +303,23 @@ def eval_helpsteer2_ensemble() -> dict:
                 c = combine(mode, sa[("CONTRADICT", it)], sb[("CONTRADICT", it)])
                 v_con.append((it, 1.0 if c >= o else 0.0))
         modes[mode] = {
+            "human_proper_scores": {
+                "RPS": A27.boot_ci(rps_m, SEED + 750 + idx * 10),
+                "delta_RPS_vs_CONST_train": A27.boot_ci(rps_m - rps_const, SEED + 751 + idx * 10),
+                "delta_RPS_vs_CONST_test_oracle": A27.boot_ci(rps_m - rps_const_te, SEED + 752 + idx * 10),
+                "CE": A27.boot_ci(ce_m, SEED + 753 + idx * 10),
+                "TVD_not_proper": A27.boot_ci(tvd_m, SEED + 754 + idx * 10),
+                "Spearman": float(spearmanr(s_te, y_te).statistic),
+            },
             "V_rep": cluster_boot(v_rep, SEED + 700 + idx * 10),
             "V_ord": cluster_boot(v_ord, SEED + 700 + idx * 10 + 1),
             "V_verb": cluster_boot(v_verb, SEED + 700 + idx * 10 + 2),
             "V_contradict": cluster_boot(v_con, SEED + 700 + idx * 10 + 3),
         }
+
+    for idx, mode in enumerate(("min", "mean", "max")):
+        modes[mode]["human_proper_scores"]["delta_RPS_vs_astra"] = A27.boot_ci(rps_by_mode[mode] - rps_by_mode["astra"], SEED + 860 + idx * 4)
+        modes[mode]["human_proper_scores"]["delta_RPS_vs_opus"] = A27.boot_ci(rps_by_mode[mode] - rps_by_mode["opus"], SEED + 861 + idx * 4)
 
     # Exact-agreement abstention on HelpSteer2 V_contradict & V_ord
     abst = {}
@@ -444,11 +493,20 @@ def main():
     rb = eval_rewardbench_ensemble()
     fig_path = make_figure(lean_h1, dices)
 
-    # Check H28A-pareto: does min or abstention strictly beat worse single judge on Lean H1 V_weak & V_overc?
+    # Check H28A-pareto: axiom reduction AND human RPS preservation (delta_RPS <= 0.02 vs best single judge on HelpSteer2)
     worse_weak = max(lean_h1["modes"]["astra"]["V_weak"]["point"], lean_h1["modes"]["opus"]["V_weak"]["point"])
     min_weak = lean_h1["modes"]["min"]["V_weak"]["point"]
     abst_weak = lean_h1["abstention"]["tau_0"]["weak_selective_V"]["point"]
-    verdict = "SUPPORTED" if (min_weak < worse_weak and abst_weak < worse_weak) else "FALSIFIED"
+    hs2_rps_preserved = True
+    if hs2 and "modes" in hs2:
+        best_single_rps = min(
+            hs2["modes"]["astra"]["human_proper_scores"]["RPS"]["point"],
+            hs2["modes"]["opus"]["human_proper_scores"]["RPS"]["point"],
+        )
+        mean_rps = hs2["modes"]["mean"]["human_proper_scores"]["RPS"]["point"]
+        min_rps = hs2["modes"]["min"]["human_proper_scores"]["RPS"]["point"]
+        hs2_rps_preserved = ((mean_rps - best_single_rps) <= 0.02) and ((min_rps - best_single_rps) <= 0.02)
+    verdict = "SUPPORTED" if (min_weak < worse_weak and abst_weak < worse_weak and hs2_rps_preserved) else "FALSIFIED"
 
     summary = {
         "exp": "28A",
@@ -459,6 +517,11 @@ def main():
         "helpsteer2": hs2,
         "rewardbench": rb,
         "verdict_H28A_pareto": verdict,
+        "verdict_H28A_checks": {
+            "lean_min_beats_worse_single_V_weak": min_weak < worse_weak,
+            "lean_abst_tau0_beats_worse_single_V_weak": abst_weak < worse_weak,
+            "helpsteer2_min_and_mean_preserve_RPS_le_002": hs2_rps_preserved,
+        },
         "figure": str(fig_path.relative_to(ROOT)),
         "elapsed_s": round(time.time() - t0, 2),
     }

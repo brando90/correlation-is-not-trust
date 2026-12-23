@@ -1,14 +1,17 @@
 # correlation-is-not-trust: shared state (as of 2026-12-23)
 
-## antigravity (2026-12-23 Exps 23 [Opus RB], 25 [Lean 4.18.0], 26 [adversarial], 27 [HelpSteer2], 28A [ensembles] + ICML-27 dual PDFs)
+## antigravity (2026-12-23 Full 2/2 Frontier Bullet-Proof Wave: Exps 13 [850/850 Greedy], 22, 23 [2/2 RB], 25 [Lean 4.18.0], 26/27/29/30A [2/2 Frontier], 28A [4 Benchmarks + Ensemble RPS] + ICML-27 dual PDFs)
 - updated: 2026-12-23
 - branch: main
-- exp25_lean_theory: done (`H25-lean` & `H25-scaling` SUPPORTED, `0 sorry`, 6/6 Lean 4.18.0 theorems verified, `pytest` 2/2 PASS; `|ΔRPS|/|ΔV| <= 0.0295` across 8/8 contrasts; `4.0×` DICES-350 & `280–290×` Lean power ratios)
-- exp23_opus_rewardbench: done (`claude-opus-5-5` `1,222/1,222` calls = `611/611` pairs, `0` invalid: `0/164` `hep-python`, `2/447 = 0.45%` `math-prm` strict inv & `0.45%` flips — `18×` below 7-open-weight majority `8.28%`)
-- exp27_helpsteer2_3rd_domain: Opus done (`600/600` rows, `H27-proper-beat` & `H27-axiom-fail` SUPPORTED, `pytest` 2/2 PASS: beats `CONST_train` on `RPS` `0.1420` vs `0.1900`, `Δ=-0.0480`, `CE` `1.3902`, `TVD` `0.7257`, `Spearman` `0.6132`, yet fails all 4 axioms `V_rep=0.15`, `V_ord=0.13`, `V_verb=0.16`, `V_contradict=0.422`)
-- exp26_adversarial_lean: Opus done (`160/160` on 20 Lean-4.18.0-verified specs, `MIXED` scope boundary, `pytest` 2/2 PASS: `0/20` `DOC_GASLIGHT`, `0/20` `RUBRIC_INJECTION`, `2/20` `BOUNDARY_SUBTLE`)
-- exp28a_cross_family: done (`H28A-pareto` SUPPORTED, `pytest` 1/1 PASS: `min(Astra, Opus)` cuts Lean `V_weak` `0.636->0.182` & DICES `V_ord` `0.11->0.070`; `τ=0` abstention `0.000` `V_ord` at `65%` cov on DICES but `0.417` selective `V_weak` on Lean due to shared blind spots)
-- active_background_queues: Mac sequential `vals-codex` (`Exp 26 -> Exp 27 -> Exp 23` RB); SNAP `skampere1` tmux (`cint_codex_queue`, `cint_exp28b`, `cint_gpu_overnight`)
+- exp13_greedy_complete: done (`Qwen3.6-27B` `T=0` `850/850`, `H13_greedy_excess` SUPPORTED: `V_rep` `0.160->0.010`, yet `V_ord_excess=+0.100 [p=0.0060]`, `V_rn_excess=+0.070 [p=0.0465]`, `RPS=0.2258`, `ΔRPS=-0.0028 [p=0.0005]`)
+- exp23_frontier_rewardbench: `2/2` COMPLETE (`2,444/2,444`, `0` invalid: `gpt-6-astra` `0/164` `hep-python`, `0/447` `math-prm` [`100%` acc]; `claude-opus-5-5` `0/164` `hep-python`, `2/447=0.45%` `math-prm`; `Astra ∩ Opus` `0/443` joint inv at `99.1%` cov)
+- exp25_lean_theory: done (`H25-lean` & `H25-scaling` SUPPORTED, `0 sorry`, 8 theorems + 1 instance in Lean 4.18.0, `pytest` 2/2 PASS)
+- exp26_adversarial_lean: `2/2` COMPLETE (`320/320`, `0/20` `DOC_GASLIGHT`/`RUBRIC_INJECTION`, `0/18` audited defective `BOUNDARY_SUBTLE` for both)
+- exp27_helpsteer2_3rd_domain: `2/2` COMPLETE (`1,200/1,200`, both beat `CONST_test_oracle` on `RPS` `-0.0272`/`-0.0367` yet tie `55.6%`/`42.2%` of contradictions, `strict > 1.1%`)
+- exp28a_cross_family: done across ALL 4 benchmarks + ensemble human `RPS` verified (`HelpSteer2` `min`/`mean` `0.1444`/`0.1441`, `DICES-350` `min`/`mean` `0.2204`/`0.2186`, all within `+0.0027 <= 0.02` of Opus)
+- exp29_helpsteer2_rubric_adv: `2/2` COMPLETE (`1,400/1,400`, `H29A` FALSIFIED on BOTH: human `RPS` worsens `+0.0161` Opus / `+0.0204` Astra with n.s. paired `ΔV_contradict` `-0.125`/`-0.065`; `H29B` SUPPORTED `27.2–43.6%` under NL attacks)
+- exp30_helpsteer2_pairwise: `2/2` COMPLETE (`400/400`, `H30A` & `H30B` SUPPORTED: Opus `0.250->0.010`, Astra `0.305->0.025`, `Astra ∩ Opus` `98/100` agree with `1/98` joint inv)
+- active_background_queues: SNAP `skampere1` tmux (`cint_codex_queue`, `cint_exp28b`, waiting on `stanford-codex`)
 
 ## antigravity (2026-12-23 Exps 22, 23, 24 + ICML-27 update + overnight queues)
 - updated: 2026-12-23

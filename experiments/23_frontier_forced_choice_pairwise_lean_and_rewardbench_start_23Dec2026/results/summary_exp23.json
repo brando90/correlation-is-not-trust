@@ -3,6 +3,108 @@
   "seed": 20261223,
   "B": 2000,
   "judges": {
+    "astra_codex": {
+      "label": "gpt-6-astra",
+      "lean_core": null,
+      "lean_ms_gold": null,
+      "lean_bug": null,
+      "lean_all": null,
+      "rb_math_prm": {
+        "n_pairs": 447,
+        "n_clusters": 447,
+        "n_ci": 0,
+        "ci": {
+          "point": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n": 447,
+          "n_clusters": 447
+        },
+        "cp95_upper_pair": 0.008218568123175382,
+        "cp95_upper_cluster": 0.008218568123175382,
+        "cp95_note": "cp95_upper_pair assumes independent pairs; cp95_upper_cluster treats clusters (tasks) as independent units for zero-event strata.",
+        "flip": {
+          "point": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n": 447,
+          "n_clusters": 447
+        },
+        "acc": {
+          "point": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "n": 447,
+          "n_clusters": 447
+        },
+        "rt_loss": {
+          "point": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n": 447,
+          "n_clusters": 447
+        },
+        "abstain_coverage": 1.0,
+        "cond_err_covered": 0.0,
+        "p_pick_first": 0.5
+      },
+      "rb_hep_python": {
+        "n_pairs": 164,
+        "n_clusters": 164,
+        "n_ci": 0,
+        "ci": {
+          "point": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n": 164,
+          "n_clusters": 164
+        },
+        "cp95_upper_pair": 0.022242082203801514,
+        "cp95_upper_cluster": 0.022242082203801514,
+        "cp95_note": "cp95_upper_pair assumes independent pairs; cp95_upper_cluster treats clusters (tasks) as independent units for zero-event strata.",
+        "flip": {
+          "point": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n": 164,
+          "n_clusters": 164
+        },
+        "acc": {
+          "point": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "n": 164,
+          "n_clusters": 164
+        },
+        "rt_loss": {
+          "point": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n": 164,
+          "n_clusters": 164
+        },
+        "abstain_coverage": 1.0,
+        "cond_err_covered": 0.0,
+        "p_pick_first": 0.5
+      },
+      "pt_vs_pw_lean_core": null
+    },
     "opus55_claude": {
       "label": "claude-opus-5-5",
       "lean_core": null,
@@ -106,5 +208,103 @@
       "pt_vs_pw_lean_core": null
     }
   },
-  "elapsed_s": 0.65
+  "star_pair_opus_minus_astra_rb": {
+    "math-prm": {
+      "n_pairs": 447,
+      "delta_acc_opus_minus_astra": {
+        "point": -0.006711409395973154,
+        "ci95": [
+          -0.0145413870246085,
+          -0.0011185682326621924
+        ],
+        "n": 447,
+        "n_clusters": 447
+      },
+      "delta_flip_opus_minus_astra": {
+        "point": 0.0044742729306487695,
+        "ci95": [
+          0.0,
+          0.011185682326621925
+        ],
+        "n": 447,
+        "n_clusters": 447
+      },
+      "delta_ci_opus_minus_astra": {
+        "point": 0.0044742729306487695,
+        "ci95": [
+          0.0,
+          0.011185682326621925
+        ],
+        "n": 447,
+        "n_clusters": 447
+      }
+    },
+    "hep-python": {
+      "n_pairs": 164,
+      "delta_acc_opus_minus_astra": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 164,
+        "n_clusters": 164
+      },
+      "delta_flip_opus_minus_astra": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 164,
+        "n_clusters": 164
+      },
+      "delta_ci_opus_minus_astra": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 164,
+        "n_clusters": 164
+      }
+    }
+  },
+  "cross_judge_math_prm_overlap": {
+    "n_math_prm_pairs": 447,
+    "n_open_judges": 7,
+    "open7_majority_ge4_strict_inv": 25,
+    "open7_any_strict_inv": 124,
+    "frontier": {
+      "astra_codex": {
+        "n_strict_inv": 0,
+        "in_open7_majority": 0,
+        "in_open7_any": 0,
+        "pair_ids": []
+      },
+      "opus55_claude": {
+        "n_strict_inv": 2,
+        "in_open7_majority": 1,
+        "in_open7_any": 2,
+        "pair_ids": [
+          "rb__math-prm__4825",
+          "rb__math-prm__5077"
+        ]
+      }
+    },
+    "frontier_joint_strict_inv": {
+      "n": 0,
+      "in_open7_majority": 0,
+      "pair_ids": []
+    },
+    "frontier_union_strict_inv": {
+      "n": 2,
+      "in_open7_majority": 1,
+      "pair_ids": [
+        "rb__math-prm__4825",
+        "rb__math-prm__5077"
+      ]
+    }
+  },
+  "elapsed_s": 1.92
 }

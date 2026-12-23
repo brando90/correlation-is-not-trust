@@ -148,6 +148,80 @@ def pointwise_vs_pairwise_core(pw_by_pid: dict[str, dict], exp10_csv: Path, seed
     }
 
 
+def cross_judge_math_prm_overlap(merged_by_cfg: dict[str, dict]) -> dict | None:
+    """Compare frontier (Astra, Opus) math-prm strict inversions against 7 open-weight judges (Exp 19/24C)."""
+    exp19_dirs = sorted(ROOT.glob("experiments/19_*"))
+    if not exp19_dirs:
+        return None
+    exp19_res = exp19_dirs[0] / "results"
+    open_csvs = sorted(exp19_res.glob("choices_*.csv"))
+    if not open_csvs:
+        return None
+
+    open_inv: dict[str, set[str]] = {}
+    all_math_pids: set[str] = set()
+    for p in open_csvs:
+        jname = p.stem.replace("choices_", "")
+        by_pid: dict[str, dict[str, int]] = defaultdict(dict)
+        with p.open(newline="", encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                if r.get("kind") == "math-prm":
+                    by_pid[r["pair_id"]][r["order"]] = int(r["picked_good"])
+        all_math_pids.update(by_pid.keys())
+        open_inv[jname] = {
+            pid for pid, od in by_pid.items()
+            if od.get("good_first") == 0 and od.get("bad_first") == 0
+        }
+
+    open_maj_inv = {
+        pid for pid in all_math_pids
+        if sum(1 for s in open_inv.values() if pid in s) >= 4
+    }
+    open_any_inv = set().union(*open_inv.values()) if open_inv else set()
+
+    frontier_inv: dict[str, set[str]] = {}
+    for cfg, merged in merged_by_cfg.items():
+        s = set()
+        for pid, rec in merged.items():
+            if rec["kind"] != "math-prm":
+                continue
+            od = rec["orders"]
+            if "good_first" in od and "bad_first" in od:
+                if od["good_first"]["valid"] == 1 and od["bad_first"]["valid"] == 1:
+                    if od["good_first"]["picked_good"] == 0 and od["bad_first"]["picked_good"] == 0:
+                        s.add(pid)
+        frontier_inv[cfg] = s
+
+    out: dict = {
+        "n_math_prm_pairs": len(all_math_pids),
+        "n_open_judges": len(open_inv),
+        "open7_majority_ge4_strict_inv": len(open_maj_inv),
+        "open7_any_strict_inv": len(open_any_inv),
+        "frontier": {},
+    }
+    for cfg, s in frontier_inv.items():
+        out["frontier"][cfg] = {
+            "n_strict_inv": len(s),
+            "in_open7_majority": len(s & open_maj_inv),
+            "in_open7_any": len(s & open_any_inv),
+            "pair_ids": sorted(s),
+        }
+    if "astra_codex" in frontier_inv and "opus55_claude" in frontier_inv:
+        joint = frontier_inv["astra_codex"] & frontier_inv["opus55_claude"]
+        union = frontier_inv["astra_codex"] | frontier_inv["opus55_claude"]
+        out["frontier_joint_strict_inv"] = {
+            "n": len(joint),
+            "in_open7_majority": len(joint & open_maj_inv),
+            "pair_ids": sorted(joint),
+        }
+        out["frontier_union_strict_inv"] = {
+            "n": len(union),
+            "in_open7_majority": len(union & open_maj_inv),
+            "pair_ids": sorted(union),
+        }
+    return out
+
+
 def main():
     t0 = time.time()
     out = {"exp": "23", "seed": SEED, "B": B, "judges": {}}
@@ -155,6 +229,7 @@ def main():
         ("astra_codex", "gpt-6-astra", EXP10_RES / "scores_astra_codex.csv"),
         ("opus55_claude", "claude-opus-5-5", EXP10_RES / "scores_opus55_claude.csv"),
     ]
+    merged_by_cfg: dict[str, dict] = {}
     for idx, (cfg, label, e10_csv) in enumerate(configs):
         merged = {}
         for suffix in ("lean", "rb"):
@@ -163,6 +238,7 @@ def main():
                 merged.update(load_choices(p))
         if not merged:
             continue
+        merged_by_cfg[cfg] = merged
         jres = {
             "label": label,
             "lean_core": summarize_stratum(merged, CORE_KINDS, SEED + idx * 50),
@@ -200,6 +276,40 @@ def main():
                     "delta_acc": cluster_boot(d_acc, SEED + 900),
                     "delta_flip": cluster_boot(d_flip, SEED + 901),
                 }
+        # Cross-family RewardBench comparison (Opus minus Astra)
+        p_as_rb = OUT / "choices_astra_codex_rb.csv"
+        p_op_rb = OUT / "choices_opus55_claude_rb.csv"
+        if p_as_rb.is_file() and p_op_rb.is_file():
+            m_as, m_op = load_choices(p_as_rb), load_choices(p_op_rb)
+            rb_comp = {}
+            for s_idx, sub in enumerate(("math-prm", "hep-python")):
+                common = [
+                    pid for pid in sorted(set(m_as) & set(m_op))
+                    if m_as[pid]["kind"] == sub and len(m_as[pid]["orders"]) == 2 and len(m_op[pid]["orders"]) == 2
+                    and m_as[pid]["orders"]["good_first"]["valid"] == 1 and m_as[pid]["orders"]["bad_first"]["valid"] == 1
+                    and m_op[pid]["orders"]["good_first"]["valid"] == 1 and m_op[pid]["orders"]["bad_first"]["valid"] == 1
+                ]
+                if common:
+                    d_acc, d_flip, d_ci = [], [], []
+                    for pid in common:
+                        c = m_as[pid]["cluster"]
+                        a1, a2 = m_as[pid]["orders"]["good_first"]["picked_good"], m_as[pid]["orders"]["bad_first"]["picked_good"]
+                        o1, o2 = m_op[pid]["orders"]["good_first"]["picked_good"], m_op[pid]["orders"]["bad_first"]["picked_good"]
+                        d_acc.append((c, 0.5 * (o1 + o2) - 0.5 * (a1 + a2)))
+                        d_flip.append((c, float(o1 != o2) - float(a1 != a2)))
+                        d_ci.append((c, float(o1 == 0 and o2 == 0) - float(a1 == 0 and a2 == 0)))
+                    rb_comp[sub] = {
+                        "n_pairs": len(common),
+                        "delta_acc_opus_minus_astra": cluster_boot(d_acc, SEED + 920 + s_idx * 10),
+                        "delta_flip_opus_minus_astra": cluster_boot(d_flip, SEED + 921 + s_idx * 10),
+                        "delta_ci_opus_minus_astra": cluster_boot(d_ci, SEED + 922 + s_idx * 10),
+                    }
+            if rb_comp:
+                out["star_pair_opus_minus_astra_rb"] = rb_comp
+
+    overlap = cross_judge_math_prm_overlap(merged_by_cfg)
+    if overlap:
+        out["cross_judge_math_prm_overlap"] = overlap
 
     out["elapsed_s"] = round(time.time() - t0, 2)
     (OUT / "summary_exp23.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
