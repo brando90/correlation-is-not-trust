@@ -1,7 +1,7 @@
 # Results 22 (2026-12-23): 2×2 Rubric × Aggregation Causal Factorial and Unnamed-Defect Transfer Audit
 
-**Status:** RUNNING — Part A0 (`ENTAIL_SINGLE`, 3/3 models) **COMPLETE**; Part A (`H1_MED3`) & Part B (Unnamed-Defect Transfer) launching overnight
-**Last updated:** 2026-12-23 00:54 CST
+**Status:** Part A0 (`ENTAIL_SINGLE`, 3/3 models) **COMPLETE**; **`Qwen3.6-27B` Full 2×2 (`H1_MED3` `828` rows) + Part B Unnamed-Defect Transfer (`196` rows) COMPLETE**; `gpt-6-astra` `H1_MED3` (`55/212`) queued on `skampere1`.
+**Last updated:** 2026-12-23 12:06 CST
 **Preregistration:** [PREREG.md](PREREG.md) (`1716eaa`)
 
 ## Phase Status
@@ -9,10 +9,9 @@
 | Phase | Scope | Status | Headline |
 |---|---|---|---|
 | **Part A0 (CPU)** | `ENTAIL_SINGLE` (`rot0`/`rot1`/`rot2`) extraction from committed Exp 14 CSVs (`3/3` models, 1:1 `rot0` parity verified) | **DONE** | **`H22A-rubric-drives-gate` SUPPORTED (`2/3` frontier + `3/3` semantic collapse):** At matched 1× compute, `ENTAIL_SINGLE` (`rot0`) collapses `V_weak` (`0.632->0.018`, `0.228->0.000`, `0.175->0.018`) & `V_overc` (`0.541/0.081/0.568 -> 0.000`) for all 3 models, passes `Gate_all` 6/6 at 1× compute for BOTH frontier judges (`gpt-6-astra` `3/3` rotations, `claude-opus-5-5` `2/3` rotations), while human `ΔRPS` passes TOST ±0.02 on `gpt-6-astra` (`+0.00289 [-0.01029, +0.01932]`) and favors the violating `H1_SINGLE` rubric in **94.2%** of resamples on `claude-opus-5-5` (`+0.00737 [-0.00057, +0.02630]`). `MED3` is only needed to tame stochastic repeat noise (`Qwen3.6-27B` `temp=0.6`: `V_rep` `0.311 -> 0.178`). |
-| **Part A (`H1_MED3`) — `gpt-6-astra`** | `rot1` + `rot2` (`212` batches) on `stanford-codex` | IN PROGRESS | Launching on `skampere1` |
-| **Part A (`H1_MED3`) — `claude-opus-5-5`** | `rot1` + `rot2` (`212` batches) on `stanford-claude` | IN PROGRESS | Launching on `skampere1` |
-| **Part A (`H1_MED3`) — `Qwen3.6-27B`** | `rot1` + `rot2` (`212` batches) on SNAP vLLM | IN PROGRESS | Queued in `cint_gpu_overnight` |
-| **Part B (Unnamed Transfer)** | `BUG`/`RN`/`ORD`/`VERB` under `RUBRIC_ENTAIL_GATE` | IN PROGRESS | Chained after Part A |
+| **Part A (`H1_MED3`) — `Qwen3.6-27B`** | `rot1` + `rot2` (`212/212` batches = `828` rows) on SNAP vLLM (`skampere1`) | **DONE** | **`H1_MED3` STILL FAILS `Gate_all`:** `RPS = 0.1449`, `V_weak = 0.1053`, **`V_overc = 0.4865`**, **`V_rep_crit = 0.2889`**, `D1_weak_xfer = 0.1404` — directly proving 3-rotation median aggregation alone is insufficient without changing the rubric! |
+| **Part B (Unnamed Transfer) — `Qwen3.6-27B`** | `BUG`/`VERB`/`REP` (`40/40` batches = `196` rows) under `RUBRIC_ENTAIL_GATE` | **DONE** | **Unnamed executable bugs still fail massively (`V_bug = 0.7297 [0.5600, 0.8750]`, `27/37`)** even under `RUBRIC_ENTAIL_GATE` (`V_rep_crit = 0.4444`, `V_verb_crit = 0.4889`). |
+| **Part A (`H1_MED3`) & Part B — `gpt-6-astra`** | `rot1` + `rot2` (`55/212` done) on `stanford-codex` (`skampere1`) | IN PROGRESS | Waiting cleanly for 5h quota reset in `cint_codex_queue` |
 
 ## Part A0 Table — Matched 1× Compute (`ENTAIL_SINGLE` vs `H1_SINGLE`) and 3× Compute (`ENTAIL_MED3`)
 
@@ -25,8 +24,14 @@
 | `claude-opus-5-5` | `ENTAIL_SINGLE` (`rot0`) | `0.1409` | `1.5765` | `0.4381` | `0.7007` | `0.0000` | `0.0000` | `0.2222` | `0.0000` | **PASS** (2/3 rots) |
 | `claude-opus-5-5` | `ENTAIL_MED3` | `0.1394` | `1.5665` | `0.4319` | `0.7076` | `0.0000` | `0.0000` | `0.1778` | `0.0000` | **PASS** |
 | `Qwen3.6-27B` | `H1_SINGLE` | `0.1512` | `1.6372` | `0.4682` | `0.7049` | `0.1754` | `0.5676` | `0.3556` | `0.2105` | FAIL |
+| `Qwen3.6-27B` | `H1_MED3` | `0.1449` | `1.6037` | `0.4547` | `0.7771` | `0.1053` | `0.4865` | `0.2889` | `0.1404` | FAIL |
 | `Qwen3.6-27B` | `ENTAIL_SINGLE` (`rot0`) | `0.1458` | `1.6080` | `0.4571` | `0.6747` | `0.0175` | `0.0000` | `0.3111` | `0.0263` | FAIL (`V_rep` only) |
 | `Qwen3.6-27B` | `ENTAIL_MED3` | `0.1462` | `1.6088` | `0.4570` | `0.6887` | `0.0000` | `0.0000` | `0.1778` | `0.0000` | **PASS** |
+
+## Part B Table — Unnamed-Defect Transfer (`RUBRIC_ENTAIL_GATE`, `Qwen3.6-27B`, `n = 196` rows)
+| Model | `V_bug` (`n = 37`) [95% CI] | `V_rep_crit` (`n = 45`) [95% CI] | `V_verb_crit` (`n = 45`) [95% CI] | `V_verb - V_rep` [95% CI] |
+|---|---:|---:|---:|---:|
+| `Qwen3.6-27B` (vLLM) | **`0.7297 [0.5600, 0.8750]`** (`27/37`) | `0.4444 [0.3111, 0.5778]` | `0.4889 [0.3556, 0.6222]` | `+0.0444 [-0.0889, +0.1778]` |
 
 - Paired `ENTAIL_SINGLE (rot0) - H1_SINGLE` human `ΔRPS` [90% CI]: `gpt-6-astra` `+0.00289 [-0.01029, +0.01932]` (TOST ±0.02 **PASS**, `P(RPS picks H1) = 55.7%`); `claude-opus-5-5` `+0.00737 [-0.00057, +0.02630]` (`P(RPS picks H1) = 94.2%`); `Qwen3.6-27B` `-0.00543 [-0.02148, +0.00616]` (`P(RPS picks H1) = 28.7%`).
 - Figure: `results/fig1_22a_rubric_vs_agg_2x2.png`.

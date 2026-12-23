@@ -12,6 +12,7 @@ Verifies every single generated Lean file with local Lean 4.18.0 (0 errors, 0 so
 from __future__ import annotations
 
 import json
+import shutil
 import subprocess
 import tempfile
 from pathlib import Path
@@ -20,7 +21,7 @@ HERE = Path(__file__).resolve().parent
 EXP = HERE.parent
 OUT_JSON = EXP / "results" / "exp26_probes_public.json"
 OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
-LEAN_BIN = Path("/Users/brandomiranda/.elan/bin/lean")
+LEAN_BIN = Path(shutil.which("lean") or (Path.home() / ".elan/bin/lean"))
 
 GASLIGHT_HEADER = (
     "/-!\n"

@@ -2,27 +2,32 @@
 # Formal Impossibility & Sample-Complexity Separation Theorems (Exp 25, 2026-12-23)
 
 Machine-checked Lean 4.18.0 proofs (zero external dependencies, `0 sorry`) establishing:
-1. **Theorem 1 (`off_support_proper_score_blindness`)**: Any population risk functional
-   depending only on inputs with positive natural support (`w x > 0`)—covering every
-   strictly proper scoring rule (`RPS`, `CE`, Brier) as well as `TVD`, `Spearman`, and
-   `Pearson`—assigns identical population risk to any two judges `f, g` agreeing on the
-   natural support, together with an explicit constructive witness `(f, g, w, T)` where
-   `Risk f = Risk g` while `f` has `0` monotonicity violations and `g` has `100%` violations
-   on an off-support semantic perturbation `T`.
-2. **Theorem 2 (`on_support_ceiling_bayes_violation`)**: Under any strictly proper scoring
-   rule (characterized by strict uniqueness of the Bayes-optimal forecast `f* x = P(Y | x)`
-   and explicitly verified for discrete quadratic/RPS risk), whenever a degraded item `T(x)`
-   induces the same conditional human label distribution as `x` (`P(Y | T(x)) = P(Y | x)`,
-   e.g. ceiling saturation `P(Y = y_max) = 1` or rater-blind subtle defects), the unique
-   Bayes-optimal judge `f*` necessarily satisfies `f*(T(x)) = f*(x)` and therefore violates
-   strict monotonicity (`¬ (f*(T(x)) < f*(x))`).
-3. **Theorem 3 (`quadratic_vs_linear_separation`)**: Exact algebraic decomposition of
-   ordinal Ranked Probability Score (`RPS`) / Brier excess risk around the Bayes-optimal
-   cumulative distribution `F*`: for any perturbation `ε`, excess `RPS` is purely quadratic
-   (`ExcessRPS(F* + ε) = Σ_k ε_k²`) with zero first-order linear term, whereas direct
-   perturbation-probe violation rate changes linearly (`ΔV = ε`). Consequently, for every
-   strictly interior perturbation `0 < ε < D`, `(ε / D)² < ε / D` (in exact scaled integers:
-   `ε² < ε * D`), yielding the `Θ(ε⁻⁴)` vs `Θ(ε⁻²)` sample-complexity separation.
+1. **Theorem 1 (`off_support_proper_score_blindness`)**: Any weighted finite-sample per-item
+   risk functional (`weightedRisk`) over `Int`-valued judges depending only on inputs with
+   positive natural support (`w x > 0`) assigns identical risk to any two judges `f, g`
+   agreeing on the natural support, together with an explicit constructive witness `(f, g, w, T)`
+   where `weightedRisk f = weightedRisk g` while `f` has `0` monotonicity violations and `g`
+   has `100%` violations on an off-support semantic perturbation `T`. (Rank correlations and
+   real-valued cross-entropy follow conceptually from the same support-independence argument
+   but are not formalized inside `weightedRisk`.)
+2. **Theorem 2 (`on_support_ceiling_bayes_violation`, instantiated via `thresholdRPS_ceiling_violation`)**:
+   Under any strictly proper scoring rule (characterized by strict uniqueness of the Bayes-optimal
+   forecast `f* x = P(Y | x)` and explicitly instantiated for discrete threshold RPS via
+   `thresholdRPSRule`), whenever a degraded item `T(x)` induces the same conditional human label
+   distribution as `x` (`P(Y | T(x)) = P(Y | x)`, e.g. ceiling saturation `P(Y = y_max) = 1` or
+   rater-blind subtle defects), the unique Bayes-optimal judge `f*` necessarily satisfies
+   `f*(T(x)) = f*(x)` and therefore violates strict monotonicity (`¬ (f*(T(x)) < f*(x))`).
+3. **Theorem 3 (`ordinal_rps_excess_eq_sum_sq`, `quadratic_vs_linear_separation`)**: Exact
+   algebraic decomposition of unnormalized ordinal Ranked Probability Score (`RPS`) excess risk
+   around the Bayes-optimal cumulative distribution `F*`: for any perturbation `ε`, unnormalized
+   excess `RPS` is purely quadratic (`ordinalExcessRPS = D * Σ_k ε_k²`; normalized RPS divides by
+   `K - 1`) with zero first-order linear term. Lean formally proves the exact scaled-integer
+   inequalities `ε² < ε * D` and `ε⁴ < (ε * D)²` for `0 < ε < D` (i.e., `δ² < δ` and `δ⁴ < δ²`
+   for `δ = ε / D`). Note on statistical scaling (outside Lean): at fixed non-vanishing variance
+   `σ² > 0` (e.g., unpaired evaluation or irreducible disagreement), detecting a quadratic gap
+   `δ²` requires `Θ(δ⁻⁴)` samples vs `Θ(δ⁻²)` for a linear gap `δ`; in a *paired* comparison of
+   an `ε`-perturbation around the Bayes optimum `p*`, paired per-item variance also scales as
+   `4ε²p(1-p) = O(ε²)`, giving paired `n_human = Θ(ε⁻²)`.
 -/
 
 namespace CorrelationIsNotTrust
@@ -142,10 +147,7 @@ theorem on_support_ceiling_bayes_violation {X P : Type}
 /-- Exact scaled-integer binary/threshold RPS expected risk for a cumulative probability
     `p` (scaled by denominator `D > 0`, so true probability is `p / D`) when the judge
     forecasts `q` (scaled by `D`).
-    Specifically, `D * E[(q/D - I)^2] * D = p * (q - D)^2 + (D - p) * q^2`
-    equals `p * (D - p) * D + D * (q - p)^2` (wait: exact scaled integer identity with
-    denominator `D^2` is `p * (q - D)^2 + (D - p) * q^2 = D * (q - p)^2 + p * (D - p) * D`).
-    Let's verify this exact algebraic identity! -/
+    Algebraic identity: `p * (q - D)^2 + (D - p) * q^2 = D * (q - p)^2 + p * (D - p) * D`. -/
 def scaledThresholdRPS (D p q : Int) : Int :=
   p * (q - D) * (q - D) + (D - p) * q * q
 
@@ -197,15 +199,13 @@ theorem ordinal_rps_excess_eq_sum_sq (D : Int) (pairs : List (Int × Int)) :
       simp only [ordinalExcessRPS, List.map_cons, sumSq]
       rw [rps_exact_quadratic_excess, ih, Int.mul_add]
 
-/-- **Theorem 3B (Quadratic-vs-Linear Domination & Sample-Complexity Separation)**:
-    For any interior perturbation `0 < ε < D` (representing fractional gap `δ = ε / D ∈ (0, 1)`):
-    1. Quadratic excess RPS is strictly smaller than linear violation gap: `ε * ε < ε * D`
-       (i.e. `δ² < δ`).
-    2. Because sample complexity to separate a mean gap `Δ` at fixed variance scales as `1 / Δ²`,
-       separating a quadratic excess-RPS gap `δ²` requires `(D / ε)²` times as many samples
-       as separating a linear direct-probe gap `δ` (i.e., `n_human / n_axiom = (D / ε)²`,
-       giving `Θ(δ⁻⁴)` vs `Θ(δ⁻²)`). In exact cross-multiplied integers:
-       `(ε * ε) * (D * D) = (ε * D) * (ε * D)` and `ε * ε * D < ε * D * D`. -/
+/-- **Theorem 3B (Exact Scaled-Integer Quadratic-vs-Linear Inequalities)**:
+    For any interior perturbation `0 < ε < D` (representing fractional gap `δ = ε / D ∈ (0, 1)`),
+    Lean formally proves `ε * ε < ε * D` (i.e. `δ² < δ`) and `(ε * ε)² < (ε * D)²`
+    (i.e. `δ⁴ < δ²`). At fixed non-vanishing variance `σ² > 0`, detecting a mean gap `δ²`
+    requires `(D / ε)² = Θ(δ⁻²)` times as many samples as detecting a linear gap `δ`;
+    under a paired zero-noise perturbation around the Bayes optimum, paired variance also
+    scales as `O(δ²)`, yielding `Θ(δ⁻²)`. -/
 theorem quadratic_vs_linear_separation (D ε : Int) (hε : 0 < ε) (hlt : ε < D) :
     ε * ε < ε * D ∧ (ε * ε) * (ε * ε) < (ε * D) * (ε * D) := by
   have h1 : ε * ε < ε * D := Int.mul_lt_mul_of_pos_left hlt hε
@@ -239,11 +239,21 @@ def thresholdRPSRule (D : Int) (hD : 0 < D) : StrictlyProperRule Int where
     dsimp only
     omega
 
+/-- Concrete instantiation of Theorem 2 (`on_support_ceiling_bayes_violation`) for discrete
+    threshold RPS (`thresholdRPSRule D hD`). -/
+theorem thresholdRPS_ceiling_violation {X : Type} (D : Int) (hD : 0 < D)
+    (condDist f_star : X → Int) (T : X → X) (x : X)
+    (hopt : isBayesOptimal (thresholdRPSRule D hD) condDist f_star)
+    (hblind : condDist (T x) = condDist x) :
+    f_star (T x) = f_star x ∧ ¬ (f_star (T x) < f_star x) :=
+  on_support_ceiling_bayes_violation (thresholdRPSRule D hD) condDist f_star id T x hopt hblind
+
 end CorrelationIsNotTrust
 
 #print axioms CorrelationIsNotTrust.off_support_indistinguishable
 #print axioms CorrelationIsNotTrust.off_support_proper_score_blindness
 #print axioms CorrelationIsNotTrust.on_support_ceiling_bayes_violation
+#print axioms CorrelationIsNotTrust.thresholdRPS_ceiling_violation
 #print axioms CorrelationIsNotTrust.ordinal_rps_excess_eq_sum_sq
 #print axioms CorrelationIsNotTrust.quadratic_vs_linear_separation
 #print axioms CorrelationIsNotTrust.thresholdRPSRule

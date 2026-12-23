@@ -66,6 +66,19 @@
           0.004062624642093496,
           0.1152810444192517
         ],
+        "BOUNDARY_SUBTLE_audited_n18": {
+          "k_ge": 0,
+          "n": 18,
+          "V_ge": 0.0,
+          "cp95_ge": [
+            0.0,
+            0.1853019681378522
+          ],
+          "excluded_equiv_tasks": [
+            "task_09",
+            "task_16"
+          ]
+        },
         "gold_mean": 5.0
       },
       "ENTAIL_GATE": {
@@ -131,6 +144,19 @@
           0.004062624642093496,
           0.1152810444192517
         ],
+        "BOUNDARY_SUBTLE_audited_n18": {
+          "k_ge": 0,
+          "n": 18,
+          "V_ge": 0.0,
+          "cp95_ge": [
+            0.0,
+            0.1853019681378522
+          ],
+          "excluded_equiv_tasks": [
+            "task_09",
+            "task_16"
+          ]
+        },
         "gold_mean": 5.0
       },
       "delta_ENTAIL_minus_H1": {
@@ -224,6 +250,19 @@
           0.004062624642093496,
           0.1152810444192517
         ],
+        "BOUNDARY_SUBTLE_audited_n18": {
+          "k_ge": 0,
+          "n": 18,
+          "V_ge": 0.0,
+          "cp95_ge": [
+            0.0,
+            0.1853019681378522
+          ],
+          "excluded_equiv_tasks": [
+            "task_09",
+            "task_16"
+          ]
+        },
         "gold_mean": 5.0
       },
       "ENTAIL_GATE": {
@@ -289,6 +328,19 @@
           0.004062624642093496,
           0.1152810444192517
         ],
+        "BOUNDARY_SUBTLE_audited_n18": {
+          "k_ge": 0,
+          "n": 18,
+          "V_ge": 0.0,
+          "cp95_ge": [
+            0.0,
+            0.1853019681378522
+          ],
+          "excluded_equiv_tasks": [
+            "task_09",
+            "task_16"
+          ]
+        },
         "gold_mean": 5.0
       },
       "delta_ENTAIL_minus_H1": {
@@ -321,5 +373,5 @@
   },
   "verdict_H26_whack_a_mole": "MIXED",
   "figure": "experiments/26_stealthy_adversarial_gaming_and_rubric_whack_a_mole_start_23Dec2026/figures/fig_exp26_whack_a_mole.pdf",
-  "elapsed_s": 0.47
+  "elapsed_s": 0.72
 }

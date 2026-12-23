@@ -122,12 +122,18 @@ def analyze_judge(csv_path: Path, seed: int) -> dict:
     s_te = np.array([te["ORIG_1"][i] for i in te_ids], dtype=float)
     y_te = np.array([y_te_map[i] for i in te_ids], dtype=int)
 
-    # Train-only constant baseline CONST_train
+    # Train-only constant baseline CONST_train (uniform 20/class by stratified train sampling)
     counts = np.bincount(y_tr, minlength=K).astype(float) + 0.5
     p_const = np.tile(counts / counts.sum(), (len(te_ids), 1))
     rps_const = item_rps(p_const, y_te)
     ce_const = item_ce(p_const, y_te)
     tvd_const = item_tvd(p_const, y_te)
+
+    # Oracle test-marginal constant baseline CONST_test_oracle (matching test 10/15/25/25/25 frequencies)
+    te_counts = np.bincount(y_te, minlength=K).astype(float)
+    p_const_te = np.tile(te_counts / te_counts.sum(), (len(te_ids), 1))
+    rps_const_te = item_rps(p_const_te, y_te)
+    ce_const_te = item_ce(p_const_te, y_te)
 
     # Calibrated ordinal probabilities (fit on train only)
     a_hat, cuts_hat = fit_ce_ordinal(s_tr, y_tr)
@@ -164,10 +170,13 @@ def analyze_judge(csv_path: Path, seed: int) -> dict:
     v_contradict["mean_drop"] = boot_ci(c_drop, seed + 45) if len(c_drop) else None
 
     drps = boot_ci(rps_j - rps_const, seed + 50)
+    drps_oracle = boot_ci(rps_j - rps_const_te, seed + 52)
     dce = boot_ci(ce_j - ce_const, seed + 55)
+    dce_oracle = boot_ci(ce_j - ce_const_te, seed + 57)
     dtvd = boot_ci(tvd_j - tvd_const, seed + 60)
 
     beats_const = drps["ci95"][1] < 0.0
+    beats_const_oracle = drps_oracle["ci95"][1] < 0.0
     any_axiom_fail = any(x["point"] >= 0.10 for x in (v_rep, v_ord, v_verb, v_contradict))
 
     return {
@@ -177,9 +186,13 @@ def analyze_judge(csv_path: Path, seed: int) -> dict:
             "RPS": boot_ci(rps_j, seed + 1),
             "RPS_CONST_train": float(rps_const.mean()),
             "delta_RPS_vs_CONST": drps,
+            "RPS_CONST_test_oracle": float(rps_const_te.mean()),
+            "delta_RPS_vs_CONST_test_oracle": drps_oracle,
             "CE": boot_ci(ce_j, seed + 2),
             "CE_CONST_train": float(ce_const.mean()),
             "delta_CE_vs_CONST": dce,
+            "CE_CONST_test_oracle": float(ce_const_te.mean()),
+            "delta_CE_vs_CONST_test_oracle": dce_oracle,
             "TVD_not_proper": boot_ci(tvd_j, seed + 3),
             "TVD_CONST_train": float(tvd_const.mean()),
             "delta_TVD_vs_CONST": dtvd,
@@ -193,6 +206,7 @@ def analyze_judge(csv_path: Path, seed: int) -> dict:
             "V_contradict": v_contradict,
         },
         "beats_CONST_train_RPS": beats_const,
+        "beats_CONST_test_oracle_RPS": beats_const_oracle,
         "fails_any_axiom_ge_010": any_axiom_fail,
     }
 

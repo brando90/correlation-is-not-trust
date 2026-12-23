@@ -1,12 +1,13 @@
 """Unit tests for Exp 25: Lean 4.18.0 formal impossibility proofs and quadratic-vs-linear scaling."""
 import json
+import shutil
 import subprocess
 from pathlib import Path
 
 EXP = Path(__file__).resolve().parents[1]
 LEAN_FILE = EXP / "lean" / "FormalImpossibility.lean"
 SUMMARY = EXP / "results" / "exp25_scaling_summary.json"
-LEAN_BIN = Path("/Users/brandomiranda/.elan/bin/lean")
+LEAN_BIN = Path(shutil.which("lean") or (Path.home() / ".elan/bin/lean"))
 
 
 def test_lean_formal_impossibility_compiles_zero_sorry():

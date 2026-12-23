@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import math
+import shutil
 import subprocess
 import time
 from pathlib import Path
@@ -22,11 +23,13 @@ OUT.mkdir(parents=True, exist_ok=True)
 FIG_DIR = EXP / "figures"
 FIG_DIR.mkdir(parents=True, exist_ok=True)
 
-LEAN_BIN = Path("/Users/brandomiranda/.elan/bin/lean")
+LEAN_BIN = Path(shutil.which("lean") or (Path.home() / ".elan/bin/lean"))
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 
 
 def check_lean_proofs() -> dict:
+    ver_proc = subprocess.run([str(LEAN_BIN), "--version"], capture_output=True, text=True, timeout=30)
+    lean_version = ver_proc.stdout.strip().splitlines()[0] if ver_proc.stdout.strip() else "unknown"
     proc = subprocess.run(
         [str(LEAN_BIN), str(LEAN_FILE)],
         capture_output=True, text=True, timeout=60,
@@ -46,10 +49,11 @@ def check_lean_proofs() -> dict:
     has_sorry = ("sorryAx" in stdout) or ("sorryAx" in stderr)
     all_allowed = all(set(v).issubset(ALLOWED_AXIOMS) for v in axioms_by_thm.values())
     return {
+        "lean_version": lean_version,
         "returncode": proc.returncode,
         "has_sorry": has_sorry,
         "all_standard_axioms": all_allowed,
-        "n_theorems_checked": len(axioms_by_thm),
+        "n_declarations_checked": len(axioms_by_thm),
         "axioms_by_theorem": axioms_by_thm,
         "stderr": stderr,
     }

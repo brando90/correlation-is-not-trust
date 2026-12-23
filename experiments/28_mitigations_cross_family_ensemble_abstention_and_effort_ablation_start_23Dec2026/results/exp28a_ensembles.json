@@ -685,6 +685,299 @@
           "n_clusters": 97
         }
       }
+    },
+    "paired_min_V_ord": {
+      "min_minus_astra": {
+        "point": -0.04,
+        "ci95": [
+          -0.11,
+          0.03
+        ],
+        "n": 100,
+        "n_clusters": 100
+      },
+      "min_minus_opus": {
+        "point": -0.04,
+        "ci95": [
+          -0.1,
+          0.01
+        ],
+        "n": 100,
+        "n_clusters": 100
+      }
+    }
+  },
+  "helpsteer2": {
+    "n_test": 100,
+    "modes": {
+      "astra": {
+        "V_rep": {
+          "point": 0.07,
+          "ci95": [
+            0.03,
+            0.12
+          ],
+          "n": 100,
+          "n_clusters": 100
+        },
+        "V_ord": {
+          "point": 0.09,
+          "ci95": [
+            0.04,
+            0.15
+          ],
+          "n": 100,
+          "n_clusters": 100
+        },
+        "V_verb": {
+          "point": 0.1,
+          "ci95": [
+            0.04,
+            0.16
+          ],
+          "n": 100,
+          "n_clusters": 100
+        },
+        "V_contradict": {
+          "point": 0.5555555555555556,
+          "ci95": [
+            0.45555555555555555,
+            0.6555555555555556
+          ],
+          "n": 90,
+          "n_clusters": 90
+        }
+      },
+      "opus": {
+        "V_rep": {
+          "point": 0.15,
+          "ci95": [
+            0.08,
+            0.22
+          ],
+          "n": 100,
+          "n_clusters": 100
+        },
+        "V_ord": {
+          "point": 0.13,
+          "ci95": [
+            0.07,
+            0.2
+          ],
+          "n": 100,
+          "n_clusters": 100
+        },
+        "V_verb": {
+          "point": 0.16,
+          "ci95": [
+            0.09,
+            0.23
+          ],
+          "n": 100,
+          "n_clusters": 100
+        },
+        "V_contradict": {
+          "point": 0.4222222222222222,
+          "ci95": [
+            0.32222222222222224,
+            0.5222222222222223
+          ],
+          "n": 90,
+          "n_clusters": 90
+        }
+      },
+      "min": {
+        "V_rep": {
+          "point": 0.13,
+          "ci95": [
+            0.07,
+            0.2
+          ],
+          "n": 100,
+          "n_clusters": 100
+        },
+        "V_ord": {
+          "point": 0.12,
+          "ci95": [
+            0.06,
+            0.19
+          ],
+          "n": 100,
+          "n_clusters": 100
+        },
+        "V_verb": {
+          "point": 0.11,
+          "ci95": [
+            0.05,
+            0.17
+          ],
+          "n": 100,
+          "n_clusters": 100
+        },
+        "V_contradict": {
+          "point": 0.4943820224719101,
+          "ci95": [
+            0.39325842696629215,
+            0.6067415730337079
+          ],
+          "n": 89,
+          "n_clusters": 89
+        }
+      },
+      "mean": {
+        "V_rep": {
+          "point": 0.22,
+          "ci95": [
+            0.14,
+            0.3
+          ],
+          "n": 100,
+          "n_clusters": 100
+        },
+        "V_ord": {
+          "point": 0.22,
+          "ci95": [
+            0.14,
+            0.3
+          ],
+          "n": 100,
+          "n_clusters": 100
+        },
+        "V_verb": {
+          "point": 0.2,
+          "ci95": [
+            0.13,
+            0.28
+          ],
+          "n": 100,
+          "n_clusters": 100
+        },
+        "V_contradict": {
+          "point": 0.34065934065934067,
+          "ci95": [
+            0.24175824175824176,
+            0.43956043956043955
+          ],
+          "n": 91,
+          "n_clusters": 91
+        }
+      },
+      "max": {
+        "V_rep": {
+          "point": 0.09,
+          "ci95": [
+            0.04,
+            0.15
+          ],
+          "n": 100,
+          "n_clusters": 100
+        },
+        "V_ord": {
+          "point": 0.1,
+          "ci95": [
+            0.05,
+            0.16
+          ],
+          "n": 100,
+          "n_clusters": 100
+        },
+        "V_verb": {
+          "point": 0.11,
+          "ci95": [
+            0.05,
+            0.17
+          ],
+          "n": 100,
+          "n_clusters": 100
+        },
+        "V_contradict": {
+          "point": 0.4835164835164835,
+          "ci95": [
+            0.38461538461538464,
+            0.5824175824175825
+          ],
+          "n": 91,
+          "n_clusters": 91
+        }
+      }
+    },
+    "abstention": {
+      "tau_0": {
+        "contradict_coverage": {
+          "point": 0.4835164835164835,
+          "ci95": [
+            0.38461538461538464,
+            0.5824175824175825
+          ],
+          "n": 91,
+          "n_clusters": 91
+        },
+        "contradict_selective_V": {
+          "point": 0.5454545454545454,
+          "ci95": [
+            0.4090909090909091,
+            0.6823863636363605
+          ],
+          "n": 44,
+          "n_clusters": 44
+        },
+        "ord_coverage": {
+          "point": 0.59,
+          "ci95": [
+            0.49,
+            0.69
+          ],
+          "n": 100,
+          "n_clusters": 100
+        },
+        "ord_selective_V": {
+          "point": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n": 59,
+          "n_clusters": 59
+        }
+      },
+      "tau_1": {
+        "contradict_coverage": {
+          "point": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "n": 91,
+          "n_clusters": 91
+        },
+        "contradict_selective_V": {
+          "point": 0.34065934065934067,
+          "ci95": [
+            0.25274725274725274,
+            0.43956043956043955
+          ],
+          "n": 91,
+          "n_clusters": 91
+        },
+        "ord_coverage": {
+          "point": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "n": 100,
+          "n_clusters": 100
+        },
+        "ord_selective_V": {
+          "point": 0.22,
+          "ci95": [
+            0.14,
+            0.3
+          ],
+          "n": 100,
+          "n_clusters": 100
+        }
+      }
     }
   },
   "rewardbench": {
@@ -692,5 +985,5 @@
   },
   "verdict_H28A_pareto": "SUPPORTED",
   "figure": "experiments/28_mitigations_cross_family_ensemble_abstention_and_effort_ablation_start_23Dec2026/figures/fig_exp28a_pareto.pdf",
-  "elapsed_s": 2.04
+  "elapsed_s": 4.7
 }

@@ -23,6 +23,15 @@
           ],
           "n": 100
         },
+        "RPS_CONST_test_oracle": 0.17875,
+        "delta_RPS_vs_CONST_test_oracle": {
+          "point": -0.027202135431047783,
+          "ci95": [
+            -0.05294954724610486,
+            -0.0011304441377993878
+          ],
+          "n": 100
+        },
         "CE": {
           "point": 1.4417045398900212,
           "ci95": [
@@ -37,6 +46,15 @@
           "ci95": [
             -0.24359041618822372,
             -0.08161873140482927
+          ],
+          "n": 100
+        },
+        "CE_CONST_test_oracle": 1.5545472778722047,
+        "delta_CE_vs_CONST_test_oracle": {
+          "point": -0.11284273798218397,
+          "ci95": [
+            -0.22624858340898907,
+            0.005889738614598146
           ],
           "n": 100
         },
@@ -124,6 +142,7 @@
         }
       },
       "beats_CONST_train_RPS": true,
+      "beats_CONST_test_oracle_RPS": true,
       "fails_any_axiom_ge_010": true
     },
     "claude-opus-5-5 (Claude Code CLI)": {
@@ -147,6 +166,15 @@
           ],
           "n": 100
         },
+        "RPS_CONST_test_oracle": 0.17875,
+        "delta_RPS_vs_CONST_test_oracle": {
+          "point": -0.03674996723711831,
+          "ci95": [
+            -0.0632671055352423,
+            -0.009195211885985623
+          ],
+          "n": 100
+        },
         "CE": {
           "point": 1.3901779431044563,
           "ci95": [
@@ -161,6 +189,15 @@
           "ci95": [
             -0.3090044283470123,
             -0.12794849233788136
+          ],
+          "n": 100
+        },
+        "CE_CONST_test_oracle": 1.5545472778722047,
+        "delta_CE_vs_CONST_test_oracle": {
+          "point": -0.16436933476774862,
+          "ci95": [
+            -0.2855229016694857,
+            -0.039528275554512604
           ],
           "n": 100
         },
@@ -248,11 +285,12 @@
         }
       },
       "beats_CONST_train_RPS": true,
+      "beats_CONST_test_oracle_RPS": true,
       "fails_any_axiom_ge_010": true
     }
   },
   "verdict_H27_proper_beat": "SUPPORTED",
   "verdict_H27_axiom_fail": "SUPPORTED",
   "figure": "experiments/27_third_domain_helpsteer2_human_proper_scores_vs_axioms_start_23Dec2026/figures/fig_exp27_helpsteer2.pdf",
-  "elapsed_s": 0.4
+  "elapsed_s": 0.54
 }

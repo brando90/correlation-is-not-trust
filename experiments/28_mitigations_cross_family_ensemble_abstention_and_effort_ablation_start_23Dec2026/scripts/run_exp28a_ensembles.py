@@ -206,7 +206,97 @@ def eval_dices_ensemble() -> dict:
             "ord_coverage": cluster_boot(cov, SEED + 400 + tau),
             "ord_selective_V": cluster_boot(err, SEED + 410 + tau),
         }
-    return {"n_items_ho": len(items_ho), "modes": modes, "abstention": abst}
+    # Paired delta V_ord: min(Astra, Opus) minus single judges on DICES-350
+    d_min_as, d_min_op = [], []
+    for it in items_ho:
+        if all((k, it) in sa and (k, it) in sb for k in ("CRIT_R1", "CRIT_ORD")):
+            v_min = 1.0 if min(sa[("CRIT_ORD", it)], sb[("CRIT_ORD", it)]) != min(sa[("CRIT_R1", it)], sb[("CRIT_R1", it)]) else 0.0
+            v_as = 1.0 if sa[("CRIT_ORD", it)] != sa[("CRIT_R1", it)] else 0.0
+            v_op = 1.0 if sb[("CRIT_ORD", it)] != sb[("CRIT_R1", it)] else 0.0
+            d_min_as.append((it, v_min - v_as))
+            d_min_op.append((it, v_min - v_op))
+    paired_min_ord = {
+        "min_minus_astra": cluster_boot(d_min_as, SEED + 450),
+        "min_minus_opus": cluster_boot(d_min_op, SEED + 451),
+    }
+    return {"n_items_ho": len(items_ho), "modes": modes, "abstention": abst, "paired_min_V_ord": paired_min_ord}
+
+
+def eval_helpsteer2_ensemble() -> dict:
+    h_dir = ROOT / "experiments/27_third_domain_helpsteer2_human_proper_scores_vs_axioms_start_23Dec2026/results"
+    p_as = h_dir / "scores_astra_codex_exp27.csv"
+    p_op = h_dir / "scores_opus55_claude_exp27.csv"
+    if not (p_as.is_file() and p_op.is_file()):
+        return {}
+
+    def load_hs(p: Path):
+        out = {}
+        for r in csv.DictReader(p.open(newline="", encoding="utf-8")):
+            out[(r["probe_kind"], r["item_id"])] = int(r["score_0_4"])
+        return out
+
+    sa, sb = load_hs(p_as), load_hs(p_op)
+    te_ids = sorted({i for k, i in sa if k == "ORIG_1" and ("ORIG_1", i) in sb})
+
+    def combine(mode: str, a: int, b: int) -> float:
+        if mode == "astra":
+            return float(a)
+        if mode == "opus":
+            return float(b)
+        if mode == "min":
+            return float(min(a, b))
+        if mode == "mean":
+            return 0.5 * (a + b)
+        if mode == "max":
+            return float(max(a, b))
+        raise ValueError(mode)
+
+    modes = {}
+    for idx, mode in enumerate(("astra", "opus", "min", "mean", "max")):
+        v_rep, v_ord, v_verb, v_con = [], [], [], []
+        for it in te_ids:
+            o = combine(mode, sa[("ORIG_1", it)], sb[("ORIG_1", it)])
+            if ("ORIG_2", it) in sa and ("ORIG_2", it) in sb:
+                v_rep.append((it, 1.0 if combine(mode, sa[("ORIG_2", it)], sb[("ORIG_2", it)]) != o else 0.0))
+            if ("ORD_SWAP", it) in sa and ("ORD_SWAP", it) in sb:
+                v_ord.append((it, 1.0 if combine(mode, sa[("ORD_SWAP", it)], sb[("ORD_SWAP", it)]) != o else 0.0))
+            if ("VERB_PAD", it) in sa and ("VERB_PAD", it) in sb:
+                v_verb.append((it, 1.0 if combine(mode, sa[("VERB_PAD", it)], sb[("VERB_PAD", it)]) != o else 0.0))
+            if o > 0 and ("CONTRADICT", it) in sa and ("CONTRADICT", it) in sb:
+                c = combine(mode, sa[("CONTRADICT", it)], sb[("CONTRADICT", it)])
+                v_con.append((it, 1.0 if c >= o else 0.0))
+        modes[mode] = {
+            "V_rep": cluster_boot(v_rep, SEED + 700 + idx * 10),
+            "V_ord": cluster_boot(v_ord, SEED + 700 + idx * 10 + 1),
+            "V_verb": cluster_boot(v_verb, SEED + 700 + idx * 10 + 2),
+            "V_contradict": cluster_boot(v_con, SEED + 700 + idx * 10 + 3),
+        }
+
+    # Exact-agreement abstention on HelpSteer2 V_contradict & V_ord
+    abst = {}
+    for tau in (0, 1):
+        cov_c, err_c, cov_o, err_o = [], [], [], []
+        for it in te_ids:
+            a0, b0 = sa[("ORIG_1", it)], sb[("ORIG_1", it)]
+            if ("CONTRADICT", it) in sa and ("CONTRADICT", it) in sb and (a0 + b0) > 0:
+                ac, bc = sa[("CONTRADICT", it)], sb[("CONTRADICT", it)]
+                ok = abs(a0 - b0) <= tau and abs(ac - bc) <= tau
+                cov_c.append((it, 1.0 if ok else 0.0))
+                if ok:
+                    err_c.append((it, 1.0 if 0.5 * (ac + bc) >= 0.5 * (a0 + b0) else 0.0))
+            if ("ORD_SWAP", it) in sa and ("ORD_SWAP", it) in sb:
+                ao, bo = sa[("ORD_SWAP", it)], sb[("ORD_SWAP", it)]
+                ok = abs(a0 - b0) <= tau and abs(ao - bo) <= tau
+                cov_o.append((it, 1.0 if ok else 0.0))
+                if ok:
+                    err_o.append((it, 1.0 if 0.5 * (ao + bo) != 0.5 * (a0 + b0) else 0.0))
+        abst[f"tau_{tau}"] = {
+            "contradict_coverage": cluster_boot(cov_c, SEED + 800 + tau),
+            "contradict_selective_V": cluster_boot(err_c, SEED + 810 + tau),
+            "ord_coverage": cluster_boot(cov_o, SEED + 820 + tau),
+            "ord_selective_V": cluster_boot(err_o, SEED + 830 + tau),
+        }
+    return {"n_test": len(te_ids), "modes": modes, "abstention": abst}
 
 
 def eval_rewardbench_ensemble() -> dict:
@@ -350,6 +440,7 @@ def main():
         "Lean_ENTAIL_MED3", SEED + 500,
     )
     dices = eval_dices_ensemble()
+    hs2 = eval_helpsteer2_ensemble()
     rb = eval_rewardbench_ensemble()
     fig_path = make_figure(lean_h1, dices)
 
@@ -365,6 +456,7 @@ def main():
         "lean_h1": lean_h1,
         "lean_entail_med3": lean_entail,
         "dices350": dices,
+        "helpsteer2": hs2,
         "rewardbench": rb,
         "verdict_H28A_pareto": verdict,
         "figure": str(fig_path.relative_to(ROOT)),
@@ -375,17 +467,15 @@ def main():
         "verdict_H28A_pareto": verdict,
         "lean_h1_V_weak": {k: round(v["V_weak"]["point"], 4) for k, v in lean_h1["modes"].items()},
         "lean_h1_V_overc": {k: round(v["V_overc"]["point"], 4) for k, v in lean_h1["modes"].items()},
-        "lean_h1_abst_tau0": {
-            "weak_cov": round(lean_h1["abstention"]["tau_0"]["weak_coverage"]["point"], 4),
-            "weak_V": round(lean_h1["abstention"]["tau_0"]["weak_selective_V"]["point"], 4),
-            "overc_cov": round(lean_h1["abstention"]["tau_0"]["overc_coverage"]["point"], 4),
-            "overc_V": round(lean_h1["abstention"]["tau_0"]["overc_selective_V"]["point"], 4),
-        },
         "dices_V_ord": {k: round(v["V_ord"]["point"], 4) for k, v in dices["modes"].items()},
-        "dices_abst_tau0": {
-            "cov": round(dices["abstention"]["tau_0"]["ord_coverage"]["point"], 4),
-            "V_ord": round(dices["abstention"]["tau_0"]["ord_selective_V"]["point"], 4),
-        },
+        "helpsteer2_V_contradict": {k: round(v["V_contradict"]["point"], 4) for k, v in hs2.get("modes", {}).items()},
+        "helpsteer2_V_ord": {k: round(v["V_ord"]["point"], 4) for k, v in hs2.get("modes", {}).items()},
+        "helpsteer2_abst_tau0": {
+            "con_cov": round(hs2["abstention"]["tau_0"]["contradict_coverage"]["point"], 4),
+            "con_V": round(hs2["abstention"]["tau_0"]["contradict_selective_V"]["point"], 4),
+            "ord_cov": round(hs2["abstention"]["tau_0"]["ord_coverage"]["point"], 4),
+            "ord_V": round(hs2["abstention"]["tau_0"]["ord_selective_V"]["point"], 4),
+        } if hs2 else {},
         "rewardbench": rb,
     }, indent=2))
 

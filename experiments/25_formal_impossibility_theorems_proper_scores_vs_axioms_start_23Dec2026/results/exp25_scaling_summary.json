@@ -2,10 +2,11 @@
   "exp": "25",
   "date": "2026-12-23",
   "lean_verification": {
+    "lean_version": "Lean (version 4.18.0, arm64-apple-darwin23.6.0, commit 11ccbced7964, Release)",
     "returncode": 0,
     "has_sorry": false,
     "all_standard_axioms": true,
-    "n_theorems_checked": 6,
+    "n_declarations_checked": 7,
     "axioms_by_theorem": {
       "CorrelationIsNotTrust.off_support_indistinguishable": [
         "propext"
@@ -14,6 +15,11 @@
         "propext"
       ],
       "CorrelationIsNotTrust.on_support_ceiling_bayes_violation": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CorrelationIsNotTrust.thresholdRPS_ceiling_violation": [
         "propext",
         "Classical.choice",
         "Quot.sound"
@@ -121,5 +127,5 @@
   "verdict_H25_lean": "SUPPORTED",
   "verdict_H25_scaling": "SUPPORTED",
   "figure": "experiments/25_formal_impossibility_theorems_proper_scores_vs_axioms_start_23Dec2026/figures/fig_exp25_quadratic_vs_linear.pdf",
-  "elapsed_s": 1.11
+  "elapsed_s": 2.04
 }
