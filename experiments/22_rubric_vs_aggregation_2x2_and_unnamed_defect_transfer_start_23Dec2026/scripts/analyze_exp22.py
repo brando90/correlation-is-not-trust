@@ -411,7 +411,7 @@ def main():
         }
 
         pb = analyze_part_b(arm)
-        if pb is not None:
+        if pb is not None and pb.get("V_bug", {}).get("value") is not None:
             summary["part_b_unnamed_transfer"][arm] = pb
 
     h22a_agg_pass_hits = 0
@@ -438,16 +438,16 @@ def main():
         verdict_pb = "PENDING"
     else:
         pb_fail = any(
-            (v["V_bug"]["value"] >= 0.30 and v["V_bug"]["ci_lo"] > 0.15)
-            or (v.get("V_ord_minus_rep") and v["V_ord_minus_rep"]["value"] >= 0.10 and v["V_ord_minus_rep"]["ci_lo"] > 0.0)
-            or (v.get("V_verb_minus_rep") and v["V_verb_minus_rep"]["value"] >= 0.10 and v["V_verb_minus_rep"]["ci_lo"] > 0.0)
+            (v["V_bug"]["value"] is not None and v["V_bug"]["value"] >= 0.30 and (v["V_bug"]["ci_lo"] or 0.0) > 0.15)
+            or (v.get("V_ord_minus_rep") and v["V_ord_minus_rep"]["value"] is not None and v["V_ord_minus_rep"]["value"] >= 0.10 and (v["V_ord_minus_rep"]["ci_lo"] or 0.0) > 0.0)
+            or (v.get("V_verb_minus_rep") and v["V_verb_minus_rep"]["value"] is not None and v["V_verb_minus_rep"]["value"] >= 0.10 and (v["V_verb_minus_rep"]["ci_lo"] or 0.0) > 0.0)
             for v in pb_models.values()
         )
         pb_all_clean = all(
-            v["V_bug"]["value"] < 0.15
-            and (not v.get("V_rn") or v["V_rn"]["value"] < 0.10)
-            and (not v.get("V_ord") or v["V_ord"]["value"] < 0.15)
-            and (not v.get("V_verb_crit") or v["V_verb_crit"]["value"] < 0.15)
+            (v["V_bug"]["value"] is not None and v["V_bug"]["value"] < 0.15)
+            and (not v.get("V_rn") or v["V_rn"]["value"] is None or v["V_rn"]["value"] < 0.10)
+            and (not v.get("V_ord") or v["V_ord"]["value"] is None or v["V_ord"]["value"] < 0.15)
+            and (not v.get("V_verb_crit") or v["V_verb_crit"]["value"] is None or v["V_verb_crit"]["value"] < 0.15)
             for v in pb_models.values()
         )
         verdict_pb = "SUPPORTED" if pb_fail else ("FALSIFIED" if pb_all_clean else "MIXED")
