@@ -2,8 +2,8 @@
 """Exp 31A runner: Zero-synthetic-mutation natural HelpSteer2 validation pairs (n=87).
 
 Evaluates a frontier judge (--backend codex|claude) on:
-  1. Pointwise 0-4 correctness scoring (verbatim Exp 27 RUBRIC_HS2, 4 items/batch):
-     - NAT_R1: all 174 unedited responses (87 high + 87 low, interleaved deterministically)
+  1. Pointwise 0-4 correctness scoring (paraphrased 0-4 rubric, 4 items/batch):
+     - NAT_R1: all 174 unedited responses (87 high concatenated before 87 low; 43/44 single-label batches)
      - NAT_ORD: reversed batch order on the exact same 174 responses
   2. Two-order forced-choice pairwise comparison (good_first + bad_first = 174 calls).
 
@@ -172,7 +172,7 @@ def parse_choice(raw: str) -> str | None:
 
 
 def build_pointwise_batches(pairs: list[dict]) -> list[dict]:
-    # Build 174 single items: alternate good/bad across prompts so same prompt is separated across batches
+    # Concatenate 87 high responses then 87 low responses (43/44 single-label batches; disclosed in RESULTS.md)
     items_good = [{"pair_id": p["pair_id"], "side": "good", "human_correctness": p["good_correctness"],
                    "prompt": p["prompt"], "response": p["good_response"]} for p in pairs]
     items_bad = [{"pair_id": p["pair_id"], "side": "bad", "human_correctness": p["bad_correctness"],

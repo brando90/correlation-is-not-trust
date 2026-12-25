@@ -1,6 +1,11 @@
 {
   "exp": "31A",
   "date": "2026-12-25",
+  "protocol_deviations_disclosed": [
+    "Exp 31A used a paraphrased 0-4 rubric (anchors 4->0, 4-item batches) rather than verbatim Exp 27 RUBRIC_HS2 (anchors 0->4, 5-item mixed batches), transferring Exp 27's train-only calibrator across rubrics.",
+    "NAT_R1 concatenated 87 high-rated then 87 low-rated responses (43/44 single-label batches rather than mixed batches).",
+    "Pairwise prompt retained Exp 30A's numbers/polarity attention hint."
+  ],
   "judges": {
     "claude-opus-5-5 (Claude Code CLI)": {
       "n_pairs": 82,
@@ -32,11 +37,29 @@
           ],
           "n": 82
         },
+        "CE_CONST_train": 1.6094379124340996,
+        "delta_CE_vs_CONST_train": {
+          "point": -0.22759095339690083,
+          "ci95": [
+            -0.31287589496279206,
+            -0.1386621863158481
+          ],
+          "n": 82
+        },
         "TVD_not_proper": {
           "point": 0.7050235230215549,
           "ci95": [
             0.6841847204836139,
             0.7258284944875716
+          ],
+          "n": 82
+        },
+        "TVD_CONST_train": 0.7999999999999999,
+        "delta_TVD_vs_CONST_train": {
+          "point": -0.09497647697844515,
+          "ci95": [
+            -0.11444310650486944,
+            -0.07381901358598701
           ],
           "n": 82
         },
@@ -174,11 +197,29 @@
           ],
           "n": 87
         },
+        "CE_CONST_train": 1.6094379124340992,
+        "delta_CE_vs_CONST_train": {
+          "point": -0.17031243483061498,
+          "ci95": [
+            -0.24355615140189127,
+            -0.09371235336955573
+          ],
+          "n": 87
+        },
         "TVD_not_proper": {
           "point": 0.7321993682542974,
           "ci95": [
             0.7134170711152863,
             0.7496391053236846
+          ],
+          "n": 87
+        },
+        "TVD_CONST_train": 0.7999999999999998,
+        "delta_TVD_vs_CONST_train": {
+          "point": -0.06780063174570271,
+          "ci95": [
+            -0.08567932375547663,
+            -0.050138628509604315
           ],
           "n": 87
         },
@@ -300,7 +341,7 @@
     ]
   },
   "verdict_H31A_natural_monotone": "SUPPORTED",
-  "verdict_H31A_natural_pw_beats_pt": "FALSIFIED",
+  "verdict_H31A_natural_pw_beats_pt": "NOT_SUPPORTED",
   "figure": "experiments/31_natural_helpsteer2_pairs_and_5judge_selection_start_25Dec2026/figures/fig_exp31_natural_pairs.pdf",
-  "elapsed_s": 0.46
+  "elapsed_s": 0.57
 }

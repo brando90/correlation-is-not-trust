@@ -137,7 +137,9 @@ def analyze_31a_judge(pt_csv: Path, pw_csv: Path, e27_csv: Path | None, seed: in
         rps_p = A27.item_rps(p_cal, y_all_a).reshape(-1, 2).mean(axis=1)
         rps_c = A27.item_rps(p_const, y_all_a).reshape(-1, 2).mean(axis=1)
         ce_p = A27.item_ce(p_cal, y_all_a).reshape(-1, 2).mean(axis=1)
+        ce_c = A27.item_ce(p_const, y_all_a).reshape(-1, 2).mean(axis=1)
         tvd_p = A27.item_tvd(p_cal, y_all_a).reshape(-1, 2).mean(axis=1)
+        tvd_c = A27.item_tvd(p_const, y_all_a).reshape(-1, 2).mean(axis=1)
         human_block = {
             "n_responses": len(y_all_a),
             "n_prompts": len(pids),
@@ -145,7 +147,11 @@ def analyze_31a_judge(pt_csv: Path, pw_csv: Path, e27_csv: Path | None, seed: in
             "RPS_CONST_train": float(rps_c.mean()),
             "delta_RPS_vs_CONST_train": boot_mean(rps_p - rps_c, seed + 2),
             "CE": boot_mean(ce_p, seed + 3),
+            "CE_CONST_train": float(ce_c.mean()),
+            "delta_CE_vs_CONST_train": boot_mean(ce_p - ce_c, seed + 5),
             "TVD_not_proper": boot_mean(tvd_p, seed + 4),
+            "TVD_CONST_train": float(tvd_c.mean()),
+            "delta_TVD_vs_CONST_train": boot_mean(tvd_p - tvd_c, seed + 6),
             "Spearman": float(spearmanr(s_all_a, y_all_a).statistic),
         }
 
@@ -197,7 +203,7 @@ def make_figure(judges: dict) -> Path:
     ax.set_xticks(x)
     ax.set_xticklabels(short, fontsize=9.5)
     ax.set_ylabel("Violation / flip rate (lower is better)", fontsize=9.5)
-    ax.set_title("A. Natural HelpSteer2 Pairs (Zero Synthetic Edits, n=87)", fontsize=10.5, fontweight="bold")
+    ax.set_title("A. Natural HelpSteer2 Pairs (Zero Edits; n=82 Opus, n=87 Astra)", fontsize=10.2, fontweight="bold")
     ax.set_ylim(0, 0.72)
     ax.grid(True, axis="y", alpha=0.35)
     ax.legend(fontsize=8)
@@ -274,17 +280,25 @@ def main():
             }
 
     h31a_mono = "SUPPORTED" if any(
-        jd["pointwise"]["V_nat_ge"]["point"] >= 0.10 and jd["pointwise"]["V_nat_ge"]["ci95"][0] > 0.03
+        jd["human_proper_scores"] is not None
+        and jd["human_proper_scores"]["delta_RPS_vs_CONST_train"]["ci95"][1] < 0.0
+        and jd["pointwise"]["V_nat_ge"]["point"] >= 0.10
+        and jd["pointwise"]["V_nat_ge"]["ci95"][0] > 0.03
         for jd in judges.values()
-    ) else "FALSIFIED"
+    ) else "NOT_SUPPORTED"
     h31a_pw = "SUPPORTED" if (judges and all(
         jd["pairwise"]["pt_minus_pw"]["ci95"][0] > 0.0 for jd in judges.values()
-    )) else "FALSIFIED"
+    )) else "NOT_SUPPORTED"
 
     fig_path = str(make_figure(judges).relative_to(ROOT)) if judges else None
     summary = {
         "exp": "31A",
         "date": "2026-12-25",
+        "protocol_deviations_disclosed": [
+            "Exp 31A used a paraphrased 0-4 rubric (anchors 4->0, 4-item batches) rather than verbatim Exp 27 RUBRIC_HS2 (anchors 0->4, 5-item mixed batches), transferring Exp 27's train-only calibrator across rubrics.",
+            "NAT_R1 concatenated 87 high-rated then 87 low-rated responses (43/44 single-label batches rather than mixed batches).",
+            "Pairwise prompt retained Exp 30A's numbers/polarity attention hint.",
+        ],
         "judges": judges,
         "cross_family_pairwise_agreement": cross_fam,
         "verdict_H31A_natural_monotone": h31a_mono,

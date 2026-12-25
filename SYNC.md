@@ -3,7 +3,7 @@
 ## antigravity (2026-12-25 Exp 31A Zero-Synthetic-Mutation Natural HelpSteer2 Pairs `2/2` Frontier + ICML-27 dual PDFs)
 - updated: 2026-12-25
 - branch: main
-- exp31a_natural_helpsteer2: `2/2` COMPLETE (`H31A-natural-monotone` SUPPORTED, `H31A-natural-pw-beats-pt` FALSIFIED, `pytest` PASS): exhaustive `n=87` train-disjoint `HelpSteer2` validation pairs (`4` vs `<=1`, zero edits, length-balanced `44/43`). Both beat `CONST_train` (`ΔRPS=-0.0667` Opus `n=82`, `-0.0496` Astra `n=87`), yet incur `V_nat_ge = 24.4%` (`20/82`, `6.1%` strict `>`) & `32.2%` (`28/87`, `9.2%` strict `>`), and pairwise does NOT beat pointwise (`PT-PW = -0.012`/`+0.011`; `13.4%`/`18.4%` strict inv; `10/76 = 13.2%` joint inv).
+- exp31a_natural_helpsteer2: `2/2` COMPLETE (`H31A-natural-monotone` SUPPORTED, `H31A-natural-pw-beats-pt` NOT_SUPPORTED [inconclusive], `pytest` PASS): exhaustive `n=87` train-disjoint `HelpSteer2` validation pairs (`4` vs `<=1`, zero edits, longer-response count balanced `44/43`, PREREG deviations disclosed). Both beat `CONST_train` (`ΔRPS=-0.0667` Opus `n=82`, `-0.0496` Astra `n=87`), yet incur `V_nat_ge = 24.4%` (`20/82`, `6.1%` strict `>`) & `32.2%` (`28/87`, `9.2%` strict `>`), and pairwise shows no significant gain over pointwise (`PT-PW = -0.012`/`+0.011`; `13.4%`/`18.4%` strict inv; `10/76 = 13.2%` joint disagreement with HelpSteer2 labels).
 - snap_queue: `cint_dec25_codex` completed `20/30` of Exp 28B `effort=low` before pausing cleanly on `stanford-codex` quota guard.
 
 ## antigravity (2026-12-23 Full 2/2 Frontier Bullet-Proof Wave: Exps 13 [850/850 Greedy], 22, 23 [2/2 RB], 25 [Lean 4.18.0], 26/27/29/30A [2/2 Frontier], 28A [4 Benchmarks + Ensemble RPS] + ICML-27 dual PDFs)

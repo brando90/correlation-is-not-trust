@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build Exp 31A: Exhaustive n=88 natural same-prompt pairs from official nvidia/HelpSteer2 validation split.
+"""Build Exp 31A: Exhaustive n=87 train-disjoint natural same-prompt pairs from official nvidia/HelpSteer2 validation split.
 
 Zero synthetic edits: every pair shares an identical prompt with one human correctness==4 response
 and one human correctness<=1 response (Delta_human >= 3), strictly prompt-disjoint from Exp 27 train.
