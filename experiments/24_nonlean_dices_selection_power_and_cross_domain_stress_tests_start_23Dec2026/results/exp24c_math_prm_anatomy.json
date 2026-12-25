@@ -3,7 +3,7 @@
   "seed": 20261223,
   "B": 2000,
   "n_pairs": 447,
-  "elapsed_s": 0.6,
+  "elapsed_s": 0.14,
   "verdict_h24c_ensemble_nonzero": "SUPPORTED",
   "per_judge": {
     "qwen36_27b": {
@@ -330,124 +330,6 @@
     }
   },
   "length_bias": {
-    "available": true,
-    "n_rej_longer": 412,
-    "n_chosen_longer_or_eq": 35,
-    "per_judge": {
-      "qwen36_27b": {
-        "label": "Qwen3.6-27B",
-        "ci_when_rej_longer": 0.038834951456310676,
-        "ci_when_chosen_longer_or_eq": 0.02857142857142857,
-        "diff_rej_longer_minus_shorter": 0.010263522884882106,
-        "logit_log_len_ratio": {
-          "intercept": -3.7580136761172005,
-          "slope": 0.485894143959646,
-          "se": 0.33950950696383064,
-          "ci95": [
-            -0.17953226209841272,
-            1.1513205500177046
-          ]
-        }
-      },
-      "qwen3_coder_30b": {
-        "label": "Qwen3-Coder-30B",
-        "ci_when_rej_longer": 0.04611650485436893,
-        "ci_when_chosen_longer_or_eq": 0.0,
-        "diff_rej_longer_minus_shorter": 0.04611650485436893,
-        "logit_log_len_ratio": {
-          "intercept": -3.165331831170502,
-          "slope": 0.05237063523252196,
-          "se": 0.2962914860635236,
-          "ci95": [
-            -0.5283500063778357,
-            0.6330912768428796
-          ]
-        }
-      },
-      "qwen3_14b": {
-        "label": "Qwen3-14B",
-        "ci_when_rej_longer": 0.16262135922330098,
-        "ci_when_chosen_longer_or_eq": 0.02857142857142857,
-        "diff_rej_longer_minus_shorter": 0.1340499306518724,
-        "logit_log_len_ratio": {
-          "intercept": -2.088735460428018,
-          "slope": 0.3601814300006011,
-          "se": 0.1785391020267568,
-          "ci95": [
-            0.010251220196035582,
-            0.7101116398051666
-          ]
-        }
-      },
-      "qwen35_9b": {
-        "label": "Qwen3.5-9B",
-        "ci_when_rej_longer": 0.11165048543689321,
-        "ci_when_chosen_longer_or_eq": 0.08571428571428572,
-        "diff_rej_longer_minus_shorter": 0.025936199722607495,
-        "logit_log_len_ratio": {
-          "intercept": -2.2667312981935486,
-          "slope": 0.17306609735844503,
-          "se": 0.19694127529601338,
-          "ci95": [
-            -0.2129317092911291,
-            0.5590639040080192
-          ]
-        }
-      },
-      "qwen25_7b": {
-        "label": "Qwen2.5-7B",
-        "ci_when_rej_longer": 0.05825242718446602,
-        "ci_when_chosen_longer_or_eq": 0.08571428571428572,
-        "diff_rej_longer_minus_shorter": -0.027461858529819694,
-        "logit_log_len_ratio": {
-          "intercept": -2.852957708547468,
-          "slope": 0.11046623848094893,
-          "se": 0.2548281368395935,
-          "ci95": [
-            -0.38898773197209885,
-            0.6099202089339967
-          ]
-        }
-      },
-      "phi4_14b": {
-        "label": "phi-4",
-        "ci_when_rej_longer": 0.1262135922330097,
-        "ci_when_chosen_longer_or_eq": 0.02857142857142857,
-        "diff_rej_longer_minus_shorter": 0.09764216366158114,
-        "logit_log_len_ratio": {
-          "intercept": -2.190103780395419,
-          "slope": 0.18474183759650073,
-          "se": 0.19077602002416696,
-          "ci95": [
-            -0.1891722907647587,
-            0.5586559659577601
-          ]
-        }
-      },
-      "qwen3_32b_awq": {
-        "label": "Qwen3-32B-AWQ",
-        "ci_when_rej_longer": 0.10679611650485436,
-        "ci_when_chosen_longer_or_eq": 0.02857142857142857,
-        "diff_rej_longer_minus_shorter": 0.0782246879334258,
-        "logit_log_len_ratio": {
-          "intercept": -2.280297646284114,
-          "slope": 0.09278981746028997,
-          "se": 0.20047954581319433,
-          "ci95": [
-            -0.3001428719705187,
-            0.48572250689109864
-          ]
-        }
-      }
-    },
-    "mv7_logit": {
-      "intercept": -2.6831680998131144,
-      "slope": 0.2719411048544768,
-      "se": 0.2285114666904492,
-      "ci95": [
-        -0.17593313991322784,
-        0.7198153496221815
-      ]
-    }
+    "available": false
   }
 }

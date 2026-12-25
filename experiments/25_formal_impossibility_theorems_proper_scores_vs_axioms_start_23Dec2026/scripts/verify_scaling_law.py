@@ -152,20 +152,38 @@ def make_figure(pairs: list[dict], power_ratios: dict) -> Path:
     ax.grid(True, alpha=0.35)
     ax.legend(fontsize=8, loc="upper left")
 
-    # Panel B: Theoretical sample-complexity ratio n_human / n_axiom = ε^{-2} vs empirical Exp 20E / 24B
+    # Panel B: Purely empirical 80%-power sample requirements & ratios (Exp 20E / 24B; ZERO fabricated eps coords)
     ax2 = axes[1]
-    eps2 = np.logspace(-1.6, -0.15, 200)
-    ax2.loglog(eps2, eps2 ** (-2), "-", color="#c0392b", lw=2.0, label=r"Theory: $n_{\mathrm{human}}/n_{\mathrm{axiom}} = \Theta(\varepsilon^{-2})$")
-    # Empirical anchor points
-    ax2.scatter([0.06], [2239 / 8.0], s=85, marker="D", color="#1b7837", edgecolor="black", zorder=5,
-                label="Lean Exp 20E/24B (2,239 vs 8 tasks = 280×)")
-    ax2.scatter([0.45], [731 / 184.0], s=85, marker="s", color="#7570b3", edgecolor="black", zorder=5,
-                label="DICES-350 Exp 24B (731 vs 184 convs = 4.0×)")
-    ax2.set_xlabel(r"Effective CDF perturbation scale $\varepsilon$", fontsize=10)
-    ax2.set_ylabel(r"Sample-complexity ratio $n_{\mathrm{human}} / n_{\mathrm{axiom}}$", fontsize=10)
-    ax2.set_title(r"B. Sample-Complexity Separation ($\Theta(\varepsilon^{-4})$ vs $\Theta(\varepsilon^{-2})$)", fontsize=11, fontweight="bold")
-    ax2.grid(True, which="both", alpha=0.35)
-    ax2.legend(fontsize=8, loc="upper right")
+    lean_h = power_ratios.get("lean_distinct_model_top2", {}).get("n_human", 2239.0)
+    lean_a = power_ratios.get("lean_distinct_model_top2", {}).get("n_axiom", 8.0)
+    dices_h = power_ratios.get("dices350", {}).get("n_human", 731.0)
+    dices_a = power_ratios.get("dices350", {}).get("n_axiom", 184.0)
+
+    labels = ["Lean 4\n(Exp 20E / 24B)", "DICES-350\n(Exp 24B)"]
+    x = np.arange(len(labels))
+    w = 0.34
+    b1 = ax2.bar(x - w / 2, [lean_h, dices_h], width=w, color="#c0392b", edgecolor="black",
+                 label=r"Human proper-score RPS ($n_{\mathrm{human}}$, 80% power)")
+    b2 = ax2.bar(x + w / 2, [lean_a, dices_a], width=w, color="#2b5c8f", edgecolor="black",
+                 label=r"Axiomatic probe ($n_{\mathrm{axiom}}$, 80% power)")
+    ax2.set_yscale("log")
+    ax2.set_xticks(x)
+    ax2.set_xticklabels(labels, fontsize=9.5)
+    ax2.set_ylabel("Samples needed for 80% power (log scale)", fontsize=10)
+    ax2.set_title("B. Empirical 80%-Power Sample Requirements", fontsize=11, fontweight="bold")
+    ax2.set_ylim(2, 12000)
+    ax2.grid(True, which="both", axis="y", alpha=0.35)
+    for bar, val in zip(b1, [lean_h, dices_h]):
+        ax2.text(bar.get_x() + bar.get_width() / 2, val * 1.18, f"{int(round(val)):,}",
+                 ha="center", va="bottom", fontsize=8.5, fontweight="bold", color="#7f1d1d")
+    for bar, val in zip(b2, [lean_a, dices_a]):
+        ax2.text(bar.get_x() + bar.get_width() / 2, val * 1.18, f"{int(round(val)):,}",
+                 ha="center", va="bottom", fontsize=8.5, fontweight="bold", color="#1e3a5f")
+    ax2.text(0, 4800, f"Ratio: {lean_h/lean_a:.0f}×", ha="center", va="bottom", fontsize=9,
+             fontweight="bold", bbox=dict(boxstyle="round,pad=0.25", fc="#fff8e1", ec="#c0392b", lw=0.8))
+    ax2.text(1, 1750, f"Ratio: {dices_h/dices_a:.1f}×", ha="center", va="bottom", fontsize=9,
+             fontweight="bold", bbox=dict(boxstyle="round,pad=0.25", fc="#eef2ff", ec="#2b5c8f", lw=0.8))
+    ax2.legend(fontsize=8, loc="lower right")
 
     fig.tight_layout()
     out_pdf = FIG_DIR / "fig_exp25_quadratic_vs_linear.pdf"

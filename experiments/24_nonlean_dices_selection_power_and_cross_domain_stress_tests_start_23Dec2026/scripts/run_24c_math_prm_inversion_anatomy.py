@@ -295,7 +295,7 @@ def main():
     ax1.set_yticklabels(labels, fontsize=9)
     ax1.invert_yaxis()
     ax1.set_xlabel("Strict-Inversion Rate (both orders wrong) [95% CI]")
-    ax1.set_title("RewardBench math-prm (n=447): Individual vs. 7-Judge Majority")
+    ax1.set_title("RewardBench math-prm (n=447):\nIndividual vs. 7-Judge Majority")
     ax1.grid(True, linestyle="--", alpha=0.5)
     fig.tight_layout()
     fig.savefig(OUT / "fig3_24c_math_prm_anatomy.png", dpi=180)
