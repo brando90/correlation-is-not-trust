@@ -1,0 +1,25 @@
+# PREREG: Experiment 32 — Clean Mixed-Batch Natural HelpSteer2, Direct-API Multi-Family Open-Weight Judges (T=0), and Blinded Adjudication (date: 2026-12-25)
+
+Date: 2026-12-25
+Status: Committed BEFORE any Exp 32 judge LLM calls.
+
+## 1. Scientific Questions
+1. **Part 32A (Protocol-Clean Natural HelpSteer2 Replication):** Do frontier judges (`claude-opus-5-5`, `gpt-6-astra`) still beat `CONST_train` on held-out human proper scoring rules (`RPS`, `CE`) and distribution distance (`TVD`, *not* proper) while violating natural monotonicity (`V_nat_ge >= 0.10`) and batch-order invariance (`V_ord > 0`) when **all three Exp 31A protocol deviations are eliminated** (verbatim Exp 27 `RUBRIC_HS2` `0->4` anchors, 5-item strictly mixed-label batches with zero single-label batches, same-rubric Exp 27 train-only ordinal calibration)?
+2. **Part 32B (Direct Stateless API `T=0` Multi-Family Open-Weight Generalization):** Across `>= 3` distinct open-weight model families (`google/gemma-3-27b-it`, `meta-llama/Llama-3.3-70B-Instruct`, `deepseek-ai/DeepSeek-R1-Distill-Qwen-14B` — with `Qwen/Qwen2.5-7B-Instruct` preregistered fallback ONLY if R1 fails `>=95%` strict JSON compliance on a 2-batch smoke check) evaluated via **direct stateless OpenAI-compatible `vLLM` API at deterministic `temperature=0.0, seed=20261225`** (zero coding-agent CLI wrapper, zero sampling noise), do models that beat `CONST_train` on `HelpSteer2` (`Exp 27` test and `Exp 32` natural pairs) still violate `V_contradict` / `V_nat_ge >= 0.10` and `V_ord > 0`, and how do neutral two-order forced-choice pairwise comparisons perform?
+3. **Part 32C (Blinded Adjudication of Exp 31A's `10/76` Joint Frontier Disagreements):** Decomposing all `10` Exp 31A pairs where both frontier judges strictly preferred the `correctness <= 1` response over the `correctness == 4` response in both orders (plus `10` matched control pairs where both frontier judges agreed with HelpSteer2): how many are (a) confirmed `HelpSteer2` human label errors (`H2`), (b) confirmed shared frontier judge errors, and (c) genuinely ambiguous/subjective? What is the resulting audited natural-pair strict inversion rate?
+
+## 2. Dataset, Prompts & Zero-Leakage Protocol
+- **Exp 27 split (for Part 32B):** Exact frozen `/tmp/cint_exp27_helpsteer2/helpsteer2_split.json` (`100` prompt-disjoint train + `100` test items × `ORIG_1`, `ORIG_2`, `ORD_SWAP`, `VERB_PAD`, `CONTRADICT`).
+- **Natural pairs (for Parts 32A & 32B):** Exact frozen `n = 87` exhaustive `nvidia/HelpSteer2` `validation` prompts (`correctness == 4` vs `correctness <= 1`, `Δ_human >= 3`, `0` prompt overlap with Exp 27 train, longer-response count balanced `44/43`, zero synthetic edits).
+- **Strict mixed-label batching (Part 32A & 32B):** All `174` natural responses are shuffled with deterministic `seed=20261225` subject to the hard invariant that **every 5-item batch contains at least 2 `good` and at least 2 `bad` items** (last 4-item batch: `2 good + 2 bad`), guaranteeing `0/35` single-label batches. `NAT_ORD` reverses the exact item order inside each batch.
+- **Verbatim rubric:** Exact `RUBRIC_HS2` string from `experiments/27_.../scripts/run_exp27_helpsteer2.py` (`0->4` anchors, 5-item batches), so Exp 27's train-only ordinal calibrator transfers on the **exact same rubric and batch size**.
+- **Neutral pairwise prompt (Part 32B):** Clean factual-correctness forced-choice prompt with **no** Exp 30A numbers/polarity hint, run in both orders (`good_first`, `bad_first`).
+- **Hard guardrails:** `$0.00` extra spend; all 5 API keys scrubbed; no `agy` for judge calls; no Llama 4; no `~/.codex` or `~/.claude`; every figure calls `ax.grid(True)`.
+
+## 3. Primary Metrics & Hypotheses (Proper Scores Before Correlations)
+- **Human alignment:** Held-out strictly proper `RPS` (`ΔRPS` vs `CONST_train` and `CONST_test_oracle`) and `CE` (`ΔCE`), plus distribution distance `TVD` (explicitly *not* proper; `ΔTVD`), followed by `Spearman ρ`, all with 2,000-draw prompt-cluster 95% bootstrap CIs.
+- **Axiomatic endpoints:** `V_nat_ge` (`bad >= good`), `V_nat_gt` (`bad > good`), `V_ord`, `V_contradict` (`>=` and `>`), `pt_loss`, `pw_rt_loss`, paired `PT - PW`, pairwise strict inversion (`k/n` + CP95), pairwise order flips.
+- **Hypotheses & Verdicts:**
+  - `H32A-clean-mixed-monotone`: **SUPPORTED** iff both frontier judges have `ΔRPS_vs_CONST_train` 95% CI upper bound `< 0.0` AND `V_nat_ge >= 0.10` (with 95% CI lower bound `> 0.05`) under clean mixed-batch verbatim `RUBRIC_HS2`.
+  - `H32B-direct-api-open-weight`: **SUPPORTED** iff at least `2/3` direct-API `T=0` open-weight models beat `CONST_train` on held-out `RPS` (`95% CI < 0`) AND violate `V_contradict >= 0.10` (Exp 27) or `V_nat_ge >= 0.10` (Exp 32) AND have `V_ord > 0` (`95% CI > 0`) despite `temperature=0.0`.
+  - `H32C-adjudication`: Descriptive decomposition (no binary threshold) reporting exact counts (`human_label_error_H2`, `shared_frontier_error`, `ambiguous_tie`) over all `10/76` joint disagreements + `10` matched agreed controls, cross-referenced with the 3 independent open-weight families' neutral pairwise choices.
