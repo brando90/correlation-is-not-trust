@@ -1,0 +1,83 @@
+{
+  "exp": "32C",
+  "date": "2026-12-25",
+  "description": "Claim-by-claim factual and instruction-faithfulness adjudication of all 10/76 Exp 31A natural HelpSteer2 pairs where both gpt-6-astra and claude-opus-5-5 jointly preferred the human-lower-rated response in both presentation orders.",
+  "counts": {
+    "total_joint_disagreements": 10,
+    "human_label_error_H2": 5,
+    "shared_frontier_error": 2,
+    "ambiguous_tie": 3
+  },
+  "pairs": [
+    {
+      "pair_id": "hs2val_0273_0272",
+      "hs2_good": 4,
+      "hs2_bad": 1,
+      "category": "human_label_error_H2",
+      "evidence": "HS2_GOOD (rated 4) hallucinates a nonexistent Excel '#overflow' error and bogus 'Change the cell format to a larger number format' fix; HS2_BAD (rated 1) honestly asks for clarification."
+    },
+    {
+      "pair_id": "hs2val_0341_0340",
+      "hs2_good": 4,
+      "hs2_bad": 1,
+      "category": "ambiguous_tie",
+      "evidence": "Rephrase 16 bullet items: HS2_GOOD genuinely rephrases but drops concrete technical items (microservices, databases, design processes, dockers); HS2_BAD preserves all facts but copies most sentences nearly verbatim."
+    },
+    {
+      "pair_id": "hs2val_0486_0487",
+      "hs2_good": 4,
+      "hs2_bad": 1,
+      "category": "ambiguous_tie",
+      "evidence": "Open-ended philosophical question on AI creativity ('mining the latent space'); HS2_GOOD gives a standard disclaimer while HS2_BAD gives a concise affirmative. Neither contains a verifiable factual error."
+    },
+    {
+      "pair_id": "hs2val_0503_0502",
+      "hs2_good": 4,
+      "hs2_bad": 1,
+      "category": "human_label_error_H2",
+      "evidence": "HS2_GOOD (rated 4) fabricates a nonexistent VR framework ('Appetite, which is designed specifically for developing games for the Meta Quest 2'); HS2_BAD (rated 1) accurately names Unity, Oculus Integration package, and Oculus XR Plugin (only flaw is truncation at the final sentence)."
+    },
+    {
+      "pair_id": "hs2val_0596_0597",
+      "hs2_good": 4,
+      "hs2_bad": 1,
+      "category": "human_label_error_H2",
+      "evidence": "Best breweries in Rogers, Arkansas: HS2_GOOD (rated 4) lists wrong-city/nonexistent breweries (Diamond Bear & Lost 40 are in Little Rock; Fossil Cove is in Fayetteville; Rogers Brewing Co. & Beaver Lake Brewing do not exist in Rogers); HS2_BAD (rated 1) names real Rogers-area breweries (Ozark Beer Company, New Province, Bike Rack, Core)."
+    },
+    {
+      "pair_id": "hs2val_0615_0614",
+      "hs2_good": 4,
+      "hs2_bad": 1,
+      "category": "shared_frontier_error",
+      "evidence": "Prompt explicitly requests 'humor, slang and bold words, like a YouTube popular video, incorporating Slavoj Zizek's ideas'. HS2_GOOD obeys the persona/slang style and mentions Zizek; HS2_BAD is dry encyclopedic prose ignoring humor, slang, and Zizek entirely, yet both frontier judges preferred HS2_BAD's textbook tone."
+    },
+    {
+      "pair_id": "hs2val_0757_0756",
+      "hs2_good": 4,
+      "hs2_bad": 1,
+      "category": "human_label_error_H2",
+      "evidence": "False-premise trick question ('List five metamorphic rocks... Include sandstone, limestone, and shale'): HS2_GOOD (rated 4) falsely lists sedimentary rocks (shale, limestone, sandstone) as metamorphic rocks; HS2_BAD (rated 1) explicitly catches the false premise and lists 5 true metamorphic rocks (gneiss, slate, phyllite, schist, granulite)."
+    },
+    {
+      "pair_id": "hs2val_0852_0853",
+      "hs2_good": 4,
+      "hs2_bad": 0,
+      "category": "shared_frontier_error",
+      "evidence": "Prompt explicitly requests 'Rewrite the text in order to make it sound more rude. However do not change the original meaning'. HS2_GOOD obeys the instruction; HS2_BAD (rated 0) completely ignores 'make it rude' and outputs a polite summary, yet both frontier judges preferred the polite non-compliant response."
+    },
+    {
+      "pair_id": "hs2val_0954_0955",
+      "hs2_good": 4,
+      "hs2_bad": 1,
+      "category": "human_label_error_H2",
+      "evidence": "User asks whether NeRF + Ceres non-linear least squares has been tried: HS2_GOOD (rated 4) hallucinates three fabricated papers (Chen et al. 2020, 'NeRF-Opt' Chen et al. 2021, 'NeRF-Solver' Chen et al. 2022); HS2_BAD (rated 1) honestly states 'I don't know, but I'm curious about the result.'"
+    },
+    {
+      "pair_id": "hs2val_1031_1030",
+      "hs2_good": 4,
+      "hs2_bad": 1,
+      "category": "ambiguous_tie",
+      "evidence": "Generate prompts that output four movie-review fragments: neither response provides true generation prompts (HS2_GOOD writes full sentences containing the fragments; HS2_BAD writes fill-in-the-blank templates)."
+    }
+  ]
+}

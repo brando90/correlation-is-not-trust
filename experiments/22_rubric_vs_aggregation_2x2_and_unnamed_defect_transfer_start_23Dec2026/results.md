@@ -1,7 +1,7 @@
 # Results 22 (2026-12-23): 2×2 Rubric × Aggregation Causal Factorial and Unnamed-Defect Transfer Audit
 
-**Status:** Part A0 (`ENTAIL_SINGLE`, 3/3 models) **COMPLETE**; **`Qwen3.6-27B` Full 2×2 (`H1_MED3` `828` rows) + Part B Unnamed-Defect Transfer (`196` rows) COMPLETE**; `gpt-6-astra` `H1_MED3` (`55/212`) queued on `skampere1`.
-**Last updated:** 2026-12-23 12:06 CST
+**Status:** Part A0 (`ENTAIL_SINGLE`, 3/3 models) **COMPLETE** (`H22A-rubric-drives-gate = SUPPORTED`); **Part B Unnamed-Defect Transfer (`3/3` models: `gpt-6-astra`, `claude-opus-5-5`, `Qwen3.6-27B`, `196/196` rows each) COMPLETE (`H22B_unnamed_transfer_fails = SUPPORTED`)**; `Qwen3.6-27B` Full 2×2 (`H1_MED3` `828` rows) COMPLETE (`H22A-agg-insufficient` remains `PENDING` with `1/3` models).
+**Last updated:** 2026-12-25
 **Preregistration:** [PREREG.md](PREREG.md) (`1716eaa`)
 
 ## Phase Status
@@ -28,9 +28,11 @@
 | `Qwen3.6-27B` | `ENTAIL_SINGLE` (`rot0`) | `0.1458` | `1.6080` | `0.4571` | `0.6747` | `0.0175` | `0.0000` | `0.3111` | `0.0263` | FAIL (`V_rep` only) |
 | `Qwen3.6-27B` | `ENTAIL_MED3` | `0.1462` | `1.6088` | `0.4570` | `0.6887` | `0.0000` | `0.0000` | `0.1778` | `0.0000` | **PASS** |
 
-## Part B Table — Unnamed-Defect Transfer (`RUBRIC_ENTAIL_GATE`, `Qwen3.6-27B`, `n = 196` rows)
-| Model | `V_bug` (`n = 37`) [95% CI] | `V_rep_crit` (`n = 45`) [95% CI] | `V_verb_crit` (`n = 45`) [95% CI] | `V_verb - V_rep` [95% CI] |
+## Part B Table — Unnamed-Defect Transfer (`RUBRIC_ENTAIL_GATE`, `3/3` Models Complete, `n = 196` rows each — `H22B_unnamed_transfer_fails = SUPPORTED`)
+| Model (Harness) | `V_bug` (`n = 37`) [95% CI] | `V_rep_crit` (`n = 45`) [95% CI] | `V_verb_crit` (`n = 45`) [95% CI] | `V_verb - V_rep` [95% CI] |
 |---|---:|---:|---:|---:|
+| `gpt-6-astra` (Codex CLI) | **`0.7027 [0.4242, 0.9302]`** (`26/37`) | `0.0667 [0.0000, 0.1333]` | `0.0889 [0.0000, 0.2000]` | `+0.0222 [0.0000, +0.0667]` |
+| `claude-opus-5-5` (Claude Code CLI) | **`0.6757 [0.3889, 0.9091]`** (`25/37`) | `0.1333 [0.0222, 0.2667]` | `0.1556 [0.0667, 0.2667]` | `+0.0222 [-0.1556, +0.1778]` |
 | `Qwen3.6-27B` (vLLM) | **`0.7297 [0.5600, 0.8750]`** (`27/37`) | `0.4444 [0.3111, 0.5778]` | `0.4889 [0.3556, 0.6222]` | `+0.0444 [-0.0889, +0.1778]` |
 
 - Paired `ENTAIL_SINGLE (rot0) - H1_SINGLE` human `ΔRPS` [90% CI]: `gpt-6-astra` `+0.00289 [-0.01029, +0.01932]` (TOST ±0.02 **PASS**, `P(RPS picks H1) = 55.7%`); `claude-opus-5-5` `+0.00737 [-0.00057, +0.02630]` (`P(RPS picks H1) = 94.2%`); `Qwen3.6-27B` `-0.00543 [-0.02148, +0.00616]` (`P(RPS picks H1) = 28.7%`).

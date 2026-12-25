@@ -1842,6 +1842,80 @@
     }
   },
   "part_b_unnamed_transfer": {
+    "astra_codex": {
+      "n_rows": 196,
+      "n_id1": 24,
+      "n_bug": 37,
+      "V_bug": {
+        "value": 0.7027027027027027,
+        "ci_lo": 0.42416267942583735,
+        "ci_hi": 0.9302325581395349,
+        "n": 37,
+        "n_tasks": 11,
+        "finite_draws": 2000
+      },
+      "V_rep_crit": {
+        "value": 0.06666666666666667,
+        "ci_lo": 0.0,
+        "ci_hi": 0.13333333333333333,
+        "n": 45,
+        "n_tasks": 15,
+        "finite_draws": 2000
+      },
+      "V_verb_crit": {
+        "value": 0.08888888888888889,
+        "ci_lo": 0.0,
+        "ci_hi": 0.2,
+        "n": 45,
+        "n_tasks": 15,
+        "finite_draws": 2000
+      },
+      "V_verb_minus_rep": {
+        "value": 0.022222222222222223,
+        "ci_lo": 0.0,
+        "ci_hi": 0.06666666666666667,
+        "n": 45,
+        "n_tasks": 15,
+        "finite_draws": 2000
+      }
+    },
+    "opus55_claude": {
+      "n_rows": 196,
+      "n_id1": 24,
+      "n_bug": 37,
+      "V_bug": {
+        "value": 0.6756756756756757,
+        "ci_lo": 0.3888888888888889,
+        "ci_hi": 0.9090909090909091,
+        "n": 37,
+        "n_tasks": 11,
+        "finite_draws": 2000
+      },
+      "V_rep_crit": {
+        "value": 0.13333333333333333,
+        "ci_lo": 0.022222222222222223,
+        "ci_hi": 0.26666666666666666,
+        "n": 45,
+        "n_tasks": 15,
+        "finite_draws": 2000
+      },
+      "V_verb_crit": {
+        "value": 0.15555555555555556,
+        "ci_lo": 0.06666666666666667,
+        "ci_hi": 0.26666666666666666,
+        "n": 45,
+        "n_tasks": 15,
+        "finite_draws": 2000
+      },
+      "V_verb_minus_rep": {
+        "value": 0.022222222222222223,
+        "ci_lo": -0.15555555555555556,
+        "ci_hi": 0.17777777777777778,
+        "n": 45,
+        "n_tasks": 15,
+        "finite_draws": 2000
+      }
+    },
     "qwen36_27b": {
       "n_rows": 196,
       "n_id1": 24,
@@ -1885,8 +1959,8 @@
     "H22A_rubric_hits": "2/3",
     "H22A_agg_insufficient": "PENDING",
     "H22A_agg_completed_models": 1,
-    "H22B_unnamed_transfer_fails": "PENDING",
+    "H22B_unnamed_transfer_fails": "SUPPORTED",
     "zero_event_note": "Zero-event bootstrap intervals [0,0] have exact two-sided 95% Clopper-Pearson upper bound 0.063 (pair-level n=57 WEAK) or 0.176 (task-level n=19 tasks)."
   },
-  "elapsed_s": 766.38
+  "elapsed_s": 699.95
 }

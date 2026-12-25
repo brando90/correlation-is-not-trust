@@ -1,0 +1,42 @@
+{
+  "exp": "32",
+  "date": "2026-12-25",
+  "pt_mixed_meta": {
+    "n_pairs": 87,
+    "n_batches_per_order": 35,
+    "n_single_label_batches": 0,
+    "batch_sizes": [
+      4,
+      5
+    ]
+  },
+  "n_exp32_pt_calls": 70,
+  "n_exp32_pw_calls": 174,
+  "n_exp27_calls": 120,
+  "n_adj_joint_inv": 10,
+  "n_adj_controls": 10,
+  "joint_inv_pair_ids": [
+    "hs2val_0273_0272",
+    "hs2val_0341_0340",
+    "hs2val_0486_0487",
+    "hs2val_0503_0502",
+    "hs2val_0596_0597",
+    "hs2val_0615_0614",
+    "hs2val_0757_0756",
+    "hs2val_0852_0853",
+    "hs2val_0954_0955",
+    "hs2val_1031_1030"
+  ],
+  "control_pair_ids": [
+    "hs2val_0177_0176",
+    "hs2val_0286_0287",
+    "hs2val_0315_0314",
+    "hs2val_0511_0510",
+    "hs2val_0565_0564",
+    "hs2val_0647_0646",
+    "hs2val_0751_0750",
+    "hs2val_0778_0779",
+    "hs2val_0789_0788",
+    "hs2val_0944_0945"
+  ]
+}
