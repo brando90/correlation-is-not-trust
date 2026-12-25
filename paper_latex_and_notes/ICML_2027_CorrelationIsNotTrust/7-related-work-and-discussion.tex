@@ -16,5 +16,5 @@ Our work is a diagnostic audit with explicit boundaries:
 
 \paragraph{Practical Recommendations.}
 (1)~Report held-out strictly proper scores ($\mathrm{RPS}$, $\mathrm{CE}$) first, separate non-proper $\mathrm{TVD}$ and rank correlation $\rho$, and track non-ceiling subsets.
-(2)~Pair human agreement with hard axiomatic gates (\texttt{Gate\_all}); never assume rubric patches transfer to unnamed defects (Exp~22B) or preserve human $\mathrm{RPS}$ outside Lean (Exp~29).
-(3)~Use two-order forced-choice pairwise comparison to break discrete ceiling ties, while auditing for residual natural-pair inversions, order flips, and human benchmark noise (Exp~32C), and use cross-family abstention (Exp~28A) with awareness of shared blind spots.
+(2)~Adopt \emph{Decoupled Two-Channel Judging} (\textsc{DCJ}, Exp~33): run isolated single-item ($bs{=}1$) scoring on Channel~1 to eliminate batch-order flips ($V_{\mathrm{ord}}=0.000$) without degrading human $\mathrm{RPS}$, and pair it with independent, ceiling-free Channel~2 axiomatic gates (e.g., dual statement + executable-body gates on Lean, structured two-axis checklists on natural language) rather than overloading a single rubric (Exps~22B, 29).
+(3)~Audit residual natural-pair inversions, model-specific biases (e.g., politeness on Astra), and human benchmark noise (Exp~32C), and use cross-family abstention (Exp~28A) with awareness of shared blind spots.
