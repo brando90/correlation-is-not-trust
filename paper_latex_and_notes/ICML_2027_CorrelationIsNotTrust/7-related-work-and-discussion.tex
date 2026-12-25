@@ -1,13 +1,20 @@
-\section{Related Work, Negative Controls, and Practical Recommendations}
+\section{Related Work, Limitations, and Practical Recommendations}
 \label{sec:discussion}
 
 \paragraph{Related Work.}
-Four lines of work frame our study:
-(1)~\emph{Judge correlation validation:} standard suites validate judges by rank correlation, pairwise accuracy, $\kappa$, or $\alpha$~\citep{zheng2023judging,liu2023geval,kim2024prometheus,kim2024prometheus2,tan2025judgebench,cohen1960coefficient,krippendorff1970estimating,zhuge2025agent}; we show top human-correlating judges still fail formal axioms.
-(2)~\emph{Proper scoring:} Brier, CE, and RPS~\citep{brier1950verification,good1952rational,gneiting2007strictly,epstein1969scoring} are adopted for LLM evaluation by~\citet{elangovan2025beyond,lyu2026humanresidual,li2026judging}; we show calibrated RPS/CE winners (and TVD distribution-distance winners) still fail axioms.
-(3)~\emph{Judge biases:} prior audits expose verbosity, position, self-enhancement, and rubric biases~\citep{dubois2024lengthcontrolled,saito2023verbosity,wang2024fair,ye2025justice,li2026scoringbias,subasic2026promptlottery}; we extend this to Lean~4 semantics and specification gaming.
-(4)~\emph{Human disagreement:} label-variation work~\citep{pavlick2019inherent,plank2022problem,uma2021learning,aroyo2023dices,nie2020chaosnli,guerdan2025validating} shows annotator divergence; we quantify split-rater agreement and ceiling saturation in Lean~4.
+Four threads frame this study:
+(1)~\emph{Human-agreement judge validation} relies on correlation, pairwise accuracy, $\kappa$, or $\alpha$~\citep{zheng2023judging,liu2023geval,kim2024prometheus,kim2024prometheus2,tan2025judgebench,cohen1960coefficient,krippendorff1970estimating,zhuge2025agent}; we show high-$\rho$ judges still fail formal and non-Lean axioms.
+(2)~\emph{Strictly proper scoring}~\citep{brier1950verification,good1952rational,gneiting2007strictly,epstein1969scoring} has been adopted for distributional LLM evaluation~\citep{elangovan2025beyond,lyu2026humanresidual,li2026judging}; we prove both analytically and empirically across three human domains that calibrated $\mathrm{RPS}$/$\mathrm{CE}$ winners (and non-proper $\mathrm{TVD}$ winners) still fail axiomatic trust.
+(3)~\emph{Judge biases} document verbosity, position, and prompt fragility~\citep{dubois2024lengthcontrolled,saito2023verbosity,wang2024fair,ye2025justice,li2026scoringbias,subasic2026promptlottery}; we extend these to compiler-checked Lean semantics, rubric whack-a-mole, and adjudicated natural-pair failures.
+(4)~\emph{Human label variation}~\citep{pavlick2019inherent,plank2022problem,uma2021learning,aroyo2023dices,nie2020chaosnli,guerdan2025validating} shows rater divergence; we quantify ceiling-masked non-ceiling disagreement in Lean and adjudicated factual label errors in \textsc{HelpSteer2}.
 
-\paragraph{Negative controls \& scope.} Exps~02, 05, 08 were untestable/mixed for proper-score H1, and \texttt{ATI\_equal} can outrank real judges on controls (supplement). Within \texttt{POOLED\_H1}, task-disjoint property audits do not beat RPS (Exp~20C); they improve held-out loss in \texttt{POOLED\_ALL17} ($+0.225$, split range $[+0.075,+0.434]$), while human RPS lacks resolution ($\approx 2{,}001\text{--}2{,}317$ tasks, Exps~20E/24B).
+\paragraph{Limitations \& Scope Boundaries.}
+Our work is a diagnostic audit with explicit boundaries:
+(1)~\emph{Pointwise ties vs.\ strict inversions:} on discrete $0\text{--}5$/$0\text{--}4$ rubrics, most Lean and synthetic \textsc{HelpSteer2} monotonicity failures are ceiling ties; ceiling-free pairwise removes frontier strict inversions on \texttt{math-prm} ($0\text{--}0.45\%$), \texttt{hep-python} ($0\%$), and audited synthetic edits ($0\text{--}1\%$), while retaining audited natural-pair inversions ($3.8\text{--}10.1\%$) and order flips.
+(2)~\emph{CLI vs.\ direct-API parity:} frontier judges ran via coding-agent CLIs without explicit temperature control, which can inflate $V_{\mathrm{rep}}$; however, Exp~32B ($4$ open-weight families via direct stateless vLLM at $T{=}0$, $V_{\mathrm{rep}}=0.000$) and Exp~13 greedy $T{=}0$ prove that proper-score superiority alongside monotonicity and order failures persists without CLI wrappers or sampling noise.
+(3)~\emph{Sample size and human scope:} Lean human validation has $15$ held-out tasks (leaving Exp~18 selection inconclusive), negative controls Exps~02/05/08 were mixed/untestable, Exp~21/26 confirm null boundaries on simple one-line Lean specs, and \textbf{H2} has not yet tested \emph{within-rater} consistency.
 
-\paragraph{Recommendations.} Report held-out \texttt{RPS}, \texttt{CE}, \texttt{TVD}, and $\rho$; pair human validation with \texttt{Gate\_all} and entailment rubrics; use order-averaged pairwise or cross-family \texttt{min}-pooling (Exp~28A); track non-ceiling subsets.
+\paragraph{Practical Recommendations.}
+(1)~Report held-out strictly proper scores ($\mathrm{RPS}$, $\mathrm{CE}$) first, separate non-proper $\mathrm{TVD}$ and rank correlation $\rho$, and track non-ceiling subsets.
+(2)~Pair human agreement with hard axiomatic gates (\texttt{Gate\_all}); never assume rubric patches transfer to unnamed defects (Exp~22B) or preserve human $\mathrm{RPS}$ outside Lean (Exp~29).
+(3)~Use two-order forced-choice pairwise comparison to break discrete ceiling ties, while auditing for residual natural-pair inversions, order flips, and human benchmark noise (Exp~32C), and use cross-family abstention (Exp~28A) with awareness of shared blind spots.

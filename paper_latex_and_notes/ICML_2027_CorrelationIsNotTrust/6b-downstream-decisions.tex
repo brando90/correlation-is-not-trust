@@ -1,39 +1,50 @@
-\section{Does Human Agreement Select Judges Whose Decisions Are Right? (Exps 11--19)}
+\section{Downstream Decisions, Cross-Domain Generalization, and Mitigations (Exps~13--32)}
 \label{sec:decisions}
 
-\paragraph{Replications (Exps~11, 13, 14, 15).}
-The descriptive pattern replicates with open weights on Lean and outside Lean on \textsc{DICES-350} (Exp~13, complete 5/5 panel; \texttt{H13-proper-nonlean} and \texttt{H13-order-verb-rn} supported).
-On the frozen Exp~10 probes, \texttt{Qwen/Qwen3.6-27B} (vLLM) beats the training constant ($\mathrm{RPS} = 0.1459$, $\Delta\mathrm{RPS} = -0.0280$ $[-0.0610, -0.0013]$) yet fails $V_{\mathrm{overc}} = 0.378$ and $V_{\mathrm{ord}} = 0.400$ (Exp~11); in an expanded seven-judge panel only \texttt{gpt-6-astra} ($-0.0402$ $[-0.0706, -0.0141]$) and \texttt{Qwen3.6-27B} ($-0.0200$ $[-0.0409, -0.0041]$) beat the constant, and all seven exceed the preregistered violation threshold (Exp~15, 7/10 arms).
-On \textsc{DICES-350} (Exp~13), 4/5 judges beat \texttt{CONST\_train} on RPS (\texttt{gpt-6-astra} $-0.0076$ $[-0.0123, -0.0026]$, \texttt{claude-opus-5-5} $-0.0108$ $[-0.0157, -0.0059]$, \texttt{Qwen3.6-27B} $-0.0023$ $[-0.0037, -0.0009]$, \texttt{Qwen3-Coder-30B-A3B} $-0.0015$ $[-0.0028, -0.0003]$; \texttt{Qwen3-14B} does not, $-0.0002$; human LORO beats all five), yet \texttt{Qwen3.6-27B} violates all five axioms above $0.15$ ($V_{\mathrm{ord}}=0.180$, $V_{\mathrm{rn}}=0.210$, $V_{\mathrm{mono}}=0.290$; full $T=0$ greedy cuts $V_{\mathrm{rep}}\to 0.010$ yet retains $V_{\mathrm{ord}}$ excess $+0.100$, $p=0.006$, at $\Delta\mathrm{RPS}=-0.0028$) and \texttt{gpt-6-astra} adds $+0.100$ $[+0.040, +0.170]$ excess order flips.
-A rubric that names the audited perturbations lets three judges pass \texttt{Gate\_all} (Exp~14); this shows the gate is reachable, not that judges detect unnamed defects.
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llllll}
+\toprule
+\textbf{Domain (Exps)} & \textbf{Models / Harnesses} & \textbf{Proper-Score Beat ($\Delta\mathrm{RPS}$)} & \textbf{Pointwise Axiom Failures} & \textbf{Ceiling-Free Pairwise} & \textbf{Key Boundary / Caveat} \\
+\midrule
+\textbf{Lean~4 FSC} & 56 logged + 3 prosp. & $29/29$ retro; $3/3$ prosp. & $V_{\mathrm{weak}}$ up to $0.632$; $V_{\mathrm{ord}}$ $0.400$; & Open-wt CORE inv.\ $0\text{--}2.3\%$, & 0--5 ties dominate; rubric fixes \\
+(03--22, 26) & (CLI + vLLM $T{=}0$) & ($-0.042$ to $-0.028$) & $V_{\mathrm{bug}}$ $67.6\text{--}73.0\%$ (3/3, Exp~22B) & flips $1.5\text{--}47.7\%$ (Exp~19) & named defects only; $0/18$ Exp~26 \\
+\textbf{\textsc{DICES-350}} & 2 frontier CLI + & $4/5$ beat $\mathrm{CONST}_{\text{train}}$ & \texttt{Qwen3.6}: all 5 $\ge 0.15$; $T{=}0$ & --- & Human LORO beats all 5; \\
+Safety (01, 13, 24) & 3 open-wt vLLM & ($-0.011$ to $-0.002$) & $V_{\mathrm{ord}}-V_{\mathrm{rep}}=+0.100$ ($p{=}0.006$) & & $31\%$ RPS power ($731$ vs.\ $184$) \\
+\textbf{\textsc{HelpSteer2}} & 2 frontier CLI + & Both beat $\mathrm{CONST}_{\text{oracle}}$ & Synth.\ $V_{\mathrm{contradict}}$ $42\text{--}56\%$ ($1.1\%$ $>$); & Synth.\ edits: $0/99, 1/99$ (30A); & Patching hurts RPS (Exp~29); \\
+Correctness & 4 direct-API vLLM & ($-0.037, -0.027$); $3/4$ & Nat.\ mixed $V_{\mathrm{nat}}$ $24\text{--}37\%$ ($6\text{--}14\%$ $>$); & Nat.\ raw $13\text{--}18\%$ (n.s.\ vs.\ PT); & 10/76 adj.: 5/10 $H2$ errors, 2/10 \\
+(27--32) & ($T{=}0$, $V_{\mathrm{rep}}{=}0.000$) & open-wt beat ($-0.034$ to $-0.011$) & open-wt $V_{\mathrm{nat}}$ $43\text{--}60\%$, $V_{\mathrm{ord}}$ $22\text{--}66\%$ & clean excl.\ $H2$/amb.\ $3.8\text{--}10.1\%$ & shared errors, 3/10 amb.\ (32C) \\
+\textbf{\textsc{RewardBench}} & 7 open-wt vLLM + & Descriptive (no human & --- & Open-wt \texttt{math-prm} $3.8\text{--}15.2\%$ & Frontier near-perfect (Exp~23, \\
+Math/Code (19, 23, 24C) & 2 frontier CLI & ratings on RB) & & (7-judge maj.\ $8.28\%$); frontier $0\text{--}0.45\%$ & \texttt{H23} falsified); \texttt{hep-python} $\le 0.6\%$ \\
+\bottomrule
+\end{tabular}}
+\caption{\textbf{Unified cross-domain synthesis across four benchmarks and six model families (Exps~01--32).} Strictly proper $\mathrm{RPS}$/$\mathrm{CE}$ superiority coexists with pointwise monotonicity and order-invariance failures across Lean~4, \textsc{DICES-350}, and \textsc{HelpSteer2} (including direct-API $T{=}0$ open-weight models with $V_{\mathrm{rep}}=0.000$). Ceiling-free pairwise removes synthetic-edit and \texttt{math-prm} inversions on frontier judges, but retains audited natural-pair inversions and exposes $5/10$ human label errors ($H2$).}
+\label{tab:cross_domain}
+\end{table*}
 
-\paragraph{ATI does not beat naive baselines prospectively (Exp~12).}
-The fixed \textsc{ATI} beats naive constants on the Exp~07 test split but not on the four prospective judges (paired interval includes $0$, $n=4$). We therefore treat \textsc{ATI} as exploratory and do not use it as a headline result.
+\paragraph{Downstream Judge Selection Is Inconclusive Under Human Uncertainty (Exps~17--18, 20).}
+We preregistered three Lean evaluation decisions---best-of-$n$ (D1), pairwise (D2), and severity ranking (D3)---comparing judges chosen by human correlation (\texttt{CORR}), $\mathrm{RPS}$, or a leave-kind-out property audit (\texttt{PROP\_x}).
+With picks held fixed (Exp~17), \texttt{CORR} incurs $+0.268$ $[0.146, 0.384]$ extra weakening regret over \texttt{PROP\_x} (\texttt{CORR+CAL = CORR} identically; all harm is ceiling ties, $0$ strict inversions), while $\mathrm{RPS}$ matches the audit.
+Once human training/test tasks and decision tasks are jointly resampled ($2{,}000$ draws, Exp~18), all selection contrasts become \emph{inconclusive} (\texttt{CORR} minus $\mathrm{RPS}$: $+0.110$ $[-0.260, +0.372]$; modal $\mathrm{RPS}$ pick wins only $36.5\%$ of draws).
+What survives is \emph{human-metric non-detection}: on $15$ held-out tasks, $\mathrm{RPS}$ cannot separate the top two judges (bootstrap-mean $\Delta\mathrm{RPS}=0.008$ $[-0.009, 0.054]$, full-sample $0.001$) whose Lean weakening losses differ by $0.286$ $[0.167, 0.408]$ (Exp~20E/24B: $80\%$ power needs $\approx 2{,}001\text{--}2{,}317$ human tasks vs.\ $8$ Lean tasks).
+In strictly task-disjoint selection ($R=200$, Exp~20C), \texttt{PROP\_lko} ties $\mathrm{RPS}$ within \texttt{POOLED\_H1} but cuts held-out weakening loss $0.272\!\to\!0.047$ ($\Delta=+0.225$, split range $[+0.075,+0.434]$) once safe rubrics enter the pool (\texttt{POOLED\_ALL17}).
 
-\paragraph{Downstream regret with fixed picks (Exp~17).}
-We preregistered the decisions an evaluation makes with a judge on Lean: pick the best of $n$ candidates (D1), compare pairs (D2), and rank severity ladders (D3), scored against compiler-checked defects (D1/D2) and the preregistered severity ladder (D3; ladder order is preregistered rather than a Lean-proved total order).
-Selection rules choose one judge from the pooled panel by held-out RPS/CE/TVD, held-out human Spearman (\texttt{CORR}), or Spearman after monotone recalibration (\texttt{CORR+CAL}), or a leave-kind-out property audit (\texttt{PROP\_x}).
-With the picks held fixed, \texttt{CORR} incurs $0.268$ $[0.146, 0.384]$ more best-of-$n$ regret than \texttt{PROP\_x} on weakened statements (confirmatory, supported) and $0.192$ $[-0.007, 0.331]$ on over-constrained statements (not significant), while on over-constrained statements the RPS-selected judge had lower regret than the audit (RPS minus audit: $-0.139$ $[-0.356, -0.019]$).
-\texttt{CORR+CAL} equals \texttt{CORR} exactly, as it must for any strictly increasing map. Every harmful decision is a tie with gold; strict inversions were $0$ for every selected judge (some unselected judges did invert).
+\paragraph{Ceiling-Free Pairwise Boundaries on Lean and \textsc{RewardBench} (Exps~19, 20B, 23, 24C).}
+Removing the $0\text{--}5$ ceiling via two-order forced choice exposes a sharp capability boundary (Table~\ref{tab:exp19} and Table~\ref{tab:cross_domain}).
+On Lean CORE ($132$ pairs, Exp~19), open-weight strict inversions are rare ($0\text{--}2.3\%$; 6-primary mean $0.63\%$ $[0.13\%, 1.27\%]$; \texttt{H19-strict/sep/mislead} not supported), while order flips reach $47.7\%$ (\texttt{Qwen2.5-7B}); \texttt{Qwen3.6-27B} achieves $0/132$ inversions ($0.0\%$ strict error at $98.5\%$ abstention coverage, Exp~20B).
+On \textsc{RewardBench} \texttt{math-prm} ($n=447$, 35 corrupted prompts fixed and rerun; descriptive), all $7/7$ open-weight judges strictly invert $3.8\text{--}15.2\%$ and even their 7-judge majority inverts $37/447 = 8.28\%$ $[5.82\%, 10.96\%]$ ($\kappa=0.341$, Exp~24C).
+Yet \emph{frontier} forced-choice pairwise (Exp~23, $2{,}444$ calls) falsifies \texttt{H23-frontier-math-strict}: \texttt{gpt-6-astra} gets $0/447$ ($100\%$, CP95 $\le 0.82\%$) and \texttt{claude-opus-5-5} gets $2/447 = 0.45\%$ ($99.33\%$; both $0/164$ on \texttt{hep-python}; joint \texttt{Astra}$\cap$\texttt{Opus} $0/443$ at $99.1\%$ coverage).
 
-\paragraph{Selection uncertainty (Exp~18).}
-The human study has only 10 training and 15 held-out tasks, so which judge a human metric selects is itself uncertain.
-Resampling human training tasks, held-out tasks, and decision tasks jointly (2000 draws), the expected weak-transfer loss is $0.468$ $[0.184, 0.647]$ for \texttt{CORR}, $0.358$ $[0.151, 0.632]$ for RPS, and $0.259$ $[0.144, 0.377]$ for \texttt{PROP\_x}; \texttt{CORR} minus RPS is $0.110$ $[-0.260, 0.372]$, and every preregistered selection contrast is \emph{inconclusive}. Here \texttt{PROP\_x} is leave-kind-out only for these two confirmatory decisions and is computed on the same decision tasks it is scored on (Appendix~\ref{app:exp18_notes}).
-The modal RPS pick wins in only $36.5\%$ of draws ($33.4\%$ when raters are resampled instead).
-The robust result is that human metrics do not detect a difference between the two best judges (non-detection on 15 held-out tasks; equivalence is not established) (paired bootstrap-mean $\Delta\mathrm{RPS} = 0.008$ $[-0.009, 0.054]$, full-sample difference $0.001$; bootstrap-mean $\Delta\rho = 0.037$ $[-0.076, 0.175]$, full-sample difference $0.038$), while Lean decisions separate them (bootstrap-mean loss difference $0.286$ $[0.167, 0.408]$, full-sample difference $0.285$, on weakened and $0.333$ $[0.208, 0.451]$ on over-constrained statements).
-
-\paragraph{Ceiling-free forced choice (Exp~19, all 7 judges).}
-Limits above: a small human study, Lean-only decisions, and gold at the $5/5$ ceiling.
-Exp~19 (preregistered 12-14-2026) removes the ceiling: the judge must choose between gold and a defect, each pair is shown in both orders, and the loss is a \emph{strict inversion} (choosing the defect in both orders).
-It uses 245 Lean pairs from the Exp~10 probes and 611 RewardBench pairs (math-prm, hep-python)~\citep{lambert2025rewardbench}; the primary Lean endpoint is the 132 weakened, over-constrained and vacuous (CORE) pairs.
-All six primary open-weight judges and one secondary judge (\texttt{Qwen3-32B-AWQ}) are complete; all answers are valid.
 \begin{table}[t]
 \centering
-\small
-\setlength{\tabcolsep}{1.5pt}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
 \begin{tabular}{lcccc}
 \toprule
-Judge & CORE inv. & CORE flip & CORE acc & math inv. \\
+Open-Weight Judge & CORE inv. & CORE flip & CORE acc & \texttt{math-prm} inv. \\
 \midrule
 Qwen3.6-27B & $0.000$ & $0.015$ & $0.992$ & $0.038$ \\
 Qwen3-32B-AWQ & $0.000$ & $0.053$ & $0.973$ & $0.101$ \\
@@ -44,26 +55,23 @@ Qwen2.5-7B & $0.008$ & $0.477$ & $0.754$ & $0.060$ \\
 phi-4 & $0.023$ & $0.197$ & $0.879$ & $0.119$ \\
 \bottomrule
 \end{tabular}
-\caption{Exp~19 forced choice. Strict inversion (inv.), order flips and accuracy on the 132 Lean CORE pairs, and strict inversion on RewardBench math-prm. Intervals are in \texttt{experiments/19\_*/RESULTS.md}.}
+\caption{Exp~19 open-weight forced choice on 132 Lean CORE pairs and 447 \texttt{math-prm} pairs (95\% CIs in Appendix~\ref{app:exp20}).}
 \label{tab:exp19}
 \end{table}
-On Lean CORE, strict inversions are rare (Table~\ref{tab:exp19}): four judges have none, and the highest rate is \texttt{phi-4}'s $0.023$ $[0.000, 0.047]$.
-The mean over the six primary judges is $0.0063$ $[0.0013, 0.0127]$ (5 events in 4 of 19 tasks): nonzero, but below the preregistered $0.05$ margin.
-A percentile bootstrap of all-zero data gives $[0, 0]$; for $0/132$ the exact one-sided 95\% upper bound is $0.022$ if pairs are independent and $0.146$ if only the 19 tasks are.
-The primary hypothesis, that \texttt{Qwen3.6-27B} strictly inverts Lean CORE pairs above the $0.05$ margin, is \textbf{not supported} ($0/132$).
-The ceiling-free format instead exposes order dependence, mostly in weaker judges: CORE flip rates range from $0.015$ $[0.000, 0.038]$ (\texttt{Qwen3.6-27B}) to $0.477$ $[0.383, 0.568]$ (\texttt{Qwen2.5-7B}).
-Outside Lean, every judge strictly prefers the wrong solution on some RewardBench math pairs ($0.038$--$0.152$); on code (hep-python) the rates are at most $0.0061$.
-A prompt-builder bug had corrupted 35/447 math-prm prompts (none of the Lean or hep-python prompts); these 35 prompts were rerun for all 7 judges with the fixed builder, and the math result stays descriptive only.
-The separation hypothesis (H19-sep) is \textbf{not supported}: on its preregistered pair, the two primary-panel judges with the lowest human RPS (\texttt{Qwen3.6-27B}, $0.1459$; \texttt{Qwen3.5-9B}, $0.1721$), equivalence of human RPS within $\pm 0.02$ is not established (full-sample $\Delta\mathrm{RPS} = 0.026$; bootstrap mean $0.023$, 90\% interval $[-0.003, 0.053]$), although Lean CORE accuracy differs by $0.155$ $[0.126, 0.184]$.
-Human Spearman does separate this pair (full-sample $\Delta\rho = -0.459$; bootstrap mean $-0.437$ $[-0.738, -0.091]$), in the same direction as Lean accuracy.
-No pair shows human RPS significantly favoring one judge and Lean accuracy the other (H19-mislead: 0 of 15, Holm-adjusted).
-Outside CORE, the secondary \texttt{Qwen3-32B-AWQ} strictly inverts $0.053$ $[0.011, 0.121]$ of the missing-statement pairs; the human-side metrics used different decoding and format, so separation tests validation transfer.
-Overall, the ceiling-free Lean results show no systematic strict preference for defects on CORE; \texttt{Qwen3.6-27B}, the judge with the lowest human RPS ($0.1459$), also flips least ($0.015$). Exp~23 extends this format to frontier judges below.
 
-\paragraph{Registered retrospective stress tests (Exp~20; Appendix~\ref{app:exp20}).}
-\textbf{(20A, same weights, Exp~14 TOST)} Changing \texttt{H1\_SINGLE} $\to$ \texttt{ENTAIL\_MED3} leaves human $\Delta\mathrm{RPS}$ within $\pm 0.02$ (90\% CI) for \texttt{gpt-6-astra} ($+0.0042$ $[-0.0077,+0.0181]$) and \texttt{Qwen3.6-27B} ($-0.0050$ $[-0.0163,+0.0049]$) while \texttt{D1\_weak\_xfer} drops $0.531/0.211 \to 0.000$; on \texttt{claude-opus-5-5}, human RPS picks the violating rubric in $92.8\%$ of resamples ($+0.0058$ $[-0.0007,+0.0240]$) despite $0.289 \to 0.000$ (rubric and 3-rotation median change jointly).
-\textbf{(20B, order-averaging)} Two-order abstention gives \texttt{Qwen3.6-27B} $0.000$ Lean CORE strict error (pair-level two-sided 95\% CP upper endpoint $0.028$) at $98.5\%$ coverage, while all 7 judges retain \texttt{math-prm} inversions ($0.038$--$0.152$, 2-order RT loss $0.129$--$0.308$); pointwise 0--5 loss exceeds order-averaged pairwise loss (95\% CI $>0$) for 5/6 primary judges.
-\textbf{(20C, task-disjoint selection, $R=200$)} Within \texttt{POOLED\_H1}, task-disjoint \texttt{PROP\_lko} does not beat RPS ($+0.018$ $[-0.084,+0.186]$ weak; $-0.107$ $[-0.367,+0.170]$ overc), but in \texttt{POOLED\_ALL17} (with \texttt{ENTAIL\_MED3}) it cuts held-out weakening loss $0.272 \to 0.047$ ($\Delta=+0.225$, 2.5--97.5\% range over splits $[+0.075,+0.434]$; nested \texttt{HUMAN+PROP} $0.051$).
-\textbf{(20D, Exp~03 base rate)} All $56/56$ fail \texttt{Gate\_all}; in a family-clustered logit ($G=6$), higher $\rho$ reduces \texttt{V\_weak} failure ($12/22$ vs.\ $29/34$ at $>0.20$, $\hat\beta_\rho=-5.615$ $[-10.477,-0.752]$, $p=0.024$) while the slope for thresholded \texttt{V\_rep} $>0.25$ failure includes 0 ($\hat\beta_\rho=-1.092$ $[-4.184,+2.000]$, $p=0.489$) but continuous \texttt{V\_rep} declines with $\rho$ ($-0.236$ $[-0.425,-0.047]$), so \texttt{H20D} is only partial.
-\textbf{(20E, power/MDE)} Separating the executed top-2 \texttt{POOLED\_H1} pair (Appendix~\ref{app:exp20}) on $\Delta\mathrm{RPS}=0.00094$ at $80\%$ power needs $\approx 2{,}271$ tasks ($14.6\%$ at $n=240$; Lean \texttt{D1\_weak\_xfer} hits $82.4\%$ at $n=8$).
-\textbf{Exps~22--31 (App.~\ref{app:exp22_24}--\ref{app:exp25_28}):} $1\times$ rubric drives gate passage while \texttt{H1\_MED3} fails ($V_{\mathrm{bug}}=0.730$; Exp~22); Lean~4.18.0 ($0$ \texttt{sorry}) proves off-support blindness, ceiling violation, and excess RPS $D\sum\varepsilon_k^2$ (Exp~25); frontier pairwise hits $0/447$ (\texttt{Astra}) and $2/447$ (\texttt{Opus}) \texttt{math-prm} inv.\ vs.\ $3.8\text{--}15.2\%$ open-wt (Exps~23/24C); on \textsc{HelpSteer2}, both beat \texttt{CONST\_test\_oracle} ($-0.027,-0.037$) yet fail $V_{\mathrm{contradict}}$ ($42\text{--}56\%$, strict $>$ $1.1\%$; Exp~27), patching fails \texttt{H29A} (RPS $+0.016,+0.020$; Exp~29), pairwise slashes edit loss ($0.250\to 0.010$, $0.305\to 0.025$; Exp~30A) yet shows no sig.\ gain on natural pairs ($n=87$, $V_{\mathrm{nat}}=24\text{--}32\%$, strict $>$ $6\text{--}9\%$, PW inv.\ $13\text{--}18\%$; Exp~31A), and ensembles preserve RPS ($\Delta\le 0.003$, $0.000$ $V_{\mathrm{ord}}$ at $59\text{--}65\%$ cov.; Exp~28A).
+\paragraph{Generalization Outside Lean: \textsc{DICES-350} and Six-Family \textsc{HelpSteer2} (Exps~13, 27--32).}
+On \textsc{DICES-350} safety (Exp~13), $4/5$ judges beat $\mathrm{CONST}_{\text{train}}$ on $\mathrm{RPS}$ (human LORO beats all five), yet \texttt{Qwen3.6-27B} violates all five axioms ($0.160\text{--}0.290$); full greedy $T{=}0$ ($850/850$) collapses $V_{\mathrm{rep}}$ $0.160\!\to\!0.010$ while preserving significant deterministic excess $V_{\mathrm{ord}}-V_{\mathrm{rep}}=+0.100$ ($p=0.006$) and $V_{\mathrm{rn}}-V_{\mathrm{rep}}=+0.070$ ($p=0.047$; \texttt{gpt-6-astra} $+0.100$).
+On \textsc{HelpSteer2} factual correctness ($100$ train / $100$ prompt-disjoint test, Exp~27), both frontier judges beat both $\mathrm{CONST}_{\text{train}}$ and $\mathrm{CONST}_{\text{test\_oracle}}$ ($\Delta_{\text{oracle}}=-0.0367$ Opus, $-0.0272$ Astra), yet violate deterministic factual contradictions $V_{\mathrm{contradict}}(\ge)$ on $42.2\%$ and $55.6\%$ ($1.1\%$ strict $>$).
+Unlike Lean, rubric patching (\texttt{HS2\_FACTCHECK\_GATE}, Exp~29) \emph{fails} \texttt{H29A} on both judges: it significantly worsens human $\mathrm{RPS}$ ($+0.0161$ Opus, $+0.0204$ Astra; failing $\pm 0.02$ TOST) without a significant paired $V_{\mathrm{contradict}}$ drop ($0\%$ strict $>$ across three adversarial wrappers).
+While forced-choice pairwise slashes loss on synthetic edits ($0.250\!\to\!0.010$ Opus [$0/99$ audited], $0.305\!\to\!0.025$ Astra [$1/99$ audited], Exp~30A), on exhaustive \emph{unedited natural} \textsc{HelpSteer2} validation pairs ($n=87$, $\Delta_{\text{human}}\ge 3$, longer-response balanced $44/43$, Exps~31A/32A), pairwise shows no significant gain over pointwise ($\mathrm{PT}-\mathrm{PW}=-0.012$ Opus, $+0.011$ Astra; \texttt{H31A-natural-pw-beats-pt} \texttt{NOT\_SUPPORTED}).
+Under clean mixed-label batches with verbatim Exp~27 rubric (Exp~32A, eliminating all Exp~31A batching/rubric deviations), both frontier judges beat $\mathrm{CONST}_{\text{train}}$ ($\Delta\mathrm{RPS}=-0.0707$ Opus [$n=78$], $-0.0459$ Astra [$n=87$]) yet incur $V_{\mathrm{nat}}(\ge)=24.4\%$ ($6.4\%$ strict $>$) and $36.8\%$ ($13.8\%$ strict $>$) with $V_{\mathrm{ord}}=11.5\text{--}13.2\%$.
+Crucially, Exp~32B evaluates four additional open-weight families via \emph{direct stateless vLLM API at $T{=}0$} (zero CLI wrapper): $3/4$ (\texttt{Gemma-3-27B}, \texttt{Qwen2.5-7B}, \texttt{Llama-3.1-8B}) strictly beat $\mathrm{CONST}_{\text{train}}$ on $\mathrm{RPS}$ with $V_{\mathrm{rep}}=0.000$, yet still fail $V_{\mathrm{contradict}}$ ($42.7\text{--}54.5\%$), $V_{\mathrm{nat}}(\ge)$ ($42.5\text{--}59.8\%$, strict $>$ $11.5\text{--}27.6\%$), and massive deterministic order flips $V_{\mathrm{ord}}=22.0\text{--}65.5\%$ plus $11.5\text{--}17.2\%$ neutral pairwise strict inversions.
+Finally, claim-by-claim adjudication of all $10/76$ joint frontier pairwise disagreements (Exp~32C; Figure~\ref{fig:exp32}) finds $5/10$ confirmed human label errors ($H2$), $2/10$ confirmed shared frontier politeness/formality errors overriding explicit prompt instructions, and $3/10$ ambiguous ties---leaving $3.8\%$ ($3/78$, Opus) and $10.1\%$ ($8/79$, Astra) clean audited strict inversions.
+Cross-family ensembles (Exp~28A) preserve human $\mathrm{RPS}$ ($\Delta\le 0.0027$) and exact-agreement abstention eliminates order flips ($0.000$ at $59\text{--}65\%$ coverage), but cannot catch shared systematic blind spots.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig_exp32_multi_family_and_adjudication.png}
+\caption{\textbf{Six-family clean mixed-batch natural \textsc{HelpSteer2} and adjudication of $10/76$ joint disagreements (\texttt{Exp~32}).} Left: both frontier CLI judges and four direct-API $T{=}0$ open-weight families ($V_{\mathrm{rep}}=0.000$) exceed $V_{\mathrm{nat}}\ge 0.24$ and $V_{\mathrm{ord}}\ge 0.11$. Right: claim-by-claim adjudication separates $5/10$ confirmed human label errors ($H2$), $2/10$ shared frontier politeness errors, and $3/10$ ambiguous ties.}
+\label{fig:exp32}
+\end{figure*}
