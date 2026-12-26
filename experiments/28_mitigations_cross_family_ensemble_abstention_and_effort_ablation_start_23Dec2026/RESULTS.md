@@ -1,5 +1,7 @@
 # Results: Experiment 28 — Cross-Family Ensembling, Abstention Pareto Curves & Reasoning-Effort Ablation (date: 2026-12-23)
 
+**As of 12-25-2026.** [Experiment 40](../40_lean_ensemble_ratings_start_25Dec2026/RESULTS.md) supplies the missing Lean RPS analysis. The minimum met the 0.02 margin under ENTAIL_MED3. H1_SINGLE was inconclusive. The zero order-change rates below condition on acceptance in both presentations. [Experiment 41](../41_abstention_and_order_start_25Dec2026/RESULTS.md) counts transitions to and from abstention.
+
 As of: 2026-12-23
 PREREG commit: `133dfc4` (protocol notes: PREREG hypothesis text mentions beating *either* single judge while the falsification rule tests beating the *worse* single judge; `HelpSteer2` was added post-PREREG as an exploratory extension; Lean `H1_SINGLE` uses the `495` probes common to both judges, giving `0.636/0.528` for Astra vs `0.632/0.541` on all `603` probes).
 Harnesses: Part 28A CPU (`Python 3.11`, `$0.00`, `pytest` PASS); Part 28B `gpt-6-astra` (Codex CLI, `CODEX_HOME=~/.codex-stanford`, queued on `skampere1` tmux `cint_exp28b`).
