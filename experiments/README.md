@@ -4,6 +4,7 @@ Newest first. Each experiment is experiments/NN_<name>/ with README.md, PREREG.m
 
 | # | Name | Date | Status | Takeaway |
 |---|------|------|--------|----------|
+| 47 | [Generated verdicts](47_generated_verdicts_start_26Dec2026/RESULTS.md) | 12-26-2026 | Registered | Compare unrestricted generation and reading first-token logits. |
 | 46 | [Held-out human votes](46_held_out_human_preference_votes_start_26Dec2026/RESULTS.md) | 12-26-2026 | Registered | Experiment 46 tests how much rating and preference disagreement persists with human judgments alone. |
 | 45 | [Matched comparison budgets](45_matched_comparison_budgets_start_26Dec2026/RESULTS.md) | 12-26-2026 | Registered | Experiment 45 tests whether spending comparisons on score ties improves on allocating the same budget uniformly. |
 | 44 | [Three judge families](44_multifamily_replication_start_26Dec2026/RESULTS.md) | 12-26-2026 | Registered | Experiment 44 tests whether good rating forecasts coexist with sensitivity to field names across three families. |
