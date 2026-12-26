@@ -451,6 +451,11 @@ For Qwen3.5-9B Q4\_K\_M we used Ollama 0.40.8, temperature zero, thinking disabl
 Each prompt contained the user request and one response for scoring (0--4) or two for comparison (A/B).
 The prompt asked for helpfulness, including accuracy, completeness, relevance and instruction following, while ignoring length and position.
 The four calls per pair were interleaved in a fixed pseudorandom order.
+The later layout test retained the two response strings in their exact displayed positions and the original A/B output schema. The initial layout displayed fields A then B. The follow-up displayed B then A.
+Across the 400 paired presentations, transitions were A to A (9), A to B (27), B to A (99) and B to B (265).
+All 400 new calls succeeded without a retry. Resampling both layouts and orders together by prompt gave $[63.25,73.75]$ percent for changing the chosen answer.
+Averaging error over all four presentations estimates the expected loss of a single uniformly randomized layout and order.
+We did not take a majority vote. With randomized labels and order, unconditional comparison incurred 44.0\% error $[41.25,46.75]$.
 All 1,056 calls succeeded without a retry.
 Test intervals use 10,000 paired prompt draws within the two strata.
 

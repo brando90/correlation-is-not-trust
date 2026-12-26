@@ -4,6 +4,12 @@
 
 As of 12-25-2026. The evidence supports a distinction between predicting ratings and making correct decisions. It does not establish that choosing a judge by an audit generally improves decisions. The newest corrections below supersede earlier interpretations.
 
+## Label reversal (12-25-2026)
+
+[Experiment 42](../experiments/42_choice_label_reversal_start_25Dec2026/RESULTS.md) held answer positions fixed on 400 presentations. Qwen3.5 9B Q4_K_M via Ollama still chose B on 292/400 when it came first, down 18.0 points [13.5, 22.5] from 364/400. Swapping labels changed the chosen answer on 274/400 presentations [63.25%, 73.75%]. Both orders stayed together when resampling the 200 prompts. The two layouts were collected sequentially.
+
+With random order and layout, comparing ties had 30.38% error [25.88%, 34.88%] versus 33.25% for scores with random tie breaking. Simply choosing the longer tied answer gave 29.00% [23.00%, 35.50%]. The difference of 1.38 points [−3.88, 6.75] gives no clear advantage for spending calls to resolve ties. This reuses the Experiment 37 sample.
+
 ## Fresh judgments of imperfect answers (12-25-2026)
 
 [Experiment 37](../experiments/37_fresh_human_preferences_start_25Dec2026/RESULTS.md) completed all 1,056 calls under Qwen3.5 9B Q4_K_M via Ollama and 528 scalar predictions from DeBERTa via Transformers. On 200 new held-out HelpSteer2-Preference prompts, Qwen RPS improved on the empirical development constant by 0.0132 [0.0072, 0.0192]. Its scores tied on 103 pairs and strictly preferred the rejected answer on 15. It chose B 364/400 times and changed answers on 164/200 prompts when we reversed the options.

@@ -1,0 +1,15 @@
+{
+  "attempts": 400,
+  "csv": "283c574fdaa12171b59cf4a948a0b2822684f11023a462beae9ba0e1bed29d91",
+  "failures": [],
+  "journal": "1acca0bef62686c0be13d1387147c63fd772c064881cf559d42675eed90a9be8",
+  "missing": [],
+  "planned": 400,
+  "possible_b": [
+    0.73,
+    0.73
+  ],
+  "tokens_in": 287963,
+  "tokens_out": 1443,
+  "valid": 400
+}

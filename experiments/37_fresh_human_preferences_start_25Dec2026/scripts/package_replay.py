@@ -15,6 +15,7 @@ GLOBS={
     '38':['results/check.json','scripts/test_check.py'],
     '39':['scripts/select39.py','scripts/test_select39.py'],
     '40':['results/aggregate.json'],
+    '42':['scripts/layout42.py','scripts/test_layout42.py','results/relabel.csv','results/execution.json'],
     '41':['scripts/abstain.py','scripts/test_abstain.py'],
 }
 README="""# Numerical replay of the preference and abstention analyses
@@ -32,6 +33,8 @@ The joint selection bootstrap refits 16,000 ordinal models and can take minutes.
 * 40 provides only aggregate results. The underlying human Lean labels are
   restricted. This archive cannot repeat those fits.
 * 41 replays all three presentations, including changes in abstention.
+
+* 42 repeats the label swap analysis using both layouts on the 200 test prompts.
 
 The archive verifies scores and computations. It cannot regenerate model
 calls, independent human annotations, source sampling or a preregistration
@@ -58,7 +61,8 @@ VERIFY
 python3 37_study/scripts/analyze37.py
 python3 37_study/scripts/bounds37.py
 python3 41_study/scripts/abstain.py
-python3 -m pytest -q 37_study/scripts 38_study/scripts 41_study/scripts -k 'not independent_join'
+python3 42_study/scripts/layout42.py
+python3 -m pytest -q 37_study/scripts 38_study/scripts 41_study/scripts 42_study/scripts -k 'not independent_join'
 python3 39_study/scripts/select39.py
 python3 -m pytest -q 39_study/scripts/test_select39.py
 """

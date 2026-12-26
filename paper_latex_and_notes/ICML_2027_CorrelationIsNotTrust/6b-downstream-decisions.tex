@@ -195,7 +195,17 @@ The overall improvement of 2.25 points $[0.00,4.50]$ is inconclusive.
 Starting from scratch, the policy also needs more calls than either baseline.
 The advantage over unconditional comparison mainly reflects avoiding a particularly weak pairwise judge.
 
-% LABEL_DIAGNOSTIC
+\paragraph{The same answers with different labels.}
+Was the judge choosing B or the last answer?
+We subsequently registered a test that changes only the JSON field names, keeping each answer in place and the choice instruction unchanged (Exp.~42).
+When B appeared first, the judge still chose it on 292/400 presentations (73.0\% $[68.3,77.5]$), down 18.0 points $[13.5,22.5]$.
+On 274/400 presentations the judge kept the same letter and therefore chose the other answer.
+These results implicate the response format. They do not isolate a particular token or decoding mechanism.
+
+Averaging both layouts and orders, comparing ties reduced error by 2.88 points $[0.75,5.00]$ against random tie breaking.
+But simply taking the longer answer on ties gave 29.0\% error versus 30.38\% for comparison (comparison minus length, 1.38 points $[-3.88,6.75]$).
+This control needs no further judge calls.
+The follow-up conditions on the same 200 prompts and ran after the original layout, so it does not control for drift between runs.
 \subsection{When does the system answer?}
 \label{sec:abstention}
 \begin{figure*}[t]

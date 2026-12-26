@@ -1,6 +1,6 @@
 # Reproduction checks (12-25-2026)
 
-As of 12-25-2026 23:40 CST. 205 distinct tests through Experiment 41 passed across two machines, including independent checks of the order mapping, individual votes and joint selection resampling. Two additional Experiment 42 tests passed on synthetic cases and frozen request text. Its numerical output test awaits the follow-up predictions. We counted a test only once even if it ran on multiple revisions or both machines. These checks assess the computations and saved files. They cannot validate a judgment or substitute for independent scientific review.
+As of 12-25-2026 23:57 CST. 208 distinct tests through Experiment 42 passed across two machines. The final targeted run passed all 31 checks on Experiment 22 and Experiments 34 through 42. We counted a test only once even if it ran on multiple revisions or both machines. These checks assess the computations and saved files. They cannot validate a judgment or substitute for independent scientific review.
 
 ## Test accounting
 
@@ -24,3 +24,4 @@ The command for each local module was `python3 -m pytest -q -rsfE PATH`. The sec
 - Experiment 38 maps preference signs to original response strings before recomputing costs. It checks the missing preference and both groups of ten cases.
 - Experiment 40 verified the private rating pin and all seven other inputs on skampere1. The exported aggregate SHA-256 matched the remote artifact. Reproduction of those fits requires access to the private labels.
 - Experiment 41 verified all positions in each batch of five across three presentations and two judges. A separate implementation checked the conditional zeroes and the number of changes in the full output.
+- Experiment 42 checked all 400 request pairs against the source and independently mapped labels to displayed positions. The original result and the swapped-order error both reproduced.

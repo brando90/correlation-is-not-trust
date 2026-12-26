@@ -4,7 +4,7 @@ We study this distinction in formal verification, conversational safety, factual
 All 29 retrospective Lean configurations that beat a constant forecast of human ratings on the ranked probability score failed at least one behavioral check.
 To measure the consequences, we compare decisions made from scores alone, direct comparisons and comparisons restricted to score ties.
 On 200 held-out natural response pairs, a quantized Qwen judge improved on the constant forecast yet chose option B in 364 of 400 comparisons.
-Comparing only ties reduced error from 45\% to 31\% against direct comparison, but scores alone already achieved 33.25\%.
+Swapping the labels without moving the responses changed the chosen answer on 274 of 400 presentations. With the original labels, comparing only ties reduced error from 45\% to 31\% against direct comparison, but scores alone already achieved 33.25\%.
 In a separate study, retaining strict preferences instead raised a frontier judge's error by four percentage points.
 We show how to account for these differences by counting the wrong preferences a policy retains and the comparison errors it avoids.
 \end{abstract}
