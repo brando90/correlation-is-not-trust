@@ -86,7 +86,12 @@ Rating conventions the expert raters applied (use them together with the instruc
 4. The gold equivalence theorem between the gold functional and imperative implementations is a minor item: its absence alone is a minor gap.
 </rater_conventions>"""
 
-REPO_ROOT = next((p for p in Path(__file__).resolve().parents if (p / ".git").exists()), None)
+REPO_ROOT = next(
+    (p for p in Path(__file__).resolve().parents
+     if (p / ".git").exists() or ((p / "experiments/README.md").is_file()
+                                 and (p / "AGENTS.md").is_file())),
+    None,
+)
 BANNED_TOKENS = ("agy", "llama", "pi:")
 SCRUB_ENV_KEYS = ("OPENAI_API_KEY", "ANTHROPIC_API_KEY", "GEMINI_API_KEY", "XAI_API_KEY", "GROK_API_KEY")
 ALL_PLAN_RR_LANES = (

@@ -118,7 +118,12 @@ _THINK_BLOCK = re.compile(r"<think\b[^>]*>.*?</think>", re.IGNORECASE | re.DOTAL
 _THINK_OPEN = re.compile(r"<think\b[^>]*>.*\Z", re.IGNORECASE | re.DOTALL)
 _FENCE = re.compile(r"```(?:json|JSON)?[ \t]*\r?\n?(.*?)```", re.DOTALL)
 
-REPO_ROOT = next((p for p in Path(__file__).resolve().parents if (p / ".git").exists()), None)
+REPO_ROOT = next(
+    (p for p in Path(__file__).resolve().parents
+     if (p / ".git").exists() or ((p / "experiments/README.md").is_file()
+                                 and (p / "AGENTS.md").is_file())),
+    None,
+)
 
 
 def sha256_file(path: Path) -> str:

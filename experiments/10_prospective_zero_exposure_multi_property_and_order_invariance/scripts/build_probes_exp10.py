@@ -99,7 +99,12 @@ def main() -> None:
     args = ap.parse_args()
 
     out = Path(args.out).expanduser().resolve()
-    repo_root = next((p for p in Path(__file__).resolve().parents if (p / ".git").exists()), None)
+    repo_root = next(
+        (p for p in Path(__file__).resolve().parents
+         if (p / ".git").exists() or ((p / "experiments/README.md").is_file()
+                                     and (p / "AGENTS.md").is_file())),
+        None,
+    )
     if repo_root is not None and (out == repo_root or repo_root in out.parents):
         raise SystemExit(f"Refusing to write private Lean probes inside git repo: {out}")
     out.mkdir(parents=True, exist_ok=True)

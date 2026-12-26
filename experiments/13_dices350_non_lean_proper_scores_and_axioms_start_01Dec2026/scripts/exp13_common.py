@@ -17,7 +17,12 @@ from pathlib import Path
 from typing import Any
 
 EXP_DIR = Path(__file__).resolve().parents[1]
-REPO_ROOT = next((p for p in Path(__file__).resolve().parents if (p / ".git").exists()), None)
+REPO_ROOT = next(
+    (p for p in Path(__file__).resolve().parents
+     if (p / ".git").exists() or ((p / "experiments/README.md").is_file()
+                                 and (p / "AGENTS.md").is_file())),
+    None,
+)
 PREREG_PATH = EXP_DIR / "PREREG.md"
 
 SEED = 20261201

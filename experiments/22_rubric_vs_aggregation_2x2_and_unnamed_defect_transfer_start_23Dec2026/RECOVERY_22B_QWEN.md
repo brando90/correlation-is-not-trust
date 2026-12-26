@@ -23,3 +23,7 @@ The second startup reached the vLLM engine but its internal RPC path exceeded th
 ## Completed 12-26-2026 at 13:09 CST
 
 The third launch executed 26/26 new batches, all on their first attempt. The 52 journal entries comprise 26 reservations and 26 accepted responses. The launcher exited successfully. The eight-column export matched the final server receipt, SHA-256 `dce783c018fc94a58ebc5af177dc908a3c11a6c1c2e96cd8d2236d1dcefdb1e2`. Converting CRLF to LF for Git gave `f40c51dd7d31c60a3eca1aed6a8a6e80b6e35cde3370070bef58173456e32ff6`. No scores or IDs changed. The [replay](results/part_b_completion_12-26-2026.json) checks the counts and all task intervals against a second implementation. See [results](results.md).
+
+## Historical source verification (12-26-2026)
+
+For the exact nine source files checked by the completed launcher, use [the pre-guard snapshot](https://github.com/brando90/correlation-is-not-trust/commit/b317d2d04f1be9f4033bf4e8dc77fc8f36f2e087). We checked each blob in this revision against the launcher's original SHA-256 list. A later change to the Experiment 10 output-location check also protects a source archive without Git metadata. That file now differs from the frozen byte sequence. Leave the original launch pins and completed attempt journals intact. Numerical reproduction uses the saved scores and `scripts/status22b.py` without any model calls.
