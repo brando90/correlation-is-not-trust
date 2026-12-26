@@ -1,12 +1,18 @@
-# State of Evidence: Correlation Is Not Trust (updated 12-25-2026)
+# State of Evidence: Correlation Is Not Trust (updated 12-26-2026)
 
 **Doc link:** <https://github.com/brando90/correlation-is-not-trust/blob/main/docs/STATE_OF_EVIDENCE.md>
 
-As of 12-25-2026. The evidence supports a distinction between predicting ratings and making correct decisions. It does not establish that choosing a judge by an audit generally improves decisions. The newest corrections below supersede earlier interpretations.
+As of 12-26-2026. The evidence supports a distinction between predicting ratings and making correct decisions. It does not establish that choosing a judge by an audit generally improves decisions. The newest corrections below supersede earlier interpretations.
+
+## Review corrections (12-26-2026)
+
+[Three independent reports and responses](../experiments/37_fresh_human_preferences_start_25Dec2026/review/ICML_READINESS.md) identify substantive qualifications. The six-check rule requires a loss of score under theorem deletion. For Experiment 07, 45/56 configurations beat the constant by point estimate. Only 29/56 meet the paired interval criterion. The 22B analyzer now validates each registered presentation and requires two qualifying complete models.
+
+The [four-rating sensitivity](../experiments/37_fresh_human_preferences_start_25Dec2026/RESULTS.md) excludes the category disallowed by the sample filter. On the same 200 held-out pairs, cross-entropy differences in nats versus a four-category constant are −0.0749 [−0.1079, −0.0418] for Qwen, −0.0251 [−0.0422, −0.0083] for DeBERTa and −0.0262 [−0.0450, −0.0082] for length. The last two reverse sign. The registered five-category results below describe those particular forecasts. Neither the RPS winner nor the raw choices change.
 
 ## Label reversal (12-25-2026)
 
-[Experiment 42](../experiments/42_choice_label_reversal_start_25Dec2026/RESULTS.md) held answer positions fixed on 400 presentations. Qwen3.5 9B Q4_K_M via Ollama still chose B on 292/400 when it came first, down 18.0 points [13.5, 22.5] from 364/400. Swapping labels changed the chosen answer on 274/400 presentations [63.25%, 73.75%]. Both orders stayed together when resampling the 200 prompts. The two layouts were collected sequentially.
+[Experiment 42](../experiments/42_choice_label_reversal_start_25Dec2026/RESULTS.md) held answer positions fixed on 400 presentations. Qwen3.5 9B Q4_K_M via Ollama still chose B on 292/400 when it came first, down 18.0 points [13.5, 22.5] from 364/400. The chosen answer differed between layouts on 274/400 presentations [63.25%, 73.75%]. Both orders stayed together when resampling the 200 prompts. The two layouts were collected sequentially. Both instructions and output lists named B last.
 
 With random order and layout, comparing ties had 30.38% error [25.88%, 34.88%] versus 33.25% for scores with random tie breaking. Simply choosing the longer tied answer gave 29.00% [23.00%, 35.50%]. The difference of 1.38 points [−3.88, 6.75] gives no clear advantage for spending calls to resolve ties. This reuses the Experiment 37 sample.
 

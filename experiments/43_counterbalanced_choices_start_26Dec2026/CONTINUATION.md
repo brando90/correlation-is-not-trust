@@ -1,0 +1,5 @@
+# Timing contingency (12-26-2026)
+
+As of 12-26-2026 00:19 CST, before any predictions were inspected. The first request timed out while loading the model. Its sole permitted retry succeeded. Seventeen judgments took approximately four and a half minutes after the weights loaded. If this rate persists the original two-hour cap could leave some requests unattempted.
+
+Keep the original stop, file, bounds and incomplete verdict if any rows are missing. A technical stop, an integrity failure or a spent retry ends collection. Only if the wall-clock cap interrupts a healthy run can a separate supplementary collection admit the unattempted suffix, once, for at most one hour. Freeze the first journal and the remaining IDs before the supplement. Preserve exact order, model, inputs, settings, limits per call and original attempts. No replacement of observed outcomes. No more than 528 unique requests overall. A supplementary completion does not count as the registered primary result. This contingency never applies if the first run finishes within its cap.
