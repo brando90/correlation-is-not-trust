@@ -45,7 +45,7 @@ def sources(root):
     return data
 
 
-def freeze(data):
+def freeze(data, *, train_count=224):
     with next(EXPS.glob('27_*/results/scores_astra_codex_exp27.csv')).open() as f:
         train={int(r['item_id'].split('_')[-1]) for r in csv.DictReader(f)}
     old_ids=json.loads(next(EXPS.glob('31_*/results/manifest_exp31a.json')).read_text())['pair_ids']
@@ -79,13 +79,13 @@ def freeze(data):
         used.update([u,v])
         selected[split].append((key,i,y))
     counts={s:len(v) for s,v in selected.items()}
-    assert counts['train']>=224 and counts['val']>=40,counts
+    assert 224<=train_count<=counts['train'] and counts['val']>=40,counts
     panel=[]
-    for s,n in [('train',224),('val',40)]:
+    for s,n in [('train',train_count),('val',40)]:
         for j,(key,i,y) in enumerate(selected[s][:n]):
             fold=('dev' if j<64 else 'test') if s=='train' else 'validation'
             panel.append(dict(key=key[:20],row=i,fold=fold))
-    assert len({p['key'] for p in panel})==264
+    assert len({p['key'] for p in panel})==train_count+40
     return counts,panel
 
 

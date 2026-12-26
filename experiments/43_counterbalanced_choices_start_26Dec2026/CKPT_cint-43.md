@@ -1,0 +1,3 @@
+# Qwen choice controls (12-26-2026)
+
+Created and updated 12-26-2026 00:10 CST. Codex owns the local journal and notification. Use the same Mac as 37 and 42 to retain the model digest and runtime. One local Apple GPU, 5 GB observed, intermittent prompt processing, 30–60 minutes expected. Limit of two hours, 528 requests with at most 1 retry each. No external inference. Protocol and manifest frozen before inference.

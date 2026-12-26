@@ -1,4 +1,6 @@
-# Correlation Is Not Trust: LLM Judges That Match Human Ratings Still Fail Axiomatic Properties (as of 12-25-2026)
+# Correlation Is Not Trust: LLM Judges That Match Human Ratings Still Fail Axiomatic Properties (as of 12-26-2026)
+
+[Experiment 43](experiments/43_counterbalanced_choices_start_26Dec2026/PREREG.md) tests whether changing the order of labels in the input, instruction and output list changes a judge’s decisions on unseen pairs (12-26-2026).
 
 [Experiment 42](experiments/42_choice_label_reversal_start_25Dec2026/RESULTS.md) found that swapping A and B without moving the answers changed Qwen’s choice on 274/400 presentations (68.5% [63.25%, 73.75%]) (12-25-2026).
 

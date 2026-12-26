@@ -1,0 +1,30 @@
+# ICML 2027 independent review — 12-26-2026
+
+Reviewer model: GPT-6 Codex. Reasoning effort unknown. One independent review, offline numerical checks only.
+
+**Overall assessment.** The strongest contribution is the matched accounting of decision errors across scoring and comparison policies. The numerical evidence largely reproduces. The manuscript still contains an incorrect description of a central behavioral test, and the label intervention supports a narrower interpretation than its headline suggests.
+
+## Blocker
+
+**The six-check acceptance rule describes the wrong property.** `8-appendix-protocol-and-ledger.tex:6` calls the first check statement reordering. `experiments/14_*/PREREG.md:40` specifies progressive theorem deletion. `22_*/scripts/analyze_exp22.py:176–181` counts deleted specifications scoring at least as highly as the reference. Independently counting Experiment 14’s first rotation gives 71/76 strict decreases and five ties for each frontier judge. Those decreases are desirable under deletion and violations under invariance. Correct the definition throughout before claiming six-check passage.
+
+## Major
+
+**Label identification.** `6b-downstream-decisions.tex:198–208`, `42_*/scripts/relabel.py:15–21`, `37_*/scripts/collect.py:23–29`. I reconstructed AA/AB/BA/BB transitions of 9/27/99/265 from `37_*/results/panel.csv` and `42_*/results/relabel.csv`. The 274/400 answer changes and 292/400 B-first selections reproduce. The registered directional criterion passes. However, a judge defaulting to the last option named in the instruction or output enumeration would also favor B in both layouts. Independent choices with the observed B marginals predict 68.86% letter agreement, almost exactly the observed 68.50%. The transition statistic alone establishes little about persistent individual mechanisms. Sequential collection and the known 364/400 baseline further constrain interpretation. The main text appropriately acknowledges drift and mechanism ambiguity. Qualify the abstract accordingly.
+
+**The policy advantage depends on the comparator.** `37_*/results/panel.csv:168,234` provides two concrete counterexamples. Both strict scores favor response 2 against unanimous individual preferences for response 1. All four comparisons select response 1. Across 200 prompts, retaining 15 strict errors while avoiding 43 expected comparison errors reproduces the 14-point gain. Against scores alone the gain is 2.25 points [0, 4.50]. Length-based tie breaking achieves 29.00% versus balanced comparison’s 30.38%, difference 1.38 points [−3.88, 6.75]. No compelling benefit from additional inference emerges.
+
+**Experiment 22B recovery validation is insufficient.** `22_*/scripts/analyze_exp22.py:299–373` accepted a synthetic completion containing a nonexistent rename probe as complete. Its verdict function also returned SUPPORTED with two clean completed models and one failing model. Clarify the across-model criterion and enforce exact manifest membership. The current pending verdict is appropriate. All three observed bug counts reproduce, exclusively as ties, under a statement-focused rubric.
+
+## Minor
+
+- `9-appendix-controls-and-prospective.tex:214` generalizes the zero-event bound for 57 weakening pairs to cells including 37 overconstraints. The latter’s exact independent-pair upper bound is 9.49%, versus 6.27% for 57.
+- `4-retrospective-and-mechanism.tex:7` should specify interval-based qualification. `07_*/results/part_a_proper_scores_vs_properties.csv` gives 45/56 point-estimate improvements, 29/56 interval-qualified improvements, and behavioral failures in all 56.
+
+**Reproducibility and disclosure.** The packaged replay reproduced Experiments 37, 39, 41 and 42 exactly. Experiment 36 reproduced both panels. Experiment 38’s saved orientations and denominators check out. Original annotation joins, restricted Experiment 40 fits and registration timestamps remain independently unverified. The retrospective exposure, nine-task primary ensemble uncertainty, inconclusive reselection and abstention-versus-repeat contrasts are appropriately disclosed.
+
+**ICML assessment.** Weak reject for main track. Award consideration is unwarranted. Prior work acknowledged in `7-related-work-and-discussion.tex:5–13` substantially overlaps the motivating observations.
+
+**Most informative falsifier.** On fresh prompts, randomize answer order, label assignment, instruction order and enumeration order independently, interleave identical repeats, and preregister comparison against length-based tie breaking. If B preference follows enumeration order or disappears under counterbalancing, reject the intrinsic-letter explanation.
+
+VERDICT: DO-NOT-MERGE
