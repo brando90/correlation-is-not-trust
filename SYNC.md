@@ -1,5 +1,10 @@
 # correlation-is-not-trust: shared state (as of 2026-12-26)
 
+## Codex (12-26-2026, cross-family replication and transfer)
+- updated: 2026-12-26T12:22:14-06:00
+- branch: main. Experiments 44 through 49 completed, totaling 27,384 new model requests plus numerical and human controls. [Evidence](docs/STATE_OF_EVIDENCE.md) · [Priorities](NEXT.md).
+- The independent replay recovered all three tests on the new dialogues. The package replay reproduced the stored summaries. Keep 47 and 49 separate and preserve the 22B and 28B completion requirements.
+
 ## Codex (12-26-2026, counterbalanced choices and ICML review)
 - updated: 2026-12-26T01:30:00-06:00
 - branch: main. Experiments 37 through 43 complete. [Review record](experiments/37_fresh_human_preferences_start_25Dec2026/review/ICML_READINESS.md) supersedes the earlier status. Codex Vals, Gemini and Grok all opposed the reviewed version b899541. Claude was withheld per the ongoing hold. The fourth seat is missing. The corrections and 43 have deterministic checks but no new review votes.

@@ -1,0 +1,29 @@
+{
+  "model": [
+    "Qwen/Qwen2.5-3B-Instruct",
+    "aa8e72537993ba99e69dfaafa59ed015b17504d1"
+  ],
+  "gpu": "NVIDIA RTX A4000",
+  "torch": "2.7.0+cu126",
+  "transformers": "4.55.4",
+  "cuda": "12.6",
+  "dtype": "torch.bfloat16",
+  "requests": "abeefe5c60e04f9d663d6ade8ae631010b7b0e9a4f0f90f9624591d032112d0e",
+  "candidate_ids": {
+    "A": 32,
+    "B": 33,
+    "0": 15,
+    "1": 16,
+    "2": 17,
+    "3": 18,
+    "4": 19
+  },
+  "collector": "bcbde7f067f8243017321e341bea0435a98ab23e4fdbe74e3210d0a170bdd672",
+  "template": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+  "blind": "a4e3aa8bb19718b386b63eb16f7a6167e352fa907a5e7365a6fa9927fc3cb22b",
+  "rows": 4800,
+  "sha": "c57c4243b92e9998b118ec6a33f37fd636da0d228fb2ac869754cc3d71bab51e",
+  "seconds": 243.35464454814792,
+  "peak_bytes": 6752744960,
+  "attempts": 4800
+}

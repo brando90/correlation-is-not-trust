@@ -10,9 +10,9 @@ Intervals below are simultaneous 95% Bonferroni percentile intervals for six con
 
 | Judge | Label switches / 800 | Repeat switches / 200 | Excess, points | RPS gain |
 |---|---:|---:|---:|---:|
-| Qwen2.5 3B | 317 | 0 | 39.62 [34.62, 44.88] | 0.0181 [0.0024, 0.0340] |
+| Qwen2.5 3B | 317 | 0 | 39.63 [34.63, 44.88] | 0.0181 [0.0024, 0.0340] |
 | Phi 3.5 Mini | 498 | 0 | 62.25 [56.79, 67.50] | 0.0113 [0.0013, 0.0228] |
-| SmolLM2 1.7B | 477 | 7 | 56.12 [49.50, 62.50] | 0.0021 [-0.0009, 0.0053] |
+| SmolLM2 1.7B | 477 | 7 | 56.13 [49.50, 62.50] | 0.0021 [-0.0009, 0.0053] |
 
 Zero repeat changes in 200 prompts allows an independent-prompt exact two-sided upper limit of 1.83%. The bootstrap alone cannot express this uncertainty. Repeating a deterministic computation checks numerical stability in different batches. It does not estimate sampling variability from generating explanations. Exact candidate ties select A. The fraction of tied A/B logits varies by model. The excess rates also exceed ten points if every label comparison involving tied logits is assigned zero switches and every repeat involving tied logits is assigned a switch, at the point-estimate level (see sensitivity below).
 

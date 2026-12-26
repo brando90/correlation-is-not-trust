@@ -4,12 +4,12 @@ Newest first. Each experiment is experiments/NN_<name>/ with README.md, PREREG.m
 
 | # | Name | Date | Status | Takeaway |
 |---|------|------|--------|----------|
-| 49 | [Answer prefix](49_verdict_prefix_start_26Dec2026/RESULTS.md) | 12-26-2026 | Registered | Test whether a prefix elicits a usable one-letter choice from Phi. |
-| 48 | [Dialogue preferences](48_transfer_to_dialogues_start_26Dec2026/RESULTS.md) | 12-26-2026 | Registered | Test label changes, two-order margins and comparison on ties in 800 conversations. |
-| 47 | [Generated verdicts](47_generated_verdicts_start_26Dec2026/RESULTS.md) | 12-26-2026 | Registered | Compare unrestricted generation and reading first-token logits. |
-| 46 | [Held-out human votes](46_held_out_human_preference_votes_start_26Dec2026/RESULTS.md) | 12-26-2026 | Registered | Experiment 46 tests how much rating and preference disagreement persists with human judgments alone. |
-| 45 | [Matched comparison budgets](45_matched_comparison_budgets_start_26Dec2026/RESULTS.md) | 12-26-2026 | Registered | Experiment 45 tests whether spending comparisons on score ties improves on allocating the same budget uniformly. |
-| 44 | [Three judge families](44_multifamily_replication_start_26Dec2026/RESULTS.md) | 12-26-2026 | Registered | Experiment 44 tests whether good rating forecasts coexist with sensitivity to field names across three families. |
+| 49 | [Answer prefix](49_verdict_prefix_start_26Dec2026/RESULTS.md) | 12-26-2026 | Measured | Prefilling a verdict reduced valid single letters from 21/400 to 0/400 for Phi. Retain every original failure. |
+| 48 | [Dialogue preferences](48_transfer_to_dialogues_start_26Dec2026/RESULTS.md) | 12-26-2026 | Measured | Across 800 dialogues, relabeling added 38.00 points of choice changes. Combining two orders cut error by 3.00 points but showed no clear gain over two expected ratings. |
+| 47 | [Generated verdicts](47_generated_verdicts_start_26Dec2026/RESULTS.md) | 12-26-2026 | Measured | With greedy generation, Qwen switched on 312/800 label exchanges. Phi had only 92 fully readable comparisons. |
+| 46 | [Held-out human votes](46_held_out_human_preference_votes_start_26Dec2026/RESULTS.md) | 12-26-2026 | Measured | Human helpfulness ratings predicted a held-out preference vote better than the other-vote majority on 8,206 prompts. The sign reversed for some voter counts. |
+| 45 | [Matched comparison budgets](45_matched_comparison_budgets_start_26Dec2026/RESULTS.md) | 12-26-2026 | Measured | For four judges on 86 matched pairs, routing on ties beat length on ties. Its gain over uniform allocation remained uncertain. |
+| 44 | [Three judge families](44_multifamily_replication_start_26Dec2026/RESULTS.md) | 12-26-2026 | Measured | A label exchange changed the chosen answer 317, 498 and 477 times per 800 comparisons for Qwen, Phi and SmolLM2 respectively. Qwen and Phi also beat the constant rating forecast. |
 | 43 | [Counterbalanced choices](43_counterbalanced_choices_start_26Dec2026/RESULTS.md) | 12-26-2026 | Measured | Qwen chose B 330/384 times. No clear advantage for comparing ties on 48 new prompts. |
 | 42 | [Choice label reversal](42_choice_label_reversal_start_25Dec2026/RESULTS.md) | 12-25-2026 | Measured | With B first, Qwen still picked B on 292/400. Choices differed across layouts 274 times. |
 | 41 | [Abstention and order](41_abstention_and_order_start_25Dec2026/RESULTS.md) | 12-25-2026 | Measured | Reordering changed acceptance on 19/100 DICES and 22/100 HelpSteer2 items. No clear excess over repetition. |

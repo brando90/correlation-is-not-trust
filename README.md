@@ -1,20 +1,22 @@
 # Correlation Is Not Trust: LLM Judges That Match Human Ratings Still Fail Axiomatic Properties (as of 12-26-2026)
 
-**Hold the ICML 2027 submission (12-26-2026).** [Review and corrections](experiments/37_fresh_human_preferences_start_25Dec2026/review/ICML_READINESS.md) · [Numerical replay](paper_latex_and_notes/ICML_2027_CorrelationIsNotTrust/fresh_replay.zip) · [Evidence ledger](docs/STATE_OF_EVIDENCE.md). All three available reviewers opposed the reviewed draft. One review is missing. The newer corrections are provisional.
+**Hold the ICML 2027 submission (12-26-2026).** [Anonymous draft](paper_latex_and_notes/ICML_2027_CorrelationIsNotTrust/00_main_icml_2027_submission.pdf) · [Numerical replay](paper_latex_and_notes/ICML_2027_CorrelationIsNotTrust/choice_replay.zip) · [Evidence ledger](docs/STATE_OF_EVIDENCE.md) · [Earlier review](experiments/37_fresh_human_preferences_start_25Dec2026/review/ICML_READINESS.md)
+
+Relabeling the same answers changed choices far more than an identical repeat in two datasets. The two-order margin reduced error by 3.00 points [1.44, 4.58] on a separate dialogue test but required two calls. Its error was similar to that of using two expected ratings.
 
 [Experiment 22B recovery](experiments/22_rubric_vs_aggregation_2x2_and_unnamed_defect_transfer_start_23Dec2026/RECOVERY_22B_QWEN.md) tests whether the entailment rubric transfers to missing name and order changes on the registered Lean probes (12-26-2026).
 
-[Experiment 49](experiments/49_verdict_prefix_start_26Dec2026/PREREG.md) checks whether an answer prefix makes otherwise unreadable decisions measurable (12-26-2026).
+[Experiment 49](experiments/49_verdict_prefix_start_26Dec2026/RESULTS.md) · Prefilling a verdict reduced valid single letters from 21/400 to 0/400 for Phi. Retain every original failure. (12-26-2026)
 
-[Experiment 48](experiments/48_transfer_to_dialogues_start_26Dec2026/PREREG.md) tests whether decision failures and two comparison policies transfer to a separate human preference dataset (12-26-2026).
+[Experiment 48](experiments/48_transfer_to_dialogues_start_26Dec2026/RESULTS.md) · Across 800 dialogues, relabeling added 38.00 points of choice changes. Combining two orders cut error by 3.00 points but showed no clear gain over two expected ratings. (12-26-2026)
 
-[Experiment 47](experiments/47_generated_verdicts_start_26Dec2026/PREREG.md) tests whether a restricted output interface exaggerates choice instability (12-26-2026).
+[Experiment 47](experiments/47_generated_verdicts_start_26Dec2026/RESULTS.md) · With greedy generation, Qwen switched on 312/800 label exchanges. Phi had only 92 fully readable comparisons. (12-26-2026)
 
-[Experiment 46](experiments/46_held_out_human_preference_votes_start_26Dec2026/PREREG.md) tests how much rating and preference disagreement persists with human judgments alone (12-26-2026).
+[Experiment 46](experiments/46_held_out_human_preference_votes_start_26Dec2026/RESULTS.md) · Human helpfulness ratings predicted a held-out preference vote better than the other-vote majority on 8,206 prompts. The sign reversed for some voter counts. (12-26-2026)
 
-[Experiment 45](experiments/45_matched_comparison_budgets_start_26Dec2026/PREREG.md) tests whether spending comparisons on score ties improves on allocating the same budget uniformly (12-26-2026).
+[Experiment 45](experiments/45_matched_comparison_budgets_start_26Dec2026/RESULTS.md) · For four judges on 86 matched pairs, routing on ties beat length on ties. Its gain over uniform allocation remained uncertain. (12-26-2026)
 
-[Experiment 44](experiments/44_multifamily_replication_start_26Dec2026/PREREG.md) tests whether good rating forecasts coexist with sensitivity to field names across three families (12-26-2026).
+[Experiment 44](experiments/44_multifamily_replication_start_26Dec2026/RESULTS.md) · A label exchange changed the chosen answer 317, 498 and 477 times per 800 comparisons for Qwen, Phi and SmolLM2 respectively. Qwen and Phi also beat the constant rating forecast. (12-26-2026)
 
 [Experiment 43](experiments/43_counterbalanced_choices_start_26Dec2026/RESULTS.md) found that Qwen chose B on 330/384 comparisons (85.94% [78.65, 92.19]) on 48 new prompts with balanced field, instruction and allowed-output order. Comparing only ties gave 47.40% error versus 43.23% for always comparing. The difference, +4.17 points [−5.21, 13.54], is inconclusive. [Dated results document](https://docs.google.com/document/d/1mJ1CGWzhM8NUXrMib4TMtsSoX4aaaw8-EJ6TgoQuM3w/edit) (12-26-2026).
 

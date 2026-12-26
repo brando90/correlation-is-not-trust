@@ -1,0 +1,29 @@
+{
+  "model": [
+    "microsoft/Phi-3.5-mini-instruct",
+    "2fe192450127e6a83f7441aef6e3ca586c338b77"
+  ],
+  "gpu": "NVIDIA RTX A4000",
+  "torch": "2.7.0+cu126",
+  "transformers": "4.55.4",
+  "cuda": "12.6",
+  "dtype": "torch.bfloat16",
+  "requests": "abeefe5c60e04f9d663d6ade8ae631010b7b0e9a4f0f90f9624591d032112d0e",
+  "candidate_ids": {
+    "A": 29909,
+    "B": 29933,
+    "0": 29900,
+    "1": 29896,
+    "2": 29906,
+    "3": 29941,
+    "4": 29946
+  },
+  "collector": "bcbde7f067f8243017321e341bea0435a98ab23e4fdbe74e3210d0a170bdd672",
+  "template": "78d976a442bcde2f0be15aafbb8e3050e1104f86732266f68403251b89982a90",
+  "blind": "a4e3aa8bb19718b386b63eb16f7a6167e352fa907a5e7365a6fa9927fc3cb22b",
+  "rows": 4800,
+  "sha": "a9a3d184e6b466a17d2fd74f90c2bdbbd4461c7457ab496c29d1fd8863283590",
+  "seconds": 321.3824747093022,
+  "peak_bytes": 8162834432,
+  "attempts": 4800
+}

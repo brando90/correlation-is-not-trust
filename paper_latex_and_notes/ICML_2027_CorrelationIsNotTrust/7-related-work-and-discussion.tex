@@ -8,6 +8,7 @@ Studies of human alignment, judge bias and difficult pairs document sensitivity 
 \citet{landesberg2026scores} shows that pointwise scores can mask within-prompt selection errors and that pairwise comparison can recover lost accuracy.
 \citet{brocai2026difficulty} show that close pairs can dominate inconsistency metrics even when they contribute little to aggregate ranking accuracy.
 \citet{liusie2024comparative} compare absolute and pairwise assessment, including order sensitivity and cost.
+\citet{villuri2026first} show that a first-token decision can exaggerate position effects, and \citet{cai2026dial} distinguish order correction from learning human preferences.
 Our contribution is a matched breakdown of the errors from ties, reversals and changes of order.
 For the same model and examples, what is the cost of retaining a strict pointwise preference, and when does comparing tied answers help?
 We evaluate these policies against specified changes to Lean programs and human rankings of unedited responses.
@@ -22,6 +23,6 @@ We cannot attribute differences between them to model weights alone.
 
 The retrospective policies replay recorded calls and assume that issuing only a subset would preserve those outputs.
 The intervals describe task variation for fixed judges and prompts.
-Except for explicit reselection analyses (Appendix~\ref{app:fresh}), the intervals hold calibration and selection fixed. They omit variation from decoding and future model updates.
+Except for the refitting and reselection checks in Appendices~\ref{app:fresh} and~\ref{app:readout}, the intervals hold calibration and selection fixed. They omit variation from decoding and future model updates.
 We recommend reporting the target rating distribution, the tie policy and the loss incurred by the resulting choices on the same items.
 For systems that can decline a decision, report how many individual answers are lost or gained as well as average coverage.

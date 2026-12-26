@@ -1,11 +1,10 @@
 \begin{abstract}
-A language model can predict how people rate an answer yet choose a worse answer when asked to compare two.
-We study this distinction in formal verification, conversational safety, factual correctness and reasoning.
-Of 56 Lean judge configurations, 29 improved on a constant rating forecast by the paired interval criterion. All 29 failed a behavioral check.
-To measure the consequences, we compare decisions made from scores alone, direct comparisons and comparisons restricted to score ties.
-On 200 held-out natural response pairs, a quantized Qwen judge improved on the constant forecast yet chose option B in 364 of 400 comparisons.
-Comparing only ties reduced error from 45\% to 31\% against direct comparison, but scores alone achieved 33.25\%.
-On 48 new pairs, the judge chose B in 330 of 384 comparisons balanced across label assignments, instruction order and allowed-output order. We found no clear advantage for comparing ties on this sample.
-In a separate study, retaining strict preferences instead raised a frontier judge's error by four percentage points.
-We show how to account for these differences by counting the wrong preferences a policy retains and the comparison errors it avoids.
+A judge that predicts how people rate individual answers may still choose poorly between them.
+We measure how often a language model judge selects a worse answer, changes its choice or withdraws a decision.
+In formal verification, 29 of 56 judge configurations improved on a constant rating forecast by our interval criterion. All 29 failed a behavioral check.
+On 200 natural response pairs, two judges improved on a constant forecast yet changed winners on 317 and 498 of 800 label exchanges, respectively, with no changes on 200 identical repeats each.
+On 800 dialogues from a separate source, exchanging labels changed winners 38 percentage points more often than repetition across three judges.
+Combining both presentation orders reduced preference error from 39.08\% to 36.08\%, but two independent ratings achieved 35.58\%.
+Comparing only score ties showed no clear advantage over choosing the longer answer on ties.
+An evaluation should test the decision the system makes and account for the calls it requires.
 \end{abstract}

@@ -1,0 +1,138 @@
+\section{Measuring a choice on the same inputs}
+\label{app:readout}
+
+\paragraph{What do human ratings predict?}
+Two labels on a pair of responses need not measure the same quantity.
+A person can prefer one answer even when both receive the same helpfulness rating.
+We compared two ways of predicting an individual vote using archived \textsc{HelpSteer2} data (Exp.~46).
+The first chooses the response with the higher published helpfulness rating.
+The second removes the target vote and takes the majority of the other raw directional votes on that prompt.
+Either rule incurs half an error on a tie.
+We averaged over target votes within a prompt, then equally over prompts. We did not condition on the direction or magnitude of the aggregate preference.
+
+Of the 9,125 source rows, we excluded 861 previously exposed prompts or answers, 55 further duplicates, two empty or identical cases and one with fewer than two votes.
+The remaining 8,206 prompts had 27,701 votes.
+Ratings yielded 21.27\% error $[20.77,21.76]$ versus 24.43\% $[23.75,25.13]$ for other votes.
+The paired difference was $-3.17$ points $[-3.61,-2.74]$, opposite the registered prediction (10,000 prompt resamples stratified by split).
+The difference was $-4.82$ points $[-5.16,-4.49]$ on 5,945 strict pairs and $+1.18$ $[-0.11,2.46]$ on 2,261 rating ties.
+Choosing the longer response on ties lowered overall error to 19.93\% $[19.37,20.50]$.
+There were 1,961 aggregate preference ties but no indifferent raw votes.
+
+Post hoc, restoring earlier exposures and deduplicating anew preserved the direction on 9,039 prompts ($-2.53$ points $[-2.95,-2.12]$).
+An odd original voter count leaves an even number of other votes, which can tie.
+The primary sample difference was $-4.10$ points $[-4.53,-3.66]$ for odd counts but $+1.73$ $[0.25,3.24]$ for even counts.
+Case mix and annotation budgets may differ by count.
+We cannot identify repeated judgments by the same person or rule out overlap between the rating and preference panels. This comparison does not estimate a human ceiling.
+
+\paragraph{Is a score tie a good place to spend a comparison?}
+We replayed four greedy vLLM judges on 86 high-contrast natural correctness pairs that matched 325 raw preference votes (Exp.~45).
+Gemma~3 27B, Llama~3.1 8B, Mistral~7B Instruct v0.3 and Qwen2.5 7B rated both answers separately.
+We averaged over the two comparison orders, all votes within a prompt, prompts and the four judges.
+For $k$ ties among $n$ prompts for a judge, uniform allocation draws exactly $k$ pairs without replacement.
+Its expected error is $(k/n)R_C+(1-k/n)R_F$, where $C$ compares directly and $F$ retains strict scores and takes the longer response on ties.
+We recomputed $k$ within every paired prompt resample.
+
+There were 146 ties in 344 model--prompt decisions.
+Using comparisons on ties gave 28.26\% error $[23.46,33.20]$ versus 34.09\% $[28.83,39.24]$ for uniform allocation and 37.73\% $[31.13,44.39]$ for $F$.
+The estimated gains were 5.84 points $[-3.12,14.79]$ and 9.48 points $[0.52,18.43]$.
+The intervals on gains use the 95th percentile of the maximum absolute centered deviation over 20 contrasts in 20,000 prompt draws (two controls, two instructions, four judges and their mean).
+The joint criterion required both lower bounds to exceed zero. The marginal interval for the gain over uniform allocation alone was $[2.71,8.83]$.
+Including the unmatched pair with either extreme preference gives point gains of 5.55 to 6.07 points against uniform allocation, without sampling uncertainty.
+Starting from scratch, the two allocation policies each use 834 calls, compared with 344 for direct comparison (30.07\% error $[24.75,35.52]$).
+These judges were asked about correctness. The raw votes concern overall preference.
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Judge & Label changes & Repeat changes & Excess (points) & RPS gain \\
+\midrule
+Qwen2.5 3B & 317/800 & 0/200 & $39.6\ [34.6,44.9]$ & $0.0181\ [0.0024,0.0340]$ \\
+Phi 3.5 Mini & 498/800 & 0/200 & $62.3\ [56.8,67.5]$ & $0.0113\ [0.0013,0.0228]$ \\
+SmolLM2 1.7B & 477/800 & 7/200 & $56.1\ [49.5,62.5]$ & $0.0021\ [-0.0009,0.0053]$ \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Rating forecasts and sensitivity to names on identical prompts.} A change means the selected answer changed. The eight layouts yield four label comparisons per prompt. The repeat uses one fixed layout. Positive gains mean lower ranked probability score than the empirical constant. Intervals are simultaneous across the six estimates, conditional on calibration.}
+\label{tab:newtests}
+\end{table*}
+
+\paragraph{A common interface for three families.}
+We drew the next 264 eligible training prompts after Exps.~37 and 43, held 64 for calibration and evaluated on 200 (Exp.~44).
+The filter excludes rating four and aggregate preference ties. Three recognized comment prefixes disagreed with numerical direction (one in test).
+We retained all prompts. In each case the sign of the numerical aggregate agreed with the majority direction of the raw votes.
+We fitted an ordinal model to each judge's modal digit, with four possible human rating categories.
+The constant used empirical development frequencies and had test RPS 0.2143.
+Refitting in 1,000 independent development and test resamples gave marginal 95\% gain intervals of $[0.0053,0.0307]$, $[0.0035,0.0211]$ and $[-0.0032,0.0069]$ in table order.
+Character count alone gained 0.0068 $[-0.0054,0.0168]$ with refitting.
+
+All three Instruct checkpoints ran in Transformers 4.55.4 with bfloat16 weights.
+Each model evaluated each response separately on a 0--4 scale and both responses together in eight layouts.
+We read the highest logit among the bare digits or letters, choosing the first candidate on a tie.
+With 20,000 paired prompt resamples we formed Bonferroni percentile intervals across three excess switch rates and three RPS gains.
+For a zero repeat count the independent-prompt exact upper endpoint is 1.83\% at two-sided 95\%.
+Even counting every comparison affected by a logit tie against the effect, excess point estimates remained at least 36.5, 61.0 and 31.6 points.
+These post hoc bounds describe observed pairs only.
+Computational repeats use new batches and measure numerical variation, not stochastic sampling.
+
+\paragraph{Does unrestricted generation change the answer?}
+We repeated all 5,400 comparisons, including repeats, with identical unpadded input tokens and greedy decoding up to 16 tokens (Exp.~47).
+Only a single A or B after stripping whitespace and special tokens counted.
+An edge with either answer unknown contributed between zero and one switch.
+Qwen produced 1,600 valid main choices, switched winners on 312/800 label exchanges and changed none of 200 repeats.
+For SmolLM2, two missing choices leave 458--460 possible switches, against 8/200 repeats.
+Phi failed to produce a single parseable letter on 1,349/1,600 calls. Only 92/800 matched comparisons were fully observed, leaving 71--779 possible switches.
+In table order, simultaneous 95\% intervals for the restricted minus generated switch rate spanned $[-1.00,2.25]$, $[-39.75,59.00]$ and $[-0.63,5.13]$ points, using Bonferroni bounds on both endpoints over 20,000 paired draws.
+We can neither establish a systematic exaggeration nor infer equivalence.
+The procedure does not test longer explanations. Batch padding also differs across the interfaces.
+
+\paragraph{Transfer to dialogue choices.}
+The Helpful Base test split of HH-RLHF~\citep{bai2022helpful} contains 2,354 pairs of conversations (Exp.~48).
+We extracted two final replies to the same history, removing nine invalid contexts, six empty or identical cases, 28 over 3,000 characters and 213 repeated first turns or replies.
+We took the first 800 by a fixed salted hash among 2,098 eligible pairs, balancing which reply appeared first.
+The reference is the published chosen continuation.
+Neither rater identities nor possible training exposure are controlled.
+
+Each model scored both replies separately and made four restricted choices: the initial order, its repeat, an exchange of the field names and an exchange of the texts.
+We held instruction order fixed.
+We used the initial and reversed text orders for policy comparisons.
+If $m(x,y)$ denotes the logit for B minus that for A when A contains $x$ and B contains $y$, the two-order rule selects $y$ when $m(x,y)-m(y,x)>0$, and splits a tie equally.
+Averaging two hard votes with uniform tie breaking instead has the same expected error as choosing one order uniformly.
+Any gain from the margin rule requires using more than the votes alone.
+
+The three judges changed 251, 235 and 450 of 800 choices after relabeling (in Table~\ref{tab:newtests} order), versus 5, 5 and 14 on repetition.
+We resampled 800 conversations with replacement 20,000 times, retaining all three judges and all decisions together.
+The Bonferroni intervals in the main text cover the three panel means. Other intervals below are marginal.
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Decision rule & Qwen & Phi & SmolLM2 & Mean error [95\% interval] & Calls & Input tokens \\
+\midrule
+Longer answer & 40.44 & 40.44 & 40.44 & 40.44 [37.06, 43.81] & 0 & 0 \\
+One order & 36.50 & 39.06 & 41.69 & 39.08 [37.23, 40.98] & 800 & 270,097 \\
+Opposite-order margin & 34.44 & 35.38 & 38.44 & 36.08 [33.65, 38.52] & 1,600 & 540,194 \\
+Expected ratings & 32.63 & 37.75 & 36.38 & 35.58 [33.04, 38.17] & 1,600 & 498,275 \\
+Modal ratings, random ties & 35.88 & 40.94 & 47.06 & 41.29 [39.75, 42.83] & 1,600 & 498,275 \\
+Modal ratings, longer on ties & 32.94 & 36.06 & 39.94 & 36.31 [33.50, 39.19] & 1,600 & 498,275 \\
+Compare ties & 31.75 & 36.56 & 41.13 & 36.48 [34.38, 38.63] & 2,072 & 668,853 \\
+Allocate uniformly & 34.43 & 37.71 & 41.34 & 37.83 [35.84, 39.85] & 2,072 & 658,332 \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Preference error in percent on 800 Helpful Base dialogues.} Calls and expected input tokens are means per judge over all 800 decisions, excluding audit-only requests. Expected ratings use the mean digit under a softmax over the five candidate logits. Random allocation uses the same number of comparisons as comparing only ties.}
+\label{tab:dialogue}
+\end{table*}
+
+The two-order margin incurred 0.50 points more error than two expected ratings $[-1.52,2.50]$.
+Routing comparisons to ties reduced error by 1.35 points $[0.30,2.41]$ versus uniform allocation.
+That comparison holds the number of calls fixed within each model, but a rule that uses only the ratings and length on ties avoids all extra comparisons.
+Neither the three-model average nor these marginal contrasts establish superiority for a population of judges.
+
+\paragraph{A failed format intervention.}
+After observing the low parse rate for Phi, we registered a follow-up on the two original-order layouts that list A first in the instruction (Exp.~49).
+We prefixed the assistant response with \texttt{Final answer:} and applied the same one-letter rule to the generated continuation.
+All 600 calls reached the 16-token cap, including the repeats.
+Of 400 main calls, zero produced a parseable answer versus 21 in the original layouts, a change of $-5.25$ points $[-8.25,-2.75]$ over 20,000 paired prompt resamples.
+This cannot distinguish an unexpressed choice from one outside the specified format.

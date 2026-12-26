@@ -1,0 +1,22 @@
+{
+  "model": [
+    "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+    "31b70e2e869a7173562077fd711b654946d38674"
+  ],
+  "gpu": "NVIDIA RTX A4000",
+  "torch": "2.7.0+cu126",
+  "transformers": "4.55.4",
+  "cuda": "12.6",
+  "dtype": "torch.bfloat16",
+  "eos": 2,
+  "pad": 2,
+  "collector": "9ae541ef12e9e49a0d09b02ca75c03211a7c724aba98e01d60ebf90db1402f22",
+  "requests": "abeefe5c60e04f9d663d6ade8ae631010b7b0e9a4f0f90f9624591d032112d0e",
+  "template": "872be49dbb638044ad01b60388f48d469ff2980e5f0dccdc22ec907db54d0788",
+  "blind": "f83186c97820778e5ec1392da27c7f720c019d5b6611367f6d89cbe1938c0560",
+  "rows": 1800,
+  "sha": "8cef4316703df0c7d570f0735b07ad6c48eb6dbf042668d7f7e9cf3edd08b48d",
+  "seconds": 161.11180474981666,
+  "peak_bytes": 4338938880,
+  "attempts": 1800
+}

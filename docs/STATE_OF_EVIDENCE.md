@@ -4,6 +4,22 @@
 
 As of 12-26-2026. The evidence supports a distinction between predicting ratings and making correct decisions. It does not establish that choosing a judge by an audit generally improves decisions. The newest corrections below supersede earlier interpretations.
 
+## New decisions, dialogue transfer and human controls (12-26-2026)
+
+[Anonymous replay](../paper_latex_and_notes/ICML_2027_CorrelationIsNotTrust/choice_replay.zip) · [Dated results](https://docs.google.com/document/d/1mJ1CGWzhM8NUXrMib4TMtsSoX4aaaw8-EJ6TgoQuM3w/edit). All intervals are 95%. Counts refer to distinct prompts unless the unit is given. Experiments 44, 47 and 49 share the same test prompts. Experiments 44, 47, 48 and 49 completed 27,384 forward evaluations or generations in total.
+
+[Experiment 44](../experiments/44_multifamily_replication_start_26Dec2026/RESULTS.md) · On 200 fresh HelpSteer2 prompts with eight layouts per prompt and a repeat, the excess label switch rates were 39.63 [34.63, 44.88], 62.25 [56.79, 67.50] and 56.13 [49.50, 62.50] points for Qwen2.5 3B, Phi 3.5 Mini and SmolLM2 1.7B. Ranked probability score gains over the constant were 0.0181 [0.0024, 0.0340], 0.0113 [0.0013, 0.0228] and 0.0021 [−0.0009, 0.0053]. The six intervals are simultaneous 95% intervals from 20,000 paired draws with fixed 64-prompt calibration. This is restricted first-token inference, Transformers 4.55.4, bfloat16.
+
+[Experiment 45](../experiments/45_matched_comparison_budgets_start_26Dec2026/RESULTS.md) · For 325 votes on 86 matched high-contrast pairs, four fixed vLLM judges made 28.26% errors [23.46, 33.20] comparing ties and 34.09% [28.83, 39.24] with uniform allocation. The gain was 5.84 points [−3.12, 14.79] versus uniform and 9.48 [0.52, 18.43] versus length on ties. These gains have simultaneous 95% intervals over 20 contrasts. The registered joint decision is inconclusive.
+
+[Experiment 46](../experiments/46_held_out_human_preference_votes_start_26Dec2026/RESULTS.md) · Across 27,701 archived human votes on 8,206 prompts, helpfulness error minus leave-one-vote-out majority error was −3.17 points [−3.61, −2.74]. The registered prediction was refuted. The direction persisted on 9,039 prompts before previous-exposure filtering. The sign reversed among even-sized voter panels in a post hoc split. No within-person repeatability claim is possible.
+
+[Experiment 47](../experiments/47_generated_verdicts_start_26Dec2026/RESULTS.md) · With unrestricted greedy generation Qwen switched on 312/800 label exchanges, SmolLM2 on 458–460 and Phi on 71–779. The simultaneous excess intervals for restricted minus generated decisions are [−1.00, 2.25], [−0.63, 5.13] and [−39.75, 59.00] points in that order. All 5,400 calls completed. Phi failed the strict parser on 1,349/1,600 main choices. Evidence for systematic exaggeration is inconclusive.
+
+[Experiment 48](../experiments/48_transfer_to_dialogues_start_26Dec2026/RESULTS.md) · On 800 Helpful Base dialogues and the same three fixed judges, excess label switching was 38.00 points [35.63, 40.46]. Using opposite-order margins cut error by 3.00 [1.44, 4.58] points versus one comparison, doubling calls. Comparing ties gained −0.17 [−2.88, 2.52] versus length on ties. All three intervals are simultaneous. Against the equal-call expected-rating comparison, the margin policy had 0.50 points higher error [−1.52, 2.50], marginal. This test uses choices only.
+
+[Experiment 49](../experiments/49_verdict_prefix_start_26Dec2026/RESULTS.md) · Under a separate assistant-prefix intervention on the same 200 prompts, Phi produced zero valid one-letter answers on 400 primary requests versus 21 for the matched original layouts. Validity fell by 5.25 points [2.75, 8.25]. This cannot measure winner accuracy or establish that longer responses contain no choice.
+
 ## Counterbalanced comparisons (12-26-2026)
 
 [Experiment 43](../experiments/43_counterbalanced_choices_start_26Dec2026/RESULTS.md) used Qwen3.5 9B Q4_K_M via Ollama on 48 additional, non-overlapping prompts. All 528 requests completed in 530 attempts. With three independently varied orders, the judge chose B in 330/384 presentations (85.94% [78.65, 92.19]). It chose B in 85/96 even when both lists ended in A. Changing the field labels switched 150/192 answers (78.13% [66.67, 88.54]). The instruction switched 10/192 and the output enumeration switched none. Identical repeats switched 0/48 (exact upper bound 7.40% per independent prompt). This constrains simple order explanations on one interface.

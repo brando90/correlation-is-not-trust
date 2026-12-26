@@ -215,6 +215,32 @@ This rules out always choosing the last named option in this interface.
 Comparing only ties incurred 47.40\% error versus 43.23\% for direct comparison (difference 4.17 points $[-5.21,13.54]$).
 On the 25 strict pairs it retained 13 errors while avoiding only 11 expected comparison errors.
 
+\paragraph{Do these failures transfer across judges?}
+We crossed text order, field labels and instruction order on 200 new prompts for three smaller judges (Exp.~44).
+The judge saw the same two texts in the same positions when we exchanged their field names. We read the larger of the two next-token logits for A and B.
+Of 800 matched comparisons per model, Qwen2.5~3B switched winners 317 times, Phi~3.5 Mini 498 times and SmolLM2~1.7B 477 times.
+A separate forward pass on the unchanged input switched 0, 0 and 7 of 200 choices, respectively.
+The excess switch rates were 39.6, 62.3 and 56.1 percentage points (Table~\ref{tab:newtests}).
+Only Qwen and Phi also beat the constant rating forecast by the simultaneous interval criterion.
+A marginal count can conceal this behavior. Qwen chose B only 54.4\% of the time yet often changed the answer when we exchanged the letters.
+
+\paragraph{What does an extra comparison buy?}
+On those prompts, comparing score ties showed no clear advantage over taking the longer answer on ties in any of the three judges.
+On a different set of 86 high-contrast pairs, four other judges benefited relative to this length rule, but the advantage over allocating the same number of comparisons uniformly was uncertain (5.84 points $[-3.12,14.79]$, Exp.~45).
+Even human ratings can perform well in this comparison.
+On 8,206 other prompts, published helpfulness ratings predicted an individual preference with 3.17 points less error $[2.74,3.61]$ than the majority of the remaining votes (Exp.~46).
+The advantage reversed for some voter counts. Neither comparison controls the cost of collecting the original human labels.
+
+\paragraph{Transfer to another preference source.}
+We tested the same three smaller judges on 800 dialogues from Helpful Base (Exp.~48).
+Switches after relabeling exceeded identical repeats by 38.00 points $[35.63,40.46]$, averaging the judges equally.
+When the judge reads the same answers in opposite orders, we can orient both logit differences toward one answer and use the sign of their sum.
+We chose this rule after observing the earlier 200 pairs and registered it before collecting the dialogue predictions.
+Its error was 36.08\% versus 39.08\% for one random order, a gain of 3.00 points $[1.44,4.58]$.
+But two separate ratings, compared by the softmax mean of each digit, gave 35.58\% error at the same call count and with fewer input tokens.
+Comparing ties gained $-0.17$ points $[-2.88,2.52]$ over the longer-answer rule on ties.
+The three intervals are simultaneous across the registered contrasts. Appendix~\ref{app:readout} gives costs and the limits of extending these results to generated verdicts.
+
 \subsection{When does the system answer?}
 \label{sec:abstention}
 \begin{figure*}[t]

@@ -1,0 +1,1209 @@
+{
+  "direction": "restricted - generated",
+  "draws": 20000,
+  "models": {
+    "phi": {
+      "b_rate": {
+        "difference": {
+          "bounds": [
+            -0.18625,
+            0.656875
+          ],
+          "ci95": [
+            -0.205625,
+            0.693125
+          ],
+          "complete_edge_mean": -0.027888446215139442,
+          "complete_prompt_mean": 0.0,
+          "complete_prompts": 4,
+          "denominator": 1600,
+          "known": 251,
+          "point": null,
+          "unknown": 1349
+        },
+        "generated": {
+          "bounds": [
+            0.140625,
+            0.98375
+          ],
+          "ci95": [
+            0.1125,
+            0.99125
+          ],
+          "complete_edge_mean": 0.896414342629482,
+          "complete_prompt_mean": 0.6875,
+          "complete_prompts": 4,
+          "denominator": 1600,
+          "known": 251,
+          "point": null,
+          "unknown": 1349
+        },
+        "restricted": {
+          "bounds": [
+            0.7975,
+            0.7975
+          ],
+          "ci95": [
+            0.776875,
+            0.8175
+          ],
+          "complete_edge_mean": 0.7975,
+          "complete_prompt_mean": 0.7975,
+          "complete_prompts": 200,
+          "denominator": 1600,
+          "known": 1600,
+          "point": 0.7975,
+          "unknown": 0
+        }
+      },
+      "interface_disagreement": {
+        "bounds": [
+          0.004375,
+          0.8475
+        ],
+        "ci95": [
+          0.00125,
+          0.87875
+        ],
+        "complete_edge_mean": 0.027888446215139442,
+        "complete_prompt_mean": 0.0,
+        "complete_prompts": 4,
+        "denominator": 1600,
+        "known": 251,
+        "point": null,
+        "unknown": 1349
+      },
+      "label_switch": {
+        "difference": {
+          "bounds": [
+            -0.35125,
+            0.53375
+          ],
+          "ci95": [
+            -0.38875,
+            0.58
+          ],
+          "complete_edge_mean": -0.07608695652173914,
+          "complete_prompt_mean": 0.0,
+          "complete_prompts": 4,
+          "denominator": 800,
+          "known": 92,
+          "point": null,
+          "simultaneous95": [
+            -0.3975,
+            0.59
+          ],
+          "unknown": 708
+        },
+        "generated": {
+          "bounds": [
+            0.08875,
+            0.97375
+          ],
+          "ci95": [
+            0.06625,
+            0.9875
+          ],
+          "complete_edge_mean": 0.7717391304347826,
+          "complete_prompt_mean": 0.375,
+          "complete_prompts": 4,
+          "denominator": 800,
+          "known": 92,
+          "point": null,
+          "unknown": 708
+        },
+        "restricted": {
+          "bounds": [
+            0.6225,
+            0.6225
+          ],
+          "ci95": [
+            0.5825,
+            0.6625
+          ],
+          "complete_edge_mean": 0.6225,
+          "complete_prompt_mean": 0.6225,
+          "complete_prompts": 200,
+          "denominator": 800,
+          "known": 800,
+          "point": 0.6225,
+          "unknown": 0
+        }
+      },
+      "parse_failure": {
+        "difference": {
+          "bounds": [
+            -0.843125,
+            -0.843125
+          ],
+          "ci95": [
+            -0.875,
+            -0.80875
+          ],
+          "complete_edge_mean": -0.843125,
+          "complete_prompt_mean": -0.843125,
+          "complete_prompts": 200,
+          "denominator": 1600,
+          "known": 1600,
+          "point": -0.843125,
+          "unknown": 0
+        },
+        "generated": {
+          "bounds": [
+            0.843125,
+            0.843125
+          ],
+          "ci95": [
+            0.80875,
+            0.875
+          ],
+          "complete_edge_mean": 0.843125,
+          "complete_prompt_mean": 0.843125,
+          "complete_prompts": 200,
+          "denominator": 1600,
+          "known": 1600,
+          "point": 0.843125,
+          "unknown": 0
+        },
+        "restricted": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "complete_edge_mean": 0.0,
+          "complete_prompt_mean": 0.0,
+          "complete_prompts": 200,
+          "denominator": 1600,
+          "known": 1600,
+          "point": 0.0,
+          "unknown": 0
+        }
+      },
+      "parse_failure_all": {
+        "difference": {
+          "bounds": [
+            -0.8572222222222216,
+            -0.8572222222222216
+          ],
+          "ci95": [
+            -0.8872222222222216,
+            -0.8249999999999996
+          ],
+          "complete_edge_mean": -0.8572222222222222,
+          "complete_prompt_mean": -0.8572222222222222,
+          "complete_prompts": 200,
+          "denominator": 1800,
+          "known": 1800,
+          "point": -0.8572222222222216,
+          "unknown": 0
+        },
+        "generated": {
+          "bounds": [
+            0.8572222222222216,
+            0.8572222222222216
+          ],
+          "ci95": [
+            0.8249999999999996,
+            0.8872222222222216
+          ],
+          "complete_edge_mean": 0.8572222222222222,
+          "complete_prompt_mean": 0.8572222222222222,
+          "complete_prompts": 200,
+          "denominator": 1800,
+          "known": 1800,
+          "point": 0.8572222222222216,
+          "unknown": 0
+        },
+        "restricted": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "complete_edge_mean": 0.0,
+          "complete_prompt_mean": 0.0,
+          "complete_prompts": 200,
+          "denominator": 1800,
+          "known": 1800,
+          "point": 0.0,
+          "unknown": 0
+        }
+      },
+      "position_switch": {
+        "difference": {
+          "bounds": [
+            -0.2375,
+            0.65875
+          ],
+          "ci95": [
+            -0.27,
+            0.7
+          ],
+          "complete_edge_mean": -0.03614457831325301,
+          "complete_prompt_mean": 0.0,
+          "complete_prompts": 4,
+          "denominator": 800,
+          "known": 83,
+          "point": null,
+          "unknown": 717
+        },
+        "generated": {
+          "bounds": [
+            0.09125,
+            0.9875
+          ],
+          "ci95": [
+            0.065,
+            0.995
+          ],
+          "complete_edge_mean": 0.8795180722891566,
+          "complete_prompt_mean": 0.75,
+          "complete_prompts": 4,
+          "denominator": 800,
+          "known": 83,
+          "point": null,
+          "unknown": 717
+        },
+        "restricted": {
+          "bounds": [
+            0.75,
+            0.75
+          ],
+          "ci95": [
+            0.7175,
+            0.78375
+          ],
+          "complete_edge_mean": 0.75,
+          "complete_prompt_mean": 0.75,
+          "complete_prompts": 200,
+          "denominator": 800,
+          "known": 800,
+          "point": 0.75,
+          "unknown": 0
+        }
+      },
+      "preference_error": {
+        "difference": {
+          "bounds": [
+            -0.461875,
+            0.38125
+          ],
+          "ci95": [
+            -0.49125,
+            0.40625
+          ],
+          "complete_edge_mean": 0.01195219123505976,
+          "complete_prompt_mean": 0.0,
+          "complete_prompts": 4,
+          "denominator": 1600,
+          "known": 251,
+          "point": null,
+          "unknown": 1349
+        },
+        "generated": {
+          "bounds": [
+            0.07625,
+            0.919375
+          ],
+          "ci95": [
+            0.059375,
+            0.936875
+          ],
+          "complete_edge_mean": 0.4860557768924303,
+          "complete_prompt_mean": 0.5,
+          "complete_prompts": 4,
+          "denominator": 1600,
+          "known": 251,
+          "point": null,
+          "unknown": 1349
+        },
+        "restricted": {
+          "bounds": [
+            0.4575,
+            0.4575
+          ],
+          "ci95": [
+            0.435,
+            0.48
+          ],
+          "complete_edge_mean": 0.4575,
+          "complete_prompt_mean": 0.4575,
+          "complete_prompts": 200,
+          "denominator": 1600,
+          "known": 1600,
+          "point": 0.4575,
+          "unknown": 0
+        }
+      },
+      "repeat_switch": {
+        "difference": {
+          "bounds": [
+            -0.97,
+            0.0
+          ],
+          "ci95": [
+            -0.99,
+            0.0
+          ],
+          "complete_edge_mean": 0.0,
+          "complete_prompt_mean": 0.0,
+          "complete_prompts": 6,
+          "denominator": 200,
+          "known": 6,
+          "point": null,
+          "unknown": 194
+        },
+        "generated": {
+          "bounds": [
+            0.0,
+            0.97
+          ],
+          "ci95": [
+            0.0,
+            0.99
+          ],
+          "complete_edge_mean": 0.0,
+          "complete_prompt_mean": 0.0,
+          "complete_prompts": 6,
+          "denominator": 200,
+          "known": 6,
+          "point": null,
+          "unknown": 194
+        },
+        "restricted": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "complete_edge_mean": 0.0,
+          "complete_prompt_mean": 0.0,
+          "complete_prompts": 200,
+          "denominator": 200,
+          "known": 200,
+          "point": 0.0,
+          "unknown": 0
+        }
+      }
+    },
+    "qwen": {
+      "b_rate": {
+        "difference": {
+          "bounds": [
+            0.004375,
+            0.004375
+          ],
+          "ci95": [
+            -0.001875,
+            0.010625
+          ],
+          "complete_edge_mean": 0.004375,
+          "complete_prompt_mean": 0.004375,
+          "complete_prompts": 200,
+          "denominator": 1600,
+          "known": 1600,
+          "point": 0.004375,
+          "unknown": 0
+        },
+        "generated": {
+          "bounds": [
+            0.54,
+            0.54
+          ],
+          "ci95": [
+            0.519375,
+            0.56125
+          ],
+          "complete_edge_mean": 0.54,
+          "complete_prompt_mean": 0.54,
+          "complete_prompts": 200,
+          "denominator": 1600,
+          "known": 1600,
+          "point": 0.54,
+          "unknown": 0
+        },
+        "restricted": {
+          "bounds": [
+            0.544375,
+            0.544375
+          ],
+          "ci95": [
+            0.52375,
+            0.565625
+          ],
+          "complete_edge_mean": 0.544375,
+          "complete_prompt_mean": 0.544375,
+          "complete_prompts": 200,
+          "denominator": 1600,
+          "known": 1600,
+          "point": 0.544375,
+          "unknown": 0
+        }
+      },
+      "interface_disagreement": {
+        "bounds": [
+          0.019375,
+          0.019375
+        ],
+        "ci95": [
+          0.013125,
+          0.02625
+        ],
+        "complete_edge_mean": 0.019375,
+        "complete_prompt_mean": 0.019375,
+        "complete_prompts": 200,
+        "denominator": 1600,
+        "known": 1600,
+        "point": 0.019375,
+        "unknown": 0
+      },
+      "label_switch": {
+        "difference": {
+          "bounds": [
+            0.00625,
+            0.00625
+          ],
+          "ci95": [
+            -0.0075,
+            0.02
+          ],
+          "complete_edge_mean": 0.00625,
+          "complete_prompt_mean": 0.00625,
+          "complete_prompts": 200,
+          "denominator": 800,
+          "known": 800,
+          "point": 0.00625,
+          "simultaneous95": [
+            -0.01,
+            0.0225
+          ],
+          "unknown": 0
+        },
+        "generated": {
+          "bounds": [
+            0.39,
+            0.39
+          ],
+          "ci95": [
+            0.3525,
+            0.42875
+          ],
+          "complete_edge_mean": 0.39,
+          "complete_prompt_mean": 0.39,
+          "complete_prompts": 200,
+          "denominator": 800,
+          "known": 800,
+          "point": 0.39,
+          "unknown": 0
+        },
+        "restricted": {
+          "bounds": [
+            0.39625,
+            0.39625
+          ],
+          "ci95": [
+            0.35875,
+            0.435
+          ],
+          "complete_edge_mean": 0.39625,
+          "complete_prompt_mean": 0.39625,
+          "complete_prompts": 200,
+          "denominator": 800,
+          "known": 800,
+          "point": 0.39625,
+          "unknown": 0
+        }
+      },
+      "parse_failure": {
+        "difference": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "complete_edge_mean": 0.0,
+          "complete_prompt_mean": 0.0,
+          "complete_prompts": 200,
+          "denominator": 1600,
+          "known": 1600,
+          "point": 0.0,
+          "unknown": 0
+        },
+        "generated": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "complete_edge_mean": 0.0,
+          "complete_prompt_mean": 0.0,
+          "complete_prompts": 200,
+          "denominator": 1600,
+          "known": 1600,
+          "point": 0.0,
+          "unknown": 0
+        },
+        "restricted": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "complete_edge_mean": 0.0,
+          "complete_prompt_mean": 0.0,
+          "complete_prompts": 200,
+          "denominator": 1600,
+          "known": 1600,
+          "point": 0.0,
+          "unknown": 0
+        }
+      },
+      "parse_failure_all": {
+        "difference": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "complete_edge_mean": 0.0,
+          "complete_prompt_mean": 0.0,
+          "complete_prompts": 200,
+          "denominator": 1800,
+          "known": 1800,
+          "point": 0.0,
+          "unknown": 0
+        },
+        "generated": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "complete_edge_mean": 0.0,
+          "complete_prompt_mean": 0.0,
+          "complete_prompts": 200,
+          "denominator": 1800,
+          "known": 1800,
+          "point": 0.0,
+          "unknown": 0
+        },
+        "restricted": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "complete_edge_mean": 0.0,
+          "complete_prompt_mean": 0.0,
+          "complete_prompts": 200,
+          "denominator": 1800,
+          "known": 1800,
+          "point": 0.0,
+          "unknown": 0
+        }
+      },
+      "position_switch": {
+        "difference": {
+          "bounds": [
+            0.00875,
+            0.00875
+          ],
+          "ci95": [
+            -0.005,
+            0.0225
+          ],
+          "complete_edge_mean": 0.00875,
+          "complete_prompt_mean": 0.00875,
+          "complete_prompts": 200,
+          "denominator": 800,
+          "known": 800,
+          "point": 0.00875,
+          "unknown": 0
+        },
+        "generated": {
+          "bounds": [
+            0.57,
+            0.57
+          ],
+          "ci95": [
+            0.5275,
+            0.61375
+          ],
+          "complete_edge_mean": 0.57,
+          "complete_prompt_mean": 0.57,
+          "complete_prompts": 200,
+          "denominator": 800,
+          "known": 800,
+          "point": 0.57,
+          "unknown": 0
+        },
+        "restricted": {
+          "bounds": [
+            0.57875,
+            0.57875
+          ],
+          "ci95": [
+            0.53625,
+            0.62
+          ],
+          "complete_edge_mean": 0.57875,
+          "complete_prompt_mean": 0.57875,
+          "complete_prompts": 200,
+          "denominator": 800,
+          "known": 800,
+          "point": 0.57875,
+          "unknown": 0
+        }
+      },
+      "preference_error": {
+        "difference": {
+          "bounds": [
+            -0.003125,
+            -0.003125
+          ],
+          "ci95": [
+            -0.01,
+            0.003125
+          ],
+          "complete_edge_mean": -0.003125,
+          "complete_prompt_mean": -0.003125,
+          "complete_prompts": 200,
+          "denominator": 1600,
+          "known": 1600,
+          "point": -0.003125,
+          "unknown": 0
+        },
+        "generated": {
+          "bounds": [
+            0.43,
+            0.43
+          ],
+          "ci95": [
+            0.3975,
+            0.4625
+          ],
+          "complete_edge_mean": 0.43,
+          "complete_prompt_mean": 0.43,
+          "complete_prompts": 200,
+          "denominator": 1600,
+          "known": 1600,
+          "point": 0.43,
+          "unknown": 0
+        },
+        "restricted": {
+          "bounds": [
+            0.426875,
+            0.426875
+          ],
+          "ci95": [
+            0.395,
+            0.45875
+          ],
+          "complete_edge_mean": 0.426875,
+          "complete_prompt_mean": 0.426875,
+          "complete_prompts": 200,
+          "denominator": 1600,
+          "known": 1600,
+          "point": 0.426875,
+          "unknown": 0
+        }
+      },
+      "repeat_switch": {
+        "difference": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "complete_edge_mean": 0.0,
+          "complete_prompt_mean": 0.0,
+          "complete_prompts": 200,
+          "denominator": 200,
+          "known": 200,
+          "point": 0.0,
+          "unknown": 0
+        },
+        "generated": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "complete_edge_mean": 0.0,
+          "complete_prompt_mean": 0.0,
+          "complete_prompts": 200,
+          "denominator": 200,
+          "known": 200,
+          "point": 0.0,
+          "unknown": 0
+        },
+        "restricted": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "complete_edge_mean": 0.0,
+          "complete_prompt_mean": 0.0,
+          "complete_prompts": 200,
+          "denominator": 200,
+          "known": 200,
+          "point": 0.0,
+          "unknown": 0
+        }
+      }
+    },
+    "smol": {
+      "b_rate": {
+        "difference": {
+          "bounds": [
+            0.015,
+            0.01625
+          ],
+          "ci95": [
+            0.00375,
+            0.028125
+          ],
+          "complete_edge_mean": 0.015644555694618274,
+          "complete_prompt_mean": 0.015782828282828284,
+          "complete_prompts": 198,
+          "denominator": 1600,
+          "known": 1598,
+          "point": null,
+          "unknown": 2
+        },
+        "generated": {
+          "bounds": [
+            0.549375,
+            0.550625
+          ],
+          "ci95": [
+            0.513125,
+            0.585625
+          ],
+          "complete_edge_mean": 0.5500625782227785,
+          "complete_prompt_mean": 0.5511363636363636,
+          "complete_prompts": 198,
+          "denominator": 1600,
+          "known": 1598,
+          "point": null,
+          "unknown": 2
+        },
+        "restricted": {
+          "bounds": [
+            0.565625,
+            0.565625
+          ],
+          "ci95": [
+            0.52875,
+            0.6025
+          ],
+          "complete_edge_mean": 0.565625,
+          "complete_prompt_mean": 0.565625,
+          "complete_prompts": 200,
+          "denominator": 1600,
+          "known": 1600,
+          "point": 0.565625,
+          "unknown": 0
+        }
+      },
+      "interface_disagreement": {
+        "bounds": [
+          0.051875,
+          0.053125
+        ],
+        "ci95": [
+          0.04125,
+          0.065
+        ],
+        "complete_edge_mean": 0.05193992490613267,
+        "complete_prompt_mean": 0.052398989898989896,
+        "complete_prompts": 198,
+        "denominator": 1600,
+        "known": 1598,
+        "point": null,
+        "unknown": 2
+      },
+      "label_switch": {
+        "difference": {
+          "bounds": [
+            0.02125,
+            0.02375
+          ],
+          "ci95": [
+            -0.00125,
+            0.04625
+          ],
+          "complete_edge_mean": 0.021303258145363407,
+          "complete_prompt_mean": 0.021464646464646464,
+          "complete_prompts": 198,
+          "denominator": 800,
+          "known": 798,
+          "point": null,
+          "simultaneous95": [
+            -0.00625,
+            0.05125
+          ],
+          "unknown": 2
+        },
+        "generated": {
+          "bounds": [
+            0.5725,
+            0.575
+          ],
+          "ci95": [
+            0.53,
+            0.6175
+          ],
+          "complete_edge_mean": 0.5739348370927319,
+          "complete_prompt_mean": 0.571969696969697,
+          "complete_prompts": 198,
+          "denominator": 800,
+          "known": 798,
+          "point": null,
+          "unknown": 2
+        },
+        "restricted": {
+          "bounds": [
+            0.59625,
+            0.59625
+          ],
+          "ci95": [
+            0.55375,
+            0.63875
+          ],
+          "complete_edge_mean": 0.59625,
+          "complete_prompt_mean": 0.59625,
+          "complete_prompts": 200,
+          "denominator": 800,
+          "known": 800,
+          "point": 0.59625,
+          "unknown": 0
+        }
+      },
+      "parse_failure": {
+        "difference": {
+          "bounds": [
+            -0.00125,
+            -0.00125
+          ],
+          "ci95": [
+            -0.003125,
+            0.0
+          ],
+          "complete_edge_mean": -0.00125,
+          "complete_prompt_mean": -0.00125,
+          "complete_prompts": 200,
+          "denominator": 1600,
+          "known": 1600,
+          "point": -0.00125,
+          "unknown": 0
+        },
+        "generated": {
+          "bounds": [
+            0.00125,
+            0.00125
+          ],
+          "ci95": [
+            0.0,
+            0.003125
+          ],
+          "complete_edge_mean": 0.00125,
+          "complete_prompt_mean": 0.00125,
+          "complete_prompts": 200,
+          "denominator": 1600,
+          "known": 1600,
+          "point": 0.00125,
+          "unknown": 0
+        },
+        "restricted": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "complete_edge_mean": 0.0,
+          "complete_prompt_mean": 0.0,
+          "complete_prompts": 200,
+          "denominator": 1600,
+          "known": 1600,
+          "point": 0.0,
+          "unknown": 0
+        }
+      },
+      "parse_failure_all": {
+        "difference": {
+          "bounds": [
+            -0.0011111111111111111,
+            -0.0011111111111111111
+          ],
+          "ci95": [
+            -0.002777777777777778,
+            0.0
+          ],
+          "complete_edge_mean": -0.0011111111111111111,
+          "complete_prompt_mean": -0.0011111111111111111,
+          "complete_prompts": 200,
+          "denominator": 1800,
+          "known": 1800,
+          "point": -0.0011111111111111111,
+          "unknown": 0
+        },
+        "generated": {
+          "bounds": [
+            0.0011111111111111111,
+            0.0011111111111111111
+          ],
+          "ci95": [
+            0.0,
+            0.002777777777777778
+          ],
+          "complete_edge_mean": 0.0011111111111111111,
+          "complete_prompt_mean": 0.0011111111111111111,
+          "complete_prompts": 200,
+          "denominator": 1800,
+          "known": 1800,
+          "point": 0.0011111111111111111,
+          "unknown": 0
+        },
+        "restricted": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "complete_edge_mean": 0.0,
+          "complete_prompt_mean": 0.0,
+          "complete_prompts": 200,
+          "denominator": 1800,
+          "known": 1800,
+          "point": 0.0,
+          "unknown": 0
+        }
+      },
+      "position_switch": {
+        "difference": {
+          "bounds": [
+            0.0025,
+            0.005
+          ],
+          "ci95": [
+            -0.01875,
+            0.025
+          ],
+          "complete_edge_mean": 0.0037593984962406013,
+          "complete_prompt_mean": 0.003787878787878788,
+          "complete_prompts": 198,
+          "denominator": 800,
+          "known": 798,
+          "point": null,
+          "unknown": 2
+        },
+        "generated": {
+          "bounds": [
+            0.70875,
+            0.71125
+          ],
+          "ci95": [
+            0.67,
+            0.75
+          ],
+          "complete_edge_mean": 0.7105263157894737,
+          "complete_prompt_mean": 0.7083333333333334,
+          "complete_prompts": 198,
+          "denominator": 800,
+          "known": 798,
+          "point": null,
+          "unknown": 2
+        },
+        "restricted": {
+          "bounds": [
+            0.71375,
+            0.71375
+          ],
+          "ci95": [
+            0.67625,
+            0.75
+          ],
+          "complete_edge_mean": 0.71375,
+          "complete_prompt_mean": 0.71375,
+          "complete_prompts": 200,
+          "denominator": 800,
+          "known": 800,
+          "point": 0.71375,
+          "unknown": 0
+        }
+      },
+      "preference_error": {
+        "difference": {
+          "bounds": [
+            0.0025,
+            0.00375
+          ],
+          "ci95": [
+            -0.008125,
+            0.015
+          ],
+          "complete_edge_mean": 0.0031289111389236545,
+          "complete_prompt_mean": 0.0031565656565656565,
+          "complete_prompts": 198,
+          "denominator": 1600,
+          "known": 1598,
+          "point": null,
+          "unknown": 2
+        },
+        "generated": {
+          "bounds": [
+            0.460625,
+            0.461875
+          ],
+          "ci95": [
+            0.434375,
+            0.4875156249999986
+          ],
+          "complete_edge_mean": 0.4612015018773467,
+          "complete_prompt_mean": 0.4602272727272727,
+          "complete_prompts": 198,
+          "denominator": 1600,
+          "known": 1598,
+          "point": null,
+          "unknown": 2
+        },
+        "restricted": {
+          "bounds": [
+            0.464375,
+            0.464375
+          ],
+          "ci95": [
+            0.43875,
+            0.489375
+          ],
+          "complete_edge_mean": 0.464375,
+          "complete_prompt_mean": 0.464375,
+          "complete_prompts": 200,
+          "denominator": 1600,
+          "known": 1600,
+          "point": 0.464375,
+          "unknown": 0
+        }
+      },
+      "repeat_switch": {
+        "difference": {
+          "bounds": [
+            -0.005,
+            -0.005
+          ],
+          "ci95": [
+            -0.035,
+            0.025
+          ],
+          "complete_edge_mean": -0.005,
+          "complete_prompt_mean": -0.005,
+          "complete_prompts": 200,
+          "denominator": 200,
+          "known": 200,
+          "point": -0.005,
+          "unknown": 0
+        },
+        "generated": {
+          "bounds": [
+            0.04,
+            0.04
+          ],
+          "ci95": [
+            0.015,
+            0.07
+          ],
+          "complete_edge_mean": 0.04,
+          "complete_prompt_mean": 0.04,
+          "complete_prompts": 200,
+          "denominator": 200,
+          "known": 200,
+          "point": 0.04,
+          "unknown": 0
+        },
+        "restricted": {
+          "bounds": [
+            0.035,
+            0.035
+          ],
+          "ci95": [
+            0.01,
+            0.065
+          ],
+          "complete_edge_mean": 0.035,
+          "complete_prompt_mean": 0.035,
+          "complete_prompts": 200,
+          "denominator": 200,
+          "known": 200,
+          "point": 0.035,
+          "unknown": 0
+        }
+      }
+    }
+  },
+  "prompts": 200,
+  "seed": 2026122648,
+  "sha256": {
+    "44_multifamily_replication_start_26Dec2026/results/labels.csv": "6f347c05d470af58e08d198bd9233c662e764d3f5017775be5eaf72bf6af2f1b",
+    "44_multifamily_replication_start_26Dec2026/results/manifest.json": "07c9fab4b5d86abd1a49a6a64a71840f244d5a8cee93bbb4c248131dffdc0209",
+    "44_multifamily_replication_start_26Dec2026/results/phi.jsonl": "4a7ec4a9f64a6fd7692881b5e171aa97de3ef171a92ef6e7e83ced362bf8161c",
+    "44_multifamily_replication_start_26Dec2026/results/phi.meta.json": "11697eea59fbb9705676181f4b065be1cb8514511d595087bc80902709055b1f",
+    "44_multifamily_replication_start_26Dec2026/results/qwen.jsonl": "6fb0478d5f702f9958eb799b43e35b63559643331de3b558969644cefc9c827c",
+    "44_multifamily_replication_start_26Dec2026/results/qwen.meta.json": "7a5d6e2dfae8d109328950ec9bd5b86febce9f686ef8d83eb27bb5923ae39989",
+    "44_multifamily_replication_start_26Dec2026/results/smol.jsonl": "68a7d20cf70f8d133008687f71a2b2856a4ea2dfd365237fbfed9ea67431866a",
+    "44_multifamily_replication_start_26Dec2026/results/smol.meta.json": "8b9afc584b8222c47b11e8c96c21d085e5208cb93bf4edfe4f5da4605d5b2c5b",
+    "44_multifamily_replication_start_26Dec2026/scripts/collect44.py": "abeefe5c60e04f9d663d6ade8ae631010b7b0e9a4f0f90f9624591d032112d0e",
+    "47_generated_verdicts_start_26Dec2026/results/phi.jsonl": "eb366fd4171f72746732f807e1147c7fcd07ff13ecc43460df4b15957f805b80",
+    "47_generated_verdicts_start_26Dec2026/results/phi.meta.json": "c2f82772dd490b8dbb069d8af5b1981e245e4e31fbe6a66c365b7eee9518f175",
+    "47_generated_verdicts_start_26Dec2026/results/qwen.jsonl": "112309cf0a61ef842825e40c0c0e8266bd3b316736d5fddaef1d5a33577e46f0",
+    "47_generated_verdicts_start_26Dec2026/results/qwen.meta.json": "5fed553dd274b38ad87ebeffbf48e4628fb1e8b8e46034242d522c3fca680005",
+    "47_generated_verdicts_start_26Dec2026/results/smol.jsonl": "8cef4316703df0c7d570f0735b07ad6c48eb6dbf042668d7f7e9cf3edd08b48d",
+    "47_generated_verdicts_start_26Dec2026/results/smol.meta.json": "4308ee139955967469d3d8445966455ee517f12fae8d1310b76d73bd55088943",
+    "47_generated_verdicts_start_26Dec2026/scripts/collect47.py": "9ae541ef12e9e49a0d09b02ca75c03211a7c724aba98e01d60ebf90db1402f22"
+  },
+  "verdict": "inconclusive"
+}
