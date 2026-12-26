@@ -1,4 +1,6 @@
-# Correlation Is Not Trust: LLM Judges That Match Human Ratings Still Fail Axiomatic Properties (as of 2026-12-23)
+# Correlation Is Not Trust: LLM Judges That Match Human Ratings Still Fail Axiomatic Properties (as of 12-25-2026)
+
+As of 12-25-2026, [Experiment 34](experiments/34_matched_decision_loss_and_judge_selection_start_25Dec2026/RESULTS.md) tests whether human agreement predicts decisions under the same loss, on the same prompts.
 
 **Main question being de-risked:** Do judge LLMs and judge agents that match or outperform human raters on proper scores (`RPS`, `CE`), the distribution distance `TVD`, or rank correlation still fail foundational axiomatic trust properties—and are human rater pools themselves consistent enough to serve as the sole validation target?
 
