@@ -9,7 +9,7 @@
 - updated: 2026-12-26T01:30:00-06:00
 - branch: main. Experiments 37 through 43 complete. [Review record](experiments/37_fresh_human_preferences_start_25Dec2026/review/ICML_READINESS.md) supersedes the earlier status. Codex Vals, Gemini and Grok all opposed the reviewed version b899541. Claude was withheld per the ongoing hold. The fourth seat is missing. The corrections and 43 have deterministic checks but no new review votes.
 - [Experiment 43](experiments/43_counterbalanced_choices_start_26Dec2026/RESULTS.md) finished with 528/528 valid judgments after two retries. Qwen chose B 330/384 times. No clear policy gain. The machine released the model. No new spend or submission.
-- 22B remains pending, with 196/279 rows per model. Registry checks now verify exact probe membership and metadata. See [current evidence](docs/STATE_OF_EVIDENCE.md) and [remaining work](NEXT.md).
+- 22B initially had 196/279 rows per model. Qwen reached 279/279 at 13:09 CST. Registry checks now verify exact probe membership and metadata. See [current evidence](docs/STATE_OF_EVIDENCE.md) and [remaining work](NEXT.md).
 
 ## Codex (12-25-2026, separate preference labels)
 - updated: 2026-12-25T22:05:00-06:00
@@ -31,7 +31,7 @@
 ## antigravity (2026-12-25 Bulletproof Wave: Exp 25 Panel B fix, Exp 22B bug subset only, Exp 32 6-Family Direct-API T=0 + Clean Mixed-Batch + 10/76 Adjudication)
 - updated: 2026-12-25
 - branch: main
-- Exp 22B (corrected 12-26-2026). Pending with 196/279 rows on each judge. Only the bug comparison is complete here. Specifically, under `RUBRIC_ENTAIL_GATE`, unnamed `V_bug` stays `70.3%` (`26/37`, `gpt-6-astra`), `67.6%` (`25/37`, `claude-opus-5-5`), and `73.0%` (`27/37`, `Qwen3.6-27B`).
+- Exp 22B (corrected 12-26-2026). Pending with 196/279 rows per frontier judge and 279/279 on Qwen. Specifically, under `RUBRIC_ENTAIL_GATE`, unnamed `V_bug` stays `70.3%` (`26/37`, `gpt-6-astra`), `67.6%` (`25/37`, `claude-opus-5-5`), and `73.0%` (`27/37`, `Qwen3.6-27B`).
 - exp32_clean_multifamily_adj: COMPLETE (`H32A` SUPPORTED, `H32B` SUPPORTED `3/4`, `H32C` adjudicated, `pytest` `2/2` PASS): clean mixed-batch verbatim rubric confirms `V_nat_ge=24.4%`/`36.8%`; direct-API `vLLM T=0` (`V_rep=0.000`) across 4 open-weight families confirms `3/4` beat `CONST_train` on `RPS` yet fail `V_contradict` (`42.7–54.5%`), `V_nat_ge` (`42.5–59.8%`), & `V_ord` (`22–65.5%`); `10/76` adjudication finds `5/10` confirmed `H2` human errors, `2/10` shared frontier errors, `3/10` ambiguous ties (clean audited PW inv `3.8%` Opus, `10.1%` Astra).
 
 ## antigravity (2026-12-25 Exp 31A Zero-Synthetic-Mutation Natural HelpSteer2 Pairs `2/2` Frontier + ICML-27 dual PDFs)

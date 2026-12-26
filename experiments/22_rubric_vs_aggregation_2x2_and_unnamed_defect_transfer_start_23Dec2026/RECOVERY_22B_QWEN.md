@@ -19,3 +19,7 @@ Use the same rubric and sampling function, temperature 0.6, top-p 0.95, thinking
 The first server start stopped before inference. The operating system denied inspection of the child process's open files. The revised launcher uses a private Unix socket, checks the server PID and owner through Linux peer credentials before sending any bytes, and still requires API authentication. The loopback URL in the frozen request builder now serves only as an internal handle for the Unix transport. The GPU placement was devices 4 through 8. The request plan and attempt accounting remain unchanged.
 
 The second startup reached the vLLM engine but its internal RPC path exceeded the Linux socket limit. Use the same short, owner-only temporary directory for internal sockets. Again zero inference attempts were reserved.
+
+## Completed 12-26-2026 at 13:09 CST
+
+The third launch executed 26/26 new batches, all on their first attempt. The 52 journal entries comprise 26 reservations and 26 accepted responses. The launcher exited successfully. The eight-column export matched the final server receipt, SHA-256 `dce783c018fc94a58ebc5af177dc908a3c11a6c1c2e96cd8d2236d1dcefdb1e2`. Converting CRLF to LF for Git gave `f40c51dd7d31c60a3eca1aed6a8a6e80b6e35cde3370070bef58173456e32ff6`. No scores or IDs changed. The [replay](results/part_b_completion_12-26-2026.json) checks the counts and all task intervals against a second implementation. See [results](results.md).

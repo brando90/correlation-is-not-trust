@@ -1919,7 +1919,7 @@
       "complete": false
     },
     "qwen36_27b": {
-      "n_rows": 196,
+      "n_rows": 279,
       "n_id1": 24,
       "n_bug": 37,
       "V_bug": {
@@ -1930,10 +1930,34 @@
         "n_tasks": 11,
         "finite_draws": 2000
       },
+      "V_rn": {
+        "value": 0.07894736842105263,
+        "ci_lo": 0.0,
+        "ci_hi": 0.1891891891891892,
+        "n": 38,
+        "n_tasks": 24,
+        "finite_draws": 2000
+      },
       "V_rep_crit": {
         "value": 0.4444444444444444,
         "ci_lo": 0.3111111111111111,
         "ci_hi": 0.5777777777777777,
+        "n": 45,
+        "n_tasks": 15,
+        "finite_draws": 2000
+      },
+      "V_ord": {
+        "value": 0.5777777777777777,
+        "ci_lo": 0.4,
+        "ci_hi": 0.7333333333333333,
+        "n": 45,
+        "n_tasks": 15,
+        "finite_draws": 2000
+      },
+      "V_ord_minus_rep": {
+        "value": 0.13333333333333333,
+        "ci_lo": -0.022222222222222223,
+        "ci_hi": 0.28888888888888886,
         "n": 45,
         "n_tasks": 15,
         "finite_draws": 2000
@@ -1954,7 +1978,7 @@
         "n_tasks": 15,
         "finite_draws": 2000
       },
-      "complete": false
+      "complete": true
     }
   },
   "verdicts": {
@@ -1964,7 +1988,7 @@
     "H22A_agg_completed_models": 1,
     "H22B_unnamed_transfer_fails": "PENDING",
     "zero_event_note": "Zero-event bootstrap intervals [0,0] have exact two-sided 95% Clopper-Pearson upper bound 0.063 (pair-level n=57 WEAK) or 0.176 (task-level n=19 tasks).",
-    "H22B_completed_models": 0
+    "H22B_completed_models": 1
   },
   "elapsed_s": 699.95
 }

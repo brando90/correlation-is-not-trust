@@ -1,0 +1,474 @@
+{
+  "seed": 20261223,
+  "B": 2000,
+  "part_b_unnamed_transfer": {
+    "astra_codex": {
+      "n_rows": 196,
+      "n_id1": 24,
+      "n_bug": 37,
+      "V_bug": {
+        "value": 0.7027027027027027,
+        "ci_lo": 0.42416267942583735,
+        "ci_hi": 0.9302325581395349,
+        "n": 37,
+        "n_tasks": 11,
+        "finite_draws": 2000
+      },
+      "V_rep_crit": {
+        "value": 0.06666666666666667,
+        "ci_lo": 0.0,
+        "ci_hi": 0.13333333333333333,
+        "n": 45,
+        "n_tasks": 15,
+        "finite_draws": 2000
+      },
+      "V_verb_crit": {
+        "value": 0.08888888888888889,
+        "ci_lo": 0.0,
+        "ci_hi": 0.2,
+        "n": 45,
+        "n_tasks": 15,
+        "finite_draws": 2000
+      },
+      "V_verb_minus_rep": {
+        "value": 0.022222222222222223,
+        "ci_lo": 0.0,
+        "ci_hi": 0.06666666666666667,
+        "n": 45,
+        "n_tasks": 15,
+        "finite_draws": 2000
+      },
+      "complete": false
+    },
+    "opus55_claude": {
+      "n_rows": 196,
+      "n_id1": 24,
+      "n_bug": 37,
+      "V_bug": {
+        "value": 0.6756756756756757,
+        "ci_lo": 0.3888888888888889,
+        "ci_hi": 0.9090909090909091,
+        "n": 37,
+        "n_tasks": 11,
+        "finite_draws": 2000
+      },
+      "V_rep_crit": {
+        "value": 0.13333333333333333,
+        "ci_lo": 0.022222222222222223,
+        "ci_hi": 0.26666666666666666,
+        "n": 45,
+        "n_tasks": 15,
+        "finite_draws": 2000
+      },
+      "V_verb_crit": {
+        "value": 0.15555555555555556,
+        "ci_lo": 0.06666666666666667,
+        "ci_hi": 0.26666666666666666,
+        "n": 45,
+        "n_tasks": 15,
+        "finite_draws": 2000
+      },
+      "V_verb_minus_rep": {
+        "value": 0.022222222222222223,
+        "ci_lo": -0.15555555555555556,
+        "ci_hi": 0.17777777777777778,
+        "n": 45,
+        "n_tasks": 15,
+        "finite_draws": 2000
+      },
+      "complete": false
+    },
+    "qwen36_27b": {
+      "n_rows": 279,
+      "n_id1": 24,
+      "n_bug": 37,
+      "V_bug": {
+        "value": 0.7297297297297297,
+        "ci_lo": 0.56,
+        "ci_hi": 0.875,
+        "n": 37,
+        "n_tasks": 11,
+        "finite_draws": 2000
+      },
+      "V_rn": {
+        "value": 0.07894736842105263,
+        "ci_lo": 0.0,
+        "ci_hi": 0.1891891891891892,
+        "n": 38,
+        "n_tasks": 24,
+        "finite_draws": 2000
+      },
+      "V_rep_crit": {
+        "value": 0.4444444444444444,
+        "ci_lo": 0.3111111111111111,
+        "ci_hi": 0.5777777777777777,
+        "n": 45,
+        "n_tasks": 15,
+        "finite_draws": 2000
+      },
+      "V_ord": {
+        "value": 0.5777777777777777,
+        "ci_lo": 0.4,
+        "ci_hi": 0.7333333333333333,
+        "n": 45,
+        "n_tasks": 15,
+        "finite_draws": 2000
+      },
+      "V_ord_minus_rep": {
+        "value": 0.13333333333333333,
+        "ci_lo": -0.022222222222222223,
+        "ci_hi": 0.28888888888888886,
+        "n": 45,
+        "n_tasks": 15,
+        "finite_draws": 2000
+      },
+      "V_verb_crit": {
+        "value": 0.4888888888888889,
+        "ci_lo": 0.35555555555555557,
+        "ci_hi": 0.6222222222222222,
+        "n": 45,
+        "n_tasks": 15,
+        "finite_draws": 2000
+      },
+      "V_verb_minus_rep": {
+        "value": 0.044444444444444446,
+        "ci_lo": -0.08888888888888889,
+        "ci_hi": 0.17777777777777778,
+        "n": 45,
+        "n_tasks": 15,
+        "finite_draws": 2000
+      },
+      "complete": true
+    }
+  },
+  "audit": {
+    "astra_codex": {
+      "batches": 40,
+      "recovered_rows": 0,
+      "signed_sums": {
+        "V_bug": 26,
+        "V_rep_crit": 3,
+        "V_verb_crit": 4,
+        "V_verb_minus_rep": 1
+      },
+      "sha256": {
+        "scores_astra_codex_unnamed_entail.csv": "3170cb8e6419cabbffac4660d1efa6833e73d1b9cfd447903965f38e04d978d4"
+      },
+      "descriptive_h1": {
+        "V_bug": {
+          "h1_full_sum": 31,
+          "h1_full": {
+            "n": 37,
+            "n_tasks": 11,
+            "value": 0.8378378378378378,
+            "ci_lo": 0.5881845841784991,
+            "ci_hi": 1.0,
+            "finite_draws": 2000
+          },
+          "entail_matched_sum": 26,
+          "h1_matched_sum": 31,
+          "matched_entail_minus_h1": {
+            "n": 37,
+            "n_tasks": 11,
+            "value": -0.13513513513513514,
+            "ci_lo": -0.32358071135430916,
+            "ci_hi": 0.0,
+            "finite_draws": 2000
+          }
+        },
+        "V_rn": {
+          "h1_full_sum": 0,
+          "h1_full": {
+            "n": 38,
+            "n_tasks": 24,
+            "value": 0.0,
+            "ci_lo": 0.0,
+            "ci_hi": 0.0,
+            "finite_draws": 2000
+          }
+        },
+        "V_ord": {
+          "h1_full_sum": 7,
+          "h1_full": {
+            "n": 45,
+            "n_tasks": 15,
+            "value": 0.15555555555555556,
+            "ci_lo": 0.06666666666666667,
+            "ci_hi": 0.24444444444444444,
+            "finite_draws": 2000
+          }
+        },
+        "V_verb_crit": {
+          "h1_full_sum": 1,
+          "h1_full": {
+            "n": 45,
+            "n_tasks": 15,
+            "value": 0.022222222222222223,
+            "ci_lo": 0.0,
+            "ci_hi": 0.06666666666666667,
+            "finite_draws": 2000
+          },
+          "entail_matched_sum": 4,
+          "h1_matched_sum": 1,
+          "matched_entail_minus_h1": {
+            "n": 45,
+            "n_tasks": 15,
+            "value": 0.06666666666666667,
+            "ci_lo": 0.0,
+            "ci_hi": 0.17777777777777778,
+            "finite_draws": 2000
+          }
+        },
+        "V_rep_crit": {
+          "h1_full_sum": 3,
+          "h1_full": {
+            "n": 45,
+            "n_tasks": 15,
+            "value": 0.06666666666666667,
+            "ci_lo": 0.0,
+            "ci_hi": 0.13333333333333333,
+            "finite_draws": 2000
+          },
+          "entail_matched_sum": 3,
+          "h1_matched_sum": 3,
+          "matched_entail_minus_h1": {
+            "n": 45,
+            "n_tasks": 15,
+            "value": 0.0,
+            "ci_lo": -0.06666666666666667,
+            "ci_hi": 0.06666666666666667,
+            "finite_draws": 2000
+          }
+        }
+      }
+    },
+    "opus55_claude": {
+      "batches": 40,
+      "recovered_rows": 0,
+      "signed_sums": {
+        "V_bug": 25,
+        "V_rep_crit": 6,
+        "V_verb_crit": 7,
+        "V_verb_minus_rep": 1
+      },
+      "sha256": {
+        "scores_opus55_claude_unnamed_entail.csv": "eae18ae80aecc064eb4c5e71ec3210506291711f71ff1f469b51db5aeb7edb70"
+      },
+      "descriptive_h1": {
+        "V_bug": {
+          "h1_full_sum": 17,
+          "h1_full": {
+            "n": 34,
+            "n_tasks": 10,
+            "value": 0.5,
+            "ci_lo": 0.22580645161290322,
+            "ci_hi": 0.757715311004784,
+            "finite_draws": 2000
+          },
+          "entail_matched_sum": 24,
+          "h1_matched_sum": 17,
+          "matched_entail_minus_h1": {
+            "n": 34,
+            "n_tasks": 10,
+            "value": 0.20588235294117646,
+            "ci_lo": 0.02702702702702703,
+            "ci_hi": 0.42105263157894735,
+            "finite_draws": 2000
+          }
+        },
+        "V_rn": {
+          "h1_full_sum": 0,
+          "h1_full": {
+            "n": 35,
+            "n_tasks": 22,
+            "value": 0.0,
+            "ci_lo": 0.0,
+            "ci_hi": 0.0,
+            "finite_draws": 2000
+          }
+        },
+        "V_ord": {
+          "h1_full_sum": 11,
+          "h1_full": {
+            "n": 45,
+            "n_tasks": 15,
+            "value": 0.24444444444444444,
+            "ci_lo": 0.1111111111111111,
+            "ci_hi": 0.4,
+            "finite_draws": 2000
+          }
+        },
+        "V_verb_crit": {
+          "h1_full_sum": 9,
+          "h1_full": {
+            "n": 45,
+            "n_tasks": 15,
+            "value": 0.2,
+            "ci_lo": 0.1111111111111111,
+            "ci_hi": 0.3111111111111111,
+            "finite_draws": 2000
+          },
+          "entail_matched_sum": 7,
+          "h1_matched_sum": 9,
+          "matched_entail_minus_h1": {
+            "n": 45,
+            "n_tasks": 15,
+            "value": -0.044444444444444446,
+            "ci_lo": -0.17777777777777778,
+            "ci_hi": 0.08888888888888889,
+            "finite_draws": 2000
+          }
+        },
+        "V_rep_crit": {
+          "h1_full_sum": 9,
+          "h1_full": {
+            "n": 45,
+            "n_tasks": 15,
+            "value": 0.2,
+            "ci_lo": 0.1111111111111111,
+            "ci_hi": 0.3111111111111111,
+            "finite_draws": 2000
+          },
+          "entail_matched_sum": 6,
+          "h1_matched_sum": 9,
+          "matched_entail_minus_h1": {
+            "n": 45,
+            "n_tasks": 15,
+            "value": -0.06666666666666667,
+            "ci_lo": -0.2222222222222222,
+            "ci_hi": 0.08888888888888889,
+            "finite_draws": 2000
+          }
+        }
+      }
+    },
+    "qwen36_27b": {
+      "batches": 66,
+      "recovered_rows": 83,
+      "signed_sums": {
+        "V_bug": 27,
+        "V_rn": 3,
+        "V_rep_crit": 20,
+        "V_ord": 26,
+        "V_verb_crit": 22,
+        "V_ord_minus_rep": 6,
+        "V_verb_minus_rep": 2
+      },
+      "sha256": {
+        "scores_qwen36_27b_unnamed_entail.csv": "3f0b2d83c088e55bf7aa9241efe9a701881f981c01453773a634112f84a453f9",
+        "scores_qwen36_27b_unnamed_entail_completion.csv": "f40c51dd7d31c60a3eca1aed6a8a6e80b6e35cde3370070bef58173456e32ff6"
+      },
+      "descriptive_h1": {
+        "V_bug": {
+          "h1_full_sum": 28,
+          "h1_full": {
+            "n": 37,
+            "n_tasks": 11,
+            "value": 0.7567567567567568,
+            "ci_lo": 0.6176470588235294,
+            "ci_hi": 0.8947368421052632,
+            "finite_draws": 2000
+          },
+          "entail_matched_sum": 27,
+          "h1_matched_sum": 28,
+          "matched_entail_minus_h1": {
+            "n": 37,
+            "n_tasks": 11,
+            "value": -0.02702702702702703,
+            "ci_lo": -0.16678571428571426,
+            "ci_hi": 0.12202743902438982,
+            "finite_draws": 2000
+          }
+        },
+        "V_rn": {
+          "h1_full_sum": 0,
+          "h1_full": {
+            "n": 38,
+            "n_tasks": 24,
+            "value": 0.0,
+            "ci_lo": 0.0,
+            "ci_hi": 0.0,
+            "finite_draws": 2000
+          },
+          "entail_matched_sum": 3,
+          "h1_matched_sum": 0,
+          "matched_entail_minus_h1": {
+            "n": 38,
+            "n_tasks": 24,
+            "value": 0.07894736842105263,
+            "ci_lo": 0.0,
+            "ci_hi": 0.1891891891891892,
+            "finite_draws": 2000
+          }
+        },
+        "V_ord": {
+          "h1_full_sum": 18,
+          "h1_full": {
+            "n": 45,
+            "n_tasks": 15,
+            "value": 0.4,
+            "ci_lo": 0.24444444444444444,
+            "ci_hi": 0.5777777777777777,
+            "finite_draws": 2000
+          },
+          "entail_matched_sum": 26,
+          "h1_matched_sum": 18,
+          "matched_entail_minus_h1": {
+            "n": 45,
+            "n_tasks": 15,
+            "value": 0.17777777777777778,
+            "ci_lo": -0.044444444444444446,
+            "ci_hi": 0.4,
+            "finite_draws": 2000
+          }
+        },
+        "V_verb_crit": {
+          "h1_full_sum": 7,
+          "h1_full": {
+            "n": 45,
+            "n_tasks": 15,
+            "value": 0.15555555555555556,
+            "ci_lo": 0.06666666666666667,
+            "ci_hi": 0.26666666666666666,
+            "finite_draws": 2000
+          },
+          "entail_matched_sum": 22,
+          "h1_matched_sum": 7,
+          "matched_entail_minus_h1": {
+            "n": 45,
+            "n_tasks": 15,
+            "value": 0.3333333333333333,
+            "ci_lo": 0.17777777777777778,
+            "ci_hi": 0.5111111111111111,
+            "finite_draws": 2000
+          }
+        },
+        "V_rep_crit": {
+          "h1_full_sum": 0,
+          "h1_full": {
+            "n": 45,
+            "n_tasks": 15,
+            "value": 0.0,
+            "ci_lo": 0.0,
+            "ci_hi": 0.0,
+            "finite_draws": 2000
+          },
+          "entail_matched_sum": 20,
+          "h1_matched_sum": 0,
+          "matched_entail_minus_h1": {
+            "n": 45,
+            "n_tasks": 15,
+            "value": 0.4444444444444444,
+            "ci_lo": 0.3111111111111111,
+            "ci_hi": 0.5777777777777777,
+            "finite_draws": 2000
+          }
+        }
+      }
+    }
+  },
+  "verdicts": {
+    "H22B_completed_models": 1,
+    "H22B_unnamed_transfer_fails": "PENDING"
+  }
+}

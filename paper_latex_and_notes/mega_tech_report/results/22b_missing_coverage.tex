@@ -1,0 +1,21 @@
+%% title: Completing the unnamed probes for Qwen (12-26-2026)
+%% result-date: 12-26-2026
+%% result-time: 13:09
+%% experiment: 22_rubric_vs_aggregation_2x2_and_unnamed_defect_transfer_start_23Dec2026
+%% headline: One judge now covers the entire rubric transfer test. Two are required.
+
+The original builder omitted 38 renamings and 45 order controls. We recovered only these 83 ratings for Qwen3.6-27B with local vLLM in 26 new batches. Qwen now has all 279 ratings. GPT-6 Astra through Codex and Claude Opus 5.5 through Claude Code each have 196.
+
+\begin{tabular}{lrr}
+\hline
+Change in score & Count & Percent [95\% interval] \\
+\hline
+Renaming & 3/38 & 7.89 [0.00, 18.92] \\
+Reversing the batch & 26/45 & 57.78 [40.00, 73.33] \\
+Original repeat & 20/45 & 44.44 [31.11, 57.78] \\
+\hline
+\end{tabular}
+
+Reversal exceeded repetition by 13.33 percentage points $[-2.22,28.89]$ under 2,000 paired task resamples. The new run changed the serving version, hardware and seeds. The difference cannot identify an order effect. None of the 27/37 maximum-score ties on defective implementations came from the new batches.
+
+\href{https://github.com/brando90/correlation-is-not-trust/blob/main/experiments/22_rubric_vs_aggregation_2x2_and_unnamed_defect_transfer_start_23Dec2026/results.md}{Experiment record and reconstruction}
