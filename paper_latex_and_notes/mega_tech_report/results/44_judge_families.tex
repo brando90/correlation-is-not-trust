@@ -1,0 +1,23 @@
+%% title: Changing field names across three judge families (12-26-2026)
+%% result-date: 12-26-2026
+%% result-time: 12:10
+%% experiment: 44_multifamily_replication_start_26Dec2026
+%% headline: Two judges improved on a constant rating forecast and changed winners hundreds of times.
+
+We held text positions fixed and exchanged A and B on 200 new HelpSteer2 prompts in four layouts each. All three Instruct checkpoints used Transformers 4.55.4 and a restricted next token in bfloat16. Exact repeats were separate forward passes. Excess changes are percentage points, with simultaneous 95 percent intervals across six contrasts from 20,000 prompt draws.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\hline
+Judge & Relabel / 800 & Repeat / 200 & Excess \\
+\hline
+Qwen2.5 3B & 317 & 0 & 39.63 [34.63, 44.88] \\
+Phi 3.5 Mini & 498 & 0 & 62.25 [56.79, 67.50] \\
+SmolLM2 1.7B & 477 & 7 & 56.13 [49.50, 62.50] \\
+\hline
+\end{tabular}
+\end{center}
+
+After fitting on 64 separate prompts, ranked probability score gains against the constant on the same test set were 0.0181 [0.0024, 0.0340], 0.0113 [0.0013, 0.0228] and 0.0021 [\(-0.0009\), 0.0053]. The third interval includes zero. No judge showed clear superiority for comparing tied ratings over choosing the longer answer on ties.
+
+See the \href{https://github.com/brando90/correlation-is-not-trust/blob/main/experiments/44_multifamily_replication_start_26Dec2026/RESULTS.md}{results and protocol} and \href{https://docs.google.com/document/d/1mJ1CGWzhM8NUXrMib4TMtsSoX4aaaw8-EJ6TgoQuM3w/edit}{companion tables}.

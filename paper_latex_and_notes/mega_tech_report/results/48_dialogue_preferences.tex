@@ -1,0 +1,13 @@
+%% title: Transfer to 800 dialogues from a second source (12-26-2026)
+%% result-date: 12-26-2026
+%% result-time: 12:22
+%% experiment: 48_transfer_to_dialogues_start_26Dec2026
+%% headline: Two comparison orders beat one, but two expected ratings achieved similar error.
+
+We fixed an equal-weight panel of Qwen2.5 3B, Phi 3.5 Mini and SmolLM2 1.7B through Transformers 4.55.4. The separate Helpful Base test used 800 distinct first turns and 400 assignments of the chosen answer to each position. All 14,400 requests completed. Intervals below are simultaneous over three primary contrasts in 20,000 paired dialogue resamples.
+
+Relabeling produced 38.00 points [35.63, 40.46] more winner changes than identical repetition. Orienting the two opposite-order logit differences toward the same response before averaging reduced error from 39.08 to 36.08 percent, a gain of 3.00 points [1.44, 4.58]. Comparing ties gained \(-0.17\) points \([-2.88,2.52]\) over choosing the longer response on ties.
+
+The two-order policy used 1,600 calls per judge versus 800 for direct comparison. Two expected ratings cost 1,600 calls and gave 35.58 percent error. The margin rule minus the rating rule was 0.50 points \([-1.52,2.50]\), a marginal interval. The study tests published choices, not human rating forecasts.
+
+See the \href{https://github.com/brando90/correlation-is-not-trust/blob/main/experiments/48_transfer_to_dialogues_start_26Dec2026/RESULTS.md}{results and protocol} and \href{https://docs.google.com/document/d/1mJ1CGWzhM8NUXrMib4TMtsSoX4aaaw8-EJ6TgoQuM3w/edit}{companion tables}.

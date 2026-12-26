@@ -45,6 +45,12 @@
 41 & 12-25-2026 & 39 & The choice of judge depended on the development criterion and sample. \\
 42 & 12-25-2026 & 42 & Answers differed on 274 of 400 presentations across two layouts. B was still chosen 73 percent of the time in first position. \\
 43 & 12-26-2026 & 43 & Qwen chose B in 330/384 interleaved comparisons on 48 unused prompts. Comparing ties had no clear benefit. \\
+44 & 12-26-2026 & 45 & The gain over a matched random allocation was uncertain after multiplicity adjustment. \\
+45 & 12-26-2026 & 46 & Ratings beat the majority of the remaining votes, contrary to our prediction. \\
+46 & 12-26-2026 & 44 & Two judges improved on a constant rating forecast and changed winners hundreds of times. \\
+47 & 12-26-2026 & 47 & Qwen switched on 312 of 800 label exchanges. Most Phi answers did not meet the one-letter rule. \\
+48 & 12-26-2026 & 48 & Two comparison orders beat one, but two expected ratings achieved similar error. \\
+49 & 12-26-2026 & 49 & None of 400 primary Phi continuations passed the same one-letter parser. \\
 \bottomrule
 \end{longtable}
 
@@ -262,3 +268,33 @@
 \section{What happens when the instruction and allowed choices also change? (12-26-2026)}
 \ResultMeta{43}{43}{12-26-2026 01:26}{43_counterbalanced_choices_start_26Dec2026}
 \input{results/43_counterbalanced_choices}
+
+\clearpage
+\section{How should a system spend a limited comparison budget? (12-26-2026)}
+\ResultMeta{44}{45}{12-26-2026 11:53}{45_matched_comparison_budgets_start_26Dec2026}
+\input{results/45_uniform_comparison_budget}
+
+\clearpage
+\section{Can a human rating predict another preference vote? (12-26-2026)}
+\ResultMeta{45}{46}{12-26-2026 11:53}{46_held_out_human_preference_votes_start_26Dec2026}
+\input{results/46_individual_human_votes}
+
+\clearpage
+\section{Changing field names across three judge families (12-26-2026)}
+\ResultMeta{46}{44}{12-26-2026 12:10}{44_multifamily_replication_start_26Dec2026}
+\input{results/44_judge_families}
+
+\clearpage
+\section{Do choices still change under unrestricted generation? (12-26-2026)}
+\ResultMeta{47}{47}{12-26-2026 12:22}{47_generated_verdicts_start_26Dec2026}
+\input{results/47_generated_letters}
+
+\clearpage
+\section{Transfer to 800 dialogues from a second source (12-26-2026)}
+\ResultMeta{48}{48}{12-26-2026 12:22}{48_transfer_to_dialogues_start_26Dec2026}
+\input{results/48_dialogue_preferences}
+
+\clearpage
+\section{Did an answer prefix improve readability? (12-26-2026)}
+\ResultMeta{49}{49}{12-26-2026 12:22}{49_verdict_prefix_start_26Dec2026}
+\input{results/49_prefilled_answer}

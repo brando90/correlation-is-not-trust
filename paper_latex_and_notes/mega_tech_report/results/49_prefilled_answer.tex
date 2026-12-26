@@ -1,0 +1,11 @@
+%% title: Did an answer prefix improve readability? (12-26-2026)
+%% result-date: 12-26-2026
+%% result-time: 12:22
+%% experiment: 49_verdict_prefix_start_26Dec2026
+%% headline: None of 400 primary Phi continuations passed the same one-letter parser.
+
+We chose Phi 3.5 Mini after its low parse rate in Experiment 47 and registered a separate intervention on two matched layouts. We added \texttt{Final answer:} to its assistant turn before greedy generation in Transformers 4.55.4. All 600 requests including repeats reached 16 tokens. Zero of 400 main calls passed, versus 21 in the original layouts.
+
+The paired change was \(-5.25\) points \([-8.25,-2.75]\) using 20,000 whole-prompt draws. We predicted an improvement of at least 20 points. No conclusion about winner accuracy is possible. Earlier decisions and missingness counts remain unchanged.
+
+See the \href{https://github.com/brando90/correlation-is-not-trust/blob/main/experiments/49_verdict_prefix_start_26Dec2026/RESULTS.md}{results and protocol} and \href{https://docs.google.com/document/d/1mJ1CGWzhM8NUXrMib4TMtsSoX4aaaw8-EJ6TgoQuM3w/edit}{companion tables}.
