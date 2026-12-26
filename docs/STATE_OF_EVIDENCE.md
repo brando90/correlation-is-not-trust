@@ -4,6 +4,14 @@
 
 As of 12-25-2026. The evidence supports a distinction between predicting ratings and making correct decisions. It does not establish that choosing a judge by an audit generally improves decisions. The newest corrections below supersede earlier interpretations.
 
+## Fresh judgments of imperfect answers (12-25-2026)
+
+[Experiment 37](../experiments/37_fresh_human_preferences_start_25Dec2026/RESULTS.md) completed all 1,056 calls under Qwen3.5 9B Q4_K_M via Ollama and 528 scalar predictions from DeBERTa via Transformers. On 200 new held-out HelpSteer2-Preference prompts, Qwen RPS improved on the empirical development constant by 0.0132 [0.0072, 0.0192]. Its scores tied on 103 pairs and strictly preferred the rejected answer on 15. It chose B 364/400 times and changed answers on 164/200 prompts when we reversed the options.
+
+Expected error was 33.25% [29.00%, 37.50%] for scores, 45.00% [42.00%, 47.75%] for always comparing and 31.00% [26.50%, 35.50%] for comparing ties. The last policy reduced error by 14.00 points [9.75, 18.25] versus always comparing, but only 2.25 [0.00, 4.50] versus scores. Starting from scratch it also costs more calls. The label preference makes this a weak direct comparison baseline.
+
+[Experiment 39](../experiments/39_judge_selection_uncertainty_start_25Dec2026/RESULTS.md) found that selecting by lowest development choice error increased test error by 13.25 points [5.00, 21.50] versus selecting by either correlation or RPS when choices were fixed. Reselecting within 2,000 draws gave [0.00, 20.25] for each comparison. The result is inconclusive, conditional on the two candidates.
+
 ## Stability of answers and abstentions (12-25-2026)
 
 [Experiment 41](../experiments/41_abstention_and_order_start_25Dec2026/RESULTS.md) found that GPT-6 Astra via Codex and Opus 5.5 via Claude Code changed no jointly accepted ratings (0/65 DICES, 0/59 HelpSteer2). The decision to answer changed on 19/100 [10%, 29%] and 22/100 [14%, 31%] after reversing each batch. Output changes exceeded ordinary repetition by 9 points [−1, 20] and 0 points [−8, 9]. Both contrasts are inconclusive. The intervals resample 20 five-item batches per domain.
@@ -18,7 +26,7 @@ As of 12-25-2026. The evidence supports a distinction between predicting ratings
 
 Across 86 matched human labels out of 87, the lower-rated answer won 1/86 [0.03%, 6.31%]. Both judges changed with order there. Substituting aggregate preferences leaves expected error unchanged on the common subset, 19.77% [11.63%, 28.49%] for Astra (86 pairs) and 15.29% [8.24%, 22.94%] for Opus (85 pairs).
 
-[Experiment 37](../experiments/37_fresh_human_preferences_start_25Dec2026/RESULTS.md) is running on 264 other prompt pairs. [Experiment 39](../experiments/39_judge_selection_uncertainty_start_25Dec2026/PREREG.md) uses the same numerical panel to measure selection uncertainty. Neither is evidence until the outcomes are checked.
+The separate fresh prompt and selection results appear above.
 
 ## Matched tests and changed conclusions (12-25-2026)
 
