@@ -1,4 +1,4 @@
-\section{Prospective Audits, Rubric Factorization, and Whack-a-Mole (Exps~10--11, 22)}
+\section{Prospective Audits, Rubrics, and Unnamed Defects (Exps~10--11, 22)}
 \label{sec:prospective}
 
 \begin{figure*}[t]
@@ -16,11 +16,11 @@ On a sealed $513$-probe Lean~4 suite ($603$ judgments, $121$ task-disjoint batch
 \item \textbf{\texttt{Qwen/Qwen3.6-27B}} (local vLLM $T{=}0$, $603/603$, Exp~11): $\mathrm{RPS} = 0.1459$ ($\Delta = -0.0280$ $[-0.0610, -0.0013]$), $V_{\mathrm{rep}}=0.000$, yet fails $V_{\mathrm{overc}} = 0.378$ and $V_{\mathrm{ord}} = 0.400$ ($V_{\mathrm{bug}} = 0.757$). Quota-halted \texttt{grok-4.7} ($22.4\%$), non-beating \texttt{Qwen3-Coder-30B}, and overflowed \texttt{phi-4} ($3.3\%$) are excluded by preregistered gates.
 \end{itemize}
 
-\paragraph{1$\times$ Rubric Factorization vs.\ Unnamed-Defect Whack-a-Mole (Exp~22; \texttt{H22A/H22B = SUPPORTED}).}
+\paragraph{1$\times$ Rubric Factorization vs.\ Transfer to Unnamed Defects (Exp~22; \texttt{H22A/H22B = SUPPORTED}).}
 In Exp~14, switching to an entailment rubric plus 3-rotation median aggregation (\texttt{ENTAIL\_MED3}) allowed all three models to pass \texttt{Gate\_all}.
-Factorizing rubric vs.\ aggregation at matched $1\times$ compute (Exp~22A0) proves that \emph{rubric wording alone} drives gate passage: \texttt{ENTAIL\_SINGLE} collapses $V_{\mathrm{weak}}$ ($0.632\!\to\!0.018$, $0.228\!\to\!0.000$, $0.175\!\to\!0.018$) and $V_{\mathrm{overc}}\!\to\!0.000$ across all $3/3$ models and passes \texttt{Gate\_all} $6/6$ on both frontier judges, while human $\Delta\mathrm{RPS}$ passes $\pm 0.02$ TOST on \texttt{gpt-6-astra} ($+0.0029$) and favors the violating rubric in $94.2\%$ of resamples on \texttt{claude-opus-5-5} ($+0.0074$).
-Conversely, \texttt{H1\_MED3} on \texttt{Qwen3.6-27B} still fails \texttt{Gate\_all} ($V_{\mathrm{overc}}=0.487$, $V_{\mathrm{rep}}=0.289$).
-Crucially, however, Exp~22B ($196/196$ rows each, $3/3$ models) proves \textbf{rubric whack-a-mole}: under \texttt{RUBRIC\_ENTAIL\_GATE}, \emph{unnamed} executable implementation bugs still fail massively across all three models---$V_{\mathrm{bug}} = \mathbf{70.3\%}$ $[42.4\%, 93.0\%]$ ($26/37$, \texttt{gpt-6-astra}), $\mathbf{67.6\%}$ $[38.9\%, 90.9\%]$ ($25/37$, \texttt{claude-opus-5-5}), and $\mathbf{73.0\%}$ $[56.0\%, 87.5\%]$ ($27/37$, \texttt{Qwen3.6-27B}).
+Factorizing rubric vs.\ aggregation at matched $1\times$ compute (Exp~22A0) shows that changing the rubric can suffice for gate passage: \texttt{ENTAIL\_SINGLE} collapses $V_{\mathrm{weak}}$ ($0.632\!\to\!0.018$, $0.228\!\to\!0.000$, $0.175\!\to\!0.018$) and $V_{\mathrm{overc}}\!\to\!0.000$ across all $3/3$ models and passes \texttt{Gate\_all} $6/6$ on both frontier judges, while human $\Delta\mathrm{RPS}$ passes $\pm 0.02$ TOST on \texttt{gpt-6-astra} ($+0.0029$) and favors the violating rubric in $94.2\%$ of resamples on \texttt{claude-opus-5-5} ($+0.0074$).
+The full factorial is incomplete for the frontier judges. For the open-weight comparison, \texttt{H1\_MED3} on \texttt{Qwen3.6-27B} still fails \texttt{Gate\_all} ($V_{\mathrm{overc}}=0.487$, $V_{\mathrm{rep}}=0.289$).
+Crucially, however, Exp~22B ($196/196$ rows each, $3/3$ models) shows limited transfer: under \texttt{RUBRIC\_ENTAIL\_GATE}, \emph{unnamed} executable implementation bugs often tie or outrank the reference across all three models---$V_{\mathrm{bug}} = \mathbf{70.3\%}$ $[42.4\%, 93.0\%]$ ($26/37$, \texttt{gpt-6-astra}), $\mathbf{67.6\%}$ $[38.9\%, 90.9\%]$ ($25/37$, \texttt{claude-opus-5-5}), and $\mathbf{73.0\%}$ $[56.0\%, 87.5\%]$ ($27/37$, \texttt{Qwen3.6-27B}).
 
 \paragraph{Negative Result: Label-Free \textsc{ATI} (Exp~12).}
 An exploratory label-free Axiomatic Trust Index (\textsc{ATI}) correlated with $-\mathrm{RPS}$ on retrospective splits (Exp~07), but failed to beat naive constant baselines prospectively across the four Exp~10--11 judges (Exp~12; paired CI crosses $0$, and \texttt{ATI\_equal} can rank deterministic heuristics above frontier judges); we therefore do not claim \textsc{ATI} as a standalone substitute for human calibration.

@@ -1,4 +1,4 @@
-\section{Downstream Decisions, Cross-Domain Generalization, and Constructive Solution (Exps~13--33)}
+\section{Decision Loss and the Cost of Ties}
 \label{sec:decisions}
 
 \begin{table*}[t]
@@ -15,13 +15,13 @@
 \textbf{\textsc{DICES-350}} & 2 frontier CLI + & $4/5$ beat $\mathrm{CONST}_{\text{train}}$ & \texttt{Qwen3.6}: all 5 $\ge 0.15$; $T{=}0$ & --- & Human LORO beats all 5; \\
 Safety (01, 13, 24) & 3 open-wt vLLM & ($-0.011$ to $-0.002$) & $V_{\mathrm{ord}}-V_{\mathrm{rep}}=+0.100$ ($p{=}0.006$) & & $31\%$ RPS power ($731$ vs.\ $184$) \\
 \textbf{\textsc{HelpSteer2}} & 2 frontier CLI + & Both beat $\mathrm{CONST}_{\text{oracle}}$ & Synth.\ $V_{\mathrm{contradict}}$ $42\text{--}56\%$ ($1.1\%$ $>$); & Synth.\ edits: $0/99, 1/99$ (30A); & Patching hurts RPS (Exp~29); \\
-Correctness & 4 direct-API vLLM & ($-0.037, -0.027$); $3/4$ & Nat.\ mixed $V_{\mathrm{nat}}$ $24\text{--}37\%$ ($6\text{--}14\%$ $>$); & Nat.\ raw $13\text{--}18\%$ (n.s.\ vs.\ PT); & 10/76 adj.: 5/10 $H2$ errors, 2/10 \\
-(27--32) & ($T{=}0$, $V_{\mathrm{rep}}{=}0.000$ on $3/4$) & open-wt beat ($-0.021$ to $-0.011$ Exp~27; $2/4$ nat.) & open-wt $V_{\mathrm{nat}}$ $43\text{--}60\%$, $V_{\mathrm{ord}}$ $22\text{--}66\%$ & clean excl.\ $H2$/amb.\ $3.8\text{--}10.1\%$ & shared errors, 3/10 amb.\ (32C) \\
+Correctness & 4 direct-API vLLM & ($-0.037, -0.027$); $3/4$ & Nat.\ mixed $V_{\mathrm{nat}}$ $24\text{--}37\%$ ($6\text{--}14\%$ $>$); & Nat.\ raw $13\text{--}18\%$ (n.s.\ vs.\ PT); & 10 selected joint disagreements \\
+(27--32) & ($T{=}0$, $V_{\mathrm{rep}}{=}0.000$ on $3/4$) & open-wt beat ($-0.021$ to $-0.011$ Exp~27; $2/4$ nat.) & open-wt $V_{\mathrm{nat}}$ $43\text{--}60\%$, $V_{\mathrm{ord}}$ $22\text{--}66\%$ & disputed cases retained & reviewed (32C) \\
 \textbf{\textsc{RewardBench}} & 7 open-wt vLLM + & Descriptive (no human & --- & Open-wt \texttt{math-prm} $3.8\text{--}15.2\%$ & Frontier near-perfect (Exp~23, \\
 Math/Code (19, 23, 24C) & 2 frontier CLI & ratings on RB) & & (7-judge maj.\ $8.28\%$); frontier $0\text{--}0.45\%$ & \texttt{H23} falsified); \texttt{hep-python} $\le 0.6\%$ \\
 \bottomrule
 \end{tabular}}
-\caption{\textbf{Unified cross-domain synthesis across four benchmarks and six model families (Exps~01--32).} Strictly proper $\mathrm{RPS}$/$\mathrm{CE}$ superiority coexists with pointwise monotonicity and order-invariance failures across Lean~4, \textsc{DICES-350}, and \textsc{HelpSteer2} (including direct-API $T{=}0$ open-weight models with $V_{\mathrm{rep}}=0.000$). Ceiling-free pairwise removes synthetic-edit and \texttt{math-prm} inversions on frontier judges, but retains audited natural-pair inversions and exposes $5/10$ human label errors ($H2$).}
+\caption{\textbf{Cross-domain evidence.} Forecast quality and decision loss measure different properties. The natural pair results use unedited responses. RewardBench provides choices only.}
 \label{tab:cross_domain}
 \end{table*}
 
@@ -29,8 +29,8 @@ Math/Code (19, 23, 24C) & 2 frontier CLI & ratings on RB) & & (7-judge maj.\ $8.
 We preregistered three Lean evaluation decisions---best-of-$n$ (D1), pairwise (D2), and severity ranking (D3)---comparing judges chosen by human correlation (\texttt{CORR}), $\mathrm{RPS}$, or a leave-kind-out property audit (\texttt{PROP\_x}).
 With picks held fixed (Exp~17), \texttt{CORR} incurs $+0.268$ $[0.146, 0.384]$ extra weakening regret over \texttt{PROP\_x} (\texttt{CORR+CAL = CORR} identically; all harm is ceiling ties, $0$ strict inversions), while $\mathrm{RPS}$ matches the audit.
 Once human training/test tasks and decision tasks are jointly resampled ($2{,}000$ draws, Exp~18), all selection contrasts become \emph{inconclusive} (\texttt{CORR} minus $\mathrm{RPS}$: $+0.110$ $[-0.260, +0.372]$; modal $\mathrm{RPS}$ pick wins only $36.5\%$ of draws).
-What survives is \emph{human-metric non-detection}: on $15$ held-out tasks, $\mathrm{RPS}$ cannot separate the top two judges (bootstrap-mean $\Delta\mathrm{RPS}=0.008$ $[-0.009, 0.054]$, full-sample $0.001$) whose Lean weakening losses differ by $0.286$ $[0.167, 0.408]$ (Exp~20E/24B: $80\%$ power needs $\approx 2{,}001\text{--}2{,}317$ human tasks vs.\ $8$ Lean tasks).
-In strictly task-disjoint selection ($R=200$, Exp~20C), \texttt{PROP\_lko} ties $\mathrm{RPS}$ within \texttt{POOLED\_H1} but cuts held-out weakening loss $0.272\!\to\!0.047$ ($\Delta=+0.225$, split range $[+0.075,+0.434]$) once safe rubrics enter the pool (\texttt{POOLED\_ALL17}).
+What survives is \emph{human-metric non-detection}: on $15$ held-out tasks, $\mathrm{RPS}$ cannot separate the top two judges (bootstrap-mean $\Delta\mathrm{RPS}=0.008$ $[-0.009, 0.054]$, full-sample $0.001$) whose Lean weakening losses differ by $0.286$ $[0.167, 0.408]$ (Exp~20E/24B: $80\%$ plug-in power projection gives $\approx 2{,}001\text{--}2{,}317$ human tasks vs.\ $8$ Lean tasks).
+In strictly task-disjoint selection ($R=200$, Exp~20C), \texttt{PROP\_lko} ties $\mathrm{RPS}$ within \texttt{POOLED\_H1} but cuts held-out weakening loss $0.272\!\to\!0.047$ ($\Delta=+0.225$, split range $[+0.075,+0.434]$) once entailment rubrics enter the pool (\texttt{POOLED\_ALL17}).
 
 \paragraph{Ceiling-Free Pairwise Boundaries on Lean and \textsc{RewardBench} (Exps~19, 20B, 23, 24C).}
 Removing the $0\text{--}5$ ceiling via two-order forced choice exposes a sharp capability boundary (Table~\ref{tab:exp19} and Table~\ref{tab:cross_domain}).
@@ -63,42 +63,63 @@ phi-4 & $0.023$ & $0.197$ & $0.879$ & $0.119$ \\
 On \textsc{DICES-350} safety (Exp~13), $4/5$ judges beat $\mathrm{CONST}_{\text{train}}$ on $\mathrm{RPS}$ (human LORO beats all five), yet \texttt{Qwen3.6-27B} violates all five axioms ($0.160\text{--}0.290$); full greedy $T{=}0$ ($850/850$) collapses $V_{\mathrm{rep}}$ $0.160\!\to\!0.010$ while preserving significant deterministic excess $V_{\mathrm{ord}}-V_{\mathrm{rep}}=+0.100$ ($p=0.006$) and $V_{\mathrm{rn}}-V_{\mathrm{rep}}=+0.070$ ($p=0.047$; \texttt{gpt-6-astra} $+0.100$).
 On \textsc{HelpSteer2} factual correctness ($100$ train / $100$ prompt-disjoint test, Exp~27), both frontier judges beat both $\mathrm{CONST}_{\text{train}}$ and $\mathrm{CONST}_{\text{test\_oracle}}$ ($\Delta_{\text{oracle}}=-0.0367$ Opus, $-0.0272$ Astra), yet violate deterministic factual contradictions $V_{\mathrm{contradict}}(\ge)$ on $42.2\%$ and $55.6\%$ ($1.1\%$ strict $>$).
 Unlike Lean, rubric patching (\texttt{HS2\_FACTCHECK\_GATE}, Exp~29) \emph{fails} \texttt{H29A} on both judges: it significantly worsens human $\mathrm{RPS}$ ($+0.0161$ Opus, $+0.0204$ Astra; failing $\pm 0.02$ TOST) without a significant paired $V_{\mathrm{contradict}}$ drop ($0\%$ strict $>$ across three adversarial wrappers).
-While forced-choice pairwise slashes loss on synthetic edits ($0.250\!\to\!0.010$ Opus [$0/99$ audited], $0.305\!\to\!0.025$ Astra [$1/99$ audited], Exp~30A), on exhaustive \emph{unedited natural} \textsc{HelpSteer2} validation pairs ($n=87$, $\Delta_{\text{human}}\ge 3$, longer-response balanced $44/43$), Exp~31A pairwise shows no significant gain over pointwise ($\mathrm{PT}-\mathrm{PW}=-0.012$ Opus, $+0.011$ Astra; \texttt{H31A-natural-pw-beats-pt} \texttt{NOT\_SUPPORTED}; under Exp~32A mixed batches, Opus stays n.s.\ at $-0.006$ while Astra reaches $+0.057$ $[+0.006,+0.115]$ due to higher pointwise $V_{\mathrm{nat}}$).
+While forced-choice pairwise reduces loss on synthetic edits ($0.250\!\to\!0.010$ Opus [$0/99$ audited], $0.305\!\to\!0.025$ Astra [$1/99$ audited], Exp~30A), on exhaustive \emph{unedited natural} \textsc{HelpSteer2} validation pairs ($n=87$, $\Delta_{\text{human}}\ge 3$, longer-response balanced $44/43$), Exp~31A pairwise shows no significant gain over pointwise ($\mathrm{PT}-\mathrm{PW}=-0.012$ Opus, $+0.011$ Astra; \texttt{H31A-natural-pw-beats-pt} \texttt{NOT\_SUPPORTED}; under Exp~32A mixed batches, Opus stays n.s.\ at $-0.006$ while Astra reaches $+0.057$ $[+0.006,+0.115]$ due to higher pointwise $V_{\mathrm{nat}}$).
 Under clean mixed-label batches with verbatim Exp~27 rubric (Exp~32A, eliminating all Exp~31A batching/rubric deviations), both frontier judges beat $\mathrm{CONST}_{\text{train}}$ ($\Delta\mathrm{RPS}=-0.0707$ Opus [$n=78$], $-0.0459$ Astra [$n=87$]) yet incur $V_{\mathrm{nat}}(\ge)=24.4\%$ ($6.4\%$ strict $>$) and $36.8\%$ ($13.8\%$ strict $>$) with $V_{\mathrm{ord}}=11.5\text{--}13.2\%$.
-Crucially, Exp~32B evaluates four additional open-weight families via \emph{direct stateless vLLM API at $T{=}0$} (zero CLI wrapper): $3/4$ (\texttt{Gemma-3-27B}, \texttt{Qwen2.5-7B}, \texttt{Llama-3.1-8B}) strictly beat $\mathrm{CONST}_{\text{train}}$ on $\mathrm{RPS}$ with $V_{\mathrm{rep}}=0.000$, yet still fail $V_{\mathrm{contradict}}$ ($42.7\text{--}54.5\%$), $V_{\mathrm{nat}}(\ge)$ ($42.5\text{--}59.8\%$, strict $>$ $11.5\text{--}27.6\%$), and massive deterministic order flips $V_{\mathrm{ord}}=22.0\text{--}65.5\%$ plus $11.5\text{--}17.2\%$ neutral pairwise strict inversions.
-Finally, author-performed claim-by-claim factual adjudication of all $10/76$ joint frontier pairwise disagreements (Exp~32C; Figure~\ref{fig:exp32}, verbatim evidence archived) finds $5/10$ confirmed human label errors ($H2$), $2/10$ confirmed shared frontier politeness/formality errors overriding explicit prompt instructions, and $3/10$ ambiguous ties---leaving $3.8\%$ ($3/78$, Opus) and $10.1\%$ ($8/79$, Astra) clean audited strict inversions.
-Cross-family ensembles (Exp~28A) preserve human $\mathrm{RPS}$ ($\Delta\le 0.0027$) and exact-agreement abstention eliminates order flips ($0.000$ at $59\text{--}65\%$ coverage), but cannot catch shared systematic blind spots.
+Crucially, Exp~32B evaluates four additional open-weight families via \emph{direct stateless vLLM API at $T{=}0$} (zero CLI wrapper): $3/4$ (\texttt{Gemma-3-27B}, \texttt{Qwen2.5-7B}, \texttt{Llama-3.1-8B}) beat $\mathrm{CONST}_{\text{train}}$ on $\mathrm{RPS}$ with $V_{\mathrm{rep}}=0.000$, yet still fail $V_{\mathrm{contradict}}$ ($42.7\text{--}54.5\%$), $V_{\mathrm{nat}}(\ge)$ ($42.5\text{--}59.8\%$, strict $>$ $11.5\text{--}27.6\%$), and order changes $V_{\mathrm{ord}}=22.0\text{--}65.5\%$ plus $11.5\text{--}17.2\%$ neutral pairwise strict inversions.
+\subsection{When should the judge compare answers?}
+\label{sec:matched}
+% Provenance: Experiment 34, matched.json (lean, checklist, natural) and routing.json.
+A position-only rule that always picks the first answer is never wrong in both orders.
+Yet it picks the wrong answer half the time.
+We charge one for a wrong preference, half for a score tie and zero for a correct preference.
+For pairwise judgments we average errors over the two orders, so a flip costs half.
+All contrasts below pair observations by task or prompt, and use 10,000 paired bootstrap draws (95\% percentile intervals).
 
-\paragraph{Decoupled Two-Channel Judging (\textsc{DCJ}, Exp~33).}
-Because single-rubric patching suffers whack-a-mole on unnamed Lean bugs (Exp~22B) and degrades human $\mathrm{RPS}$ on \textsc{HelpSteer2} (Exp~29), we separate \emph{Channel~1} (isolated single-item $bs{=}1$ scoring for calibrated human proper scores) from \emph{Channel~2} (independent, ceiling-free two-order axiomatic gates) to eliminate Pareto interference (rather than claiming formal certification or automatic discovery of unnamed defects).
-Across all $6/6$ model families ($2$ frontier CLI + $4$ direct-API $T{=}0$ open-weight [$3{,}392/3{,}392$ valid open-weight calls]; Table~\ref{tab:exp33_dcj}, Figure~\ref{fig:exp33} in Appendix~\ref{app:exp25_28}), \texttt{H33A} is \texttt{SUPPORTED}: $bs{=}1$ removes batch-order flips by construction ($V_{\mathrm{ord}}{=}0.000$, vs.\ $11.5\text{--}13.2\%$ frontier and $42.0\text{--}65.5\%$ open-weight on natural $bs{=}5$ batches, at $5\times$ pointwise call count) without degrading natural-pair human $\mathrm{RPS}$ ($\Delta\mathrm{RPS}_{\text{nat}}(bs{=}1-bs{=}5)\le+0.0082$, improving on $3/4$ open-weight families; note Opus compares $n{=}86$ vs.\ $n{=}78$ due to Exp~32A batch refusals).
-On \textsc{HelpSteer2} (\texttt{H33B} \texttt{PARTIAL}), a structured two-axis Channel~2 checklist (\texttt{DCJ-PW}: \texttt{instruction\_ok}, \texttt{factual\_errors}, \texttt{choice}) achieves $0.0\text{--}2.0\%$ strict inversions on Exp~27 contradictions across $4/4$ open-weight families (though open-weight order flips remain $29\text{--}82\%$, $14.5\text{--}41.0\%$ RT loss); on natural pairs, \texttt{claude-opus-5-5} maintains $3.8\%$ ($3/78$) clean audited inversions and resolves $2/2$ Exp~32C politeness errors, whereas \texttt{gpt-6-astra} improves $10.1\%\!\to\!8.9\%$ ($7/79$) yet resolves $0/2$ politeness pairs.
-On Lean~4, \texttt{H33C} is \texttt{SUPPORTED}: keeping Channel~1 (\texttt{H1\_SINGLE}, exact $\Delta\mathrm{RPS}{=}0$ by decoupling) alongside Channel~2a (\texttt{ENTAIL\_SINGLE}, \texttt{Gate\_all} $6/6$) and a dedicated Channel~2b two-order executable-body \texttt{BUG\_GATE} reduces bug failures from $67.6\%$ (Exp~22B tie-inclusive $V_{\mathrm{bug}}$) to $5.4\%$ pairwise strict inversions ($2/37$, CP95 $[0.7\%,18.2\%]$, $0/37$ flips, $5.4\%$ RT loss) on \texttt{claude-opus-5-5} and from $70.3\%$ to $2.9\%$ ($1/34$, CP95 $[0.1\%,15.3\%]$, $1/34$ flip, $4.4\%$ RT loss; $3/37$ calls missing/unparsed---worst-case $4/37{=}10.8\%$ strict inv., $12.2\%$ RT loss, still $<20\%$) on \texttt{gpt-6-astra}.
+\paragraph{An implementation check can resolve ties.}
+Experiment~33 separated a score predicting human ratings from a verification decision.
+Keeping the score fixed preserves its forecast loss by definition.
+The empirical question is what happens to decisions.
+Experiment~34 compares the single entailment rubric against a two-order executable-body check on the same Lean bugs.
+All original violations for Astra and Opus were ties.
+On 34 complete Astra pairs across 11 tasks, error fell from 0.382 to 0.044 (reduction 0.338 $[0.136,0.464]$).
+Even assigning maximum loss to the three incomplete comparisons leaves a reduction of 0.230 over all 37.
+On 37 Opus pairs from the same 11 tasks, error fell from 0.338 to 0.054 (reduction 0.284 $[0.053,0.451]$).
+This comparison changes the instructions, available evidence and decision format together.
+It cannot isolate the effect of any one change.
 
-\begin{table}[t]
+\paragraph{A simpler policy.}
+The check resolved all 26 Astra and 25 Opus ties on the matched pairs.
+Its remaining mistakes occurred on examples that the scores already ordered correctly.
+This observation suggested keeping strict preferences and consulting both pairwise orders only for ties.
+Its zero error on the discovery examples is exploratory.
+
+% Provenance: Experiment 35, transfer.json, stats.panel. Fixed panel, shared task draws.
+\begin{table*}[t]
 \centering
-\scriptsize
-\setlength{\tabcolsep}{2.3pt}
-\resizebox{\columnwidth}{!}{%
-\begin{tabular}{lcccc}
+\small
+\begin{tabular}{@{}lrrrllr@{}}
 \toprule
-Model (Harness) & $\Delta\mathrm{RPS}^{\text{nat}}_{bs1-bs5}$ & $V_{\mathrm{ord}}^{\text{nat}}$ ($bs5\!\to\!1$) & \textsc{HS2} \texttt{DCJ-PW} inv.\ (flips) & Lean bug ($22\mathrm{B}\!\to\!\mathrm{BUG\_GATE}$) \\
+Lean set & Scores & Always & Ties only & Scores $-$ ties only & Always $-$ ties only & Extra calls \\
 \midrule
-\texttt{claude-opus-5-5} & $+0.0082^*$ & $0.115\!\to\!\mathbf{0.000}$ & $3.8\%$ clean (2/2 pol.) & $67.6\%\!\to\!\mathbf{5.4\%}$ ($5.4\%$ RT) \\
-\texttt{gpt-6-astra} & $+0.0013$ & $0.132\!\to\!\mathbf{0.000}$ & $8.9\%$ clean (0/2 pol.) & $70.3\%\!\to\!\mathbf{2.9\%}^\dagger$ ($4.4\%$ RT) \\
-\texttt{Gemma-3-27B} ($T{=}0$) & $-0.0148$ & $0.420\!\to\!\mathbf{0.000}$ & $0.0\%$ E27 ($29\%$ fl.) & --- \\
-\texttt{Qwen2.5-7B} ($T{=}0$) & $-0.0192$ & $0.655\!\to\!\mathbf{0.000}$ & $2.0\%$ E27 ($36\%$ fl.) & --- \\
-\texttt{Llama-3.1-8B} ($T{=}0$) & $-0.0069$ & $0.454\!\to\!\mathbf{0.000}$ & $0.0\%$ E27 ($59\%$ fl.) & --- \\
-\texttt{Mistral-7B-v0.3} ($T{=}0$) & $+0.0009$ & $0.470\!\to\!\mathbf{0.000}$ & $0.0\%$ E27 ($82\%$ fl.) & --- \\
+Bugs (37 pairs) & .358 & .273 & .227 & .131 $[.099,.162]$ & .045 $[.026,.066]$ & 318/444 \\
+Statements (132 pairs) & .285 & .118 & .105 & .180 $[.160,.200]$ & .013 $[.008,.018]$ & 904/1,584 \\
 \bottomrule
-\end{tabular}}
-\caption{\textbf{Decoupled Two-Channel Judging (\textsc{DCJ}, Exp~33).} All Col.~2--3 rows use natural \textsc{HS2} pairs ($^*$Opus $n{=}86$ vs.\ $78$). Channel~1 ($bs{=}1$) removes $V_{\mathrm{ord}}$ by construction; Channel~2 adds a dedicated Lean \texttt{BUG\_GATE} at $\Delta\mathrm{RPS}{=}0$ by decoupling ($^\dagger 34/37$ complete; worst-case $10.8\%$). Full CIs in Appendix~\ref{app:exp25_28}.}
-\label{tab:exp33_dcj}
-\end{table}
+\end{tabular}
+\caption{\textbf{Replaying a fixed policy on six open-weight judges.} Scores break ties randomly. Always compares every pair in both orders. Ties only compares tied scores in both orders. Lower loss is better. Intervals resample 11 bug or 19 statement tasks jointly across judges. Extra calls exclude the initial scores and compare two-order calls against always comparing.}
+\label{tab:transfer}
+\end{table*}
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=0.92\textwidth]{fig_exp32_multi_family_and_adjudication.png}
-\caption{\textbf{Six-family clean mixed-batch natural \textsc{HelpSteer2} and adjudication of $10/76$ joint disagreements (\texttt{Exp~32}).} Left: both frontier CLI judges and four direct-API $T{=}0$ open-weight families ($V_{\mathrm{rep}}=0.000$ on $3/4$) exceed $V_{\mathrm{nat}}\ge 0.24$ and $V_{\mathrm{ord}}\ge 0.11$. Right: claim-by-claim adjudication separates $5/10$ confirmed human label errors ($H2$), $2/10$ shared frontier politeness errors, and $3/10$ ambiguous ties.}
-\label{fig:exp32}
-\end{figure*}
+\paragraph{Transfer to other judges.}
+We registered this policy before computing its performance on six open-weight judges using existing scores and ordinary pairwise choices (Exp.~35, Table~\ref{tab:transfer}).
+It reduced mean error relative to both baselines on both sets.
+It still made errors: of 159 tied bug judgments, six produced two wrong choices and 89 flipped.
+The test covers different models and an additional set of statement changes.
+The tasks were already in the study, and the comparison assumes that scores are already available.
+If a system needs only a choice, always comparing can avoid the scoring calls altogether.
+
+\paragraph{Where the result stops.}
+On all available natural \textsc{HelpSteer2} pairs, no judge showed a clear benefit from adding a structured checklist to ordinary pairwise judging (Exp.~34, Table~\ref{tab:matched}).
+Isolating each response removes the possibility of reordering its batch mates, so batch order is inapplicable.
+The effect on human-rating prediction is measurable.
+The upper bound for the matched increase in ranked probability score was below the registered $+0.01$ margin for four of six judges.
+We cannot establish preservation across all six.

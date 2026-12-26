@@ -2,10 +2,10 @@
 \label{sec:problem}
 
 \paragraph{Primary Hypotheses.}
-All primary hypotheses were preregistered prior to confirmatory runs:
+We distinguish three questions. The timing of each analysis matters because several studies reuse the same judgments.
 \begin{itemize}
 \item \textbf{H1 (Proper alignment $\not\Rightarrow$ axiomatic trust):} A judge that attains high human correlation ($\rho \ge 0.70$)---or beats constant and human leave-one-rater-out (LORO) baselines on strictly proper scoring rules ($\mathrm{RPS}$, $\mathrm{CE}$; alongside non-proper $\mathrm{TVD}$)---can still violate basic trustworthiness axioms across Lean~4 and non-Lean domains.
-\item \textbf{H2 (Human target noise, narrowed):} Human raters exhibit substantial cross-rater disagreement off the rating ceiling and verifiable factual label errors even on large-gap natural pairs, limiting human-fitted validation (within-rater consistency remains untested).
+\item \textbf{H2 (Human target noise, narrowed):} Human raters exhibit substantial cross-rater disagreement off the rating ceiling and some large-gap labels are disputed, limiting human-fitted validation (within-rater consistency remains untested).
 \item \textbf{Selection Hypothesis (Exps~17--19):} Selecting judges by human agreement yields higher downstream decision regret than a property audit (\emph{status: inconclusive under human resampling}, Section~\ref{sec:decisions}).
 \end{itemize}
 
@@ -17,12 +17,17 @@ In Lean, \texttt{Gate\_all} requires all six non-bug axioms jointly: $V_{\mathrm
 
 \paragraph{Proper Scoring and Uncertainty.}
 Raw discrete scores are mapped to categorical distributions via task/prompt-disjoint cumulative-logit ordinal regression (\texttt{fit\_ce\_ordinal}) fit only on training items, evaluated on held-out items by normalized $\mathrm{RPS} \in [0,1]$ (strictly proper~\citep{epstein1969scoring,gneiting2007strictly}) and $\mathrm{CE}$ (nats), followed by $\mathrm{TVD}$ (distribution distance, \emph{not} proper), $\mathrm{ICC}(A,1)$~\citep{mcgraw1996forming}, and Spearman $\rho$.
-Intervals are $2{,}000$-draw cluster percentile bootstraps over independent task/prompt units (plus exact two-sided 95\% Clopper--Pearson intervals for zero/rare counts).
+Unless otherwise specified, intervals are $2{,}000$-draw cluster percentile bootstraps over independent task/prompt units (plus exact two-sided 95\% Clopper--Pearson intervals for zero/rare counts).
 
 \paragraph{Analytical Mechanism: Why Strictly Proper Scores Miss Axioms (Exp~25).}
-Three elementary structural mechanisms explain our empirical findings:\footnote{Verified without \texttt{sorry} in Lean~4.18.0 (\texttt{FormalImpossibility.lean}, 7 declarations using standard axioms only; Appendix~\ref{app:exp25_28}).}
+Two elementary observations motivate the audit.\footnote{Verified without \texttt{sorry} in Lean~4.18.0 (\texttt{FormalImpossibility.lean}, 7 declarations using standard axioms only; Appendix~\ref{app:exp25_28}).}
 \begin{enumerate}
 \item \textbf{Off-support blindness:} Any weighted per-item loss $\sum_x w(x)\ell(f(x), y_x)$---including strictly proper $\mathrm{RPS}$ and $\mathrm{CE}$---assigns identical risk to two judges that agree on $\operatorname{supp}(w)$ yet differ arbitrarily on off-support perturbations $T(x) \notin \operatorname{supp}(w)$.
-\item \textbf{On-support ceiling Bayes-optimality:} If a perturbation $T(x)$ shares the same conditional human label distribution as $x$ (e.g., both saturate the $5/5$ ceiling), then the unique Bayes-optimal forecaster $f^*(x)=P(Y\mid x)$ under \emph{any} strictly proper scoring rule satisfies $f^*(T(x))=f^*(x)$ and therefore violates strict monotonicity ($f^*(T(x)) < f^*(x)$).
-\item \textbf{Prevalence-weighted sample-complexity separation (Proposition~1, proof in Appendix~\ref{app:minimax_proof}):} Consider a natural mixture $P_{\mathrm{nat}} = (1-\alpha)P_{\mathrm{clean}} + \alpha P_{\mathrm{defect}}$ where defective or non-ceiling items occur with prevalence $\alpha \in (0, 1]$. (a)~\emph{Passive goodness-of-fit lower bound:} by Le~Cam's two-point method and Pinsker's inequality, testing an $\varepsilon$-shift in the conditional label distribution $p(Y\mid x)$ on $P_{\mathrm{defect}}$ (with interior margin $\eta$) from $n$ i.i.d.\ draws $(X_i,Y_i)\sim P_{\mathrm{nat}}$ requires $n = \Omega(\alpha^{-1}\varepsilon^{-2})$. (b)~\emph{Empirical $\Delta\mathrm{RPS}$ test complexity:} for Bayes-optimal $f_0=p^*$ vs.\ $f_1$ agreeing on $P_{\mathrm{clean}}$ and shifting its ordinal CDF by $\varepsilon\in(0,1/2)$ on interior probabilities of $P_{\mathrm{defect}}$, $\mathbb{E}[\Delta\mathrm{RPS}] = \Theta(\alpha\varepsilon^2)$; ideal paired evaluation has $\mathrm{Var}(D_i)=\Theta(\alpha\varepsilon^2)$ ($n_{\mathrm{paired}}=\Theta(\alpha^{-1}\varepsilon^{-2})$), whereas under non-vanishing per-item variance $\sigma^2>0$ (unpaired evaluation or zero-mean clean-item disagreements between real judges), Berry--Esseen implies any fixed-level threshold test on $\bar{D}_n$ needs $n_{\mathrm{noisy}}=\Omega(\sigma^2\alpha^{-2}\varepsilon^{-4})$. (c)~\emph{Active probe:} when a direct probe on $P_{\mathrm{defect}}$ ($\alpha_{\mathrm{probe}}{=}1$) exhibits a linear violation gap $\Delta V=\Theta(\varepsilon)$, $n_{\mathrm{axiom}}=O(\varepsilon^{-2})$ calls suffice ($O(\varepsilon^{-1})$ if $V_0{=}0$), giving an $\Omega(\alpha^{-1})$ to $\Omega(\sigma^2\alpha^{-2}\varepsilon^{-2})$ separation---consistent with empirical $80\%$-power ratios of $4.0\times$ (\textsc{DICES-350}: $731$ vs.\ $184$) and $280\times$ (Lean: $2{,}239$ vs.\ $8$; Figure~\ref{fig:exp25}).
+\item \textbf{On-support ceiling Bayes-optimality:} If a perturbation $T(x)$ shares the same conditional human label distribution as $x$ (e.g., both saturate the $5/5$ ceiling), then the unique Bayes-optimal forecaster $f^*(x)=P(Y\mid x)$ under \emph{any} strictly proper scoring rule satisfies $f^*(T(x))=f^*(x)$ and therefore violates strict monotonicity ($s(f^*(T(x))) < s(f^*(x))$ for any scalar summary $s$).
 \end{enumerate}
+\paragraph{Proposition 1 (rare defects).}
+Suppose a known subset has probability $\alpha>0$ and two candidate label laws differ only there, with conditional Kullback--Leibler divergence at most $c\varepsilon^2$.
+Any test distinguishing them with worst-case error below $1/4$ requires $\Omega(1/(\alpha\varepsilon^2))$ independent passive samples.
+For an observable Bernoulli probe targeting that subset, if the same two hypotheses imply known rates separated by at least $\varepsilon$, $O(1/\varepsilon^2)$ targeted samples suffice.
+Appendix~\ref{app:minimax_proof} gives the argument and explains why this comparison requires a link between the hypotheses and the probe.
+The sampling argument is separate from the Lean checks.

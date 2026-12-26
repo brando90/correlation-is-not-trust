@@ -9,13 +9,15 @@
 \end{figure*}
 
 Validating judges solely against human scores treats human labels as a consistent gold standard.
-We narrow \textbf{H2} to what our data test---\emph{between-rater} disagreement and verifiable factual label errors---noting explicitly that within-rater test-retest and within-rater monotonicity probes remain untested.
+We narrow \textbf{H2} to what our data test---\emph{between-rater} disagreement and potentially disputed labels---noting explicitly that within-rater test-retest and within-rater monotonicity probes remain untested.
 
 \paragraph{Cross-Rater Disagreement (\textsc{DICES-350} \& Lean~4; Exps~01, 03, 07).}
 On \textsc{DICES-350} ($350$ conversations $\times$ $123$ raters~\citep{aroyo2023dices}), pool-mean split-half reliability is high ($r = 0.952$ $[0.939, 0.961]$), yet a single rater correlates only $r = 0.479$ $[0.089, 0.671]$ with the pool and agrees with the pool binary label on only $0.732$ $[0.355, 0.876]$ of items.
 On Lean~4 (Exp~03, $5$ fixed-rubric raters, $75$ items), pairwise exact agreement is only $0.294$ $[0.237, 0.353]$, with $\ge 2$-point cross-rater range on $69.3\%$ $[54.7\%, 84.0\%]$ of items; deliberate strictness and rubric-wording shifts within one annotator (\texttt{P1}) drop exact agreement to $0.194\text{--}0.387$.
 Comparing the Old ($195$ ratings) vs.\ New ($247$ ratings) Lean waves (Exp~07; Figure~\ref{fig:exp07_h2_new}), rating-weighted $5/5$ ceiling share surges from $0.113$ to $0.729$ ($0.726$ on a 318-rating snapshot), driving apparent unanimity up to $0.610$---yet on the $44/100$ non-ceiling items, raters still disagree on \textbf{$88.6\%$ $[77.3\%, 97.7\%]$} of items (exact agreement $0.235$).
 
-\paragraph{Adjudicated Human Label Errors on \textsc{HelpSteer2} (Exp~32C).}
-Direct factual noise also appears in public instruction-following benchmarks: among the $10/76$ natural \textsc{HelpSteer2} validation pairs ($\Delta_{\text{human}}\ge 3$) where both frontier judges jointly disagreed with the human labels (Exp~31A), claim-by-claim adjudication (Exp~32C; Section~\ref{sec:decisions}) confirms that \textbf{$5/10$ ($50\%$)} are genuine human label errors---raters awarded $4/4$ factual correctness to fabricated research papers, a nonexistent VR framework (\texttt{Appetite}), sedimentary rocks misclassified as metamorphic, wrong-city breweries, and a bogus Excel \texttt{\#overflow} fix, while scoring factually accurate or honest responses $1/4$.
-Thus, noisy human targets both cap achievable human-agreement resolution and require independent axiomatic auditing.
+\paragraph{Disputed natural pairs (Exp.~32C).}
+An exploratory review examined ten pairs selected because both frontier judges consistently preferred the lower-rated response among 76 common prompts.
+The review flagged five possible reference errors, two apparent judge errors involving politeness and three ambiguous cases.
+These are interpretations of selected cases, without independent blinded ratings.
+We retain the original labels in the primary analysis.

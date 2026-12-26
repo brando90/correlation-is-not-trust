@@ -1,20 +1,24 @@
-\section{Related Work, Limitations, and Practical Recommendations}
+\section{Related Work and Limitations}
 \label{sec:discussion}
 
-\paragraph{Related Work.}
-Four threads frame this study:
-(1)~\emph{Human-agreement judge validation} relies on correlation, pairwise accuracy, $\kappa$, or $\alpha$~\citep{zheng2023judging,liu2023geval,kim2024prometheus,kim2024prometheus2,tan2025judgebench,cohen1960coefficient,krippendorff1970estimating,zhuge2025agent}; we show high-$\rho$ judges still fail formal and non-Lean axioms.
-(2)~\emph{Strictly proper scoring}~\citep{brier1950verification,good1952rational,gneiting2007strictly,epstein1969scoring} has been adopted for distributional LLM evaluation~\citep{elangovan2025beyond,lyu2026humanresidual,li2026judging}; we prove both analytically and empirically across three human domains that calibrated $\mathrm{RPS}$/$\mathrm{CE}$ winners (and non-proper $\mathrm{TVD}$ winners) still fail axiomatic trust.
-(3)~\emph{Judge biases} document verbosity, position, and prompt fragility~\citep{dubois2024lengthcontrolled,saito2023verbosity,wang2024fair,ye2025justice,li2026scoringbias,subasic2026promptlottery}; we extend these to compiler-checked Lean semantics, rubric whack-a-mole, and adjudicated natural-pair failures.
-(4)~\emph{Human label variation}~\citep{pavlick2019inherent,plank2022problem,uma2021learning,aroyo2023dices,nie2020chaosnli,guerdan2025validating} shows rater divergence; we quantify ceiling-masked non-ceiling disagreement in Lean and adjudicated factual label errors in \textsc{HelpSteer2}.
+\paragraph{What agreement measures.}
+Studies of human alignment, judge bias and difficult pairs document sensitivity to position, phrasing and answer quality~\citep{wang2024fair,ye2025justice,tan2025judgebench}.
+\citet{norman2026reliability} show that reliable repetition can coexist with position bias.
+\citet{ghajari2026ruler} study which distinctions a human benchmark can resolve, and \citet{yang2026fairjudge} address inconsistent judgments across evaluation modes.
+Our comparison asks a narrower operational question.
+For the same model and examples, what is the cost of retaining a strict pointwise preference, and when does comparing tied answers help?
+We evaluate these policies against specified changes to Lean programs and human rankings of unedited responses.
 
-\paragraph{Limitations \& Scope Boundaries.}
-Our work is a diagnostic audit with explicit boundaries:
-(1)~\emph{Pointwise ties vs.\ strict inversions:} on discrete $0\text{--}5$/$0\text{--}4$ rubrics, most Lean and synthetic \textsc{HelpSteer2} monotonicity failures are ceiling ties; ceiling-free pairwise removes frontier strict inversions on \texttt{math-prm} ($0\text{--}0.45\%$), \texttt{hep-python} ($0\%$), and audited synthetic edits ($0\text{--}1\%$), while retaining audited natural-pair inversions ($3.8\text{--}10.1\%$) and order flips.
-(2)~\emph{CLI vs.\ direct-API parity:} frontier judges ran via coding-agent CLIs without explicit temperature control, which can inflate $V_{\mathrm{rep}}$; however, Exp~32B ($4$ open-weight families via direct stateless vLLM at $T{=}0$, $V_{\mathrm{rep}}=0.000$ on $3/4$) and Exp~13 greedy $T{=}0$ prove that proper-score superiority alongside monotonicity and order failures persists without CLI wrappers or sampling noise.
-(3)~\emph{Sample size and human scope:} Lean human validation has $15$ held-out tasks (leaving Exp~18 selection inconclusive), negative controls Exps~02/05/08 were mixed/untestable, Exp~21/26 confirm null boundaries on simple one-line Lean specs, and \textbf{H2} has not yet tested \emph{within-rater} consistency.
+\paragraph{Limits on interpretation.}
+Human disagreement can reflect legitimate variation~\citep{pavlick2019inherent,plank2022problem,aroyo2023dices}.
+A disagreement with a rating is evidence of mismatch, not proof of a factual error.
+Likewise, compilation alone does not establish the semantic validity of a mutation.
+Our comparisons depend on the specified reference and what the rubric asks the judge to inspect.
+The coding interfaces and direct model calls differ in sampling and context.
+We cannot attribute differences between them to model weights alone.
 
-\paragraph{Practical Recommendations.}
-(1)~Report held-out strictly proper scores ($\mathrm{RPS}$, $\mathrm{CE}$) first, separate non-proper $\mathrm{TVD}$ and rank correlation $\rho$, and track non-ceiling subsets.
-(2)~Adopt \emph{Decoupled Two-Channel Judging} (\textsc{DCJ}, Exp~33): run isolated single-item ($bs{=}1$) scoring on Channel~1 to eliminate batch-order flips ($V_{\mathrm{ord}}=0.000$) without degrading human $\mathrm{RPS}$, and pair it with independent, ceiling-free Channel~2 axiomatic gates (e.g., dual statement + executable-body gates on Lean, structured two-axis checklists on natural language) rather than overloading a single rubric (Exps~22B, 29).
-(3)~Audit residual natural-pair inversions, model-specific biases (e.g., politeness on Astra), and human benchmark noise (Exp~32C), and use cross-family abstention (Exp~28A) with awareness of shared blind spots.
+The retrospective policies replay recorded calls and assume that issuing only a subset would preserve those outputs.
+The intervals describe task variation for fixed judges and prompts.
+They omit variation from refitting, decoding and future model updates.
+We recommend reporting the target rating distribution, the tie policy and the loss incurred by the resulting choices on the same items.
+For systems that can decline a decision, the corresponding error rate needs a coverage denominator.
