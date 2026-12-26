@@ -11,6 +11,7 @@ For numerical replay from the experiment directory, run
 ```bash
 python3 scripts/analyze50.py
 python3 scripts/verify50.py --out results/verification50.json
+python3 scripts/crosscheck50.py
 python3 -m pytest -q scripts/test_crosscheck50.py
 ```
 

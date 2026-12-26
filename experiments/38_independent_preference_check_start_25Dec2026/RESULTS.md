@@ -2,7 +2,7 @@
 
 As of 12-25-2026. The published pair preferences agreed with the original correctness ordering for all ten cases where GPT-6 Astra via Codex and Claude Opus 5.5 via Claude Code had chosen the lower-rated answer in both orders. The same held for all ten control pairs, where both judges chose the higher-rated answer twice. The new evidence gives no support to the hypothesis that direct preferences more often favor the judges' alternative in the disputed group.
 
-[Protocol](PREREG.md) frozen in [189abbf](https://github.com/brando90/correlation-is-not-trust/commit/189abbff2e36bb04d085f1f0dcfc3ed81e5236ae). The 20 original IDs came from the Experiment 32C packet. We used separately collected pair preferences in [NVIDIA HelpSteer2-Preference](https://huggingface.co/datasets/nvidia/HelpSteer2/tree/990b2711a36180dd19d9c94b8627844866f8982a) under CC BY 4.0. No new people were contacted. This is an external annotation check on selected cases. It cannot establish factual truth, independence of annotators across channels, or consistency of the same person over time.
+[Protocol](PREREG.md) frozen in [189abbf](https://github.com/brando90/correlation-is-not-trust/commit/189abbff2e36bb04d085f1f0dcfc3ed81e5236ae). The 20 original IDs came from the Experiment 32C packet. We used archived pair preferences from the same annotation task in [NVIDIA HelpSteer2-Preference](https://huggingface.co/datasets/nvidia/HelpSteer2/tree/990b2711a36180dd19d9c94b8627844866f8982a) under CC BY 4.0. No new people were contacted. This is an external annotation check on selected cases. It cannot establish factual truth, independence of annotators across channels, or consistency of the same person over time.
 
 ## Matched responses
 
