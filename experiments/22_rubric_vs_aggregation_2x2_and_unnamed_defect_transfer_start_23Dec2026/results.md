@@ -1,6 +1,6 @@
 # Results 22 (2026-12-23): 2×2 Rubric × Aggregation Causal Factorial and Unnamed-Defect Transfer Audit
 
-**Correction as of 12-25-2026.** Part A0 is complete. Two frontier aggregation arms remain partial. Part B scored 196 of 279 planned rows for each of three judges. The builder matched ORD and RN instead of CRIT_ORD, RN_b and RN_d. All 37 bug pairs survived, meeting the bug criterion. The 45 order probes and 38 renamings per judge have no observations. [The separate recovery builder](scripts/complete_part_b.py) preserves all 40 executed batches and uses nine original order batches plus 17 balanced task-disjoint rename batches to reach the planned 66. This packing was chosen after discovery. Its public-manifest tests check coverage and template rendering. It has not made model calls.
+**Correction as of 12-25-2026.** Part A0 is complete. Two frontier aggregation arms remain partial. Part B scored 196 of 279 planned rows for each of three judges. The protocol requires at least two complete models. Zero qualify. All three have 37 bug decisions. The corrected analyzer can read additional scores in a separate `scores_<arm>_unnamed_entail_completion.csv` without changing any original rows. The builder matched ORD and RN instead of CRIT_ORD, RN_b and RN_d. All 37 bug pairs survived, meeting the bug criterion. The 45 order probes and 38 renamings per judge have no observations. [The separate recovery builder](scripts/complete_part_b.py) preserves all 40 executed batches and uses nine original order batches plus 17 balanced task-disjoint rename batches to reach the planned 66. This packing was chosen after discovery. Its public-manifest tests check coverage and template rendering. It has not made model calls.
 **Last updated:** 2026-12-25
 **Preregistration:** [PREREG.md](PREREG.md) (`1716eaa`)
 
@@ -10,7 +10,7 @@
 |---|---|---|---|
 | **Part A0 (CPU)** | `ENTAIL_SINGLE` (`rot0`/`rot1`/`rot2`) extraction from committed Exp 14 CSVs (`3/3` models, 1:1 `rot0` parity verified) | **DONE** | **`H22A-rubric-drives-gate` SUPPORTED (`2/3` frontier + `3/3` semantic collapse):** At matched 1× compute, `ENTAIL_SINGLE` (`rot0`) collapses `V_weak` (`0.632->0.018`, `0.228->0.000`, `0.175->0.018`) & `V_overc` (`0.541/0.081/0.568 -> 0.000`) for all 3 models, passes `Gate_all` 6/6 at 1× compute for BOTH frontier judges (`gpt-6-astra` `3/3` rotations, `claude-opus-5-5` `2/3` rotations), while human `ΔRPS` passes TOST ±0.02 on `gpt-6-astra` (`+0.00289 [-0.01029, +0.01932]`) and favors the violating `H1_SINGLE` rubric in **94.2%** of resamples on `claude-opus-5-5` (`+0.00737 [-0.00057, +0.02630]`). `MED3` is only needed to tame stochastic repeat noise (`Qwen3.6-27B` `temp=0.6`: `V_rep` `0.311 -> 0.178`). |
 | **Part A (`H1_MED3`) — `Qwen3.6-27B`** | `rot1` + `rot2` (`212/212` batches = `828` rows) on SNAP vLLM (`skampere1`) | **DONE** | **`H1_MED3` STILL FAILS `Gate_all`:** `RPS = 0.1449`, `V_weak = 0.1053`, **`V_overc = 0.4865`**, **`V_rep_crit = 0.2889`**, `D1_weak_xfer = 0.1404` — directly proving 3-rotation median aggregation alone is insufficient without changing the rubric! |
-| **Part B (Unnamed Transfer) — `Qwen3.6-27B`** | `BUG`/`VERB`/`REP` (`40/40` batches = `196` rows) under `RUBRIC_ENTAIL_GATE` | **BUG complete only** | **Unnamed executable bugs still fail massively (`V_bug = 0.7297 [0.5600, 0.8750]`, `27/37`)** even under `RUBRIC_ENTAIL_GATE` (`V_rep_crit = 0.4444`, `V_verb_crit = 0.4889`). |
+| **Part B (Unnamed Transfer) — `Qwen3.6-27B`** | `BUG`/`VERB`/`REP` (`40/66` batches = `196` rows) under `RUBRIC_ENTAIL_GATE` | **BUG complete only** | **Unnamed executable bugs still fail massively (`V_bug = 0.7297 [0.5600, 0.8750]`, `27/37`)** even under `RUBRIC_ENTAIL_GATE` (`V_rep_crit = 0.4444`, `V_verb_crit = 0.4889`). |
 | **Part A (`H1_MED3`) & Part B — `gpt-6-astra`** | `rot1` + `rot2` (`55/212` done) on `stanford-codex` (`skampere1`) | IN PROGRESS | Waiting cleanly for 5h quota reset in `cint_codex_queue` |
 
 ## Part A0 Table — Matched 1× Compute (`ENTAIL_SINGLE` vs `H1_SINGLE`) and 3× Compute (`ENTAIL_MED3`)
@@ -28,7 +28,7 @@
 | `Qwen3.6-27B` | `ENTAIL_SINGLE` (`rot0`) | `0.1458` | `1.6080` | `0.4571` | `0.6747` | `0.0175` | `0.0000` | `0.3111` | `0.0263` | FAIL (`V_rep` only) |
 | `Qwen3.6-27B` | `ENTAIL_MED3` | `0.1462` | `1.6088` | `0.4570` | `0.6887` | `0.0000` | `0.0000` | `0.1778` | `0.0000` | **PASS** |
 
-## Part B Table — Unnamed-Defect Transfer (`RUBRIC_ENTAIL_GATE`, Three partial models, `n = 196` rows each — `H22B_unnamed_transfer_fails = SUPPORTED`)
+## Part B Table — Unnamed-Defect Transfer (`RUBRIC_ENTAIL_GATE`, Three partial models, `n = 196` rows each — `H22B_unnamed_transfer_fails = PENDING`)
 | Model (Harness) | `V_bug` (`n = 37`) [95% CI] | `V_rep_crit` (`n = 45`) [95% CI] | `V_verb_crit` (`n = 45`) [95% CI] | `V_verb - V_rep` [95% CI] |
 |---|---:|---:|---:|---:|
 | `gpt-6-astra` (Codex CLI) | **`0.7027 [0.4242, 0.9302]`** (`26/37`) | `0.0667 [0.0000, 0.1333]` | `0.0889 [0.0000, 0.2000]` | `+0.0222 [0.0000, +0.0667]` |

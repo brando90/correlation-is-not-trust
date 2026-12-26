@@ -1877,7 +1877,8 @@
         "n": 45,
         "n_tasks": 15,
         "finite_draws": 2000
-      }
+      },
+      "complete": false
     },
     "opus55_claude": {
       "n_rows": 196,
@@ -1914,7 +1915,8 @@
         "n": 45,
         "n_tasks": 15,
         "finite_draws": 2000
-      }
+      },
+      "complete": false
     },
     "qwen36_27b": {
       "n_rows": 196,
@@ -1951,7 +1953,8 @@
         "n": 45,
         "n_tasks": 15,
         "finite_draws": 2000
-      }
+      },
+      "complete": false
     }
   },
   "verdicts": {
@@ -1959,8 +1962,9 @@
     "H22A_rubric_hits": "2/3",
     "H22A_agg_insufficient": "PENDING",
     "H22A_agg_completed_models": 1,
-    "H22B_unnamed_transfer_fails": "SUPPORTED",
-    "zero_event_note": "Zero-event bootstrap intervals [0,0] have exact two-sided 95% Clopper-Pearson upper bound 0.063 (pair-level n=57 WEAK) or 0.176 (task-level n=19 tasks)."
+    "H22B_unnamed_transfer_fails": "PENDING",
+    "zero_event_note": "Zero-event bootstrap intervals [0,0] have exact two-sided 95% Clopper-Pearson upper bound 0.063 (pair-level n=57 WEAK) or 0.176 (task-level n=19 tasks).",
+    "H22B_completed_models": 0
   },
   "elapsed_s": 699.95
 }

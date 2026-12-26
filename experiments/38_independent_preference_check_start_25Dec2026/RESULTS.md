@@ -30,3 +30,11 @@ Every observed per-prompt difference is exactly zero. A bootstrap over these pro
 ## Reproduction
 
 Download validation.jsonl.gz, train.jsonl.gz, preference/preference.jsonl.gz and disagreements/disagreements.jsonl.gz from the pinned source, storing each under its basename in one off-repository directory. Set HS2_DIR to that directory, run `python3 scripts/check.py "$HS2_DIR"` and `python3 -m pytest -q scripts/test_check.py` with HS2_DIR exported. [All joined numerical records](results/check.json) link the direct labels and exact matched case IDs. [The second implementation](scripts/test_check.py) maps voting signs to actual response text before checking each decision.
+
+**Last updated:** 12-25-2026 22:12 CST
+
+| Phase | Status |
+|---|---|
+| Human preference joins and independent check | DONE |
+
+**TLDR-end:** [correlation-is-not-trust: direct preferences back the higher rating on all 20 selected cases]

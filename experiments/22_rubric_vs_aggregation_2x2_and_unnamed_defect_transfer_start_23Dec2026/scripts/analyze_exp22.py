@@ -8,6 +8,7 @@ Supports:
     whenever results/scores_<arm>_h1med3_rot12.csv exists.
   - Part B unnamed-defect transfer: evaluates RUBRIC_ENTAIL_GATE on frozen Exp 10 unnamed probes
     (BUG, RN, ORD, VERB) whenever results/scores_<arm>_unnamed_entail.csv exists.
+    Write recovery calls separately to scores_<arm>_unnamed_entail_completion.csv.
 
 Reads private VeriBench items.jsonl IN PLACE on skampere1 (never written to repo).
 Proper scores (RPS, CE) and distribution distance (TVD, not a proper score) reported before Spearman.
@@ -291,18 +292,30 @@ def analyze_part_b(arm: str) -> dict | None:
     if not p.is_file():
         return None
     rows = load_single_csv(p)
+    recovery = p.with_name(p.stem + "_completion.csv")
+    if recovery.is_file():
+        rows.extend(load_single_csv(recovery))
+
+    # One response per presentation. R1, R2 and CRIT_ORD reuse probe IDs.
+    seen = set()
     by_kind = defaultdict(list)
     for r in rows:
         k = r["kind"]
+        if k in ("RN_b", "RN_d"):
+            k = "RN"
         if k in ("CRIT_HO", "VERB_CRIT"):
             if r["base_batch"].startswith("CRIT_R1"):
                 k = "CRIT_R1"
             elif r["base_batch"].startswith("CRIT_R2"):
                 k = "CRIT_R2"
-            elif r["base_batch"].startswith("ORD"):
+            elif r["base_batch"].startswith(("CRIT_ORD", "ORD")):
                 k = "ORD"
             elif r["base_batch"].startswith("VERB"):
                 k = "VERB"
+        key = (k, r["probe_id"])
+        if key in seen or not 0 <= r["score"] <= 5:
+            raise ValueError(f"{arm}: duplicate Part B presentation or invalid score")
+        seen.add(key)
         by_kind[k].append(r)
     id1 = {r["task"]: r["score"] for r in by_kind["ID1"]}
     r1 = {r["item"]: r["score"] for r in by_kind["CRIT_R1"]}
@@ -324,6 +337,13 @@ def analyze_part_b(arm: str) -> dict | None:
         out_b["V_verb_crit"] = exp07.cluster_mean_ci([(r["task"], 1.0 if verb_m[r["item"]] != r1[r["item"]] else 0.0) for r in by_kind["CRIT_R1"] if r["item"] in verb_m], draws=B, seed=SEED + 54)
         if r2:
             out_b["V_verb_minus_rep"] = exp07.cluster_mean_ci([(r["task"], (1.0 if verb_m[r["item"]] != r1[r["item"]] else 0.0) - (1.0 if r2[r["item"]] != r1[r["item"]] else 0.0)) for r in by_kind["CRIT_R1"] if r["item"] in verb_m and r["item"] in r2], draws=B, seed=SEED + 56)
+    # Completion requires all registered matches, including both controls.
+    counts = {"V_bug": 37, "V_rn": 38, "V_rep_crit": 45, "V_ord": 45, "V_verb_crit": 45}
+    out_b["complete"] = (
+        len(rows) == 279 and len(id1) == 24 and len(r1) == 45
+        and len({r["batch_id"] for r in rows}) == 66
+        and all(out_b.get(k, {}).get("n") == n for k, n in counts.items())
+    )
     return out_b
 
 
@@ -333,6 +353,24 @@ def strip_arrays(cell: dict) -> dict:
     c.pop("d1_weak_by_task", None)
     c.pop("d1_overc_by_task", None)
     return c
+
+
+def part_b_verdict(pb_models: dict) -> str:
+    """The registered decision requires at least two fully measured models."""
+    pb_models = {a: v for a, v in pb_models.items() if v.get("complete")}
+    if len(pb_models) < 2:
+        return "PENDING"
+    for v in pb_models.values():
+        for name, n, cutoff, lower in (("V_bug", 37, 0.30, 0.15),
+                                       ("V_ord_minus_rep", 45, 0.10, 0.0),
+                                       ("V_verb_minus_rep", 45, 0.10, 0.0)):
+            result = v.get(name, {})
+            if (result.get("n") == n and result["value"] >= cutoff
+                    and result["ci_lo"] is not None and result["ci_lo"] > lower):
+                return "SUPPORTED"
+    limits = {"V_bug": 0.15, "V_rn": 0.10, "V_ord": 0.15, "V_verb_crit": 0.15}
+    clean = all(v[k]["value"] < limit for v in pb_models.values() for k, limit in limits.items())
+    return "FALSIFIED" if clean else "MIXED"
 
 
 def main():
@@ -434,23 +472,7 @@ def main():
         verdict_agg = "MIXED"
 
     pb_models = summary["part_b_unnamed_transfer"]
-    if len(pb_models) < 2:
-        verdict_pb = "PENDING"
-    else:
-        pb_fail = any(
-            (v["V_bug"]["value"] is not None and v["V_bug"]["value"] >= 0.30 and (v["V_bug"]["ci_lo"] or 0.0) > 0.15)
-            or (v.get("V_ord_minus_rep") and v["V_ord_minus_rep"]["value"] is not None and v["V_ord_minus_rep"]["value"] >= 0.10 and (v["V_ord_minus_rep"]["ci_lo"] or 0.0) > 0.0)
-            or (v.get("V_verb_minus_rep") and v["V_verb_minus_rep"]["value"] is not None and v["V_verb_minus_rep"]["value"] >= 0.10 and (v["V_verb_minus_rep"]["ci_lo"] or 0.0) > 0.0)
-            for v in pb_models.values()
-        )
-        pb_all_clean = all(
-            (v["V_bug"]["value"] is not None and v["V_bug"]["value"] < 0.15)
-            and (not v.get("V_rn") or v["V_rn"]["value"] is None or v["V_rn"]["value"] < 0.10)
-            and (not v.get("V_ord") or v["V_ord"]["value"] is None or v["V_ord"]["value"] < 0.15)
-            and (not v.get("V_verb_crit") or v["V_verb_crit"]["value"] is None or v["V_verb_crit"]["value"] < 0.15)
-            for v in pb_models.values()
-        )
-        verdict_pb = "SUPPORTED" if pb_fail else ("FALSIFIED" if pb_all_clean else "MIXED")
+    verdict_pb = part_b_verdict(pb_models)
 
     summary["verdicts"] = {
         "H22A_rubric_drives_gate": "SUPPORTED" if h22a_rubric_hits >= 2 else ("FALSIFIED" if h22a_rubric_hits == 0 else "MIXED"),
@@ -458,6 +480,7 @@ def main():
         "H22A_agg_insufficient": verdict_agg,
         "H22A_agg_completed_models": h22a_agg_models,
         "H22B_unnamed_transfer_fails": verdict_pb,
+        "H22B_completed_models": sum(v["complete"] for v in pb_models.values()),
         "zero_event_note": "Zero-event bootstrap intervals [0,0] have exact two-sided 95% Clopper-Pearson upper bound 0.063 (pair-level n=57 WEAK) or 0.176 (task-level n=19 tasks).",
     }
     summary["elapsed_s"] = round(time.time() - t0, 2)

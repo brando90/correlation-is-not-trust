@@ -1,5 +1,7 @@
 # Correlation Is Not Trust: LLM Judges That Match Human Ratings Still Fail Axiomatic Properties (as of 12-25-2026)
 
+[Experiment 40](experiments/40_lean_ensemble_ratings_start_25Dec2026/PREREG.md) tests whether combining judge scores preserves the accuracy of human rating forecasts on the same Lean tasks (12-25-2026).
+
 [Experiment 39](experiments/39_judge_selection_uncertainty_start_25Dec2026/PREREG.md) tests whether selecting judges by human preference error improves held-out choices when the development sample changes (12-25-2026).
 
 [Experiment 38](experiments/38_independent_preference_check_start_25Dec2026/README.md) found that separate human preferences supported the higher correctness rating on ten disputed pairs and ten controls (12-25-2026).

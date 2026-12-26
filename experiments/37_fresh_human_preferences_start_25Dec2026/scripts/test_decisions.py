@@ -6,7 +6,7 @@ from pathlib import Path
 
 import numpy as np
 import pytest
-from analyze import interventions,predict,weights,loss,rps,OUT
+from analyze37 import interventions,predict,weights,loss,rps,OUT
 
 
 def test_identity_and_randomization():
