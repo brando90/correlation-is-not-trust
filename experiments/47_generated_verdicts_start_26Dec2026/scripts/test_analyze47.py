@@ -132,7 +132,7 @@ def fake_log(folder, keys, generated, edit=None):
         edit(rows)
     raw = "".join(json.dumps(r) + "\n" for r in rows).encode()
     meta = dict(model=a.MODELS["qwen"], blind=a.BLIND, template="b"*64,
-                collector=a.sha(collector.encode()), sha=a.sha(raw), dtype="torch.bfloat16",
+                collector=a.sha(collector.encode()), requests=a.sha(b"collect44.py"), sha=a.sha(raw), dtype="torch.bfloat16",
                 rows=1800 if generated else 2328)
     (result / "qwen.jsonl").write_bytes(raw)
     (result / "qwen.meta.json").write_text(json.dumps(meta))

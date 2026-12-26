@@ -97,6 +97,7 @@ def pair(old, new, tag, keys, hashes):
     x, mx = model_log(old, tag, False, keys, hashes)
     y, my = model_log(new, tag, True, keys, hashes)
     require(mx["template"] == my["template"], "Chat template mismatch")
+    require(my["requests"] == mx["collector"], "Request builder mismatch")
     require(all(x[key][:2] == y[key][:2] for key in y), "Token sequence or length mismatch")
     return tuple(np.array([[log[k, c][2] for c in CELLS] for k in keys[64:]]) for log in (x, y))
 
