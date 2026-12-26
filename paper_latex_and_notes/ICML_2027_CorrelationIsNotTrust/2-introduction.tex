@@ -13,7 +13,7 @@ The latter rewards reporting the true distribution in expectation.
 It places no constraint on unseen inputs and can reward equal forecasts when people assign identical ratings.
 A benchmark that needs to choose a better implementation must also test how the judge handles this decision.
 
-We study this distinction in Lean~4 formal verification, \textsc{DICES-350} conversational safety~\citep{aroyo2023dices} and \textsc{HelpSteer2} correctness.
+We study this distinction in Lean~4 formal verification, \textsc{DICES-350} conversational safety~\citep{aroyo2023dices} and \textsc{HelpSteer2} correctness~\citep{wang2024helpsteer2}.
 We use \textsc{RewardBench}~\citep{lambert2025rewardbench} as a separate check on forced choices.
 The formal setting lets us test specific changes to a program or its specification, while natural response pairs test how the analysis changes when the reference itself may be disputed.
 Across these settings we ask whether a judge that predicts ratings well respects a specified behavioral requirement, and which decisions improve when a second comparison is available.

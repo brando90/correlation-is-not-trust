@@ -33,3 +33,20 @@ As of 12-25-2026. Comparing only tied responses reduced mean error on both Lean 
 BUG comprises implementation changes. CORE comprises statement weakening, overconstraint and vacuity. We resampled tasks jointly across all six fixed judges, weighted pairs equally within judge, and took percentile intervals from 10,000 draws with seed 20261225. No null tests were run. The protocol required a positive panel lower bound and fewer comparisons in each set. Both conditions hold. The effect need not hold on each model or new tasks. The judged pairs have one designated reference and one defect, which limits transfer to contests between imperfect answers.
 
 [Full results](results/transfer.json) include all model-level intervals and source digests. From this directory run `python3 scripts/transfer.py` and `python3 -m pytest -q scripts/test_transfer.py`. The second command reconstructs all three point estimates from each logged answer order independently of the analysis joins. The pointwise sources are Experiments 11 and 15 and pairwise choices are from Experiment 19. All three policies replay the same single collection of predictions. Bootstrap intervals exclude decoding variability.
+
+## What the reference reveals (12-25-2026)
+
+The score prompts included the gold file. The forced-choice prompts omitted it. Comparing candidate and reference hashes alone recovers the designated choice on 169/169 pairs. Every reference received 5/5 across 1,014 model–pair observations. All 63 strict bug decisions and 340 strict statement decisions were therefore correct. Comparing every pair introduced 20 order disagreements in each group of strict decisions. The comparison against always judging cannot demonstrate general superiority here. Score and always-comparing baselines were available in Experiment 20 before registration.
+
+Experiment 11 used batches of five and temperature zero. Experiment 15 used at most three candidates per prompt. Its three Qwen judges used one sample at temperature 0.6 and top-p 0.95. Phi-4 and all Experiment 19 comparisons used temperature zero. Only Qwen3.6 27B cleared the paired interval criterion against the frozen training constant on human ratings. Its tie-only loss matches always comparing on bugs and improves by just 0.0038 on statements.
+
+## Follow-up checks (post hoc)
+
+- With the same number of extra comparison calls, uniformly allocating comparisons costs an additional 0.0574 [0.0435, 0.0678] on bugs and 0.0675 [0.0606, 0.0732] on statements relative to targeting ties. These are paired 95% task intervals. The random baseline is the exact expectation conditional on each judge's tie fraction, recomputed in each resample.
+- Choosing a single uniformly random order on ties has exactly the same expected decision loss under the specified loss. That costs 159 and 452 calls respectively. Two orders reveal instability. Neither comparison includes the scoring cost.
+- Replacing the verbatim reference with a declaration-renamed version gives Qwen3.5 9B via vLLM 7/37 strict bug errors (18.9%, 95% interval 0.0–43.8%) and Qwen3 Coder 30B via vLLM 27/132 strict statement errors (20.5%, 6.0–37.6%). No paired judgment exists for these renamed comparisons, so this only tests scoring. See [all six judges](results/budget.json).
+- Keeping strict scores can increase loss on [natural responses](../34_matched_decision_loss_and_judge_selection_start_25Dec2026/RESULTS.md). It increased Astra's structured comparison loss by 0.0402 [0.0057, 0.0805] on 87 prompts.
+
+Run `python3 scripts/budget.py` from this directory for the follow-up checks. To rebuild and verify the [offline replay](../../paper_latex_and_notes/ICML_2027_CorrelationIsNotTrust/matched_replay.zip), run `python3 scripts/package_replay.py /tmp/matched_replay.zip`. The script checks input digests, runs four outputs and tests in a clean temporary directory, and compares numerical outputs with the repository.
+
+[Review and limitations](review/ICML_READINESS.md) · [Dated Google Doc](https://docs.google.com/document/d/1mJ1CGWzhM8NUXrMib4TMtsSoX4aaaw8-EJ6TgoQuM3w/edit)

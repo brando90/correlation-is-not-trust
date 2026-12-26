@@ -1,6 +1,6 @@
 # Matched comparisons and review (12-25-2026)
 Created: 12-25-2026 20:48 CST
-Last updated: 12-25-2026 20:48 CST
+Last updated: 12-25-2026 21:19 CST
 
 ## Goal
 Test tie breaking on six other judges.
@@ -11,8 +11,9 @@ Complete panel on 37 bugs and 132 statement pairs. Both registered reductions po
 ## Stuck / blocked
 Stanford Codex 85% weekly usage. No idle GPU on the designated node. Historical jobs separate from this replay.
 ## Next steps
-[p 9/10] python3 experiments/35_tie_breaking_transfer_on_lean_start_25Dec2026/scripts/transfer.py
+[p 8/10] See ../../NEXT.md for the task-disjoint comparison and missing coverage.
 ## Brando to-do
 None for replay.
 ## Log
 12-25-2026 20:48 CST -- Scores reconstructed and checks passed. Preparing independent review.
+12-25-2026 21:19 CST -- Verified offline replay. Three reviews on ec2beab, two opposed landing. Cursor/Grok quota blocked. Added counterexamples and corrected scope. See RESULTS.md.

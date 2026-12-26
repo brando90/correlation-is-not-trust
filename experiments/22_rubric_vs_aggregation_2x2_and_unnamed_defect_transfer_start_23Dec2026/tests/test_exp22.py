@@ -22,3 +22,46 @@ def test_exp22_summary_and_rot0_parity():
             assert cname in m["cells"]
             assert m["cells"][cname]["n_rows"] == 414
     assert (RES / "fig1_22a_rubric_vs_agg_2x2.png").is_file()
+
+
+def test_missing_plan():
+    import csv
+    import sys
+    from collections import Counter
+    sys.path.insert(0, str(EXP/"scripts"))
+    from complete_part_b import completion, MANIFEST
+    v = json.loads(MANIFEST.read_text())
+    add = completion(v)
+    assert len(add)==26
+    expected = Counter(pid for b in v["batches"] if b["condition"] in
+                       {"CRIT_R1","CRIT_R2","CRIT_ORD","VERB_CRIT"} for pid in b["probe_ids"])
+    expected.update(r["probe_id"] for r in v["probes"] if r["kind"] in {"RN_b","RN_d","ID1","BUG"})
+    assert sum(expected.values()) == 279
+    files = list(RES.glob("scores_*_unnamed_entail.csv"))
+    assert len(files)==3
+    for path in files:
+        with path.open() as file:
+            rows = list(csv.DictReader(file))
+        old = {r["batch_id"] for r in rows}
+        assert len(old)==40 and len(old | {b["batch_id"] for b in add})==66
+        observed = Counter(r["probe_id"] for r in rows)
+        observed.update(k for b in add for k in b["probe_ids"])
+        assert observed==expected
+    for r in v["probes"]:
+        if r["kind"] in {"ID1","BUG","WEAK","OVERC","VAC"}:
+            assert (r["ref_sha256"]==r["candidate_sha256"]) == (r["kind"]=="ID1")
+
+
+def test_completion_render():
+    import sys
+    sys.path.insert(0, str(EXP/"scripts"))
+    import build_exp22_batches as base
+    from complete_part_b import MANIFEST, completion
+    rubric = base.C14.load_rubrics()["ENTAIL_MED3"]
+    v = json.loads(MANIFEST.read_text())
+    probes = {r["probe_id"]: dict(r,py_source="test",reference="example",candidate="sample")
+              for r in v["probes"]}
+    for batch in completion(v):
+        items = [probes[key] for key in batch["probe_ids"]]
+        prompt = base.build_prompt_with_rubric(rubric,items)
+        assert prompt.startswith(rubric) and prompt.count("===== ITEM ")==len(items)

@@ -1,0 +1,24 @@
+%% title: Tie breaking on other judges (12-25-2026)
+%% result-date: 12-25-2026
+%% result-time: 20:49
+%% experiment: 35_tie_breaking_transfer_on_lean_start_25Dec2026
+%% headline: On 132 statement pairs, the six-judge vLLM panel reduced mean loss by 0.180 [0.160, 0.200] by resolving ties.
+
+On 132 statement pairs, the six-judge vLLM panel reduced mean loss by 0.180 [0.160, 0.200] by resolving ties. On 37 implementation pairs the reduction was 0.131 [0.099, 0.162].
+
+As of 12-25-2026. See the \href{https://github.com/brando90/correlation-is-not-trust/blob/main/experiments/35_tie_breaking_transfer_on_lean_start_25Dec2026/RESULTS.md}{experiment record} for the protocol, measured conditions and remaining limitations.
+
+\paragraph{Design.}
+Retrospective replay with 10,000 paired task or prompt resamples, fixed models, seed 20261225 and marginal 95 percent intervals.
+Ties and order flips each cost half an error.
+The \href{https://docs.google.com/document/d/1mJ1CGWzhM8NUXrMib4TMtsSoX4aaaw8-EJ6TgoQuM3w/edit}{companion tables} retain per-model results.
+
+Conditional on existing scores, the policy requests 318 of 444 implementation comparisons and 904 of 1,584 statement comparisons.
+All strict pointwise decisions in these two samples were correct.
+Across 11 and 19 tasks respectively, always comparing produced losses of 0.273 and 0.118, versus 0.227 and 0.105 for comparing ties.
+These are historical task replays, not an independent sample of new tasks.
+The pointwise prompt supplied the reference. An exact match would solve all 169 pairs.
+All 1,014 reference scores were maximal, which protects strict score preferences from error.
+Using a declaration-renamed reference in the pointwise comparison leads to 27/132 strict errors for Qwen3-Coder-30B (20.5 percent [6.0, 37.6]).
+No pairwise choices are available for the renamed versions.
+One randomly chosen order would halve comparison cost with equal expected loss.

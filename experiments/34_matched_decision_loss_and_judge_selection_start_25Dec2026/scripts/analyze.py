@@ -105,7 +105,16 @@ def lean(m):
     pairs = rows(33, f"choices_{m}_33b_lean_bug_gate")
     assert all(task[r["pair_id"]] == r["cluster"] for r in pairs)
     old = {k: pt(ref[task[k]], v) for k, v in bug.items()}
-    return compare(old, choices(pairs), set(bug), task)
+    result = compare(old, choices(pairs), set(bug), task)
+    result["reference_ceiling"] = sum(ref[task[k]]==5 for k in old)
+    # Retain the observed order even when its counterpart is missing.
+    valid = [r for r in pairs if int(r.get("valid", 1))]
+    wrong = sum((r["order"] == "good_first") != (r["choice"] == "A") for r in valid)
+    missing = 2*len(old)-len(valid)
+    result["missing_orders"] = missing
+    result["order_bounds"] = [float(np.mean(list(old.values())))-(wrong+extra)/(2*len(old))
+                              for extra in (missing,0)]
+    return result
 
 
 def scores(data, natural):
@@ -141,11 +150,14 @@ def vectors(data, keys, model):
     return x, y, np.array(metrics)
 
 
-def calibration(a, b, fits):
+def calibration(a, b, fits, universe=None):
     keys = sorted(a.keys() & b.keys())
     w = weights(keys)
-    out = dict(n=len(keys), missing_batched=sorted(b.keys()-a.keys()),
-               missing_isolated=sorted(a.keys()-b.keys()))
+    if universe is None:
+        universe = a.keys() | b.keys()
+    assert a.keys() | b.keys() <= universe
+    out = dict(n=len(keys), missing_batched=sorted(universe-a.keys()),
+               missing_isolated=sorted(universe-b.keys()))
     vals = []
     for label, arm, model in zip(["batched", "isolated"], (a, b), fits):
         x, y, v = vectors(arm, keys, model)
@@ -201,7 +213,7 @@ def main():
     # One Opus prompt is absent from every Opus file. Use a shared manifest.
     universe = {r["pair_id"] for m in MODELS
                 for r in rows(33, f"scores_{m}_33a_bs1_nat")}
-    panel = {}
+    panel, isolated_panel = {}, {}
     for m in MODELS:
         if m in FRONT:
             train = rows(27, f"scores_{m}_exp27")
@@ -218,7 +230,10 @@ def main():
         isolated = rows(33, f"scores_{m}_33a_bs1_nat")
         aa, bb = scores(batched, True), scores(isolated, True)
         panel[m] = (aa, fits[0])
-        result["natural"][m] = calibration(aa, bb, fits)
+        isolated_panel[m] = (bb, fits[1])
+        result["natural"][m] = calibration(aa, bb, fits, universe)
+        result["natural"][m]["posthoc_same_fit_change"] = calibration(
+            aa, bb, [fits[0]]*2, universe)["rps_isolated_minus_batched"]
         dcj = rows(33, f"choices_{m}_33a_dcj_pw_nat")
         assert all(r["pair_id"] in universe for r in base + dcj + isolated + batched)
         assert len(universe) == 87 and excluded <= universe
@@ -227,6 +242,7 @@ def main():
         restricted = [{k:v for k,v in arm.items() if k not in excluded} for arm in [old,new]]
         result["sensitivity"][m] = compare(*restricted, universe-excluded)
     result["selection"] = selection(panel)
+    result["posthoc_isolated_selection"] = selection(isolated_panel)
     result["sha256"] = HASHES
     (OUT/"matched.json").write_text(json.dumps(result, indent=2, sort_keys=True, allow_nan=False)+"\n")
     for g in ("lean","checklist","sensitivity"):

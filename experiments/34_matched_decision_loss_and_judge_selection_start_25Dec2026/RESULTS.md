@@ -67,3 +67,37 @@ Across 200 overlapping splits of 36 selection and 37 evaluation prompts, ranked 
 ## Reproduction
 
 From this directory run `python3 scripts/analyze.py`, `python3 scripts/policy.py` and `python3 -m pytest -q scripts/test_analysis.py`. [Matched data](results/matched.json) include source digests, missing comparisons, strict and flip rates, coverage and selective risk, cross-entropy, total variation distance, Pearson, Spearman, Kendall, raw means, mean absolute error and signed bias. A single stored execution per condition cannot quantify run-to-run uncertainty. Human repeat ratings are unavailable here.
+
+## Follow-up analyses after review (12-25-2026)
+
+All reference scores were 5/5 on the 74 original implementation comparisons. A strict preference for a bug was impossible. Retaining all 71 valid Astra order responses and allowing any outcome on the other three narrows the full-sample reduction bounds to 0.2568–0.2973. The original complete-pair analysis above remains unchanged.
+
+### What happens when a strict score can be wrong
+
+These post hoc results use isolated scores on natural responses. The difference is the expected error from comparing only ties minus the error from comparing every pair with the same prompt. Positive values mean keeping a strict score hurt. Intervals resample prompts, conditional on the stored predictions. The example hs2val_0197_0196 shows how the reversal occurs. Astra gave the human-preferred response 3 and the other 4, then chose the human-preferred response in both orders.
+
+| Judge and harness | Pairs | Checklist on ties | Checklist always | Excess loss [95% interval] | Ordinary prompt excess [95% interval] |
+|---|---:|---:|---:|---|---|
+| GPT-6 Astra via Codex | 87/87 | 0.2241 | 0.1839 | +0.0402 [+0.0057, +0.0805] | +0.0172 [0.0000, +0.0460] |
+| Opus 5.5 via Claude Code | 86/87 | 0.1512 | 0.1221 | +0.0291 [0.0000, +0.0698] | +0.0116 [0.0000, +0.0291] |
+| Gemma 3 27B via vLLM | 87/87 | 0.1897 | 0.2299 | -0.0402 [-0.0920, +0.0172] | -0.0690 [-0.1379, 0.0000] |
+| Llama 3.1 8B via vLLM | 87/87 | 0.2644 | 0.2931 | -0.0287 [-0.0575, -0.0057] | -0.0287 [-0.0690, +0.0057] |
+| Mistral 7B v0.3 via vLLM | 87/87 | 0.4253 | 0.3793 | +0.0460 [-0.0230, +0.1149] | +0.0345 [-0.0345, +0.1034] |
+| Qwen2.5 7B via vLLM | 87/87 | 0.2586 | 0.2701 | -0.0115 [-0.0690, +0.0460] | -0.0345 [-0.0920, +0.0230] |
+
+### Missingness, training fits and split dependence
+
+Opus lacks nine complete batched prompts and one isolated prompt, including one absent from both. Mistral lacks five batched prompts. Holding the batched calibration fixed for both conditions moves the Mistral upper endpoint below 0.01. Opus still exceeds the margin. The difference in calibration strategy matters.
+
+| Judge and harness | Matched prompts | Fixed-fit isolated minus batched RPS [95% interval] |
+|---|---:|---|
+| GPT-6 Astra via Codex | 87/87 | +0.0013 [-0.0057, +0.0081] |
+| Opus 5.5 via Claude Code | 78/87 | +0.0103 [+0.0024, +0.0190] |
+| Gemma 3 27B via vLLM | 87/87 | -0.0144 [-0.0305, +0.0015] |
+| Llama 3.1 8B via vLLM | 87/87 | -0.0096 [-0.0244, +0.0046] |
+| Mistral 7B v0.3 via vLLM | 82/87 | +0.0027 [-0.0038, +0.0088] |
+| Qwen2.5 7B via vLLM | 87/87 | -0.0135 [-0.0230, -0.0039] |
+
+On 86 common isolated prompts, 200 splits of 43/43 remove the shared scoring batches. RPS selected Opus 166 times and Gemma 34. Direct loss selected Gemma 113 times, Opus 84, Astra twice and Qwen once. Evaluation losses were 0.2147 for RPS, 0.2266 for Spearman, 0.2298 for direct loss and 0.2248 within the score margin. The direct rule cost 0.0152 more than RPS on average, with central split range [0.0000, 0.0930]. These are dependent splits on one fixed sample.
+
+[Dated Google Doc](https://docs.google.com/document/d/1mJ1CGWzhM8NUXrMib4TMtsSoX4aaaw8-EJ6TgoQuM3w/edit) · [Review and limitations](../35_tie_breaking_transfer_on_lean_start_25Dec2026/review/ICML_READINESS.md)

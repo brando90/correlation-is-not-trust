@@ -345,11 +345,11 @@ We evaluate the final choice, without treating the intermediate answers as verif
 \toprule
 Judge & $n_{\rm score}$ & $n_{\rm choice}$ & Isolated $-$ batched RPS & Ordinary $-$ checklist loss \\
 \midrule
-GPT-6 Astra & 87 & 87 & $+.0013\;[-.0057,+.0082]$ & $+.011\;[-.046,+.075]$ \\
+GPT-6 Astra & 87 & 87 & $+.0013\;[-.0057,+.0081]$ & $+.011\;[-.046,+.075]$ \\
 Claude Opus 5.5 & 78 & 86 & $+.0103\;[+.0024,+.0190]$ & $+.035\;[-.017,+.087]$ \\
 Gemma 3 27B & 87 & 87 & $-.0148\;[-.0310,+.0011]$ & $+.011\;[-.046,+.075]$ \\
-Llama 3.1 8B & 87 & 87 & $-.0069\;[-.0213,+.0068]$ & $-.034\;[-.103,+.034]$ \\
-Mistral 7B & 82 & 87 & $+.0030\;[-.0046,+.0104]$ & $+.017\;[-.034,+.069]$ \\
+Llama 3.1 8B & 87 & 87 & $-.0069\;[-.0213,+.0067]$ & $-.034\;[-.103,+.034]$ \\
+Mistral 7B & 82 & 87 & $+.0030\;[-.0046,+.0103]$ & $+.017\;[-.034,+.069]$ \\
 Qwen2.5 7B & 87 & 87 & $-.0192\;[-.0320,-.0064]$ & $-.011\;[-.069,+.046]$ \\
 \bottomrule
 \end{tabular}
@@ -363,12 +363,35 @@ The original selected-case analysis cannot identify an error rate in the full hu
 We also compared four judge selection rules over 200 random splits of the 73 prompts with complete batched scores for all six judges (36 for selection, 37 for evaluation).
 Choosing the lowest ranked probability score selected Opus in 199 splits and averaged 0.150 decision loss on the complements.
 Maximizing Spearman correlation averaged 0.153, minimizing decision loss averaged 0.152, and minimizing decision loss within 0.01 of the best ranked probability score averaged 0.150.
-The overlapping splits describe sensitivity on a fixed panel with shared batch contexts.
+Batches can span both sides of a split.
+Repeating the analysis post hoc on isolated scores (86 prompts, 43 per half) removes shared batches.
+Mean losses were 0.215 for ranked probability score, 0.227 for Spearman, 0.230 for direct loss and 0.225 for direct loss within the margin.
+The overlapping splits describe sensitivity on this panel.
+Reusing the batched calibration for every judge in both conditions changes Mistral's upper bound to 0.0088.
+Opus still fails to clear the margin.
 
 \paragraph{Transfer protocol (Exp.~35).}
 We paired the greedy Qwen3.6-27B and Qwen3-Coder-30B-A3B scores from Experiment~11 and the Phi-4, Qwen3.5-9B, Qwen3-14B and Qwen2.5-7B scores from Experiment~15 with their respective Experiment~19 choices.
-The six judges contribute equally and queries are weighted equally within judge.
+Experiment~11 used batches of five. Experiment~15 used at most three candidates and sampled a single score at temperature 0.6 and top-$p$ 0.95 for its three Qwen judges.
+Phi-4, the Experiment~11 judges and all pairwise comparisons used temperature zero.
+Only Qwen3.6-27B cleared the paired interval criterion against the constant human-rating forecast.
+We give each judge equal weight, then each pair equal weight within judge.
 The policy takes both orders on ties and uses a random order when they disagree.
 Its cost counts requested orders, excluding tokens and latency.
 The 452 statement ties produced five two-order errors and 157 flips.
-This retrospective test freezes the policy after observing frontier behavior, with earlier standalone results known.
+The routed loss is a new calculation on existing predictions.
+Using fewer calls than comparing every pair follows whenever some scores differ.
+One random order would cost 159 bug or 452 statement calls on ties.
+
+\paragraph{Reference sensitivity (post hoc).}
+Replacing the exact reference score with the score for a declaration-renamed version changes the pointwise comparison.
+For Qwen3-Coder-30B, 27 of 132 statement defects now score strictly higher than the renamed version (20.5\%, task interval $[6.0,37.6]$\%).
+For Qwen3.5-9B, seven of 37 bugs do (18.9\%, $[0,43.8]$\%).
+The available forced choices compare different texts, so this check estimates only pointwise errors.
+
+\paragraph{Equal-budget control (post hoc).}
+For a judge with $k$ ties among $n$ pairs, suppose we spend the same $2k$ comparison calls on $k$ pairs sampled uniformly without replacement.
+Its expected loss conditional on the logs is $(1-k/n)L_{\rm score}+(k/n)L_{\rm pair}$.
+Averaging these expectations across judges, random allocation costs 0.0574 $[0.0435,0.0678]$ more than targeting ties on bugs and 0.0675 $[0.0606,0.0732]$ more on statements.
+Each task bootstrap draw recomputes the tie fraction for each judge.
+These intervals cover variation in tasks, conditional on fixed model outputs.

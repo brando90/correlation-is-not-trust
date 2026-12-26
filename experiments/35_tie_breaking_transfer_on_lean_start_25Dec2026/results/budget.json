@@ -1,0 +1,178 @@
+{
+  "BUG": {
+    "leave_one_task_out_gain": [
+      0.12121212121212122,
+      0.13657407407407407
+    ],
+    "random_loss": [
+      0.28487947406866326,
+      0.2286782650317431,
+      0.3379598104227538
+    ],
+    "random_minus_routed": [
+      0.0574019965911858,
+      0.04346702504846446,
+      0.06779529738452175
+    ],
+    "reference_check": {
+      "phi4_14b": {
+        "n": 37,
+        "reference_at_max": 37,
+        "renamed_at_max": 37,
+        "renamed_strict_errors": 0,
+        "renamed_strict_rate": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "qwen25_7b": {
+        "n": 37,
+        "reference_at_max": 37,
+        "renamed_at_max": 37,
+        "renamed_strict_errors": 0,
+        "renamed_strict_rate": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "qwen35_9b": {
+        "n": 37,
+        "reference_at_max": 37,
+        "renamed_at_max": 28,
+        "renamed_strict_errors": 7,
+        "renamed_strict_rate": [
+          0.1891891891891892,
+          0.0,
+          0.4375
+        ]
+      },
+      "qwen36_27b": {
+        "n": 37,
+        "reference_at_max": 37,
+        "renamed_at_max": 37,
+        "renamed_strict_errors": 0,
+        "renamed_strict_rate": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "qwen3_14b": {
+        "n": 37,
+        "reference_at_max": 37,
+        "renamed_at_max": 33,
+        "renamed_strict_errors": 4,
+        "renamed_strict_rate": [
+          0.10810810810810811,
+          0.0,
+          0.34285714285714286
+        ]
+      },
+      "qwen3_coder_30b": {
+        "n": 37,
+        "reference_at_max": 37,
+        "renamed_at_max": 28,
+        "renamed_strict_errors": 7,
+        "renamed_strict_rate": [
+          0.1891891891891892,
+          0.0,
+          0.4285714285714286
+        ]
+      }
+    },
+    "strict_point_calls": 63,
+    "strict_point_errors": 0,
+    "strict_to_flip": 20,
+    "strict_to_wrong": 0
+  },
+  "CORE": {
+    "leave_one_task_out_gain": [
+      0.176,
+      0.18466666666666667
+    ],
+    "random_loss": [
+      0.17296544995408628,
+      0.15347151314693291,
+      0.1911172432962104
+    ],
+    "random_minus_routed": [
+      0.06753615702479343,
+      0.06064089028963386,
+      0.07315106248018582
+    ],
+    "reference_check": {
+      "phi4_14b": {
+        "n": 132,
+        "reference_at_max": 132,
+        "renamed_at_max": 132,
+        "renamed_strict_errors": 0,
+        "renamed_strict_rate": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "qwen25_7b": {
+        "n": 132,
+        "reference_at_max": 132,
+        "renamed_at_max": 125,
+        "renamed_strict_errors": 5,
+        "renamed_strict_rate": [
+          0.03787878787878788,
+          0.0,
+          0.11450381679389313
+        ]
+      },
+      "qwen35_9b": {
+        "n": 132,
+        "reference_at_max": 132,
+        "renamed_at_max": 104,
+        "renamed_strict_errors": 17,
+        "renamed_strict_rate": [
+          0.12878787878787873,
+          0.022900763358778626,
+          0.25190839694656486
+        ]
+      },
+      "qwen36_27b": {
+        "n": 132,
+        "reference_at_max": 132,
+        "renamed_at_max": 132,
+        "renamed_strict_errors": 0,
+        "renamed_strict_rate": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "qwen3_14b": {
+        "n": 132,
+        "reference_at_max": 132,
+        "renamed_at_max": 125,
+        "renamed_strict_errors": 4,
+        "renamed_strict_rate": [
+          0.030303030303030304,
+          0.0,
+          0.0916030534351145
+        ]
+      },
+      "qwen3_coder_30b": {
+        "n": 132,
+        "reference_at_max": 132,
+        "renamed_at_max": 97,
+        "renamed_strict_errors": 27,
+        "renamed_strict_rate": [
+          0.20454545454545442,
+          0.06015037593984962,
+          0.37593984962406013
+        ]
+      }
+    },
+    "strict_point_calls": 340,
+    "strict_point_errors": 0,
+    "strict_to_flip": 20,
+    "strict_to_wrong": 0
+  }
+}

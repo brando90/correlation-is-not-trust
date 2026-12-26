@@ -415,6 +415,7 @@
         "humaneval_3_below_zero__BUG__bm_gold__humaneval_3_below_zero__L2"
       ],
       "missing_old": [],
+      "missing_orders": 3,
       "new": {
         "coverage": [
           0.9705882352941176,
@@ -470,6 +471,11 @@
         0.13636363636363638,
         0.46428571428571436
       ],
+      "order_bounds": [
+        0.2567567567567568,
+        0.2972972972972973
+      ],
+      "reference_ceiling": 37,
       "total": 37
     },
     "opus55_claude": {
@@ -481,6 +487,7 @@
       "matched": 37,
       "missing_new": [],
       "missing_old": [],
+      "missing_orders": 0,
       "new": {
         "coverage": [
           1.0,
@@ -536,6 +543,11 @@
         0.05256578947368419,
         0.4512195121951221
       ],
+      "order_bounds": [
+        0.28378378378378377,
+        0.28378378378378377
+      ],
+      "reference_ceiling": 37,
       "total": 37
     }
   },
@@ -597,6 +609,11 @@
       "missing_batched": [],
       "missing_isolated": [],
       "n": 87,
+      "posthoc_same_fit_change": [
+        0.0013307222995861795,
+        -0.005733296088087359,
+        0.008148589235694191
+      ],
       "rps_isolated_minus_batched": [
         0.0013307222995861795,
         -0.005733296088087359,
@@ -665,6 +682,11 @@
       "missing_batched": [],
       "missing_isolated": [],
       "n": 87,
+      "posthoc_same_fit_change": [
+        -0.014446326036819812,
+        -0.030508088480883544,
+        0.0015075370130152544
+      ],
       "rps_isolated_minus_batched": [
         -0.014811510504721612,
         -0.03097926134376562,
@@ -733,6 +755,11 @@
       "missing_batched": [],
       "missing_isolated": [],
       "n": 87,
+      "posthoc_same_fit_change": [
+        -0.009587554593260944,
+        -0.02437627946475293,
+        0.004591314330365956
+      ],
       "rps_isolated_minus_batched": [
         -0.006921496002130696,
         -0.02127640212884975,
@@ -807,6 +834,11 @@
       ],
       "missing_isolated": [],
       "n": 82,
+      "posthoc_same_fit_change": [
+        0.002695114071740317,
+        -0.0037886637846192015,
+        0.008772455567899207
+      ],
       "rps_isolated_minus_batched": [
         0.0029607789132609958,
         -0.004576132563786951,
@@ -873,6 +905,7 @@
         ]
       },
       "missing_batched": [
+        "hs2val_0237_0236",
         "hs2val_0276_0277",
         "hs2val_0286_0287",
         "hs2val_0348_0349",
@@ -882,8 +915,15 @@
         "hs2val_0913_0912",
         "hs2val_0954_0955"
       ],
-      "missing_isolated": [],
+      "missing_isolated": [
+        "hs2val_0237_0236"
+      ],
       "n": 78,
+      "posthoc_same_fit_change": [
+        0.010290608108027503,
+        0.002355548548763994,
+        0.018973236752852236
+      ],
       "rps_isolated_minus_batched": [
         0.010290608108027503,
         0.002355548548763994,
@@ -952,6 +992,11 @@
       "missing_batched": [],
       "missing_isolated": [],
       "n": 87,
+      "posthoc_same_fit_change": [
+        -0.013528483198118505,
+        -0.022958544467602773,
+        -0.003940109292286355
+      ],
       "rps_isolated_minus_batched": [
         -0.01920003548119166,
         -0.03200875856091471,
@@ -1242,6 +1287,63 @@
         -0.029542889273701918,
         -0.002984254470667381
       ]
+    }
+  },
+  "posthoc_isolated_selection": {
+    "RPS": {
+      "loss": 0.21465116279069765,
+      "minus_RPS": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "picks": {
+        "gemma3_27b": 34,
+        "opus55_claude": 166
+      }
+    },
+    "Spearman": {
+      "loss": 0.22656976744186047,
+      "minus_RPS": [
+        0.01191860465116279,
+        -0.011627906976744179,
+        0.07034883720930245
+      ],
+      "picks": {
+        "gemma3_27b": 99,
+        "opus55_claude": 99,
+        "qwen25_7b": 2
+      }
+    },
+    "evaluation": 43,
+    "loss": {
+      "loss": 0.2298255813953488,
+      "minus_RPS": [
+        0.015174418604651163,
+        0.0,
+        0.09302325581395346
+      ],
+      "picks": {
+        "astra_codex": 2,
+        "gemma3_27b": 113,
+        "opus55_claude": 84,
+        "qwen25_7b": 1
+      }
+    },
+    "n": 86,
+    "selection": 43,
+    "splits": 200,
+    "within_margin": {
+      "loss": 0.2247674418604651,
+      "minus_RPS": [
+        0.010116279069767442,
+        0.0,
+        0.0697674418604651
+      ],
+      "picks": {
+        "gemma3_27b": 87,
+        "opus55_claude": 113
+      }
     }
   },
   "selection": {

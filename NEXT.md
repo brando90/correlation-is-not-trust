@@ -1,4 +1,13 @@
-# Next (as of 2026-11-30)
+# Next experiments (12-25-2026)
+
+Hold submission. See the [review record](experiments/35_tie_breaking_transfer_on_lean_start_25Dec2026/review/ICML_READINESS.md) for the judgments and scope.
+
+1. [p 8/10] A fresh test needs two independently produced imperfect candidates per task, equal access to references, blinded labels and an evaluation split disjoint from selection. Include one random order, both orders, random allocation and a score-only baseline. Count total inference cost.
+2. [p 8/10] Restore missing coverage without mixing execution plans. On skampere1 all eight GPUs were occupied at the 21:08 CST check. Experiment 31B requires that node. Experiment 22A has 55/212 Astra batches and an exhausted Opus retry limit. Part B lacks 83 rows per judge. The [recovery builder](experiments/22_rubric_vs_aggregation_2x2_and_unnamed_defect_transfer_start_23Dec2026/scripts/complete_part_b.py) passes the public manifest tests.
+3. [p 7/10] Experiment 23 Stage 1 stopped at its retry boundary. Keep local off-protocol rows separate. The effort ablation in Experiment 28B has 20/30 low-effort runs and no high-effort results. The pinned Stanford Codex account was at 85% weekly use, above the 80% stop. No model substitutions. The optional Grok work and fourth independent review lack eligible quota.
+4. [p 7/10] Collect independent repeat human ratings and the ten blinded controls for 32C before estimating label error. No new raters were contacted.
+
+## Historical queue (11-30-2026)
 
 ## Completed on 2026-11-30
 

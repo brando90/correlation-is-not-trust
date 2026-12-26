@@ -12,6 +12,31 @@
 8 & 11-27-2026 & 8 & H1-cal is untestable because no calibrated batch config beats train-only CONST on RPS (CAL-CONST: +0.0007, +0.0020 [p=0.0005], -0.0066); exact V\_bug stays unchanged for positive slopes (A/B). \\
 9 & 11-27-2026 & 9 & H-gap is mixed (3/6 families disagree, fail gap 0.167 $<$ 0.50), H-gap-fitted is falsified (gap 0.000), and H-pred is supported (OOF Spearman 0.424 [0.195, 0.607], below unfitted ATI\_equal 0.788). \\
 10 & 11-28-2026 & 10 & Both complete zero-exposure judge LLMs beat CONST\_train (RPS 0.1334, 0.1324 vs 0.1739) and human LORO (0.1469) yet fail orthogonal axioms (H10-proper supported); fixed ATI\_cal\_rps achieves MAE 0.0067. \\
+11 & 11-30-2026 & 11 & Qwen3.6-27B via vLLM completed 603 judgments. \\
+12 & 12-01-2026 & 12 & The fitted index did not clearly beat constant predictors on four prospective judges. \\
+13 & 12-01-2026 & 13 & On DICES-350, four of five judges beat the training constant on ranked probability score. \\
+14 & 12-07-2026 & 14 & A rubric naming the interventions and aggregating three rotations reached all six gates for three judges. \\
+15 & 12-07-2026 & 15 & Seven of ten arms completed. \\
+16 & 12-07-2026 & 16 & The assessment of scoring objectives belongs to the sibling project. \\
+17 & 12-13-2026 & 17 & Holding selections fixed gave a 0.268 [0.146, 0.384] difference in weakening regret. \\
+18 & 12-13-2026 & 18 & Resampling the selection changed the conclusion. \\
+19 & 12-19-2026 & 19 & Across the six primary open-weight judges served by vLLM on 132 Lean statement pairs, mean strict inversion was 0.0063 [0.0013, 0.0127]. \\
+20 & 12-20-2026 & 20 & For five of six judges, pointwise loss exceeded two-order comparison loss. \\
+21 & 12-22-2026 & 21 & All four frozen configurations had zero weakening loss across the 20 one-line tasks. \\
+22 & 12-23-2026 & 22 & GPT-6 Astra via Codex and Claude Opus 5.5 via Claude Code tied on 26 and 25 of 37 bugs under the entailment rubric. \\
+23 & 12-23-2026 & 23 & On RewardBench math, GPT-6 Astra via Codex and Claude Opus 5.5 via Claude Code made 0 and 2 strict inversions in 447 pairs. \\
+24 & 12-23-2026 & 24 & The seven-judge majority inverted 37 of 447 math comparisons in both orders, 8.28 percent [5.82, 10.96]. \\
+25 & 12-23-2026 & 25 & Lean 4.18.0 verifies the finite support, ceiling and quadratic identities. \\
+26 & 12-23-2026 & 28 & Cross-family abstention reduces order changes at the expense of coverage. \\
+27 & 12-23-2026 & 26 & On the 20 one-line tasks, both GPT-6 Astra via Codex and Claude Opus 5.5 via Claude Code resisted the misleading documentation condition. \\
+28 & 12-23-2026 & 27 & Claude Opus 5.5 via Claude Code and GPT-6 Astra via Codex improved ranked probability score over the test-set constant by 0.0367 and 0.0272. \\
+29 & 12-23-2026 & 29 & For Claude Opus 5.5 via Claude Code and GPT-6 Astra via Codex, the revised rubric increased ranked probability score by 0.0161 and 0.0204 respectively. \\
+30 & 12-23-2026 & 30 & Of 99 audited synthetic contrasts, Claude Opus 5.5 via Claude Code inverted zero and GPT-6 Astra via Codex inverted one. \\
+31 & 12-25-2026 & 31 & The 87 high-gap prompts contain unedited responses. \\
+32 & 12-25-2026 & 32 & In the mixed batches, Claude Opus 5.5 via Claude Code tied or reversed 19 of 78 natural pairs. \\
+33 & 12-25-2026 & 33 & An unused rating forecast is unchanged by a separate decision check. \\
+34 & 12-25-2026 & 34 & On 11 Lean tasks, mean decision loss fell by 0.338 [0.136, 0.464] for GPT-6 Astra via Codex (34 pairs) and 0.284 [0.053, 0.451] for Claude Opus 5.5 via Claude Code (37 pairs). \\
+35 & 12-25-2026 & 35 & On 132 statement pairs, the six-judge vLLM panel reduced mean loss by 0.180 [0.160, 0.200] by resolving ties. \\
 \bottomrule
 \end{longtable}
 
@@ -64,3 +89,128 @@
 \section{Prospective zero-exposure multi-property audit, order/verbosity factorial, and fixed ATI validation (11-28-2026)}
 \ResultMeta{10}{10}{11-28-2026 17:58}{10_prospective_zero_exposure_multi_property_and_order_invariance}
 \input{results/10_prospective_zero_exposure_audit}
+
+\clearpage
+\section{Open-weight replication (11-30-2026)}
+\ResultMeta{11}{11}{11-30-2026 05:22}{11_open_weight_gpu_judge_panel_on_exp10_probes}
+\input{results/11_open-weight_replication}
+
+\clearpage
+\section{Predicting agreement from behavioral checks (12-01-2026)}
+\ResultMeta{12}{12}{12-01-2026 14:46}{12_ati_vs_naive_baselines_and_loro_paired_audit_start_01Dec2026}
+\input{results/12_predicting_agreement_from_behavioral_checks}
+
+\clearpage
+\section{Conversation safety (12-01-2026)}
+\ResultMeta{13}{13}{12-01-2026 19:21}{13_dices350_non_lean_proper_scores_and_axioms_start_01Dec2026}
+\input{results/13_conversation_safety}
+
+\clearpage
+\section{Named weakening (12-07-2026)}
+\ResultMeta{14}{14}{12-07-2026 05:20}{14_graded_weakening_severity_and_gate_reachability_start_01Dec2026}
+\input{results/14_named_weakening}
+
+\clearpage
+\section{Expanded prospective panel (12-07-2026)}
+\ResultMeta{15}{15}{12-07-2026 05:20}{15_expanded_prospective_panel_binomial_and_perm_order_start_01Dec2026}
+\input{results/15_expanded_prospective_panel}
+
+\clearpage
+\section{Separate research question (12-07-2026)}
+\ResultMeta{16}{16}{12-07-2026 12:35}{16_corr_vs_ce_fit_error_vs_n_pointer_to_jdnp_exp91_start_07Dec2026}
+\input{results/16_separate_research_question}
+
+\clearpage
+\section{Fixed selections (12-13-2026)}
+\ResultMeta{17}{17}{12-13-2026 23:16}{17_downstream_decision_regret_selection_rules_start_13Dec2026}
+\input{results/17_fixed_selections}
+
+\clearpage
+\section{Selection uncertainty (12-13-2026)}
+\ResultMeta{18}{18}{12-13-2026 23:18}{18_selection_uncertainty_of_human_metric_judge_picks_start_13Dec2026}
+\input{results/18_selection_uncertainty}
+
+\clearpage
+\section{Two-order forced choice (12-19-2026)}
+\ResultMeta{19}{19}{12-19-2026 15:34}{19_pairwise_forced_choice_no_ceiling_strict_inversions_start_14Dec2026}
+\input{results/19_two-order_forced_choice}
+
+\clearpage
+\section{Retrospective robustness (12-20-2026)}
+\ResultMeta{20}{20}{12-20-2026 23:40}{20_reviewer2_cpu_stress_tests_start_20Dec2026}
+\input{results/20_retrospective_robustness}
+
+\clearpage
+\section{One-line specifications (12-22-2026)}
+\ResultMeta{21}{21}{12-22-2026 10:35}{21_prospective_frozen_selection_start_22Dec2026}
+\input{results/21_one-line_specifications}
+
+\clearpage
+\section{Rubric specificity (12-23-2026)}
+\ResultMeta{22}{22}{12-23-2026 00:39}{22_rubric_vs_aggregation_2x2_and_unnamed_defect_transfer_start_23Dec2026}
+\input{results/22_rubric_specificity}
+
+\clearpage
+\section{Reasoning and code choices (12-23-2026)}
+\ResultMeta{23}{23}{12-23-2026 00:39}{23_frontier_forced_choice_pairwise_lean_and_rewardbench_start_23Dec2026}
+\input{results/23_reasoning_and_code_choices}
+
+\clearpage
+\section{Selection and statistical power (12-23-2026)}
+\ResultMeta{24}{24}{12-23-2026 00:39}{24_nonlean_dices_selection_power_and_cross_domain_stress_tests_start_23Dec2026}
+\input{results/24_selection_and_statistical_power}
+
+\clearpage
+\section{When proper scores miss a behavioral violation (12-23-2026)}
+\ResultMeta{25}{25}{12-23-2026 10:01}{25_formal_impossibility_theorems_proper_scores_vs_axioms_start_23Dec2026}
+\input{results/25_when_proper_scores_miss_a_behavioral_violation}
+
+\clearpage
+\section{Ensembling and abstention (12-23-2026)}
+\ResultMeta{26}{28}{12-23-2026 10:15}{28_mitigations_cross_family_ensemble_abstention_and_effort_ablation_start_23Dec2026}
+\input{results/28_ensembling_and_abstention}
+
+\clearpage
+\section{Robustness on short specifications (12-23-2026)}
+\ResultMeta{27}{26}{12-23-2026 10:22}{26_stealthy_adversarial_gaming_and_rubric_whack_a_mole_start_23Dec2026}
+\input{results/26_robustness_on_short_specifications}
+
+\clearpage
+\section{Correctness ratings (12-23-2026)}
+\ResultMeta{28}{27}{12-23-2026 10:22}{27_third_domain_helpsteer2_human_proper_scores_vs_axioms_start_23Dec2026}
+\input{results/27_correctness_ratings}
+
+\clearpage
+\section{Changing the factual checklist (12-23-2026)}
+\ResultMeta{29}{29}{12-23-2026 12:24}{29_helpsteer2_rubric_patching_and_adversarial_transfer_start_23Dec2026}
+\input{results/29_changing_the_factual_checklist}
+
+\clearpage
+\section{Synthetic contradictions in two orders (12-23-2026)}
+\ResultMeta{30}{30}{12-23-2026 12:24}{30_helpsteer2_pairwise_ceiling_free_and_cross_domain_synthesis_start_23Dec2026}
+\input{results/30_synthetic_contradictions_in_two_orders}
+
+\clearpage
+\section{Natural response pairs (12-25-2026)}
+\ResultMeta{31}{31}{12-25-2026 11:17}{31_natural_helpsteer2_pairs_and_5judge_selection_start_25Dec2026}
+\input{results/31_natural_response_pairs}
+
+\clearpage
+\section{Mixed batches and disputed labels (12-25-2026)}
+\ResultMeta{32}{32}{12-25-2026 15:16}{32_clean_natural_helpsteer2_multi_family_and_adjudication_start_25Dec2026}
+\input{results/32_mixed_batches_and_disputed_labels}
+
+\clearpage
+\section{Separating a score from a verification check (12-25-2026)}
+\ResultMeta{33}{33}{12-25-2026 17:53}{33_decoupled_two_channel_axiom_certified_judging_start_25Dec2026}
+\input{results/33_separating_a_score_from_a_verification_check}
+
+\clearpage
+\section{Matched choices and rating predictions (12-25-2026)}
+\ResultMeta{34}{34}{12-25-2026 20:39}{34_matched_decision_loss_and_judge_selection_start_25Dec2026}
+\input{results/34_matched_choices_and_rating_predictions}
+
+\clearpage
+\section{Tie breaking on other judges (12-25-2026)}
+\ResultMeta{35}{35}{12-25-2026 20:49}{35_tie_breaking_transfer_on_lean_start_25Dec2026}
+\input{results/35_tie_breaking_on_other_judges}

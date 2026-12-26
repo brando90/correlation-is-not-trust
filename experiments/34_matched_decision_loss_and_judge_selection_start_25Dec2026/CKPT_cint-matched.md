@@ -1,6 +1,6 @@
 # Matched comparisons and review (12-25-2026)
 Created: 12-25-2026 20:25 CST
-Last updated: 12-25-2026 20:48 CST
+Last updated: 12-25-2026 21:19 CST
 
 ## Goal
 Compare decisions using the same loss and matched examples.
@@ -11,9 +11,10 @@ Positive matched reduction on 34 and 37 pairs (11 tasks). Six inconclusive check
 ## Stuck / blocked
 Stanford Codex 85% weekly usage. No idle GPU on the designated node. Historical jobs separate from this replay.
 ## Next steps
-[p 9/10] python3 experiments/34_matched_decision_loss_and_judge_selection_start_25Dec2026/scripts/analyze.py
+[p 8/10] See ../../NEXT.md for the task-disjoint comparison and missing coverage.
 ## Brando to-do
 None for replay.
 ## Log
 12-25-2026 20:25 CST -- Registered the matched analysis before execution.
 12-25-2026 20:48 CST -- Scores reconstructed and checks passed. Preparing independent review.
+12-25-2026 21:19 CST -- Verified offline replay. Three reviews on ec2beab, two opposed landing. Cursor/Grok quota blocked. Added counterexamples and corrected scope. See RESULTS.md.

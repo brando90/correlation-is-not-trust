@@ -1,5 +1,11 @@
 # correlation-is-not-trust: shared state (as of 2026-12-25)
 
+## Codex (12-25-2026, matched decisions)
+- updated: 2026-12-25T21:19:53-06:00
+- branch: main. The reviews used ec2beab. This entry supersedes earlier preservation and experimental completeness claims.
+- [34](experiments/34_matched_decision_loss_and_judge_selection_start_25Dec2026/RESULTS.md) and [35](experiments/35_tie_breaking_transfer_on_lean_start_25Dec2026/RESULTS.md) reproduce from saved scores. Exact reference matching solves the Lean pairs. Keeping strict scores hurts Astra on natural responses. See the [review record](experiments/35_tie_breaking_transfer_on_lean_start_25Dec2026/review/ICML_READINESS.md) and [evidence ledger](docs/STATE_OF_EVIDENCE.md).
+- Codex Vals supported retaining the analyses. Claude and Gemini opposed landing the reviewed version. A fourth reviewer lacked quota. Corrections remain provisional. No submission or extra charges.
+
 ## antigravity (2026-12-25 Exp 33 Constructive DCJ Solution + Theorem 1 Minimax Separation + ICML-27 Final Build)
 - updated: 2026-12-25
 - branch: main

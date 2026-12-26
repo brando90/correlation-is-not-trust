@@ -5,9 +5,11 @@ As of 2026-12-25
 PREREG commit: `fd41692` (`PREREG.md` committed prior to running any Experiment 33 model call).  
 Extra out-of-pocket spend: `\$0.00` (local SNAP `skampere2` H200 GPU + authorized `Codex CLI` / `Claude Code CLI` plans).
 
-## Takeaway
+## Corrected takeaway (12-25-2026)
 
-Decoupling calibrated human distributional scoring (**Channel 1**: isolated single-item `bs=1` scoring) from structured axiomatic verification (**Channel 2**: two-order forced-choice checklists and dual gates) solves three core failures documented in Exps 01–32 **without sacrificing held-out human strictly proper scores (`RPS`, `CE`)**:
+[Experiment 34](../34_matched_decision_loss_and_judge_selection_start_25Dec2026/RESULTS.md) supersedes the preservation inference below. Only four of six matched natural-prompt intervals clear the +0.01 margin. Opus via Claude Code increased by 0.0103 [0.0024, 0.0190] on 78/87 prompts. Removing batch mates makes order inapplicable. Holding a separate rating score fixed preserves it by definition. The implementation comparison reduces expected error on the studied bugs. All six natural checklist intervals include zero.
+
+## Original decision criteria and marginal comparisons (historical)
 
 1. **`H33A-bs1-eliminates-order` = `SUPPORTED` (`6/6` model families: `2/2` frontier CLI + `4/4` direct-API `vLLM T=0`):** Single-item isolation (`bs=1`) eliminates multi-item batch-order flips identically by construction (`V_ord = 0.000` vs. `11.5–13.2%` frontier and `22.0–65.5%` open-weight under `bs=5` in Exp 32) while preserving held-out human `RPS` within `ΔRPS(bs=1 - bs=5) <= +0.0082` across all `6/6` families (in fact *improving* `RPS` on `3/4` open-weight families).
 2. **`H33B-dcj-helpsteer2` = `PARTIAL` (Structured two-axis `DCJ-PW` checklist `{instruction_ok_A/B, factual_errors_A/B, choice}`):** Criterion (i) passes (`4/4` open-weight families achieve `< 0.15` strict inversion on Exp 27 `CONTRADICT`: `0.0–2.0%`, though open-weight order flips remain `29–82%`). Criterion (ii) passes on `1/2` frontier judges: `claude-opus-5-5` keeps `3.8%` (`3/78`) clean audited strict inversions and **resolves `2/2` (`100%`) of the Exp 32C shared politeness errors** (`hs2val_0852_0853`, `hs2val_0615_0614`), whereas `gpt-6-astra` modestly improves clean strict inversions (`10.1% -> 8.9%`, `7/79`) but still fails both politeness pairs (`0/2`), establishing an honest model-dependent boundary.
@@ -15,7 +17,7 @@ Decoupling calibrated human distributional scoring (**Channel 1**: isolated sing
 
 ---
 
-## Part 33A: Single-Item Isolation (`bs=1`) Eliminates `V_ord` While Preserving Human Proper Scores (`6/6` Families)
+## Part 33A. Single-item scoring under the original point-estimate criterion
 
 ### Frontier Judges (`HelpSteer2` Natural Pairs, `bs=1` vs. Exp 32A `bs=5`)
 
@@ -48,7 +50,7 @@ Decoupling calibrated human distributional scoring (**Channel 1**: isolated sing
 
 ---
 
-## Part 33B: Lean Dual-Gate `DCJ-Lean` (`Channel 2b`: `BUG_GATE`) Solves Exp 22B Rubric Whack-a-Mole at `ΔRPS = 0.000`
+## Part 33B. Dedicated implementation check with a fixed score channel
 
 | Model (Harness) | `ΔRPS` vs `H1_SINGLE` | Exp 22B `RUBRIC_ENTAIL_GATE` `V_bug` (`n=37`) | `DCJ-Lean BUG_GATE` `n` complete pairs | Strict inv. [95% CI] | CP95 strict inv. | Order flips | 2-order RT loss [95% CI] | Verdict (`H33C` `< 0.20`) |
 |---|---:|---:|---:|---:|---:|---:|---:|---|

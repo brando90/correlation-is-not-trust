@@ -1,0 +1,20 @@
+%% title: Matched choices and rating predictions (12-25-2026)
+%% result-date: 12-25-2026
+%% result-time: 20:39
+%% experiment: 34_matched_decision_loss_and_judge_selection_start_25Dec2026
+%% headline: On 11 Lean tasks, mean decision loss fell by 0.338 [0.136, 0.464] for GPT-6 Astra via Codex (34 pairs) and 0.284 [0.053, 0.451] for Claude Opus 5.5 via Claude Code (37 pairs).
+
+On 11 Lean tasks, mean decision loss fell by 0.338 [0.136, 0.464] for GPT-6 Astra via Codex (34 pairs) and 0.284 [0.053, 0.451] for Claude Opus 5.5 via Claude Code (37 pairs). None of six natural response checklist contrasts excluded zero.
+
+As of 12-25-2026. See the \href{https://github.com/brando90/correlation-is-not-trust/blob/main/experiments/34_matched_decision_loss_and_judge_selection_start_25Dec2026/RESULTS.md}{experiment record} for the protocol, measured conditions and remaining limitations.
+
+\paragraph{Design.}
+Retrospective replay with 10,000 paired task or prompt resamples, fixed models, seed 20261225 and marginal 95 percent intervals.
+Ties and order flips each cost half an error.
+The \href{https://docs.google.com/document/d/1mJ1CGWzhM8NUXrMib4TMtsSoX4aaaw8-EJ6TgoQuM3w/edit}{companion tables} retain per-model results.
+
+On 78 matched natural prompts the Opus increase in ranked probability score for isolated versus batched ratings was 0.0103 [0.0024, 0.0190].
+The upper endpoint exceeds the 0.01 preservation margin.
+The per-prompt comparison uses the first presentation and keeps calibration fixed.
+In an exploratory check on 87 natural prompts, comparing only ties with the structured prompt raised Astra's loss by 0.0402 [0.0057, 0.0805] relative to always comparing.
+The analogous Opus change was 0.0291 [0.0000, 0.0698] across 86 prompts.
