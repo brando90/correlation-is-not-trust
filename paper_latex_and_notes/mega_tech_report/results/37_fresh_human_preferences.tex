@@ -1,0 +1,14 @@
+%% title: Scoring and comparing imperfect answers (12-25-2026)
+%% result-date: 12-25-2026
+%% result-time: 23:34
+%% experiment: 37_fresh_human_preferences_start_25Dec2026
+%% headline: Qwen chose B in 364/400 comparisons. Retaining strict scores improved on direct comparison, with little clear gain over using scores alone.
+
+Qwen3.5 9B Q4\_K\_M via Ollama made 1,056 fresh judgments of existing HelpSteer2 responses, with 64 development prompts and 200 test prompts.
+Its calibrated forecast improved RPS over a constant by 0.0132 \([0.0072,0.0192]\). It chose different answers under the two orders on 164/200 prompts.
+Scores alone incurred 33.25 percent error versus 45.00 percent from always comparing and 31.00 percent from comparing ties.
+Retaining strict scores preserved 15 errors and avoided 43 expected comparison errors.
+The improvement over direct comparison was 14 points \([9.75,18.25]\) but only 2.25 \([0,4.50]\) over scores alone.
+Using a single uniformly random order costs 503 calls for tie resolution from scratch compared to 200 for direct comparison and 400 for scoring.
+
+See the \href{https://github.com/brando90/correlation-is-not-trust/blob/main/experiments/37_fresh_human_preferences_start_25Dec2026/RESULTS.md}{results and design} and \href{https://docs.google.com/document/d/1mJ1CGWzhM8NUXrMib4TMtsSoX4aaaw8-EJ6TgoQuM3w/edit}{companion tables}.

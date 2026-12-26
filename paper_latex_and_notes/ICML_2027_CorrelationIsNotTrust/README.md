@@ -2,7 +2,7 @@
 
 **TLDR:** ICML-27 LaTeX build of "Correlation Is Not Trust". On 12-20-2026 the manuscript moved from AAAI-27 to ICML format (target: ICML 2027 main conference or position track). The AAAI-27 folder is kept unchanged for history.
 
-- `00_main_icml_2027_submission.pdf`: anonymous ICML-27 submission (review line numbers, "Under review" notice). The main text, disclosure and start of references fit in seven pages. The full PDF has 23 pages.
+- `00_main_icml_2027_submission.pdf`: anonymous ICML-27 submission (review line numbers, "Under review" notice). The main text and AI disclosure fit within eight pages. Each full PDF has 25 pages.
 - `00_main_icml_2027_preprint.pdf`: named preprint (Brando Miranda, Sanmi Koyejo; "Preprint" notice), for SDR and arXiv.
 - Section files `1-abstract.tex` ... `10-supplementary.tex` are shared by both builds; `\RepoBenchmark` and `\CertBenchmark` are anonymized only in the submission build.
 - Style: `icml2027.sty` / `icml2027.bst` (ICML 2027 style package).
@@ -12,3 +12,5 @@ bash build.sh
 ```
 
 As of 12-25-2026, [matched_replay.zip](matched_replay.zip) reproduces the score analyses of Experiments 34 through 36. Install its requirements in Python 3.11 and run `bash replay.sh` inside the extracted folder. It excludes private prompts and does not rerun model inference. See the [independent reviews and remaining limitations](../../experiments/35_tie_breaking_transfer_on_lean_start_25Dec2026/review/ICML_READINESS.md).
+
+The 12-25-2026 [fresh numerical replay](fresh_replay.zip) covers experiments 37 through 41. It reruns the preference and selection analyses, verifies the historical choice costs and reconstructs the abstention audit. Only aggregates are available for the private Lean ensemble fits. Extract and run `bash replay.sh` with the included requirements installed.

@@ -101,6 +101,7 @@ def analyze(x):
 
 
 if __name__=='__main__':
+    (ROOT/'results').mkdir(exist_ok=True)
     out={}
     for name in SPECS:
         x,hashes,n=load(name)

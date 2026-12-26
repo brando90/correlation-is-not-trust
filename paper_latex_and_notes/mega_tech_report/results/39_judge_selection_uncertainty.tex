@@ -1,0 +1,12 @@
+%% title: Repeating development selection (12-25-2026)
+%% result-date: 12-25-2026
+%% result-time: 23:34
+%% experiment: 39_judge_selection_uncertainty_start_25Dec2026
+%% headline: The choice of judge depended on the development criterion and sample.
+
+On 64 development pairs the DeBERTa reward model via Transformers made one fewer expected error than Qwen3.5 9B via Ollama.
+That choice cost 13.25 additional points \([5.00,21.50]\) on 200 test pairs relative to selecting Qwen by Spearman or ranked probability score.
+Repeating judge selection and testing within 2,000 bootstrap draws yielded the interval \([0.00,20.25]\) points for each contrast.
+These descriptive intervals include zero. The two-model result gives no general advantage for direct preference selection.
+
+See the \href{https://github.com/brando90/correlation-is-not-trust/blob/main/experiments/39_judge_selection_uncertainty_start_25Dec2026/RESULTS.md}{results and design} and \href{https://docs.google.com/document/d/1mJ1CGWzhM8NUXrMib4TMtsSoX4aaaw8-EJ6TgoQuM3w/edit}{companion tables}.

@@ -13,7 +13,7 @@ The latter rewards reporting the true distribution in expectation.
 It places no constraint on unseen inputs and can reward equal forecasts when people assign identical ratings.
 A benchmark that needs to choose a better implementation must also test how the judge handles this decision.
 
-We study this distinction in Lean~4 formal verification, \textsc{DICES-350} conversational safety~\citep{aroyo2023dices} and \textsc{HelpSteer2} correctness~\citep{wang2024helpsteer2}.
+We study this distinction in Lean~4 formal verification, \textsc{DICES-350} conversational safety~\citep{aroyo2023dices} and \textsc{HelpSteer2} correctness and helpfulness~\citep{wang2024helpsteer2,wang2024preferences}.
 We use \textsc{RewardBench}~\citep{lambert2025rewardbench} as a separate check on forced choices.
 The formal setting lets us test specific changes to a program or its specification, while natural response pairs test how the analysis changes when the reference itself may be disputed.
 Across these settings we ask whether a judge that predicts ratings well respects a specified behavioral requirement, and which decisions improve when a second comparison is available.
@@ -22,6 +22,6 @@ We find three boundaries.
 First, strong agreement and behavioral failures coexist even with greedy decoding.
 Second, the distinction between ties, inconsistent choices and strict errors changes the practical conclusion.
 We therefore compare methods under the same decision loss, including a policy that spends extra comparisons only on ties.
-Third, neither a general advantage for choosing judges by a property audit nor a universal benefit from more detailed rubrics follows from these results.
+Third, a policy can appear perfectly stable on the items it answers while changing who receives an answer. We track both score changes and transitions to abstention.
 Our evidence includes prospective audits, retrospective analyses of shared predictions, and negative results.
 We identify which analyses reuse data and report uncertainty over the underlying tasks.

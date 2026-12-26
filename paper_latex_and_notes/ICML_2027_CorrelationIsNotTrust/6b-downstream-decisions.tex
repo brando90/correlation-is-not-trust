@@ -152,6 +152,50 @@ The effect on human-rating prediction is measurable.
 The upper bound for the matched increase in ranked probability score was below the registered $+0.01$ margin for four of six judges.
 We cannot establish preservation across all six.
 
+\subsection{A prospective test on imperfect answers}
+\label{sec:fresh}
+
+To test the policy beyond edited responses and reference copies, we froze the prompts, model, margin and analysis before measuring a new judge configuration (Exp.~37).
+We used unmodified \textsc{HelpSteer2} responses with helpfulness below four out of four and a nonzero aggregate human preference~\citep{wang2024preferences}.
+Neither the prompt nor either answer overlapped our earlier samples after normalization.
+We used 64 development and 200 test prompts.
+We scored each response alone and presented both comparison orders to Qwen3.5-9B with four-bit quantization.
+The judge saw no reference answer or human label.
+
+The calibrated judge improved on the constant forecast of helpfulness by 0.0132 RPS $[0.0072,0.0192]$.
+Yet the pairwise judge chose B on 364 of 400 presentations.
+On 164 of 200 prompts it chose B in both orders, thereby switching answers.
+The frequency of consistently wrong choices alone (8/200) would miss these errors.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Policy & Error & 95\% interval & Calls \\
+\midrule
+Scores alone & 33.25 & [29.00, 37.50] & 400 \\
+Always compare & 45.00 & [42.00, 47.75] & 200 \\
+Compare ties & 31.00 & [26.50, 35.50] & 503 \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Choosing the human-preferred answer.} Errors are percentages on 200 prompts. Counts include scoring from scratch and one random order per comparison. We estimate expected error by observing both orders, which requires 400 comparison calls for the full audit.}
+\label{tab:fresh}
+\end{table}
+
+Scores gave 97 strict preferences and 103 ties.
+Keeping the strict preferences preserved 15 errors and avoided 43 expected comparison errors, a net reduction of 28 errors (14.00 percentage points $[9.75,18.25]$).
+The upper bound for excess error clears the registered $+1$ point margin relative to unconditional comparison.
+Allocating the same 103 comparisons uniformly within the two test strata instead of targeting ties raised error by 8.24 points $[5.93,10.25]$.
+
+The more demanding comparison is with scores alone (Table~\ref{tab:fresh}).
+On the 103 ties, comparing incurred 47 expected errors against 51.5 from a coin toss.
+The overall improvement of 2.25 points $[0.00,4.50]$ is inconclusive.
+Starting from scratch, the policy also needs more calls than either baseline.
+The advantage over unconditional comparison mainly reflects avoiding a particularly weak pairwise judge.
+
+% LABEL_DIAGNOSTIC
 \subsection{When does the system answer?}
 \label{sec:abstention}
 \begin{figure*}[t]

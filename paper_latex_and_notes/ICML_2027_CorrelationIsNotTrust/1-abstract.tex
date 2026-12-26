@@ -1,10 +1,10 @@
 \begin{abstract}
-A judge can predict human ratings yet fail to distinguish an answer from a defective alternative.
-We study this gap in formal verification, conversational safety, factual correctness and reasoning.
-All 29 retrospective configurations that beat a constant forecast of human ratings on a proper scoring rule failed at least one behavioral check on the Lean benchmark.
-Decision loss depends on how ties are resolved.
-On Lean the exact reference always received the maximum score, so a strict preference could never favor a defect.
-Without reference access, four judges on 50 deliberately edited answer pairs averaged 21.5\% error when comparing only ties and 26.5\% when comparing every pair.
-On 87 natural \textsc{HelpSteer2} pairs their difference was inconclusive, and for a separate frontier judge retaining strict scores raised error from 18.4\% to 22.4\%.
-These findings motivate measuring how often a decision rule preserves a wrong preference, alongside the accuracy of the ratings.
+A language model can predict how people rate an answer yet choose a worse answer when asked to compare two.
+We study this distinction in formal verification, conversational safety, factual correctness and reasoning.
+All 29 retrospective Lean configurations that beat a constant forecast of human ratings on the ranked probability score failed at least one behavioral check.
+To measure the consequences, we compare decisions made from scores alone, direct comparisons and comparisons restricted to score ties.
+On 200 held-out natural response pairs, a quantized Qwen judge improved on the constant forecast yet chose option B in 364 of 400 comparisons.
+Comparing only ties reduced error from 45\% to 31\% against direct comparison, but scores alone already achieved 33.25\%.
+In a separate study, retaining strict preferences instead raised a frontier judge's error by four percentage points.
+We show how to account for these differences by counting the wrong preferences a policy retains and the comparison errors it avoids.
 \end{abstract}

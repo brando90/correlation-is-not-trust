@@ -6,11 +6,11 @@
 
 [Experiment 40](experiments/40_lean_ensemble_ratings_start_25Dec2026/PREREG.md) tests whether combining judge scores preserves the accuracy of human rating forecasts on the same Lean tasks (12-25-2026).
 
-[Experiment 39](experiments/39_judge_selection_uncertainty_start_25Dec2026/PREREG.md) found that judge selection by observed preference loss was unstable across development samples (12-25-2026).
+[Experiment 39](experiments/39_judge_selection_uncertainty_start_25Dec2026/RESULTS.md) found that judge selection by observed preference loss was unstable across development samples (12-25-2026).
 
 [Experiment 38](experiments/38_independent_preference_check_start_25Dec2026/README.md) found that separate human preferences supported the higher correctness rating on ten disputed pairs and ten controls (12-25-2026).
 
-[Experiment 37](experiments/37_fresh_human_preferences_start_25Dec2026/README.md) measured 31.00% error comparing only ties, 33.25% using scores and 45.00% using direct comparisons. The 14.00-point gain [9.75, 18.25] is against a judge that picked B 91% of the time (12-25-2026).
+[Experiment 37](experiments/37_fresh_human_preferences_start_25Dec2026/RESULTS.md) measured 31.00% error comparing only ties, 33.25% using scores and 45.00% using direct comparisons. The 14.00-point gain [9.75, 18.25] is against a judge that picked B 91% of the time (12-25-2026).
 
 **As of 12-25-2026, hold ICML submission.** A strong human-rating forecast can coexist with a bad decision. In [Experiment 34](experiments/34_matched_decision_loss_and_judge_selection_start_25Dec2026/RESULTS.md), keeping strict scores instead of comparing every natural response pair increased GPT-6 Astra's error by 4.02 percentage points [0.57, 8.05] on 87 prompts. [Experiment 35](experiments/35_tie_breaking_transfer_on_lean_start_25Dec2026/RESULTS.md) found lower loss from breaking ties on Lean, where an exact match to the supplied reference would solve all 169 pairs. These are retrospective tests. See the [review record](experiments/35_tie_breaking_transfer_on_lean_start_25Dec2026/review/ICML_READINESS.md), [dated Google Doc](https://docs.google.com/document/d/1mJ1CGWzhM8NUXrMib4TMtsSoX4aaaw8-EJ6TgoQuM3w/edit) and [offline score replay](paper_latex_and_notes/ICML_2027_CorrelationIsNotTrust/matched_replay.zip).
 
@@ -20,7 +20,7 @@
 
 [Full experiment index](experiments/README.md) · [Open work](NEXT.md)
 
-**Quick Links:** [ICML-27 Anonymous Submission PDF](paper_latex_and_notes/ICML_2027_CorrelationIsNotTrust/00_main_icml_2027_submission.pdf) · [ICML Preprint PDF (SDR/arXiv)](paper_latex_and_notes/ICML_2027_CorrelationIsNotTrust/00_main_icml_2027_preprint.pdf) · [Mega Tech Report (42p)](paper_latex_and_notes/mega_tech_report/mega_tech_report.pdf) · [Live Google Slides (19p)](https://docs.google.com/presentation/d/1s5kxKWdi0_FUkuVxSDAvWBG2ewaepplvvLGjMSdCGCs/edit) · [Slides Drive PDF (19p)](https://drive.google.com/file/d/1UXyhE9uVv1SXj48340YlKGwAa1O89lQZ/view) · [Slides Repo Exports](slides/aaai27_phd_defense_style/) · [Evidence Ledger](docs/STATE_OF_EVIDENCE.md) · [Google Drive PDFs](https://drive.google.com/drive/folders/10IuFZUAcPmzNGjixCH0nomuxR6I9Hb2F)
+**Quick Links:** [ICML-27 Anonymous Submission PDF](paper_latex_and_notes/ICML_2027_CorrelationIsNotTrust/00_main_icml_2027_submission.pdf) · [ICML Preprint PDF (SDR/arXiv)](paper_latex_and_notes/ICML_2027_CorrelationIsNotTrust/00_main_icml_2027_preprint.pdf) · [Mega Tech Report (44p)](paper_latex_and_notes/mega_tech_report/mega_tech_report.pdf) · [Live Google Slides (19p)](https://docs.google.com/presentation/d/1s5kxKWdi0_FUkuVxSDAvWBG2ewaepplvvLGjMSdCGCs/edit) · [Slides Drive PDF (19p)](https://drive.google.com/file/d/1UXyhE9uVv1SXj48340YlKGwAa1O89lQZ/view) · [Slides Repo Exports](slides/aaai27_phd_defense_style/) · [Evidence Ledger](docs/STATE_OF_EVIDENCE.md) · [Google Drive PDFs](https://drive.google.com/drive/folders/10IuFZUAcPmzNGjixCH0nomuxR6I9Hb2F)
 
 **Sibling Repo Boundary (never mix experiments):**
 - `brando90/correlation-is-not-trust` (this repo): axiomatic failures & human ceiling despite high human alignment.

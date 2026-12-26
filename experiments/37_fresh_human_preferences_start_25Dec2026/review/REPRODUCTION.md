@@ -1,6 +1,6 @@
 # Reproduction checks (12-25-2026)
 
-As of 12-25-2026 22:41 CST. 202 distinct tests passed across the two machines. One prediction-dependent test awaits collection. Two further outcome checks were added at 23:07 CST for vote-level uncertainty and reselection. We counted a test only once even if it ran on multiple revisions or both machines. These checks assess the computations and saved files. They cannot validate a judgment or substitute for independent scientific review.
+As of 12-25-2026 23:40 CST. 205 distinct tests through Experiment 41 passed across two machines, including independent checks of the order mapping, individual votes and joint selection resampling. Two additional Experiment 42 tests passed on synthetic cases and frozen request text. Its numerical output test awaits the follow-up predictions. We counted a test only once even if it ran on multiple revisions or both machines. These checks assess the computations and saved files. They cannot validate a judgment or substitute for independent scientific review.
 
 ## Test accounting
 
@@ -14,7 +14,7 @@ Run each tracked experiment test module in a separate Python process to isolate 
 | Experiment 13 | Two skipped for the external DICES data | Two passed on skampere1, including the stubbed inference test. |
 | Experiment 14 | Two skipped for private source inputs | Two passed on skampere1. |
 | Experiment 15 | Two failed for a missing local ratings path | Two passed on skampere1 with unchanged tests. |
-| Experiment 37 | One skipped during collection | Pending. |
+| Experiment 37 | One skipped during collection | Passed on the complete 200-prompt test set. The two additional vote and selection tests passed after collection. |
 
 The command for each local module was `python3 -m pytest -q -rsfE PATH`. The second pass ran the exact eight checks requiring host-only files on a temporary copy of the affected folders at d8e5069. No labels were exported. The host also warned that two Matplotlib installations prevented loading Axes3D. No test or figure uses 3D plotting. Experiment 25 compiled with Lean 4.18.0. These are combined results, so a single invocation without the external files will still fail the two path-dependent tests in Experiment 15.
 

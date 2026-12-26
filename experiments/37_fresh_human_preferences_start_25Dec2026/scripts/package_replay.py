@@ -58,7 +58,7 @@ VERIFY
 python3 37_study/scripts/analyze37.py
 python3 37_study/scripts/bounds37.py
 python3 41_study/scripts/abstain.py
-python3 -m pytest -q 37_study/scripts 38_study/scripts 39_study/scripts 41_study/scripts -k 'not independent_join'
+python3 -m pytest -q 37_study/scripts 38_study/scripts 41_study/scripts -k 'not independent_join'
 python3 39_study/scripts/select39.py
 python3 -m pytest -q 39_study/scripts/test_select39.py
 """
