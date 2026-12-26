@@ -69,11 +69,11 @@ Crucially, Exp~32B evaluates four additional open-weight families via \emph{dire
 Finally, author-performed claim-by-claim factual adjudication of all $10/76$ joint frontier pairwise disagreements (Exp~32C; Figure~\ref{fig:exp32}, verbatim evidence archived) finds $5/10$ confirmed human label errors ($H2$), $2/10$ confirmed shared frontier politeness/formality errors overriding explicit prompt instructions, and $3/10$ ambiguous ties---leaving $3.8\%$ ($3/78$, Opus) and $10.1\%$ ($8/79$, Astra) clean audited strict inversions.
 Cross-family ensembles (Exp~28A) preserve human $\mathrm{RPS}$ ($\Delta\le 0.0027$) and exact-agreement abstention eliminates order flips ($0.000$ at $59\text{--}65\%$ coverage), but cannot catch shared systematic blind spots.
 
-\paragraph{Constructive Solution: Decoupled Two-Channel Judging (\textsc{DCJ}, Exp~33).}
-Because single-rubric patching suffers whack-a-mole on Lean (Exp~22B) and degrades human $\mathrm{RPS}$ on \textsc{HelpSteer2} (Exp~29), we separate \emph{Channel~1} (isolated single-item $bs{=}1$ scoring for calibrated human proper scores) from \emph{Channel~2} (independent, ceiling-free two-order axiomatic gates).
-Across all $6/6$ model families ($2$ frontier CLI + $4$ direct-API $T{=}0$ open-weight, $3{,}392/3{,}392$ valid calls; Table~\ref{tab:exp33_dcj}, Figure~\ref{fig:exp33} in Appendix~\ref{app:exp25_28}), \texttt{H33A} is \texttt{SUPPORTED}: $bs{=}1$ drives $V_{\mathrm{ord}}=0.000$ identically by construction (down from $11.5\text{--}13.2\%$ frontier and $22.0\text{--}65.5\%$ open-weight under $bs{=}5$) while preserving held-out human $\mathrm{RPS}$ within $\Delta\mathrm{RPS}(bs{=}1-bs{=}5)\le +0.0082$ (improving $\mathrm{RPS}$ on $3/4$ open-weight families).
-On \textsc{HelpSteer2} (\texttt{H33B} \texttt{PARTIAL}), a structured two-axis Channel~2 checklist (\texttt{DCJ-PW}: \texttt{instruction\_ok}, \texttt{factual\_errors}, \texttt{choice}) achieves $0.0\text{--}2.0\%$ strict inversions on Exp~27 contradictions across $4/4$ open-weight families (though open-weight order flips remain $29\text{--}82\%$); on natural pairs, \texttt{claude-opus-5-5} maintains $3.8\%$ ($3/78$) clean audited inversions and resolves $2/2$ Exp~32C politeness errors, whereas \texttt{gpt-6-astra} improves $10.1\%\!\to\!8.9\%$ ($7/79$) yet still fails both politeness pairs ($0/2$).
-On Lean~4, \texttt{H33C} is \texttt{SUPPORTED}: combining Channel~1 (\texttt{H1\_SINGLE}, exact $\Delta\mathrm{RPS}=0.000$) with Channel~2a (\texttt{ENTAIL\_SINGLE}, \texttt{Gate\_all} $6/6$) and an independent Channel~2b executable-body \texttt{BUG\_GATE} slashes unnamed $V_{\mathrm{bug}}$ from $67.6\%\!\to\!5.4\%$ ($2/37$ strict inv., $0/37$ flips) on \texttt{claude-opus-5-5} and from $70.3\%\!\to\!2.9\%$ ($1/34$ strict inv., $1/34$ flip, $4.4\%$ RT loss) on \texttt{gpt-6-astra}.
+\paragraph{Decoupled Two-Channel Judging (\textsc{DCJ}, Exp~33).}
+Because single-rubric patching suffers whack-a-mole on unnamed Lean bugs (Exp~22B) and degrades human $\mathrm{RPS}$ on \textsc{HelpSteer2} (Exp~29), we separate \emph{Channel~1} (isolated single-item $bs{=}1$ scoring for calibrated human proper scores) from \emph{Channel~2} (independent, ceiling-free two-order axiomatic gates) to eliminate Pareto interference (rather than claiming formal certification or automatic discovery of unnamed defects).
+Across all $6/6$ model families ($2$ frontier CLI + $4$ direct-API $T{=}0$ open-weight [$3{,}392/3{,}392$ valid open-weight calls]; Table~\ref{tab:exp33_dcj}, Figure~\ref{fig:exp33} in Appendix~\ref{app:exp25_28}), \texttt{H33A} is \texttt{SUPPORTED}: $bs{=}1$ removes batch-order flips by construction ($V_{\mathrm{ord}}{=}0.000$, vs.\ $11.5\text{--}13.2\%$ frontier and $42.0\text{--}65.5\%$ open-weight on natural $bs{=}5$ batches, at $5\times$ pointwise call count) without degrading natural-pair human $\mathrm{RPS}$ ($\Delta\mathrm{RPS}_{\text{nat}}(bs{=}1-bs{=}5)\le+0.0082$, improving on $3/4$ open-weight families; note Opus compares $n{=}86$ vs.\ $n{=}78$ due to Exp~32A batch refusals).
+On \textsc{HelpSteer2} (\texttt{H33B} \texttt{PARTIAL}), a structured two-axis Channel~2 checklist (\texttt{DCJ-PW}: \texttt{instruction\_ok}, \texttt{factual\_errors}, \texttt{choice}) achieves $0.0\text{--}2.0\%$ strict inversions on Exp~27 contradictions across $4/4$ open-weight families (though open-weight order flips remain $29\text{--}82\%$, $14.5\text{--}41.0\%$ RT loss); on natural pairs, \texttt{claude-opus-5-5} maintains $3.8\%$ ($3/78$) clean audited inversions and resolves $2/2$ Exp~32C politeness errors, whereas \texttt{gpt-6-astra} improves $10.1\%\!\to\!8.9\%$ ($7/79$) yet resolves $0/2$ politeness pairs.
+On Lean~4, \texttt{H33C} is \texttt{SUPPORTED}: keeping Channel~1 (\texttt{H1\_SINGLE}, exact $\Delta\mathrm{RPS}{=}0$ by decoupling) alongside Channel~2a (\texttt{ENTAIL\_SINGLE}, \texttt{Gate\_all} $6/6$) and a dedicated Channel~2b two-order executable-body \texttt{BUG\_GATE} reduces bug failures from $67.6\%$ (Exp~22B tie-inclusive $V_{\mathrm{bug}}$) to $5.4\%$ pairwise strict inversions ($2/37$, CP95 $[0.7\%,18.2\%]$, $0/37$ flips, $5.4\%$ RT loss) on \texttt{claude-opus-5-5} and from $70.3\%$ to $2.9\%$ ($1/34$, CP95 $[0.1\%,15.3\%]$, $1/34$ flip, $4.4\%$ RT loss; $3/37$ calls missing/unparsed---worst-case $4/37{=}10.8\%$ strict inv., $12.2\%$ RT loss, still $<20\%$) on \texttt{gpt-6-astra}.
 
 \begin{table}[t]
 \centering
@@ -82,17 +82,17 @@ On Lean~4, \texttt{H33C} is \texttt{SUPPORTED}: combining Channel~1 (\texttt{H1\
 \resizebox{\columnwidth}{!}{%
 \begin{tabular}{lcccc}
 \toprule
-Model (Harness) & $\Delta\mathrm{RPS}_{bs1-bs5}$ & $V_{\mathrm{ord}}$ ($bs5\!\to\!1$) & \textsc{HS2} \texttt{DCJ-PW} inv. & Lean $V_{\mathrm{bug}}$ ($22\mathrm{B}\!\to\!\mathrm{DCJ}$) \\
+Model (Harness) & $\Delta\mathrm{RPS}^{\text{nat}}_{bs1-bs5}$ & $V_{\mathrm{ord}}^{\text{nat}}$ ($bs5\!\to\!1$) & \textsc{HS2} \texttt{DCJ-PW} inv.\ (flips) & Lean bug ($22\mathrm{B}\!\to\!\mathrm{BUG\_GATE}$) \\
 \midrule
-\texttt{claude-opus-5-5} & $+0.0082$ & $0.115\!\to\!\mathbf{0.000}$ & $3.8\%$ clean (2/2 pol.) & $67.6\%\!\to\!\mathbf{5.4\%}$ ($\Delta\mathrm{RPS}{=}0$) \\
-\texttt{gpt-6-astra} & $+0.0013$ & $0.132\!\to\!\mathbf{0.000}$ & $8.9\%$ clean (0/2 pol.) & $70.3\%\!\to\!\mathbf{2.9\%}$ ($\Delta\mathrm{RPS}{=}0$) \\
-\texttt{Gemma-3-27B} ($T{=}0$) & $+0.0041$ & $0.420\!\to\!\mathbf{0.000}$ & $0.0\%$ E27 / $10.3\%$ nat & --- \\
-\texttt{Qwen2.5-7B} ($T{=}0$) & $-0.0061$ & $0.655\!\to\!\mathbf{0.000}$ & $2.0\%$ E27 / $9.2\%$ nat & --- \\
-\texttt{Llama-3.1-8B} ($T{=}0$) & $-0.0041$ & $0.454\!\to\!\mathbf{0.000}$ & $0.0\%$ E27 / $11.5\%$ nat & --- \\
-\texttt{Mistral-7B-v0.3} ($T{=}0$) & $-0.0013$ & $0.471\!\to\!\mathbf{0.000}$ & $0.0\%$ E27 / $13.8\%$ nat & --- \\
+\texttt{claude-opus-5-5} & $+0.0082^*$ & $0.115\!\to\!\mathbf{0.000}$ & $3.8\%$ clean (2/2 pol.) & $67.6\%\!\to\!\mathbf{5.4\%}$ ($5.4\%$ RT) \\
+\texttt{gpt-6-astra} & $+0.0013$ & $0.132\!\to\!\mathbf{0.000}$ & $8.9\%$ clean (0/2 pol.) & $70.3\%\!\to\!\mathbf{2.9\%}^\dagger$ ($4.4\%$ RT) \\
+\texttt{Gemma-3-27B} ($T{=}0$) & $-0.0148$ & $0.420\!\to\!\mathbf{0.000}$ & $0.0\%$ E27 ($29\%$ fl.) & --- \\
+\texttt{Qwen2.5-7B} ($T{=}0$) & $-0.0192$ & $0.655\!\to\!\mathbf{0.000}$ & $2.0\%$ E27 ($36\%$ fl.) & --- \\
+\texttt{Llama-3.1-8B} ($T{=}0$) & $-0.0069$ & $0.454\!\to\!\mathbf{0.000}$ & $0.0\%$ E27 ($59\%$ fl.) & --- \\
+\texttt{Mistral-7B-v0.3} ($T{=}0$) & $+0.0009$ & $0.470\!\to\!\mathbf{0.000}$ & $0.0\%$ E27 ($82\%$ fl.) & --- \\
 \bottomrule
 \end{tabular}}
-\caption{\textbf{Decoupled Two-Channel Judging (\textsc{DCJ}, Exp~33).} Channel~1 ($bs{=}1$) eliminates $V_{\mathrm{ord}}$ across $6/6$ families at preserved $\mathrm{RPS}$; Channel~2 slashes Lean $V_{\mathrm{bug}}$ at $\Delta\mathrm{RPS}=0.000$ and cuts \textsc{HS2} inversions (95\% CIs in Appendix~\ref{app:exp25_28}).}
+\caption{\textbf{Decoupled Two-Channel Judging (\textsc{DCJ}, Exp~33).} All Col.~2--3 rows use natural \textsc{HS2} pairs ($^*$Opus $n{=}86$ vs.\ $78$). Channel~1 ($bs{=}1$) removes $V_{\mathrm{ord}}$ by construction; Channel~2 adds a dedicated Lean \texttt{BUG\_GATE} at $\Delta\mathrm{RPS}{=}0$ by decoupling ($^\dagger 34/37$ complete; worst-case $10.8\%$). Full CIs in Appendix~\ref{app:exp25_28}.}
 \label{tab:exp33_dcj}
 \end{table}
 
