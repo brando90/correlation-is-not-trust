@@ -2,6 +2,8 @@
 
 **Hold the ICML 2027 submission (12-26-2026).** [Review and corrections](experiments/37_fresh_human_preferences_start_25Dec2026/review/ICML_READINESS.md) · [Numerical replay](paper_latex_and_notes/ICML_2027_CorrelationIsNotTrust/fresh_replay.zip) · [Evidence ledger](docs/STATE_OF_EVIDENCE.md). All three available reviewers opposed the reviewed draft. One review is missing. The newer corrections are provisional.
 
+[Experiment 48](experiments/48_transfer_to_dialogues_start_26Dec2026/PREREG.md) tests whether decision failures and two comparison policies transfer to a separate human preference dataset (12-26-2026).
+
 [Experiment 47](experiments/47_generated_verdicts_start_26Dec2026/PREREG.md) tests whether a restricted output interface exaggerates choice instability (12-26-2026).
 
 [Experiment 46](experiments/46_held_out_human_preference_votes_start_26Dec2026/PREREG.md) tests how much rating and preference disagreement persists with human judgments alone (12-26-2026).
