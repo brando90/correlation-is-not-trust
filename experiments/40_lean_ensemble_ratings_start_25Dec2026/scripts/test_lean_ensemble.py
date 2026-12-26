@@ -21,6 +21,12 @@ class TestEnsemble(unittest.TestCase):
     def test_split_and_pin(self):
         rows = synthetic_items()
         le.check_items(rows)
+        rows[0]["all5_ratings"].pop()
+        le.check_items(rows)
+        rows[0]["all5_ratings"].pop()
+        with self.assertRaises(ValueError):
+            le.check_items(rows)
+        rows = synthetic_items()
         rows[30]["task"] = rows[0]["task"]
         with self.assertRaises(ValueError):
             le.check_items(rows)

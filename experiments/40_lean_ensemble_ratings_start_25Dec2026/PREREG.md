@@ -15,3 +15,7 @@ For each single model and the minimum, continuous mean and maximum of the two sc
 ## Cost
 
 One CPU process on skampere1 with no GPU, no new predictions or charges. Bound each execution to 15 minutes. Restrict writes to a private scratch directory on the local temporary volume. Export only aggregate results.
+
+## Amendment before fitting (12-25-2026 22:15 CST)
+
+The first input check stopped before reading any model CSV or fitting a calibrator. The historical variable all5_ratings includes 45 items with five responses and 30 with four. The original five-rating eligibility rule stands. Apply it to the 18 training and 27 held-out items with five ratings before intersecting model coverage. Report a second, clearly separate sensitivity analysis using all 30 training and 45 held-out items with four or five responses before matching, as in Experiment 07. Use the original per-item losses and training procedure with the observed counts. No imputation. Report the actual number of ratings and task clusters after matching.

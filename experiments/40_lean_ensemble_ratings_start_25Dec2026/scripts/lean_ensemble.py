@@ -37,8 +37,8 @@ def check_items(items):
         raise ValueError("Expected 75 unique criterion items")
     for r in items:
         ratings = r["all5_ratings"]
-        if len(ratings) != 5 or any(v not in range(6) for v in ratings):
-            raise ValueError("Expected five ratings per item on the 0 to 5 scale")
+        if len(ratings) not in (4, 5) or any(v not in range(6) for v in ratings):
+            raise ValueError("Expected four or five ratings per item on the 0 to 5 scale")
     tr = [r for r in items if r["split"] == "train"]
     ho = [r for r in items if r["split"] in ("val", "test")]
     t, h = ({r["task"] for r in rows} for rows in (tr, ho))
@@ -147,7 +147,7 @@ def evaluate(cal, items, scores, draws=DRAWS):
         eligible = {i for i in items if (items[i]["split"] == "train") == (name == "train")}
         counts[name] = {"eligible": len(eligible), "matched": len(group),
                         "tasks": len({items[i]["task"] for i in group}),
-                        "ratings": len(group) * 5,
+                        "ratings": sum(len(items[i]["all5_ratings"]) for i in group),
                         "available": {k: len(eligible.intersection(d)) for k, d in scores.items()}}
     if len(keys[0]) < 10 or len(keys[1]) < 10:
         raise ValueError("Too few matched items for the Exp 14 analysis")
@@ -187,7 +187,11 @@ def main():
         for judge, tag in JUDGES.items():
             paths.append(folder / f"scores_{tag}{suffix}.csv")
             scores[judge] = read_scores(paths[-1], plan, items, number == "14")
-        result[name] = evaluate(cal, items, scores)
+        complete = {i: r for i,r in items.items() if len(r["all5_ratings"]) == 5}
+        if len(complete) != 45 or sum(r["split"]=="train" for r in complete.values()) != 18:
+            raise ValueError("Five-rating counts changed")
+        result[name] = evaluate(cal, complete, scores)
+        result[name+"_observed"] = evaluate(cal, items, scores)
     result["inputs_sha256"] = {str(p.relative_to(exp)): hashlib.sha256(p.read_bytes()).hexdigest()
                                for p in paths}
     args.out.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n", encoding="utf8")
