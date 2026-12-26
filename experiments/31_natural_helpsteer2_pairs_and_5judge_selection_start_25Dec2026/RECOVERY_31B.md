@@ -54,7 +54,7 @@ metadata, including human labels. Keep this separate from model inputs.
 `receipt.json` records the digests, model IDs, host, engine and planned
 counts. The input and index digests are pinned in the builder.
 
-## Remaining work
+## Original prerequisites
 
 This check verifies reproducible text and membership. It cannot recover
 the historical model-side tokenization or establish that a GPU or the
@@ -64,6 +64,9 @@ original registration leaves model revisions, prompt wrappers, output
 parsing, failure handling and some selection details unspecified. Record
 those choices before inference. Preserve both repeated originals as
 separate calls. No substitute model or host is covered by this check.
-Completing the GPU collection and implementing the registered analysis
-are separate tasks. Keep the 31A rubric discrepancy visible in any
+The collection and analysis require separate validation. Keep the 31A rubric discrepancy visible in any
 five-judge comparison.
+
+## Update (12-26-2026)
+
+The [serving checks](SERVING_31B.md) verified the input plans at all three pinned revisions without inference. The [analysis implementation](ANALYSIS_31B.md) now requires the matching seals. The machine lacked a sustained free GPU at launch. No new model outputs were collected.

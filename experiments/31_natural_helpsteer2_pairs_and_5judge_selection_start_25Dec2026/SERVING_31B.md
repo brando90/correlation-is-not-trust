@@ -124,3 +124,5 @@ The [analysis](scripts/analyze31b.py) requires the original plan seals in additi
 At 12:56 CST a second CPU-only test ran inside tmux using the system Python 3.12 executable and the same user-site packages as the shell. All three plans matched the original files byte for byte. The corrected startup checks both package versions and location. No request was consumed in the failed launch or either CPU test.
 
 The corrected 13:00 CST startup passed the three CPU checks. Its GPU guard stopped on device 7 before model execution (exit 5). No call or attempt was recorded.
+
+At 13:08 CST the device was free during the cluster survey but occupied when launch checks finished. The guard stopped the new attempt (exit 5) before starting the engine. No 31B judgments are available.
