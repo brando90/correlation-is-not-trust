@@ -171,3 +171,48 @@ We prefixed the assistant response with \texttt{Final answer:} and applied the s
 All 600 calls reached the 16-token cap, including the repeats.
 Of 400 main calls, zero produced a parseable answer versus 21 in the original layouts, a change of $-5.25$ points $[-8.25,-2.75]$ over 20,000 paired prompt resamples.
 This cannot distinguish an unexpressed choice from one outside the specified format.
+
+\paragraph{A prospective test with all eight layouts.}
+After seeing the residual switches in Experiment~44 and the length fallback in Experiment~48, we registered a new test on ranks 801--1,600 of the same Helpful Base ordering (Exp.~50).
+The two samples share no normalized opening turn or full response.
+We crossed both text orders, both assignments of field names and both instruction orders, plus an identical repeat of the original layout in a separate batch.
+Qwen2.5~7B Instruct ran in Transformers 4.55.4 with bfloat16 weights and its native chat template.
+We recorded bare-letter logits and a greedy continuation of at most 16 tokens from each comparison. All 7,200 continuations yielded one letter under the same parser as in Experiment~47 and agreed with the restricted decision from the same pass.
+The two measurements share a prompt and computation. They provide no independent replication of one another.
+Each answer also received an individual rating using five digit logits.
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{lrrr}
+\toprule
+Decision rule & Error in percent [95\% interval] & Calls & Input tokens \\
+\midrule
+Longer answer & 39.69 [36.31, 43.00] & 0 & 0 \\
+One comparison & 32.67 [30.33, 35.05] & 800 & 253,269.5 \\
+Modal ratings & 32.81 [30.19, 35.44] & 1,600 & 469,570 \\
+Expected ratings & 31.38 [28.25, 34.63] & 1,600 & 469,570 \\
+Sum of oriented margins & 30.38 [27.45, 33.31] & 1,600 & 506,539 \\
+Keep agreement, else use length & 29.52 [26.73, 32.36] & 1,600 & 506,539 \\
+\midrule
+Registered difference & Points [simultaneous 95\%] & \multicolumn{2}{c}{Required lower bound} \\
+\midrule
+Expected rating error minus margin error & $+1.00\ [-2.33,4.38]$ & \multicolumn{2}{c}{$>0$} \\
+Length fallback error minus margin error & $-0.86\ [-3.20,1.42]$ & \multicolumn{2}{c}{$>0$} \\
+Single switches minus margin instability & $+11.97\ [9.34,14.53]$ & \multicolumn{2}{c}{$>10$} \\
+Generated label switches minus repeats & $+20.78\ [18.34,23.22]$ & \multicolumn{2}{c}{$>10$} \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{On 800 additional dialogues, only the generated-choice contrast cleared its threshold.} Costs are expected totals for each rule, averaging equally over the indicated layouts. The upper rows use marginal intervals. The lower four use Bonferroni percentile intervals with 20,000 paired resamples of dialogues.}
+\label{tab:checked_dialogues}
+\end{table*}
+
+We averaged errors within dialogue over presentations and counted unresolved ties as half an error.
+Table~\ref{tab:checked_dialogues} compares two calls on the same dialogues.
+The margin rule improved on one comparison by 2.30 points $[1.00,3.58]$ descriptively.
+For a single comparison we changed labels while keeping both text and instruction order fixed.
+For the summed margins, we held instruction order fixed and counted a zero sum on either side as unstable.
+Strictly opposite sums occurred on 131/1,600 exchanges (8.19\% $[6.63,9.81]$). Including 18 indeterminate cases gave 9.31\% $[7.69,11.06]$.
+The registered joint claim required all three lower bounds to clear their thresholds. None did. None of their upper bounds ruled out the proposed improvements either.
+In a separate diagnostic, when batch size and padded width matched, winners still changed on 237/1,125 exchanges and 0/291 repeats. These subsets differ in composition.
+The dataset measures agreement with published preferences. Prior exposure of the model to these dialogues is unknown.

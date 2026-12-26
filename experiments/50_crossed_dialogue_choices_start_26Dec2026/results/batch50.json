@@ -1,0 +1,30 @@
+{
+  "repeat": {
+    "same_shape": {
+      "total": 291,
+      "restricted_changes": 0,
+      "jointly_readable": 291,
+      "generated_changes": 0
+    },
+    "different_shape": {
+      "total": 509,
+      "restricted_changes": 4,
+      "jointly_readable": 509,
+      "generated_changes": 4
+    }
+  },
+  "label": {
+    "same_shape": {
+      "total": 1125,
+      "restricted_changes": 237,
+      "jointly_readable": 1125,
+      "generated_changes": 237
+    },
+    "different_shape": {
+      "total": 2075,
+      "restricted_changes": 444,
+      "jointly_readable": 2075,
+      "generated_changes": 444
+    }
+  }
+}

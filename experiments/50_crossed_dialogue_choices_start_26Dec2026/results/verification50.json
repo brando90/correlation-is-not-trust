@@ -1,0 +1,293 @@
+{
+  "dialogues": 800,
+  "draws": 20000,
+  "generated_claim": "supported",
+  "generated_tokens": 14400,
+  "input_tokens": 2748993,
+  "log_sha256": "a550b8958b2447453cdf49f662abfc23e876825c1cfd72eff63bd1dce9fc18ce",
+  "margin_claim": "unresolved",
+  "metrics": {
+    "either_sum_zero": {
+      "bounds": [
+        0.01125,
+        0.01125
+      ],
+      "marginal95": [
+        0.00625,
+        0.016875
+      ]
+    },
+    "expected": {
+      "bounds": [
+        0.31375,
+        0.31375
+      ],
+      "marginal95": [
+        0.2825,
+        0.34625
+      ]
+    },
+    "expected_minus_margin": {
+      "bounds": [
+        0.01,
+        0.01
+      ],
+      "decision": "unresolved",
+      "marginal95": [
+        -0.01625,
+        0.0365625
+      ],
+      "simultaneous95": [
+        -0.023282226562499998,
+        0.04375
+      ]
+    },
+    "generated_repeat": {
+      "bounds": [
+        0.005,
+        0.005
+      ],
+      "marginal95": [
+        0.00125,
+        0.01
+      ]
+    },
+    "generated_switch": {
+      "bounds": [
+        0.2128125,
+        0.2128125
+      ],
+      "marginal95": [
+        0.1940625,
+        0.231875
+      ]
+    },
+    "generated_switch_minus_repeat": {
+      "bounds": [
+        0.2078125,
+        0.2078125
+      ],
+      "decision": "supported",
+      "marginal95": [
+        0.18875,
+        0.2271875
+      ],
+      "simultaneous95": [
+        0.1834375,
+        0.23218945312500067
+      ]
+    },
+    "input_tokens_expected": {
+      "bounds": [
+        586.9625,
+        586.9625
+      ],
+      "marginal95": [
+        570.23834375,
+        603.8705
+      ]
+    },
+    "input_tokens_margin_or_vote": {
+      "bounds": [
+        633.17375,
+        633.17375
+      ],
+      "marginal95": [
+        614.358625,
+        652.3101875
+      ]
+    },
+    "input_tokens_single": {
+      "bounds": [
+        316.586875,
+        316.586875
+      ],
+      "marginal95": [
+        307.1793125,
+        326.15509375
+      ]
+    },
+    "length_vote": {
+      "bounds": [
+        0.29515625,
+        0.29515625
+      ],
+      "marginal95": [
+        0.26734375,
+        0.3235976562499997
+      ]
+    },
+    "length_vote_minus_margin": {
+      "bounds": [
+        -0.00859375,
+        -0.00859375
+      ],
+      "decision": "unresolved",
+      "marginal95": [
+        -0.02671875,
+        0.009375
+      ],
+      "simultaneous95": [
+        -0.03203125,
+        0.01421875
+      ]
+    },
+    "margin": {
+      "bounds": [
+        0.30375,
+        0.30375
+      ],
+      "marginal95": [
+        0.27453125,
+        0.333125
+      ]
+    },
+    "margin_instability": {
+      "bounds": [
+        0.093125,
+        0.093125
+      ],
+      "marginal95": [
+        0.076875,
+        0.110625
+      ]
+    },
+    "posthoc_best_field_error": {
+      "bounds": [
+        0.26,
+        0.26
+      ],
+      "marginal95": [
+        0.2309375,
+        0.289375
+      ]
+    },
+    "posthoc_expected_minus_best_field": {
+      "bounds": [
+        0.05375,
+        0.05375
+      ],
+      "marginal95": [
+        0.026875,
+        0.08125
+      ]
+    },
+    "posthoc_expected_minus_worst_field": {
+      "bounds": [
+        -0.03375,
+        -0.03375
+      ],
+      "marginal95": [
+        -0.0615625,
+        -0.0059375
+      ]
+    },
+    "posthoc_length_vote_minus_best_field": {
+      "bounds": [
+        0.03515625,
+        0.03515625
+      ],
+      "marginal95": [
+        0.01625,
+        0.05421875
+      ]
+    },
+    "posthoc_length_vote_minus_worst_field": {
+      "bounds": [
+        -0.05234375,
+        -0.05234375
+      ],
+      "marginal95": [
+        -0.073125,
+        -0.0321875
+      ]
+    },
+    "posthoc_worst_field_error": {
+      "bounds": [
+        0.3475,
+        0.3475
+      ],
+      "marginal95": [
+        0.3159375,
+        0.379375
+      ]
+    },
+    "single": {
+      "bounds": [
+        0.32671875,
+        0.32671875
+      ],
+      "marginal95": [
+        0.30328125,
+        0.35046875
+      ]
+    },
+    "single_repeat": {
+      "bounds": [
+        0.005,
+        0.005
+      ],
+      "marginal95": [
+        0.00125,
+        0.01
+      ]
+    },
+    "single_switch": {
+      "bounds": [
+        0.2128125,
+        0.2128125
+      ],
+      "marginal95": [
+        0.1940625,
+        0.231875
+      ]
+    },
+    "single_switch_minus_margin_instability": {
+      "bounds": [
+        0.1196875,
+        0.1196875
+      ],
+      "decision": "unresolved",
+      "marginal95": [
+        0.0996796875,
+        0.14
+      ],
+      "simultaneous95": [
+        0.0934375,
+        0.1453144531250007
+      ]
+    },
+    "strict_opposite": {
+      "bounds": [
+        0.081875,
+        0.081875
+      ],
+      "marginal95": [
+        0.06625,
+        0.098125
+      ]
+    },
+    "unknown_main": {
+      "bounds": [
+        0.0,
+        0.0
+      ],
+      "marginal95": [
+        0.0,
+        0.0
+      ]
+    },
+    "unknown_repeat": {
+      "bounds": [
+        0.0,
+        0.0
+      ],
+      "marginal95": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "scope": "Rates are fractions. Input costs per dialogue exclude controls. Posthoc field limits use the reference.",
+  "seed": 2026122651
+}

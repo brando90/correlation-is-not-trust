@@ -1,9 +1,7 @@
 \begin{abstract}
 Can a judge that predicts human ratings also choose between answers reliably?
-In Lean, 29 of 56 configurations beat a constant rating forecast by our interval criterion. Of these, 17 frequently tied weaker statements with their references. The other 12 failed only a check on individual calls.
-We also tested three small Instruct models using the next-token logits for A and B.
-On 200 response pairs, Qwen2.5 3B and Phi 3.5 Mini beat a constant rating forecast yet changed winners on 317 and 498 of 800 label exchanges, respectively, versus zero of 200 repeats each. Phi rarely generated a readable verdict.
-On 800 dialogues, relabeling caused 38 percentage points more changes than repetition across the two models and SmolLM2 1.7B.
-Combining two presentation orders reduced preference error from 39.08\% to 36.08\%. Two ratings using expected digits gave 35.58\%, versus 41.29\% using modal digits with random ties.
-These comparisons require access to logits. Evaluation should specify the readout, decision rule and call budget.
+In Lean, 29 of 56 configurations beat a constant rating forecast by our interval criterion. Of these, 17 frequently tied weaker statements with their references. The other 12 crossed only the threshold for variation across individual calls.
+On 200 response pairs, Qwen2.5 3B and Phi 3.5 Mini beat a constant forecast yet changed winners on 317 and 498 of 800 label exchanges, respectively, versus zero of 200 repeats each. We read the logits for A and B. Phi rarely generated a readable verdict.
+On 800 fresh dialogues, Qwen2.5 7B generated readable choices throughout. Exchanging labels changed the winner 20.78 percentage points more often than repetition. Combining both presentation orders reduced preference error from 32.67\% to 30.38\%, with no clear advantage over two separate ratings or resolving split votes by length.
+Evaluation should specify the readout, decision rule and call budget.
 \end{abstract}

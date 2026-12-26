@@ -4,11 +4,13 @@
 
 Relabeling the same answers changed choices far more than an identical repeat in two datasets. The two-order margin reduced error by 3.00 points [1.44, 4.58] on a separate dialogue test but required two calls. Its error was similar to that of using two expected ratings.
 
+[Experiment 52](experiments/52_joint_forecast_and_generation_start_26Dec2026/PREREG.md) tests whether one judge beats both constant and response-length forecasts while changing its generated choice on the same prompts (12-26-2026).
+
 [Experiment 22B recovery](experiments/22_rubric_vs_aggregation_2x2_and_unnamed_defect_transfer_start_23Dec2026/RECOVERY_22B_QWEN.md) completed Qwen3.6-27B on all 279 Lean probes. Scores changed on 3/38 renamings and 26/45 reversals. The other two judges remain incomplete (12-26-2026).
 
 [Experiment 51](experiments/51_rater_removal_bounds_start_26Dec2026/RESULTS.md) · After removing a voter, ratings could give 12.65 points fewer errors or 3.83 points more. Rater identities are missing (12-26-2026).
 
-[Experiment 50](experiments/50_crossed_dialogue_choices_start_26Dec2026/PREREG.md) tests whether combining opposite orders can both stabilize choices and beat two other uses of the same call budget on 800 fresh dialogues (12-26-2026).
+[Experiment 50](experiments/50_crossed_dialogue_choices_start_26Dec2026/RESULTS.md) · On 800 additional dialogues, Qwen 7B switched generated choices 20.78 points more often after relabeling than repetition. The joint claim for two calls remains unresolved (12-26-2026).
 
 [Experiment 49](experiments/49_verdict_prefix_start_26Dec2026/RESULTS.md) · Prefilling a verdict reduced valid single letters from 21/400 to 0/400 for Phi. Retain every original failure. (12-26-2026)
 
@@ -61,11 +63,11 @@ Full numbers, 95% intervals, harnesses, models, and negative controls live in [`
 |---|---|---|---|
 | **01** | `DICES-350` (`350` items, `123` raters) | Pool split-half `r = 0.952` hides single rater `r = 0.479 [0.089, 0.671]`; binary agree `0.732 [0.355, 0.876]` | `H2` cross-rater **supported** |
 | **02** | `Qwen2.5-Instruct` `1.5B–14B`, `MATH-500` | `Spearman(C, P2) = -0.98`, `Spearman(C, P1) = -0.93` (`n=8`; shares gold bit, no humans) | **Mixed / no claim** |
-| **03** | `56` logged configs (`50` `vb103_judge` + `6` `terminus2`) + `4` controls; Lean 4 pool | `22/22` with `rho_heldout >= 0.70` fail axioms (`18/22` `V_rep`, `12/22` `V_weak`); human exact agree `0.294 [0.237, 0.353]` | `H1`, `H2` **supported** |
+| **03** | `56` logged configs (`50` `vb103_judge` + `6` `terminus2`) + `4` controls; Lean 4 pool | `22/22` with `rho_heldout >= 0.70` meet one or both failure criteria (18/22 raw repetition, 12/22 median weakening); human exact agree `0.294 [0.237, 0.353]` | `H1`, `H2` **supported** |
 | **04** | VeriBench `FSC` (`M1`–`M6`; `claude-sonnet-4-6`, `gpt-5.4` low) + `claude-opus-5-5` gaming | `M1` `V_equiv = 0.750` / `0.615`; real swap `0.600` (`M1`), `0.500` (`M5`); `judge_only` `V_mono = 1.000` -> gated `0.000` | `H1-equiv`, `H1-game` **supported** |
 | **05** | Pilot (`gpt-6-astra` `P4`/`P8`, `claude-opus-5-5` `P4`; `75` files + `123` probes) | Raw `RPS = 0.282–0.395` vs constant `0.077`; `V_bug = 0.568–0.757`; `B` Spearman `0.388` | Proper `H1` **untestable**; Spearman `H1` pilot |
 | **06** | Mechanism (`Exps 03–05`) + Condition I (`claude-opus-5-5`, Claude Code CLI, `vals-claude-opus`, `RUBRIC_I`) | `partial(rho, V_weak \| V_bug) = -0.766`; **`RUBRIC_I` cuts `V_bug` `0.568 -> 0.108 [0.000, 0.259]`** (`RN_d > 0.05` `0.375 -> 0.083`) | CPU **mixed**; Cond. I **supported** |
-| **07** | Train/Test ordinal calibration (`Exps 03`); `ATI`; Old vs. New VeriBench | **`29/29`** (`RPS`), **`27/27`** (`RPS+CE+TVD`), **`24/24`** (`<=` `LORO`) fail `V_weak`/`V_rep`; `ATI_min` (`4/4` controls rejected); New VB non-ceil disagree `0.886 [0.773, 0.977]` | `H1-proper`, `H2-new` **supported**; `ATI` literal / `ATI_min` **supported** |
+| **07** | Train/Test ordinal calibration (`Exps 03`); `ATI`; Old vs. New VeriBench | 29/56 beat the constant by the RPS interval criterion. Of these, 17 failed median weakening and 25 failed raw repetition, including 13 that failed both; `ATI_min` (`4/4` controls rejected); New VB non-ceil disagree `0.886 [0.773, 0.977]` | `H1-proper`, `H2-new` **supported**; `ATI` literal / `ATI_min` **supported** |
 | **08** | Leave-one-task-out (`24 -> 1`) ordinal calibration on `Exp 05` (`A`, `A2`, `B`) | `CAL - CONST` `RPS`: `+0.0007` (`A`), `+0.0020` (`A2`), `-0.0066` (`B`) | `H1-cal` **untestable** |
 | **09** | Within-family selection gap (`56` `Exp 03` configs across `6` base-weight families) | `argmax rho` vs `argmax ATI_equal` differ in `3/6` (gap `0.167 < 0.50`); both fail in `6/6`; ridge fail gap `0.000` | `H-gap` **mixed**; `H-gap-fitted` **falsified**; `H-pred` **supported** |
 | **10** | Prospective zero-exposure `0–5` audit (`513` probes, `603` judgments): `gpt-6-astra` (`Codex CLI`, `vals-codex`, `603/603`), `claude-opus-5-5` (`Claude Code CLI`, `stanford-claude`, `585/603`), `grok-4.7` (`22.4%` excluded) | Both complete labs beat `CONST_train` & match/beat `LORO` (`RPS = 0.1334`, `0.1324`), yet fail orthogonal axioms (`gpt-6-astra` `V_weak = 0.632`, `V_overc = 0.541`; `opus-5-5` `V_rep_crit = 0.200`, `V_ord = 0.244`, `V_verb_crit = 0.200`); fixed `ATI_cal_rps` `MAE = 0.0067` (`>=`) | `H10-proper` **supported**; `H10-order`/`verb` **mixed**; `H10-ati` `>` **supported** / `>=` **mixed** |

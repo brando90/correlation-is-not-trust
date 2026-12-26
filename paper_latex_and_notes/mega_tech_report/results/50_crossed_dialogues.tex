@@ -1,0 +1,24 @@
+%% title: Changing answer labels under free generation (12-26-2026)
+%% result-date: 12-26-2026
+%% result-time: 13:14
+%% experiment: 50_crossed_dialogue_choices_start_26Dec2026
+%% headline: Changing the labels added 20.78 percentage points of switches beyond repeats.
+
+Qwen2.5-7B-Instruct generated a readable choice on 7,200 of 7,200 comparisons from 800 additional Helpful Base dialogues. We held the answer positions and instructions fixed and exchanged only field names. The selected response changed on 681/3,200 exchanges versus 4/800 identical repeats. We used Transformers 4.55.4, greedy decoding and bfloat16.
+
+\begin{tabular}{lr}
+\hline
+Registered contrast & Points [simultaneous 95\% interval] \\
+\hline
+Expected rating error minus margin error & $+1.00\ [-2.33,4.38]$ \\
+Length fallback error minus margin error & $-0.86\ [-3.20,1.42]$ \\
+Single switches minus margin instability & $+11.97\ [9.34,14.53]$ \\
+Generated switches minus repeats & $+20.78\ [18.34,23.22]$ \\
+\hline
+\end{tabular}
+
+Combining opposite orders reduced error from 32.67\% to 30.38\%. The paired improvement over a single comparison was 2.30 points $[1.00,3.58]$ (marginal). Two expected ratings gave 31.38\%. Keeping agreement and using length on disagreement gave 29.52\%. The summed margins reversed on 131/1,600 label exchanges with another 18 indeterminate cases. The registered joint claim required lower bounds above zero, zero and ten points in the first three rows. None cleared their thresholds. The final row cleared ten points.
+
+Two implementations agreed on the four intervals under 20,000 paired resamples of whole dialogues. The generated letters and the restricted first-step choices agreed on every call. They shared a forward pass. The preference benchmark does not supply independent factual adjudication.
+
+\href{https://github.com/brando90/correlation-is-not-trust/blob/main/experiments/50_crossed_dialogue_choices_start_26Dec2026/RESULTS.md}{Experiment record and numerical checks}

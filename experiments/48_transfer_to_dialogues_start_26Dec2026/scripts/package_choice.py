@@ -15,6 +15,7 @@ FILES = {
     47: ('collect47', 'analyze47'),
     48: ('collect48', 'analyze48', 'sample48', 'audit48'),
     49: ('collect49', 'analyze49'),
+    50: ('analyze50', 'collect50', 'sample50', 'verify50', 'crosscheck50'),
     51: ('analyze51',),
 }
 README = """# Numerical reproduction for the choice experiments (12-26-2026)
@@ -34,8 +35,10 @@ Experiments 44, 47 and 49 reuse the same evaluation prompts. Experiment 45
 uses archived judgments on 86 matched prompts and a missing-label sensitivity.
 Experiment 46 compares ratings and votes from linked annotation tasks. Experiment
 51 bounds the effect of removing a voter under all possible rater assignments.
-Experiment 48 uses a separate dialogue sample. The additional scripts audit
-batching, residual changes after combining orders, and tie-breaking baselines. The model collectors
+Experiment 48 uses a separate dialogue sample. Experiment 50 crosses all field,
+text and instruction orders on a disjoint slice of that data source. Two independent
+implementations must agree on each primary endpoint and interval. The additional
+scripts audit batching, residual changes after combining orders, and tie-breaking baselines. The model collectors
 document input and decoding formats. They are not needed for replay and
 their raw language inputs are excluded. No private Lean data are included.
 
@@ -58,6 +61,9 @@ python3 -B experiments/45_*/scripts/audit45.py
 python3 -B experiments/45_*/scripts/audit_batches.py
 python3 -B experiments/46_*/scripts/selection46.py
 python3 -B experiments/48_*/scripts/audit48.py
+python3 -B experiments/50_*/scripts/analyze50.py
+python3 -B experiments/50_*/scripts/verify50.py --out experiments/50_crossed_dialogue_choices_start_26Dec2026/results/verification50.json
+python3 -B experiments/50_*/scripts/crosscheck50.py
 python3 -B experiments/51_*/scripts/analyze51.py
 python3 -B verify.py
 python3 -B compare.py
@@ -97,14 +103,14 @@ def build():
             files[name] = path.read_bytes()
             if path.name in {'analysis44.json', 'summary47.json', 'analysis48.json', 'summary49.json',
                              'summary.json', 'sensitivity.json', 'audit45.json',
-                             'batch_checks.json', 'selection46.json', 'posthoc48.json', 'summary51.json'}:
+                             'batch_checks.json', 'selection46.json', 'posthoc48.json', 'analysis50.json', 'verification50.json', 'batch50.json', 'summary51.json'}:
                 files['expected/'+name] = files.pop(name)
     with ZipFile(OUT, 'w') as z:
         for name, data in sorted(files.items()):
             assert not re.search(rb'brando|stanford|skampere|/Users/|/dfs/|@gmail|BEGIN PRIVATE', data, re.I), name
             if name.endswith('.jsonl'):
                 for line in data.splitlines():
-                    assert set(json.loads(line)) <= {'key','n','sha','cell','logits','decision','generated','old_n','old_sha'}
+                    assert set(json.loads(line)) <= {'key','n','sha','cell','logits','decision','generated','verdict','old_n','old_sha'}
             info = ZipInfo(name, (2026, 12, 26, 0, 0, 0))
             info.external_attr = 0o644 << 16
             z.writestr(info, data, compress_type=ZIP_DEFLATED)
