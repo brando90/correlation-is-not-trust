@@ -1,6 +1,8 @@
 # Predicting individual human preferences from other judgments (12-26-2026)
 
-As of 12-26-2026. The [preregistered hypothesis](PREREG.md) ([commit f89e297](https://github.com/brando90/correlation-is-not-trust/commit/f89e297)) was **refuted**. Across 8,206 prompts with 27,701 human preference votes, choosing the response with the higher published helpfulness rating made **3.17 percentage points fewer errors** than taking the majority of the other direct votes (95% paired interval 2.74 to 3.61 points). The advantage came from pairs with distinct ratings. When the ratings tied, the majority's advantage over a coin flip was uncertain.
+**Interpretation corrected after review (12-26-2026).** This is a comparison within a linked annotation task. [Annotators rated both answers and then chose between them](https://arxiv.org/html/2410.01257v2#S2). [Strong disagreement could change panel size](https://arxiv.org/html/2406.08673v1#S2.SS1). Only the direct comparator excludes the target vote. The target voter may contribute to the predictor based on ratings. [Experiment 51](../51_rater_removal_bounds_start_26Dec2026/RESULTS.md) finds that removing a possible contributor can reverse the difference. Do not treat the following comparison as independent prediction of a new voter.
+
+The [preregistered hypothesis](PREREG.md) ([commit f89e297](https://github.com/brando90/correlation-is-not-trust/commit/f89e297)) was **refuted**. Across 8,206 prompts with 27,701 human preference votes, choosing the response with the higher published helpfulness rating made **3.17 percentage points fewer errors** than taking the majority of the other direct votes (95% paired interval 2.74 to 3.61 points). The advantage came from pairs with distinct ratings. When the ratings tied, the majority's advantage over a coin flip was uncertain.
 
 **Post hoc boundary.** [Repeating the comparison without the prior exposure exclusion](SENSITIVITY.md) preserved the pooled direction on 9,039 prompts (−2.53 points [−2.95, −2.12]). The primary panel favored ratings on 6,893 prompts with odd vote counts (−4.10 [−4.53, −3.66]) and favored the remaining voters on 1,313 with even counts (+1.73 [+0.25, +3.24]).
 
@@ -38,3 +40,11 @@ Earlier exclusions depended in part on human judgments. The remaining sample is 
 [Vote counts and scores per prompt](results/panel.csv) · [Source hashes and exclusions](results/source.json) · [All paired estimates and intervals](results/summary.json) · [Analysis](scripts/humans46.py) · [Tests](scripts/test_humans46.py)
 
 Run `python3 scripts/humans46.py --replay` from this folder to reproduce all numerical comparisons from the compact panel. With the pinned public data available as described in [README.md](README.md), omit `--replay` for full reconstruction. Six tests passed, including explicit removal of each vote, independent sampling and checks against the pinned files. The numerical replay reproduced the summary byte for byte on this host. Additional spend was $0.
+
+## Why the other-vote rule struggles (12-26-2026)
+
+For a prompt with m majority votes and l minority votes, the mean leave-one-out error is one for even splits. It is (l + m/2)/(m + l) when the difference is one, and l/(m + l) for larger differences. This follows by taking a turn removing each majority vote and each minority vote, counting a tied prediction as half an error. In particular, when two people disagree, each remaining voter predicts the other incorrectly.
+
+The 180 even splits contributed −1.10 points to ratings minus other votes, the 2,391 margins of one contributed −6.28 and the remaining 5,635 contributed +4.21, with small rounding differences. These contributions describe the retained sample. The 52.97% error among lower rating ties pools all sizes. For the 606 three-vote cases it was 54.57%. Restoring previous exposures does not undo filtering in the source.
+
+[Count replay](scripts/selection46.py) · [Results](results/selection46.json). A simple model of identically distributed independent votes at fixed panel size fits these counts poorly. Selection on disagreement or heterogeneous probabilities could also produce unusual counts. Vote frequencies alone cannot prove that a particular person's rating was retained.

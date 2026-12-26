@@ -1,0 +1,171 @@
+{
+  "csv_sha256": "8a99ba5c85a65c799dc1729cd037848f18f5ed8a1e290e3dc67153709818ddb6",
+  "draws": 20000,
+  "inclusive_descriptive": {
+    "best_lower_positive": false,
+    "counts": {
+      "excluded": {
+        "conflicting": 0,
+        "fewer_than_two": 0,
+        "missing": 0,
+        "unequal_counts": 837
+      },
+      "included": 8202,
+      "matched_by_n": {
+        "2": 416,
+        "3": 5733,
+        "4": 406,
+        "5": 1626,
+        "6": 21
+      },
+      "source_prompts": 9039,
+      "train": 7802,
+      "validation": 400,
+      "votes": 27911
+    },
+    "hypothesis": "CONTRADICTED",
+    "metrics": {
+      "best": [
+        0.11560290173128401,
+        0.11225813825896107,
+        0.11894466796716217
+      ],
+      "best_minus_majority": [
+        -0.12096135089002719,
+        -0.126623613143136,
+        -0.11536106539055531
+      ],
+      "majority": [
+        0.236564252621323,
+        0.2297914126635812,
+        0.2432944200601511
+      ],
+      "published": [
+        0.2059822807445355,
+        0.2010381614240435,
+        0.21092624766317242
+      ],
+      "published_minus_majority": [
+        -0.03058197187677777,
+        -0.034780236527676166,
+        -0.026412257173047213
+      ],
+      "unrounded": [
+        0.17521539461920033,
+        0.1705213667398199,
+        0.17991343574737922
+      ],
+      "unrounded_minus_majority": [
+        -0.06134885800211361,
+        -0.06491511216776405,
+        -0.05777447573762515
+      ],
+      "worst": [
+        0.2749349752093003,
+        0.2679518206941403,
+        0.28196377407949375
+      ],
+      "worst_minus_majority": [
+        0.03837072258798658,
+        0.0347364209948792,
+        0.04197553442249851
+      ]
+    },
+    "outer95": [
+      -0.126623613143136,
+      0.04197553442249851
+    ],
+    "point_sign_unidentified": true,
+    "possible_difference": [
+      -0.12096135089002719,
+      0.03837072258798658
+    ]
+  },
+  "intervals": [
+    "estimate",
+    "lower95",
+    "upper95"
+  ],
+  "primary": {
+    "best_lower_positive": false,
+    "counts": {
+      "excluded": {
+        "conflicting": 0,
+        "fewer_than_two": 0,
+        "missing": 0,
+        "unequal_counts": 683
+      },
+      "included": 7523,
+      "matched_by_n": {
+        "2": 388,
+        "3": 5305,
+        "4": 359,
+        "5": 1452,
+        "6": 19
+      },
+      "source_prompts": 8206,
+      "train": 7233,
+      "validation": 290,
+      "votes": 25501
+    },
+    "hypothesis": "CONTRADICTED",
+    "metrics": {
+      "best": [
+        0.11862621294696159,
+        0.11512248548894481,
+        0.12219529553812751
+      ],
+      "best_minus_majority": [
+        -0.12646439806814674,
+        -0.13245605144224368,
+        -0.1205491769684081
+      ],
+      "majority": [
+        0.24509061101511995,
+        0.23797016925872105,
+        0.25220883734326177
+      ],
+      "published": [
+        0.21086889095662328,
+        0.20566257920156028,
+        0.2160685564269581
+      ],
+      "published_minus_majority": [
+        -0.034221720058487046,
+        -0.03859054455226194,
+        -0.029861701891975644
+      ],
+      "unrounded": [
+        0.18078115999822933,
+        0.17583853958970355,
+        0.1858434135318363
+      ],
+      "unrounded_minus_majority": [
+        -0.06430945101688185,
+        -0.06808238069918937,
+        -0.060547653861491565
+      ],
+      "worst": [
+        0.28340976560769376,
+        0.275970357570119,
+        0.29077387677788225
+      ],
+      "worst_minus_majority": [
+        0.03831915459258256,
+        0.034555086623244136,
+        0.04206768687137222
+      ]
+    },
+    "outer95": [
+      -0.13245605144224368,
+      0.04206768687137222
+    ],
+    "point_sign_unidentified": true,
+    "possible_difference": [
+      -0.12646439806814674,
+      0.03831915459258256
+    ]
+  },
+  "scope": "Conditional common raters and arbitrary within-prompt alignments. Only the primary worst endpoint decides the hypothesis.",
+  "seed_per_panel": 2026122653
+}

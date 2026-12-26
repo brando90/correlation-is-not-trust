@@ -31,3 +31,7 @@ Values are percentages, with ranges for missing choices and marginal 95% endpoin
 | Unknown, all | 0.00 [0.00, 0.00] | 85.72 [82.50, 88.72] | 0.11 [0.00, 0.28] |
 
 [All observed counts, complete-case estimates, paired differences and input hashes](results/summary47.json).
+
+## Review check (12-26-2026)
+
+Among the 251 readable main choices from Phi, all seven disagreements went from restricted A to generated B. Two occurred even at a B minus A logit difference of −1.5. Selection on readability and differences in padding and tokenization prevent identifying the mechanism. The [batch diagnostic](../45_matched_comparison_budgets_start_26Dec2026/results/batch_checks.json) retains the full denominator of 1,600 main choices.

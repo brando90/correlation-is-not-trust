@@ -63,3 +63,11 @@ Resampling development and test separately and refitting on each of 1,000 draws 
 - SmolLM2 1.7B has 393/800 unambiguous switches and at most 35/200 repeat switches if exact ties are unresolved. The minimum excess is 31.63 points.
 
 These are post hoc missingness bounds without sampling uncertainty. [Full numerical record](results/analysis44.json) includes each cell, both bootstrap variants and all paired contrasts.
+
+## Review checks (12-26-2026)
+
+The two-order margin rule still reversed its chosen answer across label assignments on **108/400, 106/400 and 79/400** comparisons for Qwen, Phi and SmolLM2. These are strictly opposite sums. The pooled change was 24.42% [21.75, 27.17]. We counted 164/1,200 cases involving zero margins in the denominator only. The two instruction layouts on each prompt stayed together in 20,000 post hoc paired resamples. [Arithmetic and intervals](../48_transfer_to_dialogues_start_26Dec2026/results/posthoc48.json).
+
+Phi gave 379/400 individual responses a three. SmolLM2 gave 392/400 a three. Their tied modal scores on 182 and 194 pairs leave little resolution. For Phi the gains over length on RPS and over the constant on cross-entropy both have marginal intervals crossing zero. All three direct comparison error estimates exceed that of length alone by point estimate, with uncertain differences.
+
+Even when we kept both the reconstructed batch size and padded width fixed, the label changes persisted on 148/392, 226/367 and 246/405 matched comparisons. Swapping both field names and instruction order, keeping the two aligned, switched answers on 29.75% [25.50, 34.25], 48.25% [43.00, 53.50] and 38.50% [33.25, 43.75] of comparisons. The subsets are observational. We cannot attribute numerical drift to any one implementation choice. [Batch analysis](../45_matched_comparison_budgets_start_26Dec2026/results/batch_checks.json) uses 20,000 whole-prompt draws and marginal 95% intervals.

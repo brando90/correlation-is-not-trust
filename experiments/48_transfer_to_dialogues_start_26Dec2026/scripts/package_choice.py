@@ -10,11 +10,12 @@ OUT = ROOT / 'paper_latex_and_notes/ICML_2027_CorrelationIsNotTrust/choice_repla
 FILES = {
     37: ('support37',),
     44: ('collect44', 'analyze44'),
-    45: ('replay45',),
-    46: ('humans46', 'sensitivity46'),
+    45: ('replay45', 'audit45', 'audit_batches'),
+    46: ('humans46', 'sensitivity46', 'selection46'),
     47: ('collect47', 'analyze47'),
-    48: ('collect48', 'analyze48', 'sample48'),
+    48: ('collect48', 'analyze48', 'sample48', 'audit48'),
     49: ('collect49', 'analyze49'),
+    51: ('analyze51',),
 }
 README = """# Numerical reproduction for the choice experiments (12-26-2026)
 
@@ -25,13 +26,16 @@ Experiment 44 refits the calibration 1,000 times, so allow several minutes.
 The verifier is independent of the analysis scripts. It recomputes the main
 measurements for Experiments 44–48. The script for the separate prefix follow-up
 compares matched original and prefixed requests and validates both sets of IDs.
-The recorded reference analyses remain under expected/. Small numerical
+Experiment 45 verifies its summary in place against a reconstruction from panel45.csv.
+Other reference analyses remain under expected/. Small numerical
 differences are possible across optimizers and platforms.
 
 Experiments 44, 47 and 49 reuse the same evaluation prompts. Experiment 45
 uses archived judgments on 86 matched prompts and a missing-label sensitivity.
-Experiment 46 uses separate remaining human votes, plus a post hoc inclusive
-check. Experiment 48 is a separate dialogue sample. The model collectors
+Experiment 46 compares ratings and votes from linked annotation tasks. Experiment
+51 bounds the effect of removing a voter under all possible rater assignments.
+Experiment 48 uses a separate dialogue sample. The additional scripts audit
+batching, residual changes after combining orders, and tie-breaking baselines. The model collectors
 document input and decoding formats. They are not needed for replay and
 their raw language inputs are excluded. No private Lean data are included.
 
@@ -43,7 +47,6 @@ reordering, lengths, vote counts and hashed identifiers.
 """
 RUN = """set -eu
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
-python3 -B verify.py
 python3 -B experiments/44_*/scripts/analyze44.py
 python3 -B experiments/45_*/scripts/replay45.py --verify
 python3 -B experiments/46_*/scripts/humans46.py --replay
@@ -51,6 +54,12 @@ python3 -B experiments/46_*/scripts/sensitivity46.py --replay
 python3 -B experiments/47_*/scripts/analyze47.py
 python3 -B experiments/48_*/scripts/analyze48.py
 python3 -B experiments/49_*/scripts/analyze49.py
+python3 -B experiments/45_*/scripts/audit45.py
+python3 -B experiments/45_*/scripts/audit_batches.py
+python3 -B experiments/46_*/scripts/selection46.py
+python3 -B experiments/48_*/scripts/audit48.py
+python3 -B experiments/51_*/scripts/analyze51.py
+python3 -B verify.py
 python3 -B compare.py
 """
 CHECK = """import json, math
@@ -87,8 +96,9 @@ def build():
             name = path.relative_to(ROOT).as_posix()
             files[name] = path.read_bytes()
             if path.name in {'analysis44.json', 'summary47.json', 'analysis48.json', 'summary49.json',
-                             'summary.json', 'sensitivity.json', 'replay45.json'}:
-                files['expected/'+name] = files[name]
+                             'summary.json', 'sensitivity.json', 'audit45.json',
+                             'batch_checks.json', 'selection46.json', 'posthoc48.json', 'summary51.json'}:
+                files['expected/'+name] = files.pop(name)
     with ZipFile(OUT, 'w') as z:
         for name, data in sorted(files.items()):
             assert not re.search(rb'brando|stanford|skampere|/Users/|/dfs/|@gmail|BEGIN PRIVATE', data, re.I), name

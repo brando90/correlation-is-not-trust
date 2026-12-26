@@ -1,32 +1,34 @@
 \section{How Often Do Good Forecasters Fail a Check?}
 \label{sec:retrospective}
 
-\begin{figure*}[t]
+\begin{table*}[t]
 \centering
-\includegraphics[width=0.62\textwidth]{exp07_fig1_proper_vs_axioms.png}
-\caption{\textbf{Forecast quality and behavioral failures on Lean.} For 29 of 56 configurations, the entire paired 95\% interval favored the judge over the constant on held-out RPS. All 29 had a weakening or repetition failure rate of at least 20\% with a task bootstrap lower endpoint above 5\%. Configurations share tasks and model families.}
-\label{fig:exp07_proper_vs_axioms}
-\end{figure*}
+\small
+\caption{\textbf{Two different checks on Lean.} Counts of configurations with a failure rate of at least 20\% and a task bootstrap 95\% lower endpoint above 5\%. Weakening compares median scores. Repetition tests variation among individual scores. The two rows overlap.}
+\label{tab:lean_checks}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Selection criterion & Selected & Weakening only & Both & Repetition only \\
+\midrule
+Spearman $\rho\ge 0.70$ (Exp.~03) & 22 & 4 & 8 & 10 \\
+Paired RPS interval favors judge (Exp.~07) & 29 & 4 & 13 & 12 \\
+\bottomrule
+\end{tabular}
+\end{table*}
 
 \paragraph{Agreement with experts.}
-We examined 50 single-call judge LLMs and six judge agents spanning six model families.
-A configuration includes a model, prompt and inference procedure.
-The expert panel rated 42--45 held-out formalizations per configuration across 15 tasks.
-Twenty-two configurations had Spearman correlation at least 0.70 with the three-expert panel (Exp.~03).
-All 22 failed a weakening or repetition check.
-Twelve failed on weakening and 18 on repetition, with overlap.
-The most highly correlated configuration reached $\rho=0.880$ $[0.697,0.947]$ but failed to separate a weakened theorem from its reference on 38.6\% $[24.6,54.4]$ of cases.
-These counts describe the tested configurations. They do not estimate a failure probability for a new model.
+We examined 50 single-call judge LLM configurations and six judge agent configurations across six model families.
+For 22, median scores correlated at least 0.70 with the three-expert mean on 42--45 held-out formalizations across 15 tasks (Exp.~03).
+Twelve failed the weakening check and 18 the raw repetition check (Table~\ref{tab:lean_checks}).
+The most highly correlated configuration reached $\rho=0.880$ $[0.697,0.947]$ yet tied the weaker theorem with its reference in 22 of 57 cases (38.6\% $[24.6,54.4]$).
 
 \paragraph{Does calibration resolve the problem?}
-We fit an ordinal model on 30 items from ten training tasks (Exp.~07).
-The constant forecast obtained held-out RPS 0.1739 $[0.1424,0.2085]$.
-A human baseline using the remaining raters to predict a held-out rater achieved 0.1469 $[0.1254,0.1687]$.
-Forty-five configurations improved on the constant by point estimate and 29 by the paired interval criterion. Twenty-four matched or beat the human baseline by point estimate.
-All of them failed at least one check (Figure~\ref{fig:exp07_proper_vs_axioms}).
-For example, the Qwen3.6 configuration with rubric H2 achieved RPS 0.1275 $[0.1051,0.1521]$, yet its score changed on 50.7\% $[37.0,64.4]$ of repeats.
-Calibration can change how much such a change matters.
-A strictly increasing calibration preserves ties and the order of distinct scores.
+We calibrated the median available score on 30 items from ten training tasks (Exp.~07).
+On 45 held-out items, the constant forecast achieved RPS 0.1739 $[0.1424,0.2085]$ and the smoothed leave-one-rater-out forecast achieved 0.1469 $[0.1254,0.1687]$.
+Forty-five configurations improved on the constant by point estimate. For 29, the paired 95\% interval favored the judge on matched items.
+Of these, 17 failed the weakening check. All 550 failures in 1,650 scored comparisons across the 29 were ties. No weakened statement scored higher.
+The other 12 crossed only the raw repetition threshold.
+Among the other 27 configurations, 24 failed the weakening check. These counts describe coexistence in configurations that share tasks and models. We did not measure repeatability of independently recomputed medians.
 
 \paragraph{The rubric defines the target.}
 Switching from a statement-focused rubric to one that checks implementation equivalence reduced the tie-inclusive bug failure rate from 56.8\% to 10.8\% in Experiment~06.

@@ -57,3 +57,11 @@ Mean cost per judge over the 800 dialogues, excluding the experimental relabelin
 The result holds on a second source under this decision rule. It cannot establish the same effect for unrestricted generation, other models or ambiguous real-world choices. Of 2,354 source dialogues we excluded nine context mismatches, six empty or identical cases, 28 over the character limit and 213 duplicates. The 800 selected dialogues have distinct normalized first user turns and no repeated normalized replies. Each gold position was assigned 400 times. Training exposure, similar histories and shared raters remain possible. Input token counts are hardware-independent for the fixed templates. Calls alone do not measure latency or monetary cost.
 
 [Source and rerun instructions](README.md) · [All paired estimates and costs](results/analysis48.json)
+
+## Two alternatives raised in review (12-26-2026)
+
+Keeping unanimous choices and selecting the longer answer on disagreement gives **35.65% error [32.96, 38.44]** at the same two-call cost. The margin rule had 0.44 percentage points more error [−1.48, 2.38]. This [post hoc comparison](results/posthoc48.json) uses marginal paired intervals over 20,000 dialogue resamples, seed 2026122650. The 35.58% from expected digits needs five logits for each rating. Using only the modal digit with random ties gave 41.29%.
+
+This design lacks the reversed-text choice under exchanged field names. It cannot test whether combining both orders remains sensitive to label exchange. The instruction always lists A before B. Consequently the contrast with a B-first layout also changes whether the field and instruction orders agree. A [new test](../50_crossed_dialogue_choices_start_26Dec2026/PREREG.md) crosses all factors on unused prompts.
+
+Across Experiments 44 and 48, all 31 unchanged-input choice switches occurred on 2,302 repeats with different reconstructed batch sizes. There were zero on 698 same-size repeats. The [diagnostic](../45_matched_comparison_budgets_start_26Dec2026/results/batch_checks.json) reconstructs batches from recorded request order and lengths. It cannot identify the effect of padding, precision or tokenization separately.

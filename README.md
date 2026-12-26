@@ -6,7 +6,7 @@ Relabeling the same answers changed choices far more than an identical repeat in
 
 [Experiment 22B recovery](experiments/22_rubric_vs_aggregation_2x2_and_unnamed_defect_transfer_start_23Dec2026/RECOVERY_22B_QWEN.md) tests whether the entailment rubric transfers to missing name and order changes on the registered Lean probes (12-26-2026).
 
-[Experiment 51](experiments/51_rater_removal_bounds_start_26Dec2026/PREREG.md) tests whether an advantage for ratings can survive removing a target voter under every possible rater alignment (12-26-2026).
+[Experiment 51](experiments/51_rater_removal_bounds_start_26Dec2026/RESULTS.md) · After removing a voter, ratings could give 12.65 points fewer errors or 3.83 points more. Rater identities are missing (12-26-2026).
 
 [Experiment 50](experiments/50_crossed_dialogue_choices_start_26Dec2026/PREREG.md) tests whether combining opposite orders can both stabilize choices and beat two other uses of the same call budget on 800 fresh dialogues (12-26-2026).
 
@@ -16,7 +16,7 @@ Relabeling the same answers changed choices far more than an identical repeat in
 
 [Experiment 47](experiments/47_generated_verdicts_start_26Dec2026/RESULTS.md) · With greedy generation, Qwen switched on 312/800 label exchanges. Phi had only 92 fully readable comparisons. (12-26-2026)
 
-[Experiment 46](experiments/46_held_out_human_preference_votes_start_26Dec2026/RESULTS.md) · Human helpfulness ratings predicted a held-out preference vote better than the other-vote majority on 8,206 prompts. The sign reversed for some voter counts. (12-26-2026)
+[Experiment 46](experiments/46_held_out_human_preference_votes_start_26Dec2026/RESULTS.md) · Ratings and preferences came from linked annotation tasks. The archived error difference cannot establish an advantage for new people. (12-26-2026)
 
 [Experiment 45](experiments/45_matched_comparison_budgets_start_26Dec2026/RESULTS.md) · For four judges on 86 matched pairs, routing on ties beat length on ties. Its gain over uniform allocation remained uncertain. (12-26-2026)
 

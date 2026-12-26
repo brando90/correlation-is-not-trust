@@ -56,3 +56,7 @@ The sample selected pairs in which one response had correctness 4 of 4 and the o
 ## Verification
 
 [Registration](https://github.com/brando90/correlation-is-not-trust/commit/f89e297690050c92076823044c1bfd3cc594fc21) preceded analysis. [Numerical replay](results/panel45.csv) and [full estimates](results/replay45.json) include the model-specific intervals, source hashes and call counts. The [tests](scripts/test_replay45.py) independently average individual ballot disagreements and reconstruct all 20 paired gains and simultaneous intervals. See [replay instructions](README.md).
+
+## Review checks (12-26-2026)
+
+The 9.48-point advantage over length is an average. The individual simultaneous intervals include zero for Gemma and Mistral. The longer answer was the higher-correctness answer on 43/86 matched pairs. On score ties the longer answer incurred 59.43% error [47.92, 70.31] against individual preferences, averaging judges equally. That interval includes chance. Using random tie breaking as fallback for uniform allocation gave 31.89% error [27.85, 36.02] and reduced the estimated gain from 5.84 to 3.64 points [1.99, 5.23]. The fallback change alone contributed 2.20 points [−0.46, 4.68]. These are post hoc marginal 95% intervals over 20,000 paired prompt draws with seed 2026122652. The [sensitivity analysis](results/audit45.json) leaves the original joint decision inconclusive.

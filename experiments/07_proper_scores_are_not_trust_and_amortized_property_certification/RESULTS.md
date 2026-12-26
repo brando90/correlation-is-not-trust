@@ -1,5 +1,8 @@
 # Results: 07_proper_scores_are_not_trust_and_amortized_property_certification (as of 2026-11-26)
 
+**Aggregation audit (12-26-2026).** The combined 29/29 result below uses two distinct tests. Of 29 configurations beating the matched constant by the RPS interval rule, 17 failed the weakening check on median scores, 25 failed repetition on individual scores and 13 failed both. The remaining 12 failed only raw repetition. Repeating the entire median forecast was never tested. Across 1,650 scored weakening comparisons, all 550 failures were ties under the archived tolerance. [Public replay](scripts/retrospective.py) · [Counts](results/retrospective.json). Use `python3 scripts/retrospective.py` to reconstruct the tables from Experiments 03 and 07.
+
+
 Date: `2026-11-26`. **Preregistration:** [PREREG.md](PREREG.md) (committed at [`f76703c`](https://github.com/brando90/correlation-is-not-trust/commit/f76703c) before any run, with dated terminology/scope amendment).
 **Cost & Harness:** Zero new model calls (`$0.00`), CPU-only Python 3 (`numpy`, `scipy`, `matplotlib`) in `scripts/analysis.py`.
 **Alignment Gates:** **PASS** — Gate A1 (`436/436` checks vs. `cert-judge` Experiment `68` `study_b_e39_proper_scores.json`, `max_abs_diff = 3.33e-16 <= 1e-9`); Gate A2 (`480/480` checks vs. Experiment `03` `summary.json`, `max_abs_diff = 0.00e+00 <= 1e-9`).

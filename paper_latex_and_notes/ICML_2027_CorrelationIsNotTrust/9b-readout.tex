@@ -22,7 +22,30 @@ Post hoc, restoring earlier exposures and deduplicating anew preserved the direc
 An odd original voter count leaves an even number of other votes, which can tie.
 The primary sample difference was $-4.10$ points $[-4.53,-3.66]$ for odd counts but $+1.73$ $[0.25,3.24]$ for even counts.
 Case mix and annotation budgets may differ by count.
-We cannot identify repeated judgments by the same person or rule out overlap between the rating and preference panels. This comparison does not estimate a human ceiling.
+The collection procedure pairs ratings with preferences, and further annotators can be recruited after disagreement~\citep{wang2024helpsteer2,wang2024preferences}. The published lists lack shared rater identifiers.
+The direct comparator omits the target vote. The published rating can still use that person's assessments.
+The majority rule also penalizes close votes mechanically. If $m$ and $l$ are the larger and smaller counts, its mean error is one when $m=l$, $(l+m/2)/(m+l)$ when $m=l+1$, and $l/(m+l)$ otherwise.
+These groups contributed $-1.10$, $-6.28$ and $+4.21$ points, respectively, to the observed difference.
+The result describes a linked annotation exercise, with no independent human baseline.
+
+\paragraph{Removing a voter when identities are missing.}
+Suppose both answers receive the ratings $0,1,2$ and voters prefer answers $1,2,2$ in that order.
+Assign the rating pairs $(0,2),(1,0),(2,1)$ to those voters. After removing each voter's ratings, the higher remaining mean predicts every vote correctly.
+Assign $(2,0),(0,1),(1,2)$ instead. The same observed lists now give three errors.
+The remaining vote majority errs twice in either case.
+
+We registered a sensitivity analysis after seeing Exp.~46 (Exp.~51).
+On 7,523 of 8,206 prompts, both lists of raw helpfulness ratings and the votes had equal size, totaling 25,501 votes. The other 683 had unequal counts.
+Assume a common set of people within each prompt. Fix the order of the first list, enumerate which entries belong to voters favoring answer one, and match the second list by minimum or maximum cost assignment.
+For first and second ratings $x_i,y_j$ with totals $X,Y$, the decision after removal favors answer two when $Y-y_j>X-x_i$.
+The assignment cost is zero for agreement, one for disagreement and one half for equality.
+Every matching defines a feasible attribution of the lists, and permuting people with the same vote has no effect. Thus each bound is attainable if assignments may vary independently across prompts.
+
+The majority error on this subset was 24.51\%. Published ratings incurred 21.09\% error and the full unrounded means 18.08\%.
+After removal, the mean-rating error ranged from 11.86\% to 28.34\%.
+The worst difference from majority was $+3.83$ points $[3.46,4.21]$, contradicting the prediction that ratings would win under every matching.
+The outer 95\% interval for both endpoints was $[-13.25,4.21]$ (20,000 paired prompt resamples within split).
+We cannot recover the actual matching. Neither common raters nor independent prompts follow from equal counts.
 
 \paragraph{Is a score tie a good place to spend a comparison?}
 We replayed four greedy vLLM judges on 86 high-contrast natural correctness pairs that matched 325 raw preference votes (Exp.~45).
@@ -40,6 +63,8 @@ The joint criterion required both lower bounds to exceed zero. The marginal inte
 Including the unmatched pair with either extreme preference gives point gains of 5.55 to 6.07 points against uniform allocation, without sampling uncertainty.
 Starting from scratch, the two allocation policies each use 834 calls, compared with 344 for direct comparison (30.07\% error $[24.75,35.52]$).
 These judges were asked about correctness. The raw votes concern overall preference.
+The longer response lost on 59.43\% $[47.92,70.31]$ of score ties, averaging judges equally.
+Replacing length with random tie breaking in the fallback for uniform allocation reduced the estimated gain from 5.84 to 3.64 points $[1.99,5.23]$. These post hoc intervals are marginal.
 
 \begin{table*}[t]
 \centering
@@ -73,7 +98,13 @@ With 20,000 paired prompt resamples we formed Bonferroni percentile intervals ac
 For a zero repeat count the independent-prompt exact upper endpoint is 1.83\% at two-sided 95\%.
 Even counting every comparison affected by a logit tie against the effect, excess point estimates remained at least 36.5, 61.0 and 31.6 points.
 These post hoc bounds describe observed pairs only.
-Computational repeats use new batches and measure numerical variation, not stochastic sampling.
+Computational repeats measure numerical variation across batches.
+Post hoc, we reconstructed the batches from the recorded sequence and input lengths.
+Across Exps.~44 and 48, all 31 repeat changes occurred among 2,302 repeats with a different batch size. None occurred among 698 with equal batch sizes.
+Even holding both batch size and padded width fixed, exchanging labels changed the winner on 148/392, 226/367 and 246/405 comparisons in Exp.~44.
+These subsets are observational. They cannot isolate a precision or padding effect.
+Exchanging both the instruction list and field names, keeping them aligned, changed 29.75\%, 48.25\% and 38.50\% of choices in that experiment.
+Exp.~48 changes field names with a fixed instruction, so a mismatch between the two orders can contribute to that effect.
 
 \paragraph{Does unrestricted generation change the answer?}
 We repeated all 5,400 comparisons, including repeats, with identical unpadded input tokens and greedy decoding up to 16 tokens (Exp.~47).
@@ -85,6 +116,7 @@ Phi failed to produce a single parseable letter on 1,349/1,600 calls. Only 92/80
 In table order, simultaneous 95\% intervals for the restricted minus generated switch rate spanned $[-1.00,2.25]$, $[-39.75,59.00]$ and $[-0.63,5.13]$ points, using Bonferroni bounds on both endpoints over 20,000 paired draws.
 We can neither establish a systematic exaggeration nor infer equivalence.
 The procedure does not test longer explanations. Batch padding also differs across the interfaces.
+All seven disagreements among Phi's 251 readable main choices went from restricted A to generated B. This subset cannot distinguish tokenization effects from selective parsing.
 
 \paragraph{Transfer to dialogue choices.}
 The Helpful Base test split of HH-RLHF~\citep{bai2022helpful} contains 2,354 pairs of conversations (Exp.~48).
@@ -99,6 +131,9 @@ We used the initial and reversed text orders for policy comparisons.
 If $m(x,y)$ denotes the logit for B minus that for A when A contains $x$ and B contains $y$, the two-order rule selects $y$ when $m(x,y)-m(y,x)>0$, and splits a tie equally.
 Averaging two hard votes with uniform tie breaking instead has the same expected error as choosing one order uniformly.
 Any gain from the margin rule requires using more than the votes alone.
+Post hoc, following unanimous votes and using length on splits gave 35.65\% error $[32.96,38.44]$.
+The margin rule had 0.44 points more error $[-1.48,2.38]$ on 20,000 paired resamples.
+Applying both field assignments in Exp.~44 yielded 108, 106 and 79 strictly opposite combined choices in 400 comparisons per model (24.42\% overall $[21.75,27.17]$). We retained 164 comparisons with a zero sum in the denominator only.
 
 The three judges changed 251, 235 and 450 of 800 choices after relabeling (in Table~\ref{tab:newtests} order), versus 5, 5 and 14 on repetition.
 We resampled 800 conversations with replacement 20,000 times, retaining all three judges and all decisions together.
@@ -114,10 +149,10 @@ Decision rule & Qwen & Phi & SmolLM2 & Mean error [95\% interval] & Calls & Inpu
 Longer answer & 40.44 & 40.44 & 40.44 & 40.44 [37.06, 43.81] & 0 & 0 \\
 One order & 36.50 & 39.06 & 41.69 & 39.08 [37.23, 40.98] & 800 & 270,097 \\
 Opposite-order margin & 34.44 & 35.38 & 38.44 & 36.08 [33.65, 38.52] & 1,600 & 540,194 \\
-Expected ratings & 32.63 & 37.75 & 36.38 & 35.58 [33.04, 38.17] & 1,600 & 498,275 \\
+Expected ratings & 32.62 & 37.75 & 36.38 & 35.58 [33.04, 38.17] & 1,600 & 498,275 \\
 Modal ratings, random ties & 35.88 & 40.94 & 47.06 & 41.29 [39.75, 42.83] & 1,600 & 498,275 \\
 Modal ratings, longer on ties & 32.94 & 36.06 & 39.94 & 36.31 [33.50, 39.19] & 1,600 & 498,275 \\
-Compare ties & 31.75 & 36.56 & 41.13 & 36.48 [34.38, 38.63] & 2,072 & 668,853 \\
+Compare ties & 31.75 & 36.56 & 41.12 & 36.48 [34.38, 38.62] & 2,072 & 668,853 \\
 Allocate uniformly & 34.43 & 37.71 & 41.34 & 37.83 [35.84, 39.85] & 2,072 & 658,332 \\
 \bottomrule
 \end{tabular}
