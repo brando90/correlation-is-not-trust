@@ -29,6 +29,14 @@ Three of four reviewers reported. The existing Claude hold prevented the fourth 
 
 The additional diagnostic intervals above are marginal and post hoc. The rater-removal calculation has a separate preregistration. Four fixed judges, their prompts and repeated layouts are not independent draws from a population of deployed systems.
 
+## Tests after the three reviews (12-26-2026)
+
+The findings below come from subsequent work and have not received reviewer votes.
+
+- [Experiment 50](../../50_crossed_dialogue_choices_start_26Dec2026/RESULTS.md) extended the test to Qwen2.5 7B and the next 800 dialogues. Greedy output was readable in 7,200/7,200 comparisons. The switch excess was 20.78 points [18.34, 23.22]. A one-letter generation failure cannot explain this observation. With the same two-call budget, using agreement and length had 0.86 points less error than summing margins [−3.20, 1.42 for fallback minus margin]. This interval does not establish which rule works better. Combining orders left 131 strict changes and 18 indeterminate cases out of 1,600.
+- The separate rater analysis permits both signs of the comparison under a shared-rater assumption. The [masked review pilot](../../38_independent_preference_check_start_25Dec2026/BLIND_PILOT.md) supplies blank forms only. The four repeats per person are too few for precise repeatability estimates.
+- [Experiment 22B](../../22_rubric_vs_aggregation_2x2_and_unnamed_defect_transfer_start_23Dec2026/results.md) now has all 279 planned rows on Qwen3.6-27B. Changes after 26/45 reversals exceeded 20/45 repeats by 13.33 points [−2.22, 28.89]. The runtime changed. The two-model gate remains open.
+
 ## Why the verdict remains a hold
 
 [Landesberg](https://arxiv.org/abs/2603.12520) already studies selection failures hidden by scores. [Liusie et al.](https://aclanthology.org/2024.eacl-long.8/) study comparisons and presentation. [Villuri et al.](https://arxiv.org/abs/2610.00054) examine first-token versus generated choices. The useful contribution here is the matched measurement of forecasting, decisions, changes under relabeling, abstention, cost and partial identification. The paper cannot claim discovery of positional bias or a generally better two-call algorithm.

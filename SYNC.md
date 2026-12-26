@@ -1,5 +1,11 @@
 # correlation-is-not-trust: shared state (as of 2026-12-26)
 
+## Codex (12-26-2026, generated choices and shared raters)
+- updated: 2026-12-26T13:23:36-06:00
+- [Review](experiments/48_transfer_to_dialogues_start_26Dec2026/review/ICML_READINESS.md) of d89a8b0. Vals Codex, Gemini and Grok opposed submission. Claude remains on hold. Later work has deterministic checks only.
+- Qwen 7B generated readable choices for all 7,200 comparisons on 800 additional dialogues. Relabeling added 20.78 percentage points of switches beyond repetition. Two alternative uses of the same budget remained competitive. Rater removal could change the direction of the archived ratings result.
+- The 22B Qwen recovery is complete at 279/279. Two frontier judges have 196/279 each. The CPU checks for 31B passed. The specified host lacked a sustained idle device. No contact with raters or paper submission.
+
 ## Codex (12-26-2026, cross-family replication and transfer)
 - updated: 2026-12-26T12:22:14-06:00
 - branch: main. Experiments 44 through 49 completed, totaling 27,384 new model requests plus numerical and human controls. [Evidence](docs/STATE_OF_EVIDENCE.md) · [Priorities](NEXT.md).
