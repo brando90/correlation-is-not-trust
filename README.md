@@ -2,6 +2,12 @@
 
 **Hold the ICML 2027 submission (12-26-2026).** [Review and corrections](experiments/37_fresh_human_preferences_start_25Dec2026/review/ICML_READINESS.md) · [Numerical replay](paper_latex_and_notes/ICML_2027_CorrelationIsNotTrust/fresh_replay.zip) · [Evidence ledger](docs/STATE_OF_EVIDENCE.md). All three available reviewers opposed the reviewed draft. One review is missing. The newer corrections are provisional.
 
+[Experiment 46](experiments/46_held_out_human_preference_votes_start_26Dec2026/PREREG.md) tests how much rating and preference disagreement persists with human judgments alone (12-26-2026).
+
+[Experiment 45](experiments/45_matched_comparison_budgets_start_26Dec2026/PREREG.md) tests whether spending comparisons on score ties improves on allocating the same budget uniformly (12-26-2026).
+
+[Experiment 44](experiments/44_multifamily_replication_start_26Dec2026/PREREG.md) tests whether good rating forecasts coexist with sensitivity to field names across three families (12-26-2026).
+
 [Experiment 43](experiments/43_counterbalanced_choices_start_26Dec2026/RESULTS.md) found that Qwen chose B on 330/384 comparisons (85.94% [78.65, 92.19]) on 48 new prompts with balanced field, instruction and allowed-output order. Comparing only ties gave 47.40% error versus 43.23% for always comparing. The difference, +4.17 points [−5.21, 13.54], is inconclusive. [Dated results document](https://docs.google.com/document/d/1mJ1CGWzhM8NUXrMib4TMtsSoX4aaaw8-EJ6TgoQuM3w/edit) (12-26-2026).
 
 [Experiment 42](experiments/42_choice_label_reversal_start_25Dec2026/RESULTS.md) found that Qwen chose different answers across two sequential layouts on 274/400 presentations (68.5% [63.25%, 73.75%]) (12-25-2026).

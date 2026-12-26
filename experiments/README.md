@@ -4,6 +4,9 @@ Newest first. Each experiment is experiments/NN_<name>/ with README.md, PREREG.m
 
 | # | Name | Date | Status | Takeaway |
 |---|------|------|--------|----------|
+| 46 | [Held-out human votes](46_held_out_human_preference_votes_start_26Dec2026/RESULTS.md) | 12-26-2026 | Registered | Experiment 46 tests how much rating and preference disagreement persists with human judgments alone. |
+| 45 | [Matched comparison budgets](45_matched_comparison_budgets_start_26Dec2026/RESULTS.md) | 12-26-2026 | Registered | Experiment 45 tests whether spending comparisons on score ties improves on allocating the same budget uniformly. |
+| 44 | [Three judge families](44_multifamily_replication_start_26Dec2026/RESULTS.md) | 12-26-2026 | Registered | Experiment 44 tests whether good rating forecasts coexist with sensitivity to field names across three families. |
 | 43 | [Counterbalanced choices](43_counterbalanced_choices_start_26Dec2026/RESULTS.md) | 12-26-2026 | Measured | Qwen chose B 330/384 times. No clear advantage for comparing ties on 48 new prompts. |
 | 42 | [Choice label reversal](42_choice_label_reversal_start_25Dec2026/RESULTS.md) | 12-25-2026 | Measured | With B first, Qwen still picked B on 292/400. Choices differed across layouts 274 times. |
 | 41 | [Abstention and order](41_abstention_and_order_start_25Dec2026/RESULTS.md) | 12-25-2026 | Measured | Reordering changed acceptance on 19/100 DICES and 22/100 HelpSteer2 items. No clear excess over repetition. |
