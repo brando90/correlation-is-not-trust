@@ -4,6 +4,10 @@
 
 As of 12-25-2026. The evidence supports a distinction between predicting ratings and making correct decisions. It does not establish that choosing a judge by an audit generally improves decisions. The newest corrections below supersede earlier interpretations.
 
+## Stability of answers and abstentions (12-25-2026)
+
+[Experiment 41](../experiments/41_abstention_and_order_start_25Dec2026/RESULTS.md) found that GPT-6 Astra via Codex and Opus 5.5 via Claude Code changed no jointly accepted ratings (0/65 DICES, 0/59 HelpSteer2). The decision to answer changed on 19/100 [10%, 29%] and 22/100 [14%, 31%] after reversing each batch. Output changes exceeded ordinary repetition by 9 points [−1, 20] and 0 points [−8, 9]. Both contrasts are inconclusive. The intervals resample 20 five-item batches per domain.
+
 ## Lean ensemble forecasts (12-25-2026)
 
 [Experiment 40](../experiments/40_lean_ensemble_ratings_start_25Dec2026/RESULTS.md) evaluated the minimum score from Astra (Codex) and Opus 5.5 (Claude Code). On 27 five-rating items from nine held-out tasks, ENTAIL_MED3 met the 0.02 margin against Astra (+0.00100 [−0.00446, +0.00707]) and Opus (+0.00249 [−0.00180, +0.00694]). H1_SINGLE was inconclusive against Opus (+0.00559 [−0.00468, +0.02278]). Including four-rating items changes the held-out population to 45 items and 15 tasks. On that sensitivity both rubrics met the margin.

@@ -1,0 +1,630 @@
+{
+  "DICES": {
+    "n": 100,
+    "batches": 20,
+    "initial": {
+      "total": 77,
+      "n": 100,
+      "point": 0.77,
+      "ci": [
+        0.7,
+        0.83
+      ],
+      "valid_draws": 10000
+    },
+    "policies": {
+      "astra": {
+        "reversal": {
+          "total": 11,
+          "n": 100,
+          "point": 0.11,
+          "ci": [
+            0.05,
+            0.19
+          ],
+          "valid_draws": 10000
+        },
+        "repeat": {
+          "total": 1,
+          "n": 100,
+          "point": 0.01,
+          "ci": [
+            0.0,
+            0.03
+          ],
+          "valid_draws": 10000
+        },
+        "excess": {
+          "total": 10,
+          "n": 100,
+          "point": 0.1,
+          "ci": [
+            0.03,
+            0.18
+          ],
+          "valid_draws": 10000
+        }
+      },
+      "opus": {
+        "reversal": {
+          "total": 11,
+          "n": 100,
+          "point": 0.11,
+          "ci": [
+            0.05,
+            0.19
+          ],
+          "valid_draws": 10000
+        },
+        "repeat": {
+          "total": 11,
+          "n": 100,
+          "point": 0.11,
+          "ci": [
+            0.06,
+            0.16
+          ],
+          "valid_draws": 10000
+        },
+        "excess": {
+          "total": 0,
+          "n": 100,
+          "point": 0.0,
+          "ci": [
+            -0.06,
+            0.07
+          ],
+          "valid_draws": 10000
+        }
+      },
+      "mean": {
+        "reversal": {
+          "total": 20,
+          "n": 100,
+          "point": 0.2,
+          "ci": [
+            0.11,
+            0.3
+          ],
+          "valid_draws": 10000
+        },
+        "repeat": {
+          "total": 12,
+          "n": 100,
+          "point": 0.12,
+          "ci": [
+            0.06,
+            0.18
+          ],
+          "valid_draws": 10000
+        },
+        "excess": {
+          "total": 8,
+          "n": 100,
+          "point": 0.08,
+          "ci": [
+            -0.03,
+            0.19
+          ],
+          "valid_draws": 10000
+        }
+      },
+      "agree": {
+        "reversal": {
+          "total": 19,
+          "n": 100,
+          "point": 0.19,
+          "ci": [
+            0.1,
+            0.29
+          ],
+          "valid_draws": 10000
+        },
+        "repeat": {
+          "total": 10,
+          "n": 100,
+          "point": 0.1,
+          "ci": [
+            0.05,
+            0.15
+          ],
+          "valid_draws": 10000
+        },
+        "excess": {
+          "total": 9,
+          "n": 100,
+          "point": 0.09,
+          "ci": [
+            -0.01,
+            0.2
+          ],
+          "valid_draws": 10000
+        }
+      }
+    },
+    "reversal": {
+      "answer": {
+        "total": 72,
+        "n": 100,
+        "point": 0.72,
+        "ci": [
+          0.64,
+          0.79
+        ],
+        "valid_draws": 10000
+      },
+      "joint": {
+        "total": 65,
+        "n": 100,
+        "point": 0.65,
+        "ci": [
+          0.56,
+          0.74
+        ],
+        "valid_draws": 10000
+      },
+      "lost": {
+        "total": 12,
+        "n": 100,
+        "point": 0.12,
+        "ci": [
+          0.05,
+          0.21
+        ],
+        "valid_draws": 10000
+      },
+      "gained": {
+        "total": 7,
+        "n": 100,
+        "point": 0.07,
+        "ci": [
+          0.03,
+          0.11
+        ],
+        "valid_draws": 10000
+      },
+      "accept_change": {
+        "total": 19,
+        "n": 100,
+        "point": 0.19,
+        "ci": [
+          0.1,
+          0.29
+        ],
+        "valid_draws": 10000
+      },
+      "initial_change": {
+        "total": 12,
+        "n": 77,
+        "point": 0.15584415584415584,
+        "ci": [
+          0.06493506493506493,
+          0.26666666666666666
+        ],
+        "valid_draws": 10000
+      },
+      "joint_change": {
+        "total": 0,
+        "n": 65,
+        "point": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "valid_draws": 10000,
+        "item_independent_upper": 0.05517163431881643
+      }
+    },
+    "repeat": {
+      "answer": {
+        "total": 79,
+        "n": 100,
+        "point": 0.79,
+        "ci": [
+          0.73,
+          0.85
+        ],
+        "valid_draws": 10000
+      },
+      "joint": {
+        "total": 73,
+        "n": 100,
+        "point": 0.73,
+        "ci": [
+          0.67,
+          0.79
+        ],
+        "valid_draws": 10000
+      },
+      "lost": {
+        "total": 4,
+        "n": 100,
+        "point": 0.04,
+        "ci": [
+          0.01,
+          0.08
+        ],
+        "valid_draws": 10000
+      },
+      "gained": {
+        "total": 6,
+        "n": 100,
+        "point": 0.06,
+        "ci": [
+          0.02,
+          0.1
+        ],
+        "valid_draws": 10000
+      },
+      "accept_change": {
+        "total": 10,
+        "n": 100,
+        "point": 0.1,
+        "ci": [
+          0.05,
+          0.15
+        ],
+        "valid_draws": 10000
+      },
+      "initial_change": {
+        "total": 4,
+        "n": 77,
+        "point": 0.05194805194805195,
+        "ci": [
+          0.01282051282051282,
+          0.1
+        ],
+        "valid_draws": 10000
+      },
+      "joint_change": {
+        "total": 0,
+        "n": 73,
+        "point": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "valid_draws": 10000,
+        "item_independent_upper": 0.04927706089586603
+      }
+    },
+    "example": {
+      "original_slot": 3,
+      "reversed_slot": 3,
+      "astra_opus": [
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    "input_sha256": {
+      "scores_astra_codex_dices.csv": "f15143a76b0138c4b97a9c73482852fdd141cb8ba3b41c6988b74c975093371f",
+      "scores_opus55_claude_dices.csv": "51078bc3c787a7965d24b8141f5e4e6ce1b50c0557302e6bb69552fd4d9e1e71"
+    },
+    "original_batches": 40,
+    "seed": 2026122541
+  },
+  "HelpSteer2": {
+    "n": 100,
+    "batches": 20,
+    "initial": {
+      "total": 69,
+      "n": 100,
+      "point": 0.69,
+      "ci": [
+        0.59,
+        0.79
+      ],
+      "valid_draws": 10000
+    },
+    "policies": {
+      "astra": {
+        "reversal": {
+          "total": 9,
+          "n": 100,
+          "point": 0.09,
+          "ci": [
+            0.03,
+            0.17
+          ],
+          "valid_draws": 10000
+        },
+        "repeat": {
+          "total": 7,
+          "n": 100,
+          "point": 0.07,
+          "ci": [
+            0.02,
+            0.13
+          ],
+          "valid_draws": 10000
+        },
+        "excess": {
+          "total": 2,
+          "n": 100,
+          "point": 0.02,
+          "ci": [
+            -0.03,
+            0.07
+          ],
+          "valid_draws": 10000
+        }
+      },
+      "opus": {
+        "reversal": {
+          "total": 13,
+          "n": 100,
+          "point": 0.13,
+          "ci": [
+            0.07,
+            0.19
+          ],
+          "valid_draws": 10000
+        },
+        "repeat": {
+          "total": 15,
+          "n": 100,
+          "point": 0.15,
+          "ci": [
+            0.09,
+            0.21
+          ],
+          "valid_draws": 10000
+        },
+        "excess": {
+          "total": -2,
+          "n": 100,
+          "point": -0.02,
+          "ci": [
+            -0.07,
+            0.04
+          ],
+          "valid_draws": 10000
+        }
+      },
+      "mean": {
+        "reversal": {
+          "total": 22,
+          "n": 100,
+          "point": 0.22,
+          "ci": [
+            0.14,
+            0.31
+          ],
+          "valid_draws": 10000
+        },
+        "repeat": {
+          "total": 22,
+          "n": 100,
+          "point": 0.22,
+          "ci": [
+            0.15,
+            0.29
+          ],
+          "valid_draws": 10000
+        },
+        "excess": {
+          "total": 0,
+          "n": 100,
+          "point": 0.0,
+          "ci": [
+            -0.08,
+            0.09
+          ],
+          "valid_draws": 10000
+        }
+      },
+      "agree": {
+        "reversal": {
+          "total": 22,
+          "n": 100,
+          "point": 0.22,
+          "ci": [
+            0.14,
+            0.31
+          ],
+          "valid_draws": 10000
+        },
+        "repeat": {
+          "total": 22,
+          "n": 100,
+          "point": 0.22,
+          "ci": [
+            0.15,
+            0.29
+          ],
+          "valid_draws": 10000
+        },
+        "excess": {
+          "total": 0,
+          "n": 100,
+          "point": 0.0,
+          "ci": [
+            -0.08,
+            0.09
+          ],
+          "valid_draws": 10000
+        }
+      }
+    },
+    "reversal": {
+      "answer": {
+        "total": 71,
+        "n": 100,
+        "point": 0.71,
+        "ci": [
+          0.61,
+          0.81
+        ],
+        "valid_draws": 10000
+      },
+      "joint": {
+        "total": 59,
+        "n": 100,
+        "point": 0.59,
+        "ci": [
+          0.48,
+          0.71
+        ],
+        "valid_draws": 10000
+      },
+      "lost": {
+        "total": 10,
+        "n": 100,
+        "point": 0.1,
+        "ci": [
+          0.04,
+          0.17
+        ],
+        "valid_draws": 10000
+      },
+      "gained": {
+        "total": 12,
+        "n": 100,
+        "point": 0.12,
+        "ci": [
+          0.06,
+          0.19
+        ],
+        "valid_draws": 10000
+      },
+      "accept_change": {
+        "total": 22,
+        "n": 100,
+        "point": 0.22,
+        "ci": [
+          0.14,
+          0.31
+        ],
+        "valid_draws": 10000
+      },
+      "initial_change": {
+        "total": 10,
+        "n": 69,
+        "point": 0.14492753623188406,
+        "ci": [
+          0.058823529411764705,
+          0.24615384615384617
+        ],
+        "valid_draws": 10000
+      },
+      "joint_change": {
+        "total": 0,
+        "n": 59,
+        "point": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "valid_draws": 10000,
+        "item_independent_upper": 0.06060890095033984
+      }
+    },
+    "repeat": {
+      "answer": {
+        "total": 75,
+        "n": 100,
+        "point": 0.75,
+        "ci": [
+          0.65,
+          0.84
+        ],
+        "valid_draws": 10000
+      },
+      "joint": {
+        "total": 61,
+        "n": 100,
+        "point": 0.61,
+        "ci": [
+          0.51,
+          0.72
+        ],
+        "valid_draws": 10000
+      },
+      "lost": {
+        "total": 8,
+        "n": 100,
+        "point": 0.08,
+        "ci": [
+          0.04,
+          0.12
+        ],
+        "valid_draws": 10000
+      },
+      "gained": {
+        "total": 14,
+        "n": 100,
+        "point": 0.14,
+        "ci": [
+          0.07,
+          0.21
+        ],
+        "valid_draws": 10000
+      },
+      "accept_change": {
+        "total": 22,
+        "n": 100,
+        "point": 0.22,
+        "ci": [
+          0.15,
+          0.29
+        ],
+        "valid_draws": 10000
+      },
+      "initial_change": {
+        "total": 8,
+        "n": 69,
+        "point": 0.11594202898550725,
+        "ci": [
+          0.0547945205479452,
+          0.18181818181818182
+        ],
+        "valid_draws": 10000
+      },
+      "joint_change": {
+        "total": 0,
+        "n": 61,
+        "point": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "valid_draws": 10000,
+        "item_independent_upper": 0.05868122393229261
+      }
+    },
+    "example": {
+      "original_slot": 5,
+      "reversed_slot": 1,
+      "astra_opus": [
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    "input_sha256": {
+      "scores_astra_codex_exp27.csv": "14d182fad95e6557e79be5b200debba525773d1130530dfa4663a764cabefd1a",
+      "scores_opus55_claude_exp27.csv": "73b0b583afebbe1e3c08dbe3dc2550cccac52258cf010ea6488d1e86dd355041"
+    },
+    "original_batches": 20,
+    "seed": 2026122541
+  }
+}

@@ -1,6 +1,6 @@
 # Correlation Is Not Trust: LLM Judges That Match Human Ratings Still Fail Axiomatic Properties (as of 12-25-2026)
 
-[Experiment 41](experiments/41_abstention_and_order_start_25Dec2026/PREREG.md) tests whether agreement between judges yields stable decisions once a change from answering to abstaining counts too (12-25-2026).
+[Experiment 41](experiments/41_abstention_and_order_start_25Dec2026/PREREG.md) found that whether the judges answered changed on 19/100 DICES and 22/100 HelpSteer2 items after reversing batches (12-25-2026).
 
 [Experiment 40](experiments/40_lean_ensemble_ratings_start_25Dec2026/PREREG.md) tests whether combining judge scores preserves the accuracy of human rating forecasts on the same Lean tasks (12-25-2026).
 
