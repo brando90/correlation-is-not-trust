@@ -4,6 +4,8 @@
 %% experiment: 44_multifamily_replication_start_26Dec2026
 %% headline: Two judges improved on a constant rating forecast and changed winners hundreds of times.
 
+\textbf{Review update (12-26-2026).} On 200 prompts, Qwen, Phi and SmolLM2 assigned the same modal score to 95, 182 and 194 pairs. Even comparing calls with the same reconstructed batch size and width, labels switched winners on 148/392, 226/367 and 246/405 comparisons. This observational subset cannot identify the source of numerical variation.
+
 We held text positions fixed and exchanged A and B on 200 new HelpSteer2 prompts in four layouts each. All three Instruct checkpoints used Transformers 4.55.4 and a restricted next token in bfloat16. Exact repeats were separate forward passes. Excess changes are percentage points, with simultaneous 95 percent intervals across six contrasts from 20,000 prompt draws.
 
 \begin{center}

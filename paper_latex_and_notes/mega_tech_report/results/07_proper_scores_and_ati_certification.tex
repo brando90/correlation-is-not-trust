@@ -2,7 +2,9 @@
 %% result-date: 11-26-2026
 %% result-time: 15:59
 %% experiment: 07_proper_scores_are_not_trust_and_amortized_property_certification
-%% headline: 29/29 CONST\_train-beating (RPS = 0.1739) and 24/24 LORO-matching configs fail V\_weak/V\_rep; LOMFO ATI predicts -RPS at Spearman 0.721-0.750; New VeriBench P(r=5) = 0.729 masks 0.886 non-ceiling disagreement.
+%% headline: Of 29 configurations beating the constant by paired RPS interval, 17 failed weakening and 12 failed only raw repetition.
+
+\textbf{Review update (12-26-2026).} Among the 29, median scores failed weakening for 17. Individual raw scores varied enough to flag 25, with 13 failing both and 12 only repetition. All 550 weakening failures among 1,650 scored comparisons were ties. The raw repetition screen includes training items. Independent repetitions of the median forecast were unavailable.
 
 \subsection*{Bottom line}
 After train-only ordinal calibration on 30 Lean~4 items (10 tasks), 29/56 logged configurations beat the training constant on RPS ($\mathrm{CONST\_train} = 0.1739$ $[0.1424, 0.2085]$), 27 beat it jointly on RPS, CE, and TVD, and 24 match or beat human LORO ($\mathrm{RPS} \le 0.1469$ $[0.1254, 0.1687]$) across up to 45 held-out items.

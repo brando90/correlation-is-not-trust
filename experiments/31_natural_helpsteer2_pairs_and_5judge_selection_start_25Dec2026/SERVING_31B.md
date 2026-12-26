@@ -122,3 +122,5 @@ All three [CPU-only checks](results/31b_cpu.json) validated 582 requests with co
 The [analysis](scripts/analyze31b.py) requires the original plan seals in addition to the public input index in results/31b. Each completed or partial export must occupy a separate subdirectory with plan.json, rows.jsonl and status.json. Run `python3 -B scripts/analyze31b.py --root results/31b` after an export is available. With no exports it stops. With missing or malformed judgments the joint verdict remains withheld.
 
 At 12:56 CST a second CPU-only test ran inside tmux using the system Python 3.12 executable and the same user-site packages as the shell. All three plans matched the original files byte for byte. The corrected startup checks both package versions and location. No request was consumed in the failed launch or either CPU test.
+
+The corrected 13:00 CST startup passed the three CPU checks. Its GPU guard stopped on device 7 before model execution (exit 5). No call or attempt was recorded.

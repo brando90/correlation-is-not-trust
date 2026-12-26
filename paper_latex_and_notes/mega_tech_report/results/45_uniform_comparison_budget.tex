@@ -4,6 +4,8 @@
 %% experiment: 45_matched_comparison_budgets_start_26Dec2026
 %% headline: The gain over a matched random allocation was uncertain after multiplicity adjustment.
 
+\textbf{Review update (12-26-2026).} Using random ties instead of length for the fallback in uniform allocation reduced the four-judge gain to 3.64 points $[1.99,5.23]$. The difference between the gains was 2.20 points $[-0.46,4.68]$. These intervals are marginal and post hoc. The registered joint test remains inconclusive.
+
 Four greedy vLLM judges (Gemma 3 27B, Llama 3.1 8B, Mistral 7B Instruct v0.3 and Qwen2.5 7B) had 146 score ties among 344 decisions on 86 prompts. We averaged disagreement with 325 individual human preference votes first within each prompt, then across the fixed panel.
 
 Comparing ties gave 28.26 percent error versus 34.09 for spending 146 comparisons uniformly and 37.73 for taking the longer response on ties. The gains were 5.84 points \([-3.12,14.79]\) and 9.48 \([0.52,18.43]\), simultaneous over 20 contrasts with 20,000 paired draws. Both lower bounds had to exceed zero. Direct comparison cost 344 calls, whereas either allocation rule required 834 from scratch. These answers were selected for a large correctness gap. The reference here is overall preference.

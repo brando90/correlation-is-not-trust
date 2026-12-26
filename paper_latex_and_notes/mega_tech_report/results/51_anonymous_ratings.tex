@@ -1,0 +1,25 @@
+%% title: Removing an anonymous voter (12-26-2026)
+%% result-date: 12-26-2026
+%% result-time: 12:42
+%% experiment: 51_rater_removal_bounds_start_26Dec2026
+%% headline: The relative error after removing each voter can have either sign.
+
+NVIDIA HelpSteer2 ratings and preferences were collected within the same task. Among 8,206 retained prompts, 7,523 had equally many ratings for each response and votes for the preferred answer. We kept all 25,501 votes in this subset. The public files lack shared rater identifiers.
+
+Assuming the same people provided all three lists for a given pair, we dropped each person's two ratings in turn and predicted that person's vote from the remaining means. Python and SciPy computed exact minimum and maximum errors over assignments of the anonymous ratings to votes. An independent enumeration recovered every matched pattern.
+
+\begin{tabular}{lr}
+\hline
+Decision & Percent error [95\% interval] \\
+\hline
+Remaining votes & 24.51 [23.80, 25.22] \\
+Published ratings & 21.09 [20.57, 21.61] \\
+Full unrounded means & 18.08 [17.58, 18.58] \\
+Best matching after removal & 11.86 [11.51, 12.22] \\
+Worst matching after removal & 28.34 [27.60, 29.08] \\
+\hline
+\end{tabular}
+
+Error relative to the remaining majority ranged from $-12.65$ to $+3.83$ points, with an outer 95\% interval of $[-13.25,4.21]$ over 20,000 paired prompt resamples within split. The worst endpoint had interval $[3.46,4.21]$. This contradicts improvement under every possible matching. Neither equal counts nor the bounds tell us who rated the answers.
+
+See the \href{https://github.com/brando90/correlation-is-not-trust/blob/main/experiments/51_rater_removal_bounds_start_26Dec2026/RESULTS.md}{analysis and example} and \href{https://docs.google.com/document/d/1mJ1CGWzhM8NUXrMib4TMtsSoX4aaaw8-EJ6TgoQuM3w/edit}{companion tables}.

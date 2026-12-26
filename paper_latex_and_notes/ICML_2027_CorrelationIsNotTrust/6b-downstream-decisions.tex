@@ -229,11 +229,18 @@ With greedy generation, Qwen switched on 312/800 exchanges but Phi returned a re
 On those prompts, comparing score ties showed no clear advantage over taking the longer answer on ties in any of the three judges.
 On a different set of 86 high-contrast pairs, the four-judge mean improved over length. The gain over allocating comparisons uniformly was uncertain (5.84 points $[-3.12,14.79]$, Exp.~45).
 
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{voter_removal.pdf}
+\caption{\textbf{The sign depends on missing rater identities.} On 7,523 pairs, the bar spans attainable differences after removing the target voter from both rating means, assuming a shared panel. Whiskers show marginal 95\% intervals for the published comparison and the two endpoints. Negative values favor ratings.}
+\label{fig:remove}
+\end{figure}
+
 \paragraph{Can the ratings predict a new rater?}
 HelpSteer2 annotators rated both answers before expressing a preference~\citep{wang2024preferences}. Holding out a vote can leave that person's ratings in the predictor (Exp.~46).
 We bounded the error after also removing the voter's ratings under every possible matching of the three anonymous lists (Exp.~51).
 On 7,523 pairs with equal list sizes, assuming common raters, the remaining mean ratings could make 12.65 points fewer errors or 3.83 more than the remaining majority.
-The sign depends on missing rater identities (Appendix~\ref{app:readout}).
+See Figure~\ref{fig:remove} and Appendix~\ref{app:readout}.
 
 \paragraph{Transfer to another preference source.}
 We tested the same three smaller judges on 800 dialogues from Helpful Base (Exp.~48).

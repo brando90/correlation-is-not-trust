@@ -8,7 +8,7 @@
 4 & 11-24-2026 & 4 & Deployed M1 FSC judges violate T1 semantic equivalence on 61.5\%-75.0\% of tasks and real reference swaps on 48.6\%-60.0\%, while standalone coverage scoring fails gaming checks without compile/kernel/format gates. \\
 5 & 11-24-2026 & 5 & Raw uncalibrated 6-item batch judges lose to a constant forecast on RPS (0.282-0.395 vs 0.077, proper-score H1 untestable), while qualifying Opus 5.5 on Spearman (0.388) fails V\_bug (0.568) and pooled RN excess (+0.195). \\
 6 & 11-25-2026 & 6 & CPU checks are mixed (partial(rho, V\_weak | V\_bug) = -0.766; partial(rho, V\_bug | V\_weak) = +0.302), while Condition I RUBRIC\_I cuts V\_bug from 0.568 to 0.108 [0.000, 0.259] (supported). \\
-7 & 11-26-2026 & 7 & 29/29 CONST\_train-beating (RPS = 0.1739) and 24/24 LORO-matching configs fail V\_weak/V\_rep; LOMFO ATI predicts -RPS at Spearman 0.721-0.750; New VeriBench P(r=5) = 0.729 masks 0.886 non-ceiling disagreement. \\
+7 & 11-26-2026 & 7 & Of 29 configurations beating the constant by paired RPS interval, 17 failed weakening and 12 failed only raw repetition. \\
 8 & 11-27-2026 & 8 & H1-cal is untestable because no calibrated batch config beats train-only CONST on RPS (CAL-CONST: +0.0007, +0.0020 [p=0.0005], -0.0066); exact V\_bug stays unchanged for positive slopes (A/B). \\
 9 & 11-27-2026 & 9 & H-gap is mixed (3/6 families disagree, fail gap 0.167 $<$ 0.50), H-gap-fitted is falsified (gap 0.000), and H-pred is supported (OOF Spearman 0.424 [0.195, 0.607], below unfitted ATI\_equal 0.788). \\
 10 & 11-28-2026 & 10 & Both complete zero-exposure judge LLMs beat CONST\_train (RPS 0.1334, 0.1324 vs 0.1739) and human LORO (0.1469) yet fail orthogonal axioms (H10-proper supported); fixed ATI\_cal\_rps achieves MAE 0.0067. \\
@@ -46,11 +46,12 @@
 42 & 12-25-2026 & 42 & Answers differed on 274 of 400 presentations across two layouts. B was still chosen 73 percent of the time in first position. \\
 43 & 12-26-2026 & 43 & Qwen chose B in 330/384 interleaved comparisons on 48 unused prompts. Comparing ties had no clear benefit. \\
 44 & 12-26-2026 & 45 & The gain over a matched random allocation was uncertain after multiplicity adjustment. \\
-45 & 12-26-2026 & 46 & Ratings beat the majority of the remaining votes, contrary to our prediction. \\
+45 & 12-26-2026 & 46 & The ratings and votes came from linked annotation tasks. This comparison cannot identify accuracy on a new rater. \\
 46 & 12-26-2026 & 44 & Two judges improved on a constant rating forecast and changed winners hundreds of times. \\
 47 & 12-26-2026 & 47 & Qwen switched on 312 of 800 label exchanges. Most Phi answers did not meet the one-letter rule. \\
 48 & 12-26-2026 & 48 & Two comparison orders beat one, but two expected ratings achieved similar error. \\
 49 & 12-26-2026 & 49 & None of 400 primary Phi continuations passed the same one-letter parser. \\
+50 & 12-26-2026 & 51 & The relative error after removing each voter can have either sign. \\
 \bottomrule
 \end{longtable}
 
@@ -298,3 +299,8 @@
 \section{Did an answer prefix improve readability? (12-26-2026)}
 \ResultMeta{49}{49}{12-26-2026 12:22}{49_verdict_prefix_start_26Dec2026}
 \input{results/49_prefilled_answer}
+
+\clearpage
+\section{Removing an anonymous voter (12-26-2026)}
+\ResultMeta{50}{51}{12-26-2026 12:42}{51_rater_removal_bounds_start_26Dec2026}
+\input{results/51_anonymous_ratings}

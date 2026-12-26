@@ -4,6 +4,8 @@
 %% experiment: 47_generated_verdicts_start_26Dec2026
 %% headline: Qwen switched on 312 of 800 label exchanges. Most Phi answers did not meet the one-letter rule.
 
+\textbf{Review update (12-26-2026).} Phi had only 251 readable main choices. All seven disagreements within that subset went from restricted A to generated B. Batch padding and selective readability preclude attributing the effect to tokenization.
+
 The same three Transformers 4.55.4 judges made 5,400 greedy calls with a 16-token cap. Qwen2.5 3B switched on 312/800 label exchanges, with zero changes on 200 identical repeats. SmolLM2 1.7B switched on 458 to 460 of 800. Phi 3.5 Mini failed the parser on 1,349 of 1,600 main decisions. Only 92 comparisons had two readable choices.
 
 We retained all missing responses and bounded each unknown change by zero and one. The simultaneous 95 percent intervals for restricted minus generated switch rates were \([-1.00,2.25]\), \([-0.63,5.13]\) and \([-39.75,59.00]\) points in the order above. All include zero. This does not establish equivalence or cover longer explanations.
