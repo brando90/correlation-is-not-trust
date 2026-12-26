@@ -1,6 +1,6 @@
 # Next experiments (12-26-2026)
 
-Hold submission. See the [review record](experiments/37_fresh_human_preferences_start_25Dec2026/review/ICML_READINESS.md) for the judgments and scope.
+Hold submission. See the [review record](experiments/48_transfer_to_dialogues_start_26Dec2026/review/ICML_READINESS.md) for the judgments and scope.
 
 1. [p 8/10] The registered three-family test and the external dialogue transfer are complete. The numerical replay covers 44–49. Generalization to stronger judges under matched generation and genuinely independent blinded factual evaluation remain open. A strict one-letter parser failed for Phi even with a prefix. Do not reinterpret unknown answers as evidence of stability.
 2. [p 8/10] Experiment 31B has reproducible inputs for 582 requests per model. The required skampere1 GPUs are occupied. Its JSON amendment and the discrepancy with the historical rubric are documented in the experiment. Experiment 22B has a separately registered missing-batch recovery on Qwen. Stanford Codex is over the registered stop line and the automated Claude hold remains in place.

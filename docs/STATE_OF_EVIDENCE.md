@@ -32,7 +32,7 @@ Keeping strict scores retained 13 errors versus 11 expected comparison errors on
 
 ## Review corrections (12-26-2026)
 
-[Three independent reports and responses](../experiments/37_fresh_human_preferences_start_25Dec2026/review/ICML_READINESS.md) identify substantive qualifications. The six-check rule requires a loss of score under theorem deletion. For Experiment 07, 45/56 configurations beat the constant by point estimate. Only 29/56 meet the paired interval criterion.
+[Three independent reports and responses](../experiments/48_transfer_to_dialogues_start_26Dec2026/review/ICML_READINESS.md) identify substantive qualifications. The six-check rule requires a loss of score under theorem deletion. For Experiment 07, 45/56 configurations beat the constant by point estimate. Only 29/56 meet the paired interval criterion.
 
 **Lean aggregation audit (12-26-2026).** [Experiment 07 records](../experiments/07_proper_scores_are_not_trust_and_amortized_property_certification/results/summary.json) show that 17/29 failed weakening, 25/29 failed raw repetition, 13 failed both and 12 failed only repetition. A failure requires a rate of at least 20% with a task bootstrap lower 95% endpoint above 5%. Intervals use 2,000 task resamples with fixed calibration and no adjustment across configurations. The 29 share tasks and models. The 550 weakening failures in 1,650 scored comparisons were all ties. The 57 eligible probes span 19 tasks, eight training and 11 held out, with distinct inputs from the rating sample. Each median in the weakening check requires at least two scores. Calibrated expected scores gave identical weakening rates for these 29 configurations.
 

@@ -1,0 +1,35 @@
+[
+  {
+    "seal": "1e4ce15c388047c9ad7007558521f9ec81cc5dbc75343e33aad4fc72e58cec72",
+    "model": "Qwen/Qwen3.6-27B",
+    "revision": "1cda14dd71a3f47115850eb790f416f165da1cb5",
+    "inventory": "031c20c0345bf5c10c60da528a613adf8e27b86818f2141ededffc7a6ce2d95b",
+    "calls": 582,
+    "input_tokens": 650492,
+    "longest": 3306,
+    "tokens_sha256": "64c6cf32ad589c239fa9d66e31b93262cacfd676750d11888f27f2fa4ff839d7",
+    "output_token_limit": 297984
+  },
+  {
+    "seal": "2dac5f1eb8e705f581baeeec90a92bd56246db8599dbbd14d8461ae6bb7ed586",
+    "model": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+    "revision": "b2cff646eb4bb1d68355c01b18ae02e7cf42d120",
+    "inventory": "198e44e632b8827a90efcaf58f0fc9f3a4351548d02b147048ca8d483f3bdbdf",
+    "calls": 582,
+    "input_tokens": 632653,
+    "longest": 3253,
+    "tokens_sha256": "6cdad2ea240357d6ad3b32333053c38b718b8f9f22ea761e6db05608afdd34f8",
+    "output_token_limit": 297984
+  },
+  {
+    "seal": "3f7f914222499036b94f566a6afd519444d236653786dab7492724d714364c89",
+    "model": "Qwen/Qwen3-14B",
+    "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+    "inventory": "6e58d25fa72aad30be6342c80436055cded4805a0540128c83f3db946aab75a2",
+    "calls": 582,
+    "input_tokens": 634981,
+    "longest": 3257,
+    "tokens_sha256": "3cf9356f9bb2bd354034b56b64727d9c8b4aaf967f7edf6f65b14c975c7003bb",
+    "output_token_limit": 297984
+  }
+]

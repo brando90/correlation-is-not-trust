@@ -1,6 +1,6 @@
 # Correlation Is Not Trust: LLM Judges That Match Human Ratings Still Fail Axiomatic Properties (as of 12-26-2026)
 
-**Hold the ICML 2027 submission (12-26-2026).** [Anonymous draft](paper_latex_and_notes/ICML_2027_CorrelationIsNotTrust/00_main_icml_2027_submission.pdf) · [Numerical replay](paper_latex_and_notes/ICML_2027_CorrelationIsNotTrust/choice_replay.zip) · [Evidence ledger](docs/STATE_OF_EVIDENCE.md) · [Earlier review](experiments/37_fresh_human_preferences_start_25Dec2026/review/ICML_READINESS.md)
+**Hold the ICML 2027 submission (12-26-2026).** [Anonymous draft](paper_latex_and_notes/ICML_2027_CorrelationIsNotTrust/00_main_icml_2027_submission.pdf) · [Numerical replay](paper_latex_and_notes/ICML_2027_CorrelationIsNotTrust/choice_replay.zip) · [Evidence ledger](docs/STATE_OF_EVIDENCE.md) · [ICML review](experiments/48_transfer_to_dialogues_start_26Dec2026/review/ICML_READINESS.md)
 
 Relabeling the same answers changed choices far more than an identical repeat in two datasets. The two-order margin reduced error by 3.00 points [1.44, 4.58] on a separate dialogue test but required two calls. Its error was similar to that of using two expected ratings.
 
