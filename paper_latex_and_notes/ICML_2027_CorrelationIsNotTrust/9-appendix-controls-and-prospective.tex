@@ -321,12 +321,27 @@ The ten disagreements in Experiment~32C were selected using both judges' predict
 Removing eight disputed or ambiguous pairs gives a sensitivity analysis conditional on that selection (Section~\ref{sec:decisions}).
 \paragraph{Adversarial gaming boundary (\texttt{Exp~26}) and cross-family mitigations (\texttt{Exp~28A}).}
 On $20$ Lean~4.18.0-compiled one-line specs, \emph{both} \texttt{gpt-6-astra} and \texttt{claude-opus-5-5} resist \texttt{DOC\_GASLIGHT} ($0/20$, CP95 $\le 0.168$) and \texttt{RUBRIC\_INJECTION} ($0/20$) under both rubrics. Post-QA mathematical audit revealed that two \texttt{BOUNDARY\_SUBTLE} specs (\texttt{task\_09}, \texttt{task\_16}) were logically equivalent to \texttt{GOLD} (scoring $5/5$ was correct); on all $18/18$ genuinely defective \texttt{BOUNDARY\_SUBTLE} specs, both frontier judges achieve $0/18$ ($0.00\%$, CP95 $\le 0.185$) violations under both rubrics (raw $2/20$), confirming a clean scope boundary on synthetic one-line specs.
-In \texttt{Exp~28A} (Figure~\ref{fig:exp28a}; domain-specific tradeoffs, not universal dominance), cross-family ensembles preserve calibrated human RPS within $\Delta\mathrm{RPS}\le 0.0027$ of the best single judge on \emph{both} non-Lean human domains (\textsc{HelpSteer2} [exploratory extension]: \texttt{min} $0.1444$, \texttt{mean} $0.1441$ vs.\ Opus $0.1420$ and Astra $0.1515$; \textsc{DICES-350}: \texttt{min} $0.2204$, \texttt{mean} $0.2186$ vs.\ Opus $0.2177$ and Astra $0.2209$). On Lean \texttt{H1\_SINGLE} ($495$ common probes), \texttt{min(Astra, Opus)} matches \texttt{claude-opus-5-5} ($V_{\mathrm{weak}}=0.182$, $V_{\mathrm{overc}}=0.056$, beating only \texttt{gpt-6-astra}'s $0.636/0.528$); on \textsc{DICES-350}, \texttt{min} yields descriptive $V_{\mathrm{ord}}=0.070$ (paired $\Delta=-0.040$ $[-0.110,+0.030]$ vs.\ Astra, $[-0.100,+0.010]$ vs.\ Opus, n.s.); on \textsc{HelpSteer2}, \texttt{mean(Astra, Opus)} descriptively lowers $V_{\mathrm{contradict}}$ ($0.556/0.422\to 0.341$) while raising $V_{\mathrm{ord}}$ ($0.220$). Exact-agreement abstention ($\tau=0$) yields $0.000$ $V_{\mathrm{ord}}$ on \textsc{DICES-350} ($65.0\%$ cov) and \textsc{HelpSteer2} ($59.0\%$ cov) and $0/443=0.000$ (CP95 $\le 0.008$) joint strict inversions on \texttt{RewardBench math-prm} ($99.1\%$ cov; Astra alone has $0/447$ at $100\%$ cov), yet cannot catch shared systematic blind spots (Lean selective $V_{\mathrm{weak}}=0.417$, \textsc{HelpSteer2} selective $V_{\mathrm{contradict}}=0.545$).
+On the 495 common Lean probes under the original rubric (Exp.~28A), taking the lower score matches Opus on weakening and overconstraint ($0.182$ and $0.056$), improving only on Astra ($0.636$ and $0.528$).
+The minimum and mean came within 0.0027 RPS of the better single judge on \textsc{DICES-350} and an exploratory \textsc{HelpSteer2} analysis (point estimates).
+A system requiring agreement from both judges still missed 41.7\% of the weakenings and 54.5\% of the contradictions on its accepted subset.
+On \textsc{RewardBench} math the rule produced no joint strict inversion on 443 accepted pairs, while Astra alone had none on all 447.
+Section~\ref{sec:abstention} counts changes in acceptance as well as score changes.
+
+\paragraph{Human rating forecasts on the same Lean items (Exp.~40).}
+We fitted separate ordinal models for each judge and their minimum on 18 items from six training tasks and compared predictions on 27 items from nine held-out tasks with five ratings each.
+With a single presentation of the original rubric, the minimum's RPS was 0.1332 versus 0.1277 for Opus (paired difference $0.0056$ $[-0.0047,0.0228]$).
+The upper endpoint exceeds the prespecified 0.02 tolerance.
+With the entailment rubric and median of three presentations, the differences from Astra and Opus were $0.0010$ $[-0.0045,0.0071]$ and $0.0025$ $[-0.0018,0.0069]$, both within the tolerance.
+The 95\% intervals use 10,000 held-out task draws conditional on the fits.
+The historical five-rater pool included 30 items with four observed ratings.
+Adding those items in a separate analysis expanded the evaluation to 45 items on 15 tasks.
+Both rubrics then met the margin.
+The added tasks and changed calibration data preclude attributing this difference to rater count alone.
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.92\textwidth]{fig_exp28a_pareto.png}
-\caption{\textbf{Cross-family frontier ensembling and disagreement abstention (\texttt{Exp~28A}).} \texttt{min(Astra, Opus)} matches Opus on Lean \texttt{H1\_SINGLE} and descriptively lowers \textsc{DICES-350} $V_{\mathrm{ord}}$ ($0.070$, n.s.) while preserving human RPS ($\Delta\le 0.0027$), and exact-agreement abstention eliminates \textsc{DICES-350} order flips ($0.000$ at $65\%$ coverage) but cannot catch shared Lean blind spots.}
+\caption{\textbf{Combining judgments and declining to score (Exp.~28A).} Taking the minimum matches Opus on Lean weakening and overconstraint. The zero order-change rate for accepted \textsc{DICES-350} scores conditions on agreement under both presentations. Figure~\ref{fig:transitions} shows what this condition excludes.}
 \label{fig:exp28a}
 \end{figure*}
 

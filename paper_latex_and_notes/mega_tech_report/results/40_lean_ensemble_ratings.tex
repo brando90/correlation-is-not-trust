@@ -1,0 +1,13 @@
+%% title: Predicting Lean ratings with two judges (12-25-2026)
+%% result-date: 12-25-2026
+%% result-time: 22:19
+%% experiment: 40_lean_ensemble_ratings_start_25Dec2026
+%% headline: The minimum met the rating tolerance under the entailment rubric. The original rubric gave an inconclusive result.
+
+We calibrated the minimum of GPT-6 Astra via Codex and Opus 5.5 via Claude Code on 18 five-rating items and evaluated it on 27 others from nine held-out tasks.
+With the original rubric, minimum minus Opus RPS was \(0.00559\) (95 percent task interval \([-0.00468,0.02278]\)), crossing the 0.02 margin.
+Under the entailment rubric, paired upper endpoints were 0.00707 versus Astra and 0.00694 versus Opus.
+The historical rating file contains 30 items with four ratings. Adding these to calibration and evaluation gave 45 held-out items from 15 tasks, and both rubrics then met the margin.
+This sensitivity changes the tasks as well as rating counts. None of these forecast tests establishes a decision advantage.
+
+See the \href{https://github.com/brando90/correlation-is-not-trust/blob/main/experiments/40_lean_ensemble_ratings_start_25Dec2026/RESULTS.md}{results and design} and \href{https://docs.google.com/document/d/1mJ1CGWzhM8NUXrMib4TMtsSoX4aaaw8-EJ6TgoQuM3w/edit}{companion tables}.

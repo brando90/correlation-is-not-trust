@@ -151,3 +151,23 @@ Isolating each response removes the possibility of reordering its batch mates, s
 The effect on human-rating prediction is measurable.
 The upper bound for the matched increase in ranked probability score was below the registered $+0.01$ margin for four of six judges.
 We cannot establish preservation across all six.
+
+\subsection{When does the system answer?}
+\label{sec:abstention}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.80\textwidth]{answer_transitions.pdf}
+\caption{\textbf{Stable scores can mask a change in who receives an answer.} Each matrix follows the same 100 items before and after a batch reversal. Astra and Opus return a score only when they agree. All 65 and 59 items in the upper left cells retained the same score. The off-diagonal cells count changes to and from abstention.}
+\label{fig:transitions}
+\end{figure*}
+
+A system might publish a score only if two judges agree.
+Restricting evaluation to items accepted in both presentations would make this rule appear perfectly stable on two benchmarks (Exp.~28A).
+Yet the output a user receives can change even when no accepted score changes.
+
+We replayed the agreement rule on 20 five-item batches per domain, holding each batch together when estimating uncertainty (Exp.~41, Figure~\ref{fig:transitions}).
+Reversal changed whether the system answered on 19/100 \textsc{DICES-350} items and 22/100 \textsc{HelpSteer2} items.
+On the latter, almost unchanged coverage (69\% to 71\%) hid ten lost answers and twelve new ones.
+An unchanged repeat produced ten and 22 switches, respectively.
+The paired excess over repetition was nine percentage points $[-1,20]$ and zero $[-8,9]$.
+Thus we observe instability in the full output, but cannot isolate a contribution from order beyond repetition noise.

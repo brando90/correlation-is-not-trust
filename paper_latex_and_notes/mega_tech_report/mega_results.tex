@@ -39,6 +39,8 @@
 35 & 12-25-2026 & 35 & On 132 statement pairs, the six-judge vLLM panel reduced mean loss by 0.180 [0.160, 0.200] by resolving ties. \\
 36 & 12-25-2026 & 36 & Comparing only ties reduced error on edited pairs. The natural-pair estimate was inconclusive. \\
 37 & 12-25-2026 & 38 & A separate set of human preference labels supported the higher-rated answer in all ten disputes and ten controls. \\
+38 & 12-25-2026 & 40 & The minimum met the rating tolerance under the entailment rubric. The original rubric gave an inconclusive result. \\
+39 & 12-25-2026 & 41 & When the two judges agreed both times, no score changed. The decision to answer changed on about one in five items. \\
 \bottomrule
 \end{longtable}
 
@@ -226,3 +228,13 @@
 \section{Preferences for disputed answers and controls (12-25-2026)}
 \ResultMeta{37}{38}{12-25-2026 21:52}{38_independent_preference_check_start_25Dec2026}
 \input{results/38_separate_human_preferences}
+
+\clearpage
+\section{Predicting Lean ratings with two judges (12-25-2026)}
+\ResultMeta{38}{40}{12-25-2026 22:19}{40_lean_ensemble_ratings_start_25Dec2026}
+\input{results/40_lean_ensemble_ratings}
+
+\clearpage
+\section{Which users receive an answer? (12-25-2026)}
+\ResultMeta{39}{41}{12-25-2026 22:21}{41_abstention_and_order_start_25Dec2026}
+\input{results/41_abstention_and_order}
