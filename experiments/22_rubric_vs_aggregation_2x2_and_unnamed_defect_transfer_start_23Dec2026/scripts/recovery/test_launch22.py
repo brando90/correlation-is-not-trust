@@ -83,12 +83,47 @@ class Cases(unittest.TestCase):
         self.assertEqual(len(set(seeds)),78)
         self.assertEqual((min(seeds),max(seeds)),(20261224,20261476))
     def test_endpoints(self):
-        args = launch.command(123)
-        self.assertEqual(args[args.index('--host')+1],'127.0.0.1')
-        for arg,v in [('--port','123'),('--max-model-len','49152'),('--max-num-seqs','1'),
+        args = launch.command('api.sock')
+        self.assertNotIn('--port',args)
+        for arg,v in [('--uds','api.sock'),('--max-model-len','49152'),('--max-num-seqs','1'),
                       ('--dtype','bfloat16'),('--pipeline-parallel-size','5')]:
             self.assertEqual(args[args.index(arg)+1],v)
         with self.assertRaises(RuntimeError): launch.NeverRedirect().redirect_request(None)
+    def test_local_only(self):
+        import urllib.request
+        endpoint = launch.LocalOnly('api.sock', os.getpid())
+        with self.assertRaisesRegex(RuntimeError,'unexpected request'):
+            endpoint.http_open(urllib.request.Request('http://127.0.0.1:2/v1/models'))
+
+    @unittest.skipUnless(hasattr(launch.socket, 'SO_PEERCRED'), 'Linux only')
+    def test_peer(self):
+        import socketserver, threading, urllib.request
+        from http.server import BaseHTTPRequestHandler
+        received = []
+        class Stub(BaseHTTPRequestHandler):
+            def log_message(self,*args): pass
+            def do_GET(self):
+                received.append(self.path)
+                self.send_response(200)
+                self.end_headers()
+        with socketserver.UnixStreamServer('api.sock',Stub) as server:
+            thread = threading.Thread(target=server.serve_forever,daemon=True)
+            thread.start()
+            try:
+                url = 'http://127.0.0.1:1/v1/models'
+                def get(pid):
+                    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}),
+                                                          launch.LocalOnly('api.sock',pid))
+                    with opener.open(url, timeout=3) as res:
+                        return res.status
+                self.assertEqual(get(os.getpid()),200)
+                with self.assertRaisesRegex(RuntimeError,'wrong server'):
+                    get(os.getpid()+1)
+                self.assertEqual(received,['/v1/models'])
+            finally:
+                server.shutdown()
+                thread.join()
+
     def test_idle(self):
         def dummy(cmd,**kwargs):
             if 'compute-apps' in cmd[1]: return ''

@@ -4,6 +4,9 @@ import csv
 import datetime
 import fcntl
 import hashlib
+import http.client
+import struct
+import tempfile
 import importlib.metadata
 import json
 import os
@@ -212,9 +215,9 @@ def gpu_sample(ids, check=False):
     return [stats[i]['uuid'] for i in ids]
 
 
-def command(port):
+def command(endpoint):
     return [str(BIN/'vllm'), 'serve', str(ROOT/'weights'), '--served-model-name', MODEL,
-            '--host','127.0.0.1','--port',str(port),'--dtype','bfloat16','--max-model-len','49152',
+            '--uds',str(endpoint),'--dtype','bfloat16','--max-model-len','49152',
             '--max-num-seqs','1','--gpu-memory-utilization','0.90','--enforce-eager',
             '--pipeline-parallel-size','5','--tensor-parallel-size','1','--distributed-executor-backend','mp',
             '--enable-chunked-prefill','--max-num-batched-tokens','2048','--no-enable-prefix-caching',
@@ -228,28 +231,39 @@ class NeverRedirect(urllib.request.HTTPRedirectHandler):
         raise RuntimeError('refusing redirect')
 
 
-def check_listener(port, pid):
-    sockets = set()
-    for fd in Path(f'/proc/{pid}/fd').iterdir():
-        try:
-            sockets.add(os.readlink(fd))
-        except FileNotFoundError:
-            pass
-    found = False
-    for table in ('tcp','tcp6'):
-        for row in Path('/proc/net',table).read_text().splitlines()[1:]:
-            cols = row.split()
-            addr, num = cols[1].split(':')
-            if cols[3] == '0A' and int(num,16) == port:
-                require(addr == '0100007F' and 'socket:['+cols[9]+']' in sockets, 'not private loopback')
-                found = True
-    return found
+class LocalOnly(urllib.request.HTTPHandler):
+    """Use an owner-only Unix socket and verify the serving process before writing."""
+    def __init__(self, endpoint, pid):
+        super().__init__()
+        self.endpoint, self.pid = Path(endpoint), pid
+
+    def http_open(self, req):
+        require(req.host == '127.0.0.1:1' and req.selector in
+                ('/v1/models','/v1/chat/completions'), 'unexpected request')
+        endpoint, expected = self.endpoint, self.pid
+
+        class UnixConnection(http.client.HTTPConnection):
+            def connect(self):
+                protected(endpoint.parent)
+                self.sock = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+                try:
+                    self.sock.settimeout(self.timeout)
+                    self.sock.connect(str(endpoint))
+                    peer = self.sock.getsockopt(socket.SOL_SOCKET, socket.SO_PEERCRED, 12)
+                    pid, uid, _ = struct.unpack('3i', peer)
+                    require((pid,uid) == (expected,os.getuid()), 'wrong server identity')
+                except BaseException:
+                    self.sock.close()
+                    raise
+
+        return self.do_open(UnixConnection,req)
 
 
-def wait_ready(proc, port, token, ids):
-    url = f'http://127.0.0.1:{port}/v1/models'
+def wait_ready(proc, endpoint, token, ids):
+    url = 'http://127.0.0.1:1/v1/models'
     def opener():
-        return urllib.request.build_opener(urllib.request.ProxyHandler({}), NeverRedirect())
+        return urllib.request.build_opener(urllib.request.ProxyHandler({}), NeverRedirect(),
+                                           LocalOnly(endpoint,proc.pid))
     auth = opener()
     auth.addheaders = [('Authorization','Bearer '+token)]
     end = time.monotonic()+1500
@@ -260,7 +274,7 @@ def wait_ready(proc, port, token, ids):
             gpu_sample(ids)
             last = time.monotonic()
         time.sleep(3)
-        if not check_listener(port, proc.pid):
+        if not endpoint.is_socket():
             continue
         try:
             with opener().open(url,timeout=3):
@@ -275,7 +289,7 @@ def wait_ready(proc, port, token, ids):
             data = json.load(resp)['data']
             require([m['id'] for m in data] == [MODEL] and data[0].get('max_model_len') == 49152, 'served model')
         urllib.request.install_opener(auth)
-        info(status='authenticated loopback ready')
+        info(status='authenticated Unix socket ready')
         return
     raise RuntimeError('startup timeout')
 
@@ -314,10 +328,8 @@ def run(plan, runner):
                NCCL_SOCKET_IFNAME='lo', GLOO_SOCKET_IFNAME='lo', NCCL_IB_DISABLE='1',
                VLLM_API_KEY=token, VLLM_PP_LAYER_PARTITION=PARTITION, CUDA_DEVICE_ORDER='PCI_BUS_ID',
                CUDA_VISIBLE_DEVICES=','.join(ids))
-    with socket.socket() as sock:
-        sock.bind(('127.0.0.1',0))
-        port = sock.getsockname()[1]
-    cmd = command(port)
+    endpoint = Path(tempfile.mkdtemp(dir='/tmp',prefix='cint22-'))/'api.sock'
+    cmd = command(endpoint)
     info(allocation=ids, gpu_target_gib=14.39, expected_util='bursty serial PP', runtime='unknown',
          versions=VERSIONS, revision=REV, weight_manifest=STAGE_SHA, plan=PLAN_SHA,
          launcher=digest(__file__), partition=PARTITION, argv=cmd, workers=1,
@@ -332,11 +344,11 @@ def run(plan, runner):
                                 stdout=writer, stderr=subprocess.STDOUT)
         try:
             info(server_pid=proc.pid, log=str(log))
-            wait_ready(proc, port, token, ids)
+            wait_ready(proc, endpoint, token, ids)
             gpu_sample(ids)
             def alive():
-                require(proc.poll() is None and check_listener(port,proc.pid), 'server not running')
-            evaluate(plan,runner,port,alive)
+                require(proc.poll() is None and endpoint.is_socket(), 'server not running')
+            evaluate(plan,runner,1,alive)
         finally:
             signal.signal(signal.SIGTERM,signal.SIG_IGN)
             signal.signal(signal.SIGINT,signal.SIG_IGN)
