@@ -329,6 +329,7 @@ def run(plan, runner):
                VLLM_API_KEY=token, VLLM_PP_LAYER_PARTITION=PARTITION, CUDA_DEVICE_ORDER='PCI_BUS_ID',
                CUDA_VISIBLE_DEVICES=','.join(ids))
     endpoint = Path(tempfile.mkdtemp(dir='/tmp',prefix='cint22-'))/'api.sock'
+    env.update(TMPDIR=str(endpoint.parent), VLLM_RPC_BASE_PATH=str(endpoint.parent))
     cmd = command(endpoint)
     info(allocation=ids, gpu_target_gib=14.39, expected_util='bursty serial PP', runtime='unknown',
          versions=VERSIONS, revision=REV, weight_manifest=STAGE_SHA, plan=PLAN_SHA,

@@ -17,3 +17,5 @@ Use the same rubric and sampling function, temperature 0.6, top-p 0.95, thinking
 ## Startup correction (12-26-2026)
 
 The first server start stopped before inference. The operating system denied inspection of the child process's open files. The revised launcher uses a private Unix socket, checks the server PID and owner through Linux peer credentials before sending any bytes, and still requires API authentication. The loopback URL in the frozen request builder now serves only as an internal handle for the Unix transport. The GPU placement was devices 4 through 8. The request plan and attempt accounting remain unchanged.
+
+The second startup reached the vLLM engine but its internal RPC path exceeded the Linux socket limit. Use the same short, owner-only temporary directory for internal sockets. Again zero inference attempts were reserved.
