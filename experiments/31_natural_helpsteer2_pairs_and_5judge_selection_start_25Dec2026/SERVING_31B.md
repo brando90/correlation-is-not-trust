@@ -108,3 +108,9 @@ before changing the protocol. These checks establish no new outcomes.
 The five-judge selection analysis still needs its split construction,
 tie rules and handling of historical frontier omissions specified before
 analysis. The 31A rubric difference remains a limitation.
+
+## Checks before inference (12-26-2026)
+
+The tokenizer-only check now requires hidden GPUs. For the two-stage, deduplicated cache layout we additionally require an owner-matched final file in the shared blob tree, a valid revision-relative link through the model's blob directory, and an exact byte digest match to the first link's SHA-256. This additional check only covers files using this layout.
+
+The native 27B template stripped trailing whitespace in all 582 prompts (580 lost one character, two lost two). Restore the frozen user string inside the verified native prefix and suffix only if the exact rendered content equals the original with trailing whitespace stripped. Reject any other modification. The other two checkpoints require exact preservation without this adjustment. This is a documented change to the native 27B formatting. No outcomes were inspected. See [analysis decisions](ANALYSIS_31B.md).

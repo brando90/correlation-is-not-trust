@@ -200,3 +200,36 @@ def test_full_layout(tmp_path):
             assert row["score_0_4"] == 2
         else:
             assert row["picked_good"] == int(entry["order"] == "bad_first")
+
+
+def test_shared_blob_requires_exact_link_and_digest(tmp_path, monkeypatch):
+    import hashlib
+    monkeypatch.setattr(r, "HUB", tmp_path)
+    cache = tmp_path / "model"
+    payload = b"synthetic copy"
+    digest = hashlib.sha256(payload).hexdigest()
+    src = cache / "snapshots" / "revision" / "model.safetensors"
+    link = cache / "blobs" / digest
+    dest = tmp_path / "blobs" / "ab" / ("ab" * 32)
+    for p in (src, link, dest):
+        p.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_bytes(payload)
+    link.symlink_to(dest)
+    src.symlink_to(Path("../../blobs") / digest)
+    assert r.shared_blob(src, dest, cache)
+    dest.write_bytes(b"wrong")
+    assert not r.shared_blob(src, dest, cache)
+    dest.write_bytes(payload)
+    bad = src.with_name("other.json")
+    bad.symlink_to(dest)
+    assert not r.shared_blob(bad, dest, cache)
+
+
+def test_preserve_trailing_whitespace_in_27b_only():
+    class Trim(Tokenizer):
+        def apply_chat_template(self, messages, **kw):
+            return super().apply_chat_template([dict(messages[0], content=messages[0]["content"].rstrip())], **kw)
+    ids, w = r.tokenize(Trim(), ["word\n\n"], MODEL)
+    assert bytes(ids[0]).decode() == w["prefix"] + "word\n\n" + w["suffix"]
+    with pytest.raises(ValueError, match="rewrote"):
+        r.tokenize(Trim(), ["word\n"], "Qwen/Qwen3-14B")

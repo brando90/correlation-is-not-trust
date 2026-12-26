@@ -1,0 +1,48 @@
+{
+  "changed_repetition_flags": 2,
+  "configurations": 56,
+  "high_correlation": {
+    "both": 8,
+    "neither": 0,
+    "repetition_only": 10,
+    "selected": 22,
+    "weakening_only": 4
+  },
+  "overlap": 21,
+  "qualified_heldout_repetition": {
+    "both": 13,
+    "neither": 0,
+    "repetition_only": 12,
+    "selected": 29,
+    "weakening_only": 4
+  },
+  "qualified_matching_loro_rps_ce": 24,
+  "qualified_on_rps_ce_tvd": 27,
+  "qualified_weakening": {
+    "comparisons": 1650,
+    "strict_increases": 0,
+    "ties": 550,
+    "unit": "Configuration by scored probe. Ties include differences in [0, 1e-12]."
+  },
+  "rps_point_improvement": 45,
+  "rps_qualified": {
+    "both": 13,
+    "neither": 0,
+    "repetition_only": 12,
+    "selected": 29,
+    "weakening_only": 4
+  },
+  "rps_unqualified": {
+    "both": 23,
+    "neither": 0,
+    "repetition_only": 3,
+    "selected": 27,
+    "weakening_only": 1
+  },
+  "scope": "Repetition is raw within-item variation. Repeatability of median forecasts was not tested.",
+  "summary_sha256": {
+    "03": "e1ddbfda6b3790537ea5f68ccd7622fbbad74fecbac7b378a5ea6d35d026f011",
+    "07": "fc4cb659a4362849456e8687fafe5326f7e278d4ecd2a45c5948dcc9652ac2eb"
+  },
+  "unchanged_weakening_after_calibration": 29
+}

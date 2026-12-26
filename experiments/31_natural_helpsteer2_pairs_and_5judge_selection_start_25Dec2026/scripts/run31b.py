@@ -2,6 +2,8 @@
 import argparse
 from collections import Counter
 import fcntl
+import hashlib
+import re
 import importlib.metadata
 import json
 import os
@@ -43,6 +45,25 @@ def inputs(root):
     return prompts, index
 
 
+def shared_blob(f, dest, cache):
+    """Accept the owner's deduplicated HF cache only with verified file content."""
+    if not f.is_symlink():
+        return False
+    link = f.readlink()
+    target = cache / "blobs" / link.name
+    if not (link == Path("../../blobs") / link.name and re.fullmatch("[a-f0-9]{64}", link.name)
+            and target.is_symlink() and target.resolve(strict=True) == dest
+            and re.fullmatch("[a-f0-9]{64}", dest.name)
+            and dest.parent == HUB.resolve() / "blobs" / dest.name[:2]
+            and dest.stat().st_uid == os.getuid()):
+        return False
+    digest = hashlib.sha256()
+    with dest.open("rb") as stream:
+        for buf in iter(lambda: stream.read(8 << 20), b""):
+            digest.update(buf)
+    return digest.hexdigest() == link.name
+
+
 def snapshot(model):
     rev, count = SNAPSHOTS[model]
     cache = HUB / ("models--" + model.replace("/", "--"))
@@ -56,7 +77,8 @@ def snapshot(model):
         if dest.is_dir():
             continue
         require(dest.is_file() and dest.stat().st_size > 0 and
-                (dest.parent == path.resolve() or dest.parent == (cache / "blobs").resolve()),
+                (dest.parent == path.resolve() or dest.parent == (cache / "blobs").resolve()
+                 or shared_blob(f, dest, cache)),
                 "invalid snapshot file")
         inventory[f.name] = [dest.name, dest.stat().st_size, dest.stat().st_mtime_ns]
     require({"config.json", "tokenizer_config.json", "tokenizer.json", "model.safetensors.index.json"}
@@ -82,6 +104,9 @@ def tokenize(tokenizer, prompts, model):
     for text in prompts:
         require(not any(t in text for t in tokenizer.all_special_tokens if t), "reserved token in data")
         wrapped = render(text)
+        if model == "Qwen/Qwen3.6-27B" and wrapped == prefix + text.rstrip() + suffix:
+            # Preserve all original trailing whitespace in the native wrapper.
+            wrapped = prefix + text + suffix
         require(wrapped == prefix + text + suffix, "template rewrote user content")
         ids = tokenizer.encode(wrapped, add_special_tokens=False, truncation=False)
         require(0 < len(ids) <= ENGINE["max_model_len"] - SAMPLE["max_tokens"], "context overflow")
