@@ -1,0 +1,14 @@
+%% title: What happens when the instruction and allowed choices also change? (12-26-2026)
+%% result-date: 12-26-2026
+%% result-time: 01:26
+%% experiment: 43_counterbalanced_choices_start_26Dec2026
+%% headline: Qwen chose B in 330/384 interleaved comparisons on 48 unused prompts. Comparing ties had no clear benefit.
+
+We held answer positions fixed and independently varied the order of field labels, the instruction and the legal output list for Qwen3.5 9B Q4\_K\_M via Ollama 0.40.8.
+The judge chose B in 85.94 percent \([78.65,92.19]\) of comparisons and in 85 of 96 when the instruction and the allowed list both ended in A.
+Relabeling the fields changed 150 of 192 choices. Changing only the instruction changed 10 of 192. The output order changed none. Neither did an identical repeat on any of the 48 prompts (exact upper bound 7.40 percent per prompt).
+
+Comparing only ties gave 47.40 percent error versus 43.23 percent with direct comparison. The difference of 4.17 percentage points \([-5.21,13.54]\) is inconclusive. Keeping 25 strict preferences retained 13 errors while avoiding 11 expected comparison errors.
+This single-judge test can detect large layout effects but gives limited precision for small policy differences.
+
+See the \href{https://github.com/brando90/correlation-is-not-trust/blob/main/experiments/43_counterbalanced_choices_start_26Dec2026/RESULTS.md}{results and design} and \href{https://docs.google.com/document/d/1mJ1CGWzhM8NUXrMib4TMtsSoX4aaaw8-EJ6TgoQuM3w/edit}{companion tables}.

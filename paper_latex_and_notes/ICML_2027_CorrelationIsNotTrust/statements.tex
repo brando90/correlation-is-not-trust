@@ -1,12 +1,11 @@
 \section*{AI Disclosure Statement}
-Under the authors' direction, generative AI assistants including Codex, Claude and Gemini contributed to experiment design, implementation, execution, analysis, literature search, mathematical arguments, drafting and critical review.
-The assistants proposed additional controls, identified missing observations and checked conclusions against stored judgments.
-Verification included reconstructing decisions from raw choice orders, testing the scoring code and compiling the formal statements.
-The selected-case review in Experiment~32C lacks an independently documented adjudicator and serves only as a sensitivity analysis.
-The authors retain responsibility for the work.
+The authors directed the work and take responsibility for it.
+Codex, Claude, Gemini and Grok assisted with design, code, execution, analysis, literature search, mathematical arguments, writing and review.
+Checks included reconstructing choices from display orders, testing the scoring code and compiling formal statements.
+Experiment~32C lacks an independently documented adjudicator. We use it only as a sensitivity analysis.
 
 \section*{Impact Statement}
-This paper studies how large language model judges are validated.
-It shows that agreement with human ratings, measured by proper scores or rank correlation, does not certify that a judge respects basic properties of the decisions an evaluation makes, and it recommends pairing human-agreement metrics with decision-level property audits.
-The intended impact is more reliable evaluation of automated judges across formal verification, safety, and factual-correctness settings.
-We do not foresee specific negative societal consequences beyond the general risk that automated evaluation is trusted without such checks.
+A benchmark may rank judges by agreement with human ratings and then use the winner to select code or filter responses.
+A judge that scores two implementations equally can admit a faulty one. A system that reports a stable average score can still withdraw decisions from individual users.
+Reporting the resulting errors and abstentions alongside rating agreement can reveal both risks.
+The checks studied here cover particular tasks and interfaces. Treating passage as certification for other uses could give users unwarranted confidence.

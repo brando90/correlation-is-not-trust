@@ -4,6 +4,12 @@
 
 As of 12-26-2026. The evidence supports a distinction between predicting ratings and making correct decisions. It does not establish that choosing a judge by an audit generally improves decisions. The newest corrections below supersede earlier interpretations.
 
+## Counterbalanced comparisons (12-26-2026)
+
+[Experiment 43](../experiments/43_counterbalanced_choices_start_26Dec2026/RESULTS.md) used Qwen3.5 9B Q4_K_M via Ollama on 48 additional, non-overlapping prompts. All 528 requests completed in 530 attempts. With three independently varied orders, the judge chose B in 330/384 presentations (85.94% [78.65, 92.19]). It chose B in 85/96 even when both lists ended in A. Changing the field labels switched 150/192 answers (78.13% [66.67, 88.54]). The instruction switched 10/192 and the output enumeration switched none. Identical repeats switched 0/48 (exact upper bound 7.40% per independent prompt). This constrains simple order explanations on one interface.
+
+Keeping strict scores retained 13 errors versus 11 expected comparison errors on 25 strict pairs. Comparing ties gave 47.40% error [35.94, 58.85], versus 43.23% [36.98, 48.96] always comparing and 41.67% [27.08, 56.25] using length on ties. Paired intervals include zero against all baselines. Neither the sample nor the design is identical to Experiment 37.
+
 ## Review corrections (12-26-2026)
 
 [Three independent reports and responses](../experiments/37_fresh_human_preferences_start_25Dec2026/review/ICML_READINESS.md) identify substantive qualifications. The six-check rule requires a loss of score under theorem deletion. For Experiment 07, 45/56 configurations beat the constant by point estimate. Only 29/56 meet the paired interval criterion. The 22B analyzer now validates each registered presentation and requires two qualifying complete models.

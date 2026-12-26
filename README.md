@@ -2,9 +2,9 @@
 
 **Hold the ICML 2027 submission (12-26-2026).** [Review and corrections](experiments/37_fresh_human_preferences_start_25Dec2026/review/ICML_READINESS.md) · [Numerical replay](paper_latex_and_notes/ICML_2027_CorrelationIsNotTrust/fresh_replay.zip) · [Evidence ledger](docs/STATE_OF_EVIDENCE.md). All three available reviewers opposed the reviewed draft. One review is missing. The newer corrections are provisional.
 
-[Experiment 43](experiments/43_counterbalanced_choices_start_26Dec2026/PREREG.md) tests whether changing the order of labels in the input, instruction and output list changes a judge’s decisions on unseen pairs (12-26-2026).
+[Experiment 43](experiments/43_counterbalanced_choices_start_26Dec2026/RESULTS.md) found that Qwen chose B on 330/384 comparisons (85.94% [78.65, 92.19]) on 48 new prompts with balanced field, instruction and allowed-output order. Comparing only ties gave 47.40% error versus 43.23% for always comparing. The difference, +4.17 points [−5.21, 13.54], is inconclusive. [Dated results document](https://docs.google.com/document/d/1mJ1CGWzhM8NUXrMib4TMtsSoX4aaaw8-EJ6TgoQuM3w/edit) (12-26-2026).
 
-[Experiment 42](experiments/42_choice_label_reversal_start_25Dec2026/RESULTS.md) found that swapping A and B without moving the answers changed Qwen’s choice on 274/400 presentations (68.5% [63.25%, 73.75%]) (12-25-2026).
+[Experiment 42](experiments/42_choice_label_reversal_start_25Dec2026/RESULTS.md) found that Qwen chose different answers across two sequential layouts on 274/400 presentations (68.5% [63.25%, 73.75%]) (12-25-2026).
 
 [Experiment 41](experiments/41_abstention_and_order_start_25Dec2026/PREREG.md) found that whether the judges answered changed on 19/100 DICES and 22/100 HelpSteer2 items after reversing batches (12-25-2026).
 

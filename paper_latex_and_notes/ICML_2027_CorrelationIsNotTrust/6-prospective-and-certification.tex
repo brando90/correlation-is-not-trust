@@ -4,7 +4,7 @@
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.60\textwidth]{exp10_fig1_prospective_heatmap.png}
-\caption{\textbf{Two prospective judges beat the human baseline on RPS and fail different checks (Exp.~10).} Across 513 Lean-verified probes ($603$ judgments each), \texttt{gpt-6-astra} ($\mathrm{RPS}=0.1334$) fails semantic checks ($V_{\mathrm{weak}}=0.632$, $V_{\mathrm{overc}}=0.541$, $V_{\mathrm{bug}}=0.838$) while \texttt{claude-opus-5-5} ($\mathrm{RPS}=0.1324$) fails repeat, order, and verbosity stability ($20.0\text{--}24.4\%$).}
+\caption{\textbf{Two prospective judges improve on human leave-one-out RPS by point estimate and fail different checks (Exp.~10).} Across 513 Lean-verified probes ($603$ planned judgments each), \texttt{gpt-6-astra} ($\mathrm{RPS}=0.1334$) fails semantic checks ($V_{\mathrm{weak}}=0.632$, $V_{\mathrm{overc}}=0.541$, $V_{\mathrm{bug}}=0.838$) while \texttt{claude-opus-5-5} ($\mathrm{RPS}=0.1324$) fails repeat, order, and verbosity stability ($20.0\text{--}24.4\%$).}
 \label{fig:exp10_heatmap}
 \end{figure*}
 
@@ -25,7 +25,7 @@ Experiment~22B recorded 196 of 279 planned judgments per model.
 The input builder omitted 38 renamings and 45 order probes but retained all 37 bug pairs.
 On those pairs, judges often failed to separate faulty bodies from their reference.
 The counts were 26/37 for Astra (70.3\%, $[42.4,93.0]$), 25/37 for Opus (67.6\%, $[38.9,90.9]$), and 27/37 for Qwen3.6-27B (73.0\%, $[56.0,87.5]$).
-Passing a statement audit alone gives little assurance about selecting executable code.
+All were maximum-score ties. The full transfer verdict remains pending. Passing a statement audit alone gives little assurance about selecting executable code.
 
 \paragraph{Predicting human agreement from an audit.}
 An index combining property checks correlated with forecast performance in a retrospective analysis.

@@ -1,0 +1,27 @@
+{
+  "attempts": 530,
+  "exit_code": 0,
+  "failures": [
+    [
+      "40f61e876a3c415848f9-101",
+      1,
+      "TimeoutError"
+    ],
+    [
+      "3b9af618f03b5cfd0413-111",
+      1,
+      "TimeoutError"
+    ]
+  ],
+  "journal": "89237df3e4cddf3ffde8c5a5c5da4e57d51392d12a0e11be99405c9dc66b1a3b",
+  "missing": [],
+  "panel": "4633eecaeab23019e2b4cfaee41d8edf3af3e37023a90fa6bc2b26479e6c8e8b",
+  "planned": 528,
+  "possible_b": [
+    0.859375,
+    0.859375
+  ],
+  "tokens_in": 314718,
+  "tokens_out": 1783,
+  "valid": 528
+}

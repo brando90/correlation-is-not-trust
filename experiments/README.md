@@ -4,8 +4,8 @@ Newest first. Each experiment is experiments/NN_<name>/ with README.md, PREREG.m
 
 | # | Name | Date | Status | Takeaway |
 |---|------|------|--------|----------|
-| 43 | [Counterbalanced choices](43_counterbalanced_choices_start_26Dec2026/RESULTS.md) | 12-26-2026 | Registered | Separate instruction, output list and field order on unused prompts. |
-| 42 | [Choice label reversal](42_choice_label_reversal_start_25Dec2026/RESULTS.md) | 12-25-2026 | Measured | With B first, Qwen still picked B on 292/400. Changing labels changed answers 274 times. |
+| 43 | [Counterbalanced choices](43_counterbalanced_choices_start_26Dec2026/RESULTS.md) | 12-26-2026 | Measured | Qwen chose B 330/384 times. No clear advantage for comparing ties on 48 new prompts. |
+| 42 | [Choice label reversal](42_choice_label_reversal_start_25Dec2026/RESULTS.md) | 12-25-2026 | Measured | With B first, Qwen still picked B on 292/400. Choices differed across layouts 274 times. |
 | 41 | [Abstention and order](41_abstention_and_order_start_25Dec2026/RESULTS.md) | 12-25-2026 | Measured | Reordering changed acceptance on 19/100 DICES and 22/100 HelpSteer2 items. No clear excess over repetition. |
 | 40 | [Lean ensemble ratings](40_lean_ensemble_ratings_start_25Dec2026/RESULTS.md) | 12-25-2026 | Measured | Minimum preserved rating accuracy under one rubric. The other test was inconclusive. |
 | 39 | [Judge selection uncertainty](39_judge_selection_uncertainty_start_25Dec2026/RESULTS.md) | 12-25-2026 | Measured | Reselecting the judge widened the paired interval to include zero. |

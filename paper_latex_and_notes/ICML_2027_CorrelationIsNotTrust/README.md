@@ -1,4 +1,4 @@
-# ICML-27 Paper: Correlation Is Not Trust (updated 12-25-2026)
+# ICML-27 Paper: Correlation Is Not Trust (updated 12-26-2026)
 
 **TLDR:** ICML-27 LaTeX build of "Correlation Is Not Trust". On 12-20-2026 the manuscript moved from AAAI-27 to ICML format (target: ICML 2027 main conference or position track). The AAAI-27 folder is kept unchanged for history.
 
@@ -13,4 +13,4 @@ bash build.sh
 
 As of 12-25-2026, [matched_replay.zip](matched_replay.zip) reproduces the score analyses of Experiments 34 through 36. Install its requirements in Python 3.11 and run `bash replay.sh` inside the extracted folder. It excludes private prompts and does not rerun model inference. See the [independent reviews and remaining limitations](../../experiments/35_tie_breaking_transfer_on_lean_start_25Dec2026/review/ICML_READINESS.md).
 
-The 12-25-2026 [fresh numerical replay](fresh_replay.zip) covers experiments 37 through 42. It reruns the preference and selection analyses, verifies the historical choice costs and reconstructs the abstention audit and label intervention. Only aggregates are available for the private Lean ensemble fits. Extract and run `bash replay.sh` with the included requirements installed.
+The 12-26-2026 [fresh numerical replay](fresh_replay.zip) covers experiments 37 through 43, including the four-category sensitivity analysis and the interleaved follow-up. See the [current review](../../experiments/37_fresh_human_preferences_start_25Dec2026/review/ICML_READINESS.md). It reruns the preference and selection analyses, verifies the historical choice costs and reconstructs the abstention audit and label intervention. Only aggregates are available for the private Lean ensemble fits. Extract and run `bash replay.sh` with the included requirements installed.

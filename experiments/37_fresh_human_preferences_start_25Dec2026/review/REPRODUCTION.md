@@ -1,4 +1,10 @@
-# Reproduction checks (12-25-2026)
+# Reproduction checks (12-26-2026)
+
+As of 12-26-2026 01:30 CST, **219 distinct checks have passed across two machines and multiple revisions**. The final targeted suite passed 42/42. Relative to the 208 checks below we added one exact-reproduction check for 22B, three for calibration support in 37 and seven for 43. The last seven cover scheduling, raw sources, attempts, three synthetic decision tests and an independent mapping from choices to answers and intervals. These counts include deterministic code checks, not reviewer votes.
+
+From a clean extraction, the anonymous archive (SHA-256 aa894817cda05f9fe2ddedf267d2e5085ad51b63033debaf001eac589b86b854) passed 20 numerical tests and reproduced the original and four-category fits in 37, selection in 39, abstention in 41, the label swap in 42 and all metrics in 43 byte for byte. The raw annotation join in 38 was deliberately excluded from this archive and tested separately with the source files. For 40, only aggregates are included. The joint bootstrap ran 2,000 development and evaluation draws with 16,000 fits.
+
+## Earlier coverage
 
 As of 12-25-2026 23:57 CST. 208 distinct tests through Experiment 42 passed across two machines. The final targeted run passed all 31 checks on Experiment 22 and Experiments 34 through 42. We counted a test only once even if it ran on multiple revisions or both machines. These checks assess the computations and saved files. They cannot validate a judgment or substitute for independent scientific review.
 

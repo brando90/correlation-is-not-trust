@@ -4,7 +4,8 @@ We study this distinction in formal verification, conversational safety, factual
 Of 56 Lean judge configurations, 29 improved on a constant rating forecast by the paired interval criterion. All 29 failed a behavioral check.
 To measure the consequences, we compare decisions made from scores alone, direct comparisons and comparisons restricted to score ties.
 On 200 held-out natural response pairs, a quantized Qwen judge improved on the constant forecast yet chose option B in 364 of 400 comparisons.
-In a later run with labels swapped and positions fixed, the judge chose the other answer on 274 of 400 presentations. With the original labels, comparing only ties reduced error from 45\% to 31\% against direct comparison, but scores alone already achieved 33.25\%.
+Comparing only ties reduced error from 45\% to 31\% against direct comparison, but scores alone achieved 33.25\%.
+On 48 new pairs, the judge chose B in 330 of 384 comparisons balanced across label assignments, instruction order and allowed-output order. We found no clear advantage for comparing ties on this sample.
 In a separate study, retaining strict preferences instead raised a frontier judge's error by four percentage points.
 We show how to account for these differences by counting the wrong preferences a policy retains and the comparison errors it avoids.
 \end{abstract}

@@ -465,6 +465,22 @@ Against 699 individual votes with equal prompt weight and half loss for indiffer
 These checks reuse the same pairs.
 Choosing the longer response incurred 37.0\% error $[30.5,43.5]$.
 
+\paragraph{An interleaved follow-up (Exp.~43).}
+After seeing the original results we registered a new test on the next 48 eligible training-split prompts in hash order, with neither answers nor prompts reused.
+We kept the model and decoding settings of Experiment~37. The first dataset response appeared first on 24 prompts and second on the rest. We held the text positions fixed within each prompt.
+We independently varied three orders between AB and BA. For the two fields in the input we exchanged the labels alone. In the instruction we reversed the order of the letters. In the JSON schema we reversed the enumeration.
+We interleaved the eight resulting calls, a repeat of the all-AB setting and two single scores per prompt. All 528 calls succeeded, two after a timeout and retry.
+The primary comparison against 50\% used the eight equally weighted cells per prompt. We resampled whole prompts 10,000 times, excluding the repeat from that comparison. Secondary intervals are marginal.
+
+With the allowed outputs in AB order, the B counts out of 48 were 45, 46, 35 and 39 for (field, instruction) in (AB, AB), (AB, BA), (BA, AB) and (BA, BA), respectively.
+Reversing the allowed outputs left all 192 choices unchanged. Across the other factors, the B share for AB minus BA was 17.71 points $[6.25,29.17]$ for field order and $-5.21$ $[-10.42,-1.04]$ for instruction order.
+Reassigning the fields switched the chosen answer in 78.13\% $[66.67,88.54]$ of matched comparisons. Changing the instruction switched 5.21\% $[1.04,10.42]$.
+No prompt switched on a repeat or on reversing the output list (each 0/48, exact upper bound 7.40\% for any switch per independent prompt). We cannot infer how the serving system processes the schema internally.
+
+There were 23 score ties, 17 at the maximum. Relative to comparing ties (119 calls), scores alone incurred 51.04\% error (96 calls), choosing the longer tied answer incurred 41.67\% (96 calls) and length alone incurred 37.50\% (zero calls). Direct comparison requires 48 calls in deployment.
+The corresponding differences for comparing ties minus the three alternatives were $-3.65$ $[-8.33,0.52]$, $5.73$ $[-4.17,15.10]$ and $9.90$ $[-8.33,27.60]$ points.
+The sample is small and the design differs from the original two-order comparison. We cannot attribute the change in policy performance to a single factor.
+
 \paragraph{Selection across two learned scoring systems (Exps.~37 and 39).}
 We compared the Qwen scores with the OpenAssistant DeBERTa-v3-large-v2 reward model (Transformers 4.57.2, CPU float32).
 The latter truncated 108/528 inputs at 512 tokens, affecting 63/200 test pairs. Qwen assigned its highest score on 225/400 test responses, accounting for 80/103 ties.
