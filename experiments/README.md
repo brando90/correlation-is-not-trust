@@ -4,6 +4,7 @@ Newest first. Each experiment is experiments/NN_<name>/ with README.md, PREREG.m
 
 | # | Name | Date | Status | Takeaway |
 |---|------|------|--------|----------|
+| 49 | [Answer prefix](49_verdict_prefix_start_26Dec2026/RESULTS.md) | 12-26-2026 | Registered | Test whether a prefix elicits a usable one-letter choice from Phi. |
 | 48 | [Dialogue preferences](48_transfer_to_dialogues_start_26Dec2026/RESULTS.md) | 12-26-2026 | Registered | Test label changes, two-order margins and comparison on ties in 800 conversations. |
 | 47 | [Generated verdicts](47_generated_verdicts_start_26Dec2026/RESULTS.md) | 12-26-2026 | Registered | Compare unrestricted generation and reading first-token logits. |
 | 46 | [Held-out human votes](46_held_out_human_preference_votes_start_26Dec2026/RESULTS.md) | 12-26-2026 | Registered | Experiment 46 tests how much rating and preference disagreement persists with human judgments alone. |
