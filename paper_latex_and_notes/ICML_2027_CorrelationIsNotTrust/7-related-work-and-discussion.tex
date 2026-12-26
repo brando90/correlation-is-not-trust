@@ -5,7 +5,8 @@
 Studies of human alignment, judge bias and difficult pairs document sensitivity to position, phrasing and answer quality~\citep{wang2024fair,ye2025justice,tan2025judgebench}.
 \citet{norman2026reliability} show that reliable repetition can coexist with position bias.
 \citet{ghajari2026ruler} study which distinctions a human benchmark can resolve, and \citet{yang2026fairjudge} address inconsistent judgments across evaluation modes.
-\citet{landesberg2026scores} already documents failures of best-of-$N$ decisions despite favorable judge scores.
+\citet{landesberg2026scores} shows that pointwise scores can mask within-prompt selection errors and that pairwise comparison can recover lost accuracy.
+\citet{brocai2026difficulty} show that close pairs can dominate inconsistency metrics even when they contribute little to aggregate ranking accuracy.
 \citet{liusie2024comparative} compare absolute and pairwise assessment, including order sensitivity and cost.
 Our contribution is a matched breakdown of the errors from ties, reversals and changes of order.
 For the same model and examples, what is the cost of retaining a strict pointwise preference, and when does comparing tied answers help?

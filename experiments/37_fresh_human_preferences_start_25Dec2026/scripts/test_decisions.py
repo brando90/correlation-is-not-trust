@@ -70,3 +70,18 @@ def test_from_individual_orders():
     assert np.mean(route)-np.mean(pair)==pytest.approx(s['test_all']['excess'][0])
     for k,obs in costs.items():
         assert np.mean(obs)==pytest.approx(s['selection']['models'][k]['test']['loss'][0])
+
+
+def test_missing_cell_bounds():
+    from bounds37 import extrema
+    # A tie makes the contrast known even when both orders are missing.
+    row=dict(s1='1',s2='1',ab='',ba='',preference='-1')
+    assert extrema(row)==(0,0)
+    row.update(s1='',s2='')
+    assert extrema(row)==(-1,1)
+    row.update(s1='0',s2='2',ab='A')
+    assert extrema(row)==(.5,1)
+    row.update(ba='B')
+    assert extrema(row)==(1,1)
+    row.update(preference='1')
+    assert extrema(row)==(-1,-1)
