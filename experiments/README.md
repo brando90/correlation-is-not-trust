@@ -4,6 +4,7 @@ Newest first. Each experiment is experiments/NN_<name>/ with README.md, PREREG.m
 
 | # | Name | Date | Status | Takeaway |
 |---|------|------|--------|----------|
+| 50 | [Crossed dialogue choices](50_crossed_dialogue_choices_start_26Dec2026/RESULTS.md) | 12-26-2026 | Registered | Test residual label changes and matched two-call alternatives on a larger judge. |
 | 49 | [Answer prefix](49_verdict_prefix_start_26Dec2026/RESULTS.md) | 12-26-2026 | Measured | Prefilling a verdict reduced valid single letters from 21/400 to 0/400 for Phi. Retain every original failure. |
 | 48 | [Dialogue preferences](48_transfer_to_dialogues_start_26Dec2026/RESULTS.md) | 12-26-2026 | Measured | Across 800 dialogues, relabeling added 38.00 points of choice changes. Combining two orders cut error by 3.00 points but showed no clear gain over two expected ratings. |
 | 47 | [Generated verdicts](47_generated_verdicts_start_26Dec2026/RESULTS.md) | 12-26-2026 | Measured | With greedy generation, Qwen switched on 312/800 label exchanges. Phi had only 92 fully readable comparisons. |
