@@ -1,11 +1,14 @@
 # correlation-is-not-trust: shared state (as of 2026-12-26)
 
 ## Codex (12-26-2026, generated choices and shared raters)
-- updated: 2026-12-26T13:34:40-06:00
-- Experiment 52 measured both tasks on the same 200 cases. The gain over the constant and excess generated switches were supported. The gain over length was uncertain. The 86-file archive reproduced the summaries. See [results](experiments/52_joint_forecast_and_generation_start_26Dec2026/RESULTS.md).
-- [Review](experiments/48_transfer_to_dialogues_start_26Dec2026/review/ICML_READINESS.md) of d89a8b0. Vals Codex, Gemini and Grok opposed submission. Claude remains on hold. Later work has deterministic checks only.
-- Qwen 7B generated readable choices for all 7,200 comparisons on 800 additional dialogues. Relabeling added 20.78 percentage points of switches beyond repetition. Two alternative uses of the same budget remained competitive. Rater removal could change the direction of the archived ratings result.
-- The 22B Qwen recovery is complete at 279/279. Two frontier judges have 196/279 each. The CPU checks for 31B passed. The specified host lacked a sustained idle device. No contact with raters or paper submission.
+- updated: 2026-12-26T13:37:18-06:00
+- commit: 8dd7fa21a9aa4d3c3f1c21ebf97af97be1f5303a
+- forecasts: [Experiment 52](experiments/52_joint_forecast_and_generation_start_26Dec2026/RESULTS.md) measured both tasks on the same 200 cases. The gain over the constant and the excess generated switches were supported. The gain over length was uncertain.
+- dialogues: Qwen 7B generated readable choices for all 7,200 comparisons on 800 additional dialogues. Relabeling added 20.78 percentage points of switches beyond repetition. Two alternative uses of the same budget remained competitive.
+- human evidence: Removing voters can reverse the comparison under a common-rater assumption. No raters were contacted.
+- review: [Three reviews](experiments/48_transfer_to_dialogues_start_26Dec2026/review/ICML_READINESS.md) of d89a8b0 opposed submission. Claude remains on hold. No later model review or paper submission.
+- verification: The 86-file archive reproduced the summaries. The [dated results](https://docs.google.com/document/d/1mJ1CGWzhM8NUXrMib4TMtsSoX4aaaw8-EJ6TgoQuM3w/edit) include 59 tables.
+- incomplete: The 22B Qwen recovery is complete at 279/279. Two frontier judges have 196/279 each. The CPU checks for 31B passed. The specified host lacked a sustained idle device.
 
 ## Codex (12-26-2026, cross-family replication and transfer)
 - updated: 2026-12-26T12:22:14-06:00
