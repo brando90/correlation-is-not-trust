@@ -107,8 +107,34 @@ def test_part_b_recovery_analysis(tmp_path, monkeypatch):
     assert recovered["V_rn"]["n"] == 38 and recovered["V_rn"]["value"] == 1
     assert recovered["V_ord"]["n"] == 45 and recovered["V_ord"]["value"] == 0
     assert recovered["V_ord_minus_rep"]["value"] == -recovered["V_rep_crit"]["value"]
-    with sidecar.open("a") as f:
-        f.write(sidecar.read_text().splitlines()[1] + "\n")
+    with sidecar.open() as f:
+        extra = list(csv.DictReader(f))
+
+    def write_extra(records):
+        with sidecar.open("w") as f:
+            writer = csv.DictWriter(f, fieldnames=rows[0].keys())
+            writer.writeheader()
+            writer.writerows(records)
+
+    # All row counts and batch counts still match after these corruptions.
+    fake = [dict(r) for r in extra]
+    next(r for r in fake if r["kind"] == "RN_b")["probe_id"] = "nonexistent_rename"
+    write_extra(fake)
+    with pytest.raises(ValueError, match="unplanned"):
+        analysis.analyze_part_b("astra_codex")
+    swapped = [dict(r) for r in extra]
+    swapped[0]["slot"], swapped[1]["slot"] = swapped[1]["slot"], swapped[0]["slot"]
+    write_extra(swapped)
+    with pytest.raises(ValueError, match="unplanned"):
+        analysis.analyze_part_b("astra_codex")
+    write_extra([extra[0]])
+    assert not analysis.analyze_part_b("astra_codex")["complete"]
+    for key, value in (("task", "wrong_task"), ("kind", "RN_d"), ("item", "wrong_item"),
+                       ("level", "99"), ("batch_id", "CRIT_ORD_999")):
+        write_extra([dict(extra[0], **{key: value})])
+        with pytest.raises(ValueError, match="unplanned"):
+            analysis.analyze_part_b("astra_codex")
+    write_extra(extra + [extra[0]])
     with pytest.raises(ValueError, match="duplicate"):
         analysis.analyze_part_b("astra_codex")
 
@@ -126,3 +152,25 @@ def test_part_b_partial_verdict(monkeypatch):
     partial = {"complete": False, "V_bug": clean["V_bug"]}
     assert analysis.part_b_verdict({"a": partial, "b": clean}) == "PENDING"
     assert analysis.part_b_verdict({"a": clean, "b": clean}) == "FALSIFIED"
+
+    hit = dict(clean, V_bug={"value": 0.5, "ci_lo": 0.2, "n": 37})
+    order_hit = dict(clean, V_ord={"value": 0.3, "n": 45},
+                     V_ord_minus_rep={"value": 0.2, "ci_lo": 0.1, "n": 45})
+    double = dict(order_hit, V_bug=hit["V_bug"])
+    assert analysis.part_b_verdict({"a": clean, "b": clean, "c": hit}) == "MIXED"
+    assert analysis.part_b_verdict({"a": clean, "b": double}) == "MIXED"
+    assert analysis.part_b_verdict({"a": hit, "b": order_hit}) == "SUPPORTED"
+    assert analysis.part_b_verdict({"a": hit, "b": dict(hit, complete=False)}) == "PENDING"
+
+
+def test_part_b_existing_results(monkeypatch):
+    monkeypatch.syspath_prepend(str(EXP / "scripts"))
+    import analyze_exp22 as analysis
+
+    summary = json.loads((RES / "summary_exp22.json").read_text())
+    monkeypatch.setattr(analysis, "B", summary["B"])
+    keys = analysis.expected_part_b_keys()
+    assert len(keys) == len({(k[0], k[1]) for k in keys}) == 279
+    observed = {arm: analysis.analyze_part_b(arm) for arm, _ in analysis.MODELS}
+    assert observed == summary["part_b_unnamed_transfer"]
+    assert analysis.part_b_verdict(observed) == summary["verdicts"]["H22B_unnamed_transfer_fails"]

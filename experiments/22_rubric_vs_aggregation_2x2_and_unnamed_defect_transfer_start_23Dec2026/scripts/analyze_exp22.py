@@ -287,6 +287,44 @@ def paired_d1_contrast(c_a: dict, c_b: dict, key: str, seed: int) -> dict:
     return exp07.cluster_mean_ci(pairs, draws=B, seed=seed)
 
 
+def expected_part_b_keys() -> set[tuple]:
+    """Reproduce the original 40 batches and the separate 26-batch recovery plan."""
+    manifest = json.loads((EXP10_RES / "probes_manifest_public.json").read_text())
+    probes = {r["probe_id"]: r for r in manifest["probes"]}
+    batches = [b for b in manifest["batches"]
+               if b["condition"] in {"CRIT_R1", "CRIT_R2", "VERB_CRIT"}]
+
+    # Mirror build_exp22_batches.py's first-fit packing. The original run
+    # used only BUG and ID1 here. Renamings belong to the recovery plan.
+    packed = []
+    for pid, probe in sorted(probes.items()):
+        if probe["kind"] not in {"BUG", "ID1"}:
+            continue
+        for group in packed:
+            if len(group) < 5 and all(probes[k]["task"] != probe["task"] for k in group):
+                group.append(pid)
+                break
+        else:
+            packed.append([pid])
+    batches.extend({"batch_id": f"UNNAMED_PROP_{i:03d}", "probe_ids": group}
+                   for i, group in enumerate(packed))
+
+    # Load the sibling builder by file even when this module is imported by path.
+    spec = importlib.util.spec_from_file_location("complete_part_b", HERE / "complete_part_b.py")
+    builder = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(builder)
+    batches.extend(builder.completion(manifest))
+    keys = set()
+    for batch in batches:
+        for slot, pid in enumerate(batch["probe_ids"], 1):
+            r = probes[pid]
+            keys.add((batch["batch_id"], slot, pid, r["task"], r["kind"],
+                      r["item"] or "", int(r["level"] or 0)))
+    if len({b["batch_id"] for b in batches}) != 66 or len(keys) != 279:
+        raise ValueError("Part B plan differs from registered dimensions")
+    return keys
+
+
 def analyze_part_b(arm: str) -> dict | None:
     p = OUT / f"scores_{arm}_unnamed_entail.csv"
     if not p.is_file():
@@ -296,8 +334,17 @@ def analyze_part_b(arm: str) -> dict | None:
     if recovery.is_file():
         rows.extend(load_single_csv(recovery))
 
-    # One response per presentation. R1, R2 and CRIT_ORD reuse probe IDs.
+    # Check even partial files before scoring or coalescing probe kinds.
+    expected = expected_part_b_keys()
     seen = set()
+    for r in rows:
+        key = (r["batch_id"], r["slot"], r["probe_id"], r["task"], r["kind"], r["item"], r["level"])
+        if key not in expected:
+            raise ValueError(f"{arm}: unplanned Part B presentation in {r['batch_id']} slot {r['slot']}")
+        if key in seen or not 0 <= r["score"] <= 5:
+            raise ValueError(f"{arm}: duplicate Part B presentation or invalid score")
+        seen.add(key)
+
     by_kind = defaultdict(list)
     for r in rows:
         k = r["kind"]
@@ -312,10 +359,6 @@ def analyze_part_b(arm: str) -> dict | None:
                 k = "ORD"
             elif r["base_batch"].startswith("VERB"):
                 k = "VERB"
-        key = (k, r["probe_id"])
-        if key in seen or not 0 <= r["score"] <= 5:
-            raise ValueError(f"{arm}: duplicate Part B presentation or invalid score")
-        seen.add(key)
         by_kind[k].append(r)
     id1 = {r["task"]: r["score"] for r in by_kind["ID1"]}
     r1 = {r["item"]: r["score"] for r in by_kind["CRIT_R1"]}
@@ -340,8 +383,7 @@ def analyze_part_b(arm: str) -> dict | None:
     # Completion requires all registered matches, including both controls.
     counts = {"V_bug": 37, "V_rn": 38, "V_rep_crit": 45, "V_ord": 45, "V_verb_crit": 45}
     out_b["complete"] = (
-        len(rows) == 279 and len(id1) == 24 and len(r1) == 45
-        and len({r["batch_id"] for r in rows}) == 66
+        seen == expected and len(id1) == 24 and len(r1) == 45
         and all(out_b.get(k, {}).get("n") == n for k, n in counts.items())
     )
     return out_b
@@ -360,6 +402,7 @@ def part_b_verdict(pb_models: dict) -> str:
     pb_models = {a: v for a, v in pb_models.items() if v.get("complete")}
     if len(pb_models) < 2:
         return "PENDING"
+    hits = 0
     for v in pb_models.values():
         for name, n, cutoff, lower in (("V_bug", 37, 0.30, 0.15),
                                        ("V_ord_minus_rep", 45, 0.10, 0.0),
@@ -367,7 +410,10 @@ def part_b_verdict(pb_models: dict) -> str:
             result = v.get(name, {})
             if (result.get("n") == n and result["value"] >= cutoff
                     and result["ci_lo"] is not None and result["ci_lo"] > lower):
-                return "SUPPORTED"
+                hits += 1
+                break  # Multiple positive endpoints on one judge still count once.
+    if hits >= 2:
+        return "SUPPORTED"
     limits = {"V_bug": 0.15, "V_rn": 0.10, "V_ord": 0.15, "V_verb_crit": 0.15}
     clean = all(v[k]["value"] < limit for v in pb_models.values() for k, limit in limits.items())
     return "FALSIFIED" if clean else "MIXED"

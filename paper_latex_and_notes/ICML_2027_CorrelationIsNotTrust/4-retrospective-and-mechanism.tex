@@ -4,7 +4,7 @@
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.62\textwidth]{exp07_fig1_proper_vs_axioms.png}
-\caption{\textbf{Forecast quality and behavioral failures on Lean.} Of 56 configurations, 29 beat the training constant on held-out RPS. All 29 had a weakening or repetition failure rate of at least 20\% with a task bootstrap lower endpoint above 5\%. Configurations share tasks and model families.}
+\caption{\textbf{Forecast quality and behavioral failures on Lean.} For 29 of 56 configurations, the entire paired 95\% interval favored the judge over the constant on held-out RPS. All 29 had a weakening or repetition failure rate of at least 20\% with a task bootstrap lower endpoint above 5\%. Configurations share tasks and model families.}
 \label{fig:exp07_proper_vs_axioms}
 \end{figure*}
 
@@ -22,7 +22,7 @@ These counts describe the tested configurations. They do not estimate a failure 
 We fit an ordinal model on 30 items from ten training tasks (Exp.~07).
 The constant forecast obtained held-out RPS 0.1739 $[0.1424,0.2085]$.
 A human baseline using the remaining raters to predict a held-out rater achieved 0.1469 $[0.1254,0.1687]$.
-Twenty-nine configurations beat the training constant on RPS and 24 matched or beat the human baseline by point estimate.
+Forty-five configurations improved on the constant by point estimate and 29 by the paired interval criterion. Twenty-four matched or beat the human baseline by point estimate.
 All of them failed at least one check (Figure~\ref{fig:exp07_proper_vs_axioms}).
 For example, the Qwen3.6 configuration with rubric H2 achieved RPS 0.1275 $[0.1051,0.1521]$, yet its score changed on 50.7\% $[37.0,64.4]$ of repeats.
 Calibration can change how much such a change matters.

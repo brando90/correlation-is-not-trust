@@ -211,7 +211,7 @@ Model & Condition & RPS & CE & TVD & Spearman & $V_{\mathrm{weak}}$ & $V_{\mathr
 \bottomrule
 \end{tabular}%
 }
-\caption{\textbf{Exp~22 Part~A0 (matched $1\times$ compute):} rubric wording alone drives semantic axiom collapse and \texttt{Gate\_all} passage on both frontier judges without 3-rotation median aggregation. Full 95\% bootstrap CIs are in \texttt{summary\_exp22.json}; zero-event cells have exact two-sided 95\% CP upper bound $0.063$ (pair-level, $n=57$) or $0.176$ (task-level, $n=19$).}
+\caption{\textbf{Exp~22 Part~A0 (matched $1\times$ compute):} rubric wording alone drives semantic axiom collapse and \texttt{Gate\_all} passage on both frontier judges without 3-rotation median aggregation. With zero events the exact two-sided 95\% upper bound assuming independent pairs is 0.063 for 57 weakenings and 0.095 for 37 overconstraints. For any event per task the bound is 0.176 across 19 independent tasks.}
 \label{tab:exp22a0}
 \end{table*}
 
@@ -329,7 +329,7 @@ Section~\ref{sec:abstention} counts changes in acceptance as well as score chang
 
 \paragraph{Human rating forecasts on the same Lean items (Exp.~40).}
 We fitted separate ordinal models for each judge and their minimum on 18 items from six training tasks and compared predictions on 27 items from nine held-out tasks with five ratings each.
-With a single presentation of the original rubric, the minimum's RPS was 0.1332 versus 0.1277 for Opus (paired difference $0.0056$ $[-0.0047,0.0228]$).
+With a single presentation of the original rubric the minimum equaled Astra on 71/75 items before filtering for five ratings. Its test RPS was 0.1332 versus 0.1277 for Opus (paired difference $0.0056$ $[-0.0047,0.0228]$).
 The upper endpoint exceeds the prespecified 0.02 tolerance.
 With the entailment rubric and median of three presentations, the differences from Astra and Opus were $0.0010$ $[-0.0045,0.0071]$ and $0.0025$ $[-0.0018,0.0069]$, both within the tolerance.
 The 95\% intervals use 10,000 held-out task draws conditional on the fits.
@@ -450,14 +450,14 @@ The public release does not establish distinct annotators across tasks, distinct
 For Qwen3.5-9B Q4\_K\_M we used Ollama 0.40.8, temperature zero, thinking disabled, seed 20261225, 8,192 tokens of context, and up to 12 generated tokens.
 Each prompt contained the user request and one response for scoring (0--4) or two for comparison (A/B).
 The prompt asked for helpfulness, including accuracy, completeness, relevance and instruction following, while ignoring length and position.
-The four calls per pair were interleaved in a fixed pseudorandom order.
+The four original calls per pair were interleaved in a fixed pseudorandom order.
 The later layout test retained the two response strings in their exact displayed positions and the original A/B output schema. The initial layout displayed fields A then B. The follow-up displayed B then A.
 Across the 400 paired presentations, transitions were A to A (9), A to B (27), B to A (99) and B to B (265).
 All 400 new calls succeeded without a retry. Resampling both layouts and orders together by prompt gave $[63.25,73.75]$ percent for changing the chosen answer.
 Averaging error over all four presentations estimates the expected loss of a single uniformly randomized layout and order.
-We did not take a majority vote. With randomized labels and order, unconditional comparison incurred 44.0\% error $[41.25,46.75]$.
-All 1,056 calls succeeded without a retry.
-Test intervals use 10,000 paired prompt draws within the two strata.
+The two marginal B rates alone predict $0.91(0.73)+0.09(0.27)=0.6886$ same-letter choices under independence. The observed 0.685 does not establish persistent behavior on individual prompts. We did not take a majority vote. With randomized labels and order, unconditional comparison incurred 44.0\% error $[41.25,46.75]$.
+All 1,056 original calls succeeded without a retry.
+Test intervals use 10,000 paired prompt draws within the two strata. Separate seeds for Experiments 37 and 42 yield slightly different endpoints for reused baselines.
 
 Comparing only ties reduced expected error relative to direct comparison by 14.06 points $[9.38,18.75]$ on the 160 training-split prompts and 13.75 $[3.75,22.53]$ on the 40 validation prompts.
 On 120 strong preferences (absolute strength at least two), the reduction was 15.00 points $[9.17,20.42]$.
@@ -467,12 +467,20 @@ Choosing the longer response incurred 37.0\% error $[30.5,43.5]$.
 
 \paragraph{Selection across two learned scoring systems (Exps.~37 and 39).}
 We compared the Qwen scores with the OpenAssistant DeBERTa-v3-large-v2 reward model (Transformers 4.57.2, CPU float32).
-The latter truncated 108/528 inputs at 512 tokens.
+The latter truncated 108/528 inputs at 512 tokens, affecting 63/200 test pairs. Qwen assigned its highest score on 225/400 test responses, accounting for 80/103 ties.
 We predicted helpfulness with four ordered logistic thresholds and a shared nonnegative slope on standardized scores, penalizing the sum of squared parameters by 0.01.
 We minimized mean negative log likelihood plus the penalty using development prompts alone.
 Development RPS used four held-out folds of 16 prompts.
 Test RPS was 0.1323 for Qwen and 0.1417 for DeBERTa, versus 0.1455 for the empirical development distribution.
 The Qwen cross-entropy difference from a constant with a half-count per category was $-0.0159$ $[-0.0466,0.0145]$ nats.
+
+\paragraph{Sensitivity to the rating filter.}
+We had excluded rating four for both human responses, but the registered penalty on all four thresholds assigned that category 5.70\% mean probability for Qwen, 5.40\% for DeBERTa and 5.57\% for length, versus 0.38\% for the smoothed constant.
+In a post hoc refit on categories zero through three, cross-entropy differences from the correspondingly smoothed constant were $-0.0749$ $[-0.1079,-0.0418]$ for Qwen, $-0.0251$ $[-0.0422,-0.0083]$ for DeBERTa and $-0.0262$ $[-0.0450,-0.0082]$ for length.
+The latter two reverse sign from the registered fits ($+0.0298$ and $+0.0303$).
+Averaging RPS over three thresholds, Qwen improved on 0.1940 by 0.0193 $[0.0106,0.0280]$.
+With the original divisor of four that improvement is 0.0145 $[0.0080,0.0210]$.
+The refit retains the same development RPS winner. The selection bootstrap below uses the registered forecasts.
 
 Both pooled development Spearman correlation (0.357 vs.\ 0.136) and cross-validated RPS (0.126 vs.\ 0.138) selected Qwen.
 Direct preference error selected DeBERTa by one expected mistake (26 vs.\ 27).
@@ -480,5 +488,5 @@ That choice raised test error from 33.25\% to 46.50\% (difference 13.25 points $
 In 2,000 joint draws, we repeated selection within resampled development folds and evaluation within test strata.
 Preference error chose Qwen 818 times, Spearman 1,956 and RPS 1,954.
 The paired percentile interval for selection by preference loss minus either alternative was $[0.00,20.25]$ points.
-The distribution has a point mass at zero from identical selections.
+The distribution has a point mass at zero from identical selections. The development preference losses tied in 80 draws, resolved in favor of Qwen.
 These resamples quantify sensitivity to the choice of development set. Discrete selection near a tie can distort coverage. Two candidates cannot establish a general advantage for a selection criterion.

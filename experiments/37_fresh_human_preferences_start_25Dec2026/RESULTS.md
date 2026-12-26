@@ -1,6 +1,6 @@
 # Qwen scored answers better than it compared them (12-25-2026)
 
-**Status:** DONE. **Last updated:** 12-25-2026 23:35 CST.
+**Status:** DONE. **Last updated:** 12-26-2026 00:13 CST.
 
 Qwen3.5 9B Q4_K_M via Ollama 0.40.8 had 31.00% expected error when it compared ties, against 45.00% when it compared every pair. The registered paired difference was −14.00 percentage points [−18.25, −9.75] on 200 held-out prompts. This clears the +1 point preservation margin for this model, interface and sample. The comparison baseline had a striking preference for B. Against scores alone, the improvement was only 2.25 points [0.00, 4.50], including zero. The data support no general claim that comparing ties improves on scores alone.
 
@@ -69,6 +69,22 @@ We selected between two learned systems only. The response-length rule is a base
 | Length | 0.1417 [0.1333, 0.1501] | -0.0038 [-0.0064, -0.0012] | 1.3202 [1.2823, 1.3581] | 0.0303 [0.0127, 0.0473] |
 
 Correlation and RPS chose Qwen. Development choice error chose DeBERTa by one expected error on 64 prompts. On test data, that choice cost 13.25 additional points [5.00, 21.50] versus either alternative. This is a counterexample to assuming that selecting by the observed decision loss must help. [Experiment 39](../39_judge_selection_uncertainty_start_25Dec2026/RESULTS.md) repeats selection to show how much depends on the development sample. Qwen's RPS beats the fitted constant, while its cross-entropy interval includes zero for the difference. DeBERTa is an older reward model with a smaller input window. Generalization to a large panel remains open.
+
+## What the rating filter changes (12-26-2026)
+
+**Cross-entropy conclusions depend on how the forecast handles the excluded rating.** In a reviewer-requested sensitivity analysis we refit the models for the four possible human helpfulness ratings. The preregistered analysis above allowed all five categories, even though our filter excludes rating 4 on all 528 responses. The penalty on the unused threshold assigned 5.70%, 5.40% and 5.57% average probability to rating 4 for Qwen, DeBERTa and length. The smoothed constant put 0.38% there. The registered estimates remain correct for those particular forecasts. The apparent disadvantage for DeBERTa and length reverses under the refit.
+
+We used only the original 64 development pairs for fitting. On 200 test pairs, the four-category constant scored 0.1940 RPS and 1.2860 nats. Each row gives the paired difference from that constant with a 95% interval. Negative favors the fitted model. The first RPS column averages over three thresholds. The second divides the same sum by four to match the scale of the registered result.
+
+| Score | RPS difference, divisor 3 | RPS difference, divisor 4 | Cross-entropy difference, nats |
+|---|---|---|---|
+| Qwen | −0.0193 [−0.0280, −0.0106] | −0.0145 [−0.0210, −0.0080] | −0.0749 [−0.1079, −0.0418] |
+| DeBERTa | −0.0061 [−0.0099, −0.0024] | −0.0046 [−0.0074, −0.0018] | −0.0251 [−0.0422, −0.0083] |
+| Length | −0.0063 [−0.0106, −0.0021] | −0.0047 [−0.0079, −0.0016] | −0.0262 [−0.0450, −0.0082] |
+
+The development RPS criterion still chose Qwen. This refit changes neither the raw predictions nor policy errors. Filtering human labels did not remove ceiling effects in the judge. Qwen gave the maximum score on 225/400 held-out responses, accounting for 80/103 ties. DeBERTa truncated at least one answer on 63/200 prompts. Its error was 52.38% on these pairs and 43.80% elsewhere, a descriptive split with different prompt compositions.
+
+The [sensitivity output](results/support37.json) comes from `python3 scripts/support37.py`. A second optimizer with a different parameterization reproduced losses and intervals to within 0.000004. The original and alternative fits use the same prompt draws. The 37 and 42 analyses use different registered seeds for repeated baselines, so some interval endpoints differ slightly.
 
 ## Reproduction
 

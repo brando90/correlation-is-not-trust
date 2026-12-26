@@ -17,10 +17,10 @@
 - exp33_dcj_constructive: COMPLETE (`H33A` SUPPORTED `6/6`, `H33C` SUPPORTED `2/2`, `pytest` `1/1` PASS, `\$0.00` extra spend): `bs=1` single-item isolation drives `V_ord -> 0.000` across `6/6` families (`2` frontier + `4` direct-API `vLLM T=0`, `3,392/3,392` valid) while preserving human `RPS` (`ΔRPS <= +0.0082`); structured two-axis `DCJ-PW` gets `0–2%` Exp 27 strict inv across `4/4` open-weight and fixes `2/2` Exp 32C politeness errors on Opus (`3.8%` clean inv) vs `0/2` on Astra (`8.9%`); `DCJ-Lean` dual-gate slashes unnamed `V_bug` `67.6%->5.4%` (Opus `37/37`) & `70.3%->2.9%` (Astra `34/37`) at exact `ΔRPS=0.000`.
 - icml27_theory_and_figs: Theorem 1 (prevalence-weighted minimax separation via Le Cam / Pinsker) added to Section 3 + proof in Appendix; legacy lab headers scrubbed from `figures_anon/exp07_fig1_proper_vs_axioms.png` & `exp10_fig1_prospective_heatmap.png`.
 
-## antigravity (2026-12-25 Bulletproof Wave: Exp 25 Panel B fix, Exp 22B 3/3 Whack-a-Mole, Exp 32 6-Family Direct-API T=0 + Clean Mixed-Batch + 10/76 Adjudication)
+## antigravity (2026-12-25 Bulletproof Wave: Exp 25 Panel B fix, Exp 22B bug subset only, Exp 32 6-Family Direct-API T=0 + Clean Mixed-Batch + 10/76 Adjudication)
 - updated: 2026-12-25
 - branch: main
-- exp22b_whack_a_mole: `3/3` COMPLETE (`H22B_unnamed_transfer_fails` SUPPORTED, `pytest` PASS): under `RUBRIC_ENTAIL_GATE`, unnamed `V_bug` stays `70.3%` (`26/37`, `gpt-6-astra`), `67.6%` (`25/37`, `claude-opus-5-5`), and `73.0%` (`27/37`, `Qwen3.6-27B`).
+- Exp 22B (corrected 12-26-2026). Pending with 196/279 rows on each judge. Only the bug comparison is complete here. Specifically, under `RUBRIC_ENTAIL_GATE`, unnamed `V_bug` stays `70.3%` (`26/37`, `gpt-6-astra`), `67.6%` (`25/37`, `claude-opus-5-5`), and `73.0%` (`27/37`, `Qwen3.6-27B`).
 - exp32_clean_multifamily_adj: COMPLETE (`H32A` SUPPORTED, `H32B` SUPPORTED `3/4`, `H32C` adjudicated, `pytest` `2/2` PASS): clean mixed-batch verbatim rubric confirms `V_nat_ge=24.4%`/`36.8%`; direct-API `vLLM T=0` (`V_rep=0.000`) across 4 open-weight families confirms `3/4` beat `CONST_train` on `RPS` yet fail `V_contradict` (`42.7–54.5%`), `V_nat_ge` (`42.5–59.8%`), & `V_ord` (`22–65.5%`); `10/76` adjudication finds `5/10` confirmed `H2` human errors, `2/10` shared frontier errors, `3/10` ambiguous ties (clean audited PW inv `3.8%` Opus, `10.1%` Astra).
 
 ## antigravity (2026-12-25 Exp 31A Zero-Synthetic-Mutation Natural HelpSteer2 Pairs `2/2` Frontier + ICML-27 dual PDFs)

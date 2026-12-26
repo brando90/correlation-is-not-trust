@@ -3,11 +3,11 @@
 
 \paragraph{Six-check criterion.}
 The Lean acceptance rule requires all six failure rates to be strictly below their thresholds.
-The thresholds are 0.10 for reordering a multiset of statements, 0.15 for weakening, 0.10 for vacuity, 0.25 for overconstraint, 0.10 for formatting and 0.25 for identical-prompt repetition.
-The executable bug test is separate.
+The thresholds are 0.10 for theorem deletion, 0.15 for weakening, 0.10 for vacuity, 0.25 for overconstraint, 0.10 for formatting and 0.25 for identical-prompt repetition.
+For theorem deletion we count a failure when the shortened specification scores at least as high as the intact reference. In the first rotation of the entailment rubric (Exp.~14), each frontier judge gave 71 lower scores, five ties and no strict increases on 76 deletions across 24 tasks. The executable bug test is separate.
 The retrospective screen in Section~\ref{sec:retrospective} instead asks whether a failure rate reaches 0.20 with a task interval lower endpoint above 0.05.
 
-Table~\ref{tab:master_ledger} records the first ten experiments. The later studies include both registered measurements and exploratory reanalyses. The main text and Appendix~\ref{app:exp20} through Appendix~\ref{app:exp25_28} report their denominators and sources of uncertainty.
+The supplementary archives \texttt{matched\_replay.zip} and \texttt{fresh\_replay.zip} reproduce numerical comparisons from saved outputs. They exclude private human ratings, so they cannot repeat the private Lean calibration fits. Table~\ref{tab:master_ledger} records the first ten experiments. The later studies include both registered measurements and exploratory reanalyses. The main text and Appendix~\ref{app:exp20} through Appendix~\ref{app:exp25_28} report their denominators and sources of uncertainty.
 
 \begin{table*}[t]
 \centering

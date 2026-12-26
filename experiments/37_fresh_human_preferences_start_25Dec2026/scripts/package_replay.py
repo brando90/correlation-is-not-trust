@@ -10,7 +10,7 @@ GLOBS={
     '13':['results/scores_astra_codex_dices.csv','results/scores_opus55_claude_dices.csv'],
     '27':['results/scores_astra_codex_exp27.csv','results/scores_opus55_claude_exp27.csv'],
     '31':['results/choices_astra_codex_exp31a_pw.csv','results/choices_opus55_claude_exp31a_pw.csv'],
-    '37':['scripts/analyze37.py','scripts/test_decisions.py','scripts/bounds37.py',
+    '37':['scripts/analyze37.py','scripts/test_decisions.py','scripts/bounds37.py','scripts/support37.py','scripts/test_support37.py',
           'results/panel.csv','results/execution.json'],
     '38':['results/check.json','scripts/test_check.py'],
     '39':['scripts/select39.py','scripts/test_select39.py'],
@@ -25,7 +25,7 @@ directory run `bash replay.sh`. No network or inference is needed after setup.
 The joint selection bootstrap refits 16,000 ordinal models and can take minutes.
 
 * 37 recomputes preference losses, paired uncertainty, ordinal fits and judge
-  selection from the numerical panel. The primary denominator is 200.
+  selection from the numerical panel and checks a four-rating refit. The primary denominator is 200.
 * 38 checks the orientation and choice cost of the 87 historical cases
   against the saved human label join. The raw-source test is excluded.
 * 39 refits the ordinal forecasts within each of 2,000 development samples
@@ -60,6 +60,7 @@ for line in Path('SHA256SUMS').read_text().splitlines():
 VERIFY
 python3 37_study/scripts/analyze37.py
 python3 37_study/scripts/bounds37.py
+python3 37_study/scripts/support37.py
 python3 41_study/scripts/abstain.py
 python3 42_study/scripts/layout42.py
 python3 -m pytest -q 37_study/scripts 38_study/scripts 41_study/scripts 42_study/scripts -k 'not independent_join'

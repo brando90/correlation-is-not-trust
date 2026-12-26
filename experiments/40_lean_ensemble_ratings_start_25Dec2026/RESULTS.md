@@ -16,6 +16,8 @@ The following estimates use 10,000 paired bootstrap draws of held-out tasks. Int
 
 ## One presentation with the original rubric
 
+As of 12-26-2026, on the 75 training and evaluation items before filtering for five ratings, the minimum equals Astra on 71/75. This small difference limits what the test can reveal about combining judges.
+
 Primary test with five ratings. Calibration used 90 ratings on 18 items from 6 tasks. Evaluation used 135 ratings on 27 items from 9 tasks.
 
 | Score source | RPS [95% interval] | Difference vs Astra | Difference vs Opus |

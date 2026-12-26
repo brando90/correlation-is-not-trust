@@ -1,3 +1,3 @@
-# Distinguishing label preference from position preference (12-25-2026)
+# Changing the labels with response positions fixed (12-26-2026)
 
-The preference failure in Experiment 37 can arise from the answer label, from its position, or from both. This [test](PREREG.md) swaps A and B without moving the text that people rated. [Results](RESULTS.md).
+The [registered comparison](PREREG.md) swaps A and B without moving either answer. Both the instruction and the allowed outputs still name B last. A judge that always chooses the last named letter would satisfy the directional criterion. The two runs also took place at different times. [Results](RESULTS.md).

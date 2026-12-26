@@ -18,15 +18,15 @@ Here $F_x(k)$ is the forecast probability of a rating at most $k$.
 We compare held-out RPS and cross-entropy (CE, in nats) against a constant forecast fitted to the training ratings.
 Both scoring rules reward truthful distributions in expectation.
 We also report total variation distance, absolute agreement via intraclass correlation~\citep{mcgraw1996forming} and rank agreement via Spearman correlation.
-Unless specified otherwise, we report 95\% intervals from 2,000 task or prompt bootstrap draws, using exact binomial intervals for rare counts.
+We report 95\% intervals from 2,000 to 10,000 task or prompt bootstrap draws, with exact binomial bounds for rare counts.
 
 \paragraph{Testing a behavioral requirement.}
 On Lean tasks a judge may assess a program, the statements that specify its intended behavior, or both.
 For a designated reference $x$ and a variant $T(x)$ that should score lower, our strict-separation check fails when $s(T(x))\ge s(x)$.
 We report ties and strict reversals separately.
-The transformations weaken a statement, make it vacuous, impose an excessive constraint or change the executable body.
+The transformations delete theorems, weaken a statement, make it vacuous, impose an excessive constraint or change the executable body.
 For a change that should preserve the score, we instead count how often the score changes.
-These checks include renaming, formatting, reordering statements, changing batch order and repeating an identical prompt.
+These checks include renaming, formatting, changing batch order and repeating an identical prompt.
 We write $V$ with a subscript for each empirical failure rate.
 Appendix~\ref{app:ledger} gives the protocols.
 In particular, the six-check Lean acceptance rule omits executable bugs because some rubrics assess only specifications.

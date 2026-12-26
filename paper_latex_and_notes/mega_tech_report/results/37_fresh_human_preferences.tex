@@ -11,4 +11,6 @@ Retaining strict scores preserved 15 errors and avoided 43 expected comparison e
 The improvement over direct comparison was 14 points \([9.75,18.25]\) but only 2.25 \([0,4.50]\) over scores alone.
 Using a single uniformly random order costs 503 calls for tie resolution from scratch compared to 200 for direct comparison and 400 for scoring.
 
+As of 12-26-2026. The registered calibration allowed rating four despite a sampling rule excluding it. Refitting on ratings zero through three changes the cross-entropy comparison. Qwen, DeBERTa and length improve on the constant by 0.0749 \([0.0418,0.1079]\), 0.0251 \([0.0083,0.0422]\) and 0.0262 \([0.0082,0.0450]\) nats. The last two differences reverse sign. The selected RPS winner remains Qwen.
+
 See the \href{https://github.com/brando90/correlation-is-not-trust/blob/main/experiments/37_fresh_human_preferences_start_25Dec2026/RESULTS.md}{results and design} and \href{https://docs.google.com/document/d/1mJ1CGWzhM8NUXrMib4TMtsSoX4aaaw8-EJ6TgoQuM3w/edit}{companion tables}.

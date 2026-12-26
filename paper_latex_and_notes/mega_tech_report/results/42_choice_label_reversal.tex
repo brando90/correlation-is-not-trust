@@ -2,11 +2,11 @@
 %% result-date: 12-25-2026
 %% result-time: 23:58
 %% experiment: 42_choice_label_reversal_start_25Dec2026
-%% headline: Changing only the labels changed 274 of 400 decisions. B was still chosen 73 percent of the time in first position.
+%% headline: Answers differed on 274 of 400 presentations across two layouts. B was still chosen 73 percent of the time in first position.
 
 For Qwen3.5 9B Q4\_K\_M via Ollama, presenting B first instead of second reduced its share of choices from 364/400 to 292/400. The reduction was 18.0 points \([13.5,22.5]\), resampling 200 prompts with both orders and layouts together.
 The same letter won on 274 presentations, changing the chosen response with no change to the answer texts or their positions.
-The layouts were collected at different times, limiting causal interpretation.
+The layouts were collected at different times. Both the instruction and output schema always named B last.
 Randomizing order and layout gave 30.38 percent expected error when comparing ties versus 29.00 percent when choosing the longer tied answer without another call. The difference of 1.38 points \([-3.88,6.75]\) was inconclusive.
 
 See the \href{https://github.com/brando90/correlation-is-not-trust/blob/main/experiments/42_choice_label_reversal_start_25Dec2026/RESULTS.md}{results and design} and \href{https://docs.google.com/document/d/1mJ1CGWzhM8NUXrMib4TMtsSoX4aaaw8-EJ6TgoQuM3w/edit}{companion tables}.

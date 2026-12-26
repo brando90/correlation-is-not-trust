@@ -8,7 +8,7 @@
 \toprule
 Domain & What the ratings show & What the decision audit adds \\
 \midrule
-Lean~4 & 29 retrospective configurations beat a constant on RPS. & All 29 failed at least one check. Ties with the reference explain much of the loss. \\
+Lean~4 & 29 configurations beat constant RPS by the interval criterion. & All 29 failed at least one check. Ties with the reference explain much of the loss. \\
 \textsc{DICES-350} & Four of five judges beat the constant. & Greedy Qwen3.6 changed scores more under order reversal than on repetition. \\
 \textsc{HelpSteer2} & Both frontier judges beat a training constant. & On natural pairs, Opus tied or reversed 19 of 78 and Astra 32 of 87 in mixed batches. \\
 \textsc{RewardBench} & No human rating distribution was fitted here. & On 447 math pairs, Astra and Opus chose the wrong answer in both orders on zero and two pairs respectively. \\
@@ -77,7 +77,7 @@ The excess error from comparing only ties instead of always comparing is exactly
 \]
 The rule keeps every wrong strict score preference.
 It helps only when those errors cost less than the comparison errors avoided on the same pairs.
-All contrasts below pair observations by task or prompt, and use 10,000 paired bootstrap draws (95\% percentile intervals).
+Unless indicated, policy contrasts use 10,000 paired task or prompt draws (95\% percentile intervals). Reselection uses 2,000 joint draws.
 
 \paragraph{An implementation check can resolve ties.}
 Experiment~33 separated a score predicting human ratings from a verification decision.
@@ -200,7 +200,7 @@ Was the judge choosing B or the last answer?
 We subsequently registered a test that changes only the JSON field names, keeping each answer in place and the choice instruction unchanged (Exp.~42).
 When B appeared first, the judge still chose it on 292/400 presentations (73.0\% $[68.3,77.5]$), down 18.0 points $[13.5,22.5]$.
 On 274/400 presentations the judge kept the same letter and therefore chose the other answer.
-These results implicate the response format. They do not isolate a particular token or decoding mechanism.
+The instruction and allowed outputs both still listed B last. Choosing the last named letter would favor B in either layout.
 
 Averaging both layouts and orders, comparing ties reduced error by 2.88 points $[0.75,5.00]$ against random tie breaking.
 But simply taking the longer answer on ties gave 29.0\% error versus 30.38\% for comparison (comparison minus length, 1.38 points $[-3.88,6.75]$).

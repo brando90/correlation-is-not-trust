@@ -18,7 +18,7 @@ In [Experiment 37](../37_fresh_human_preferences_start_25Dec2026/RESULTS.md), se
 | Lowest ranked probability score | Qwen | 33.25% | 1,954/2,000 | 33.51% [29.00%, 39.25%] |
 | Lowest decision loss | DeBERTa | 46.50% | 818/2,000 | 41.10% [29.75%, 52.50%] |
 
-The direct and Spearman selectors chose different judges in 1,144/2,000 draws. Direct selection had higher error in 1,141 draws, lower error in three and equal error in 856. Against RPS, the corresponding counts were 1,142 higher, six lower and 852 equal. The mean paired penalties were 7.59 points for both comparisons. The point mass at zero comes from shared winners. These frequencies describe resampling and are not posterior probabilities of a better rule.
+The direct and Spearman selectors chose different judges in 1,144/2,000 draws. Direct selection had higher error in 1,141 draws, lower error in three and equal error in 856. Against RPS, the corresponding counts were 1,142 higher, six lower and 852 equal. The mean paired penalties were 7.59 points for both comparisons. The point mass at zero comes from shared winners. In 80/2,000 draws the two candidates tied on development preference loss. Array order resolved these ties in favor of Qwen (verified 12-26-2026). These frequencies describe resampling and are not posterior probabilities of a better rule.
 
 Each development sample kept repeated prompts in their original fold. Test data played no role in choosing the judge. Bootstrap uncertainty is conditional on the two candidates, the fold assignment and the source mixture. Discrete selection close to a tie makes nominal interval coverage uncertain. Neither broad superiority of a forecast criterion nor a benefit of direct selection follows from these two models.
 
