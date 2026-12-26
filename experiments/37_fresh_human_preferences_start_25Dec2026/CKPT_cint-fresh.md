@@ -1,6 +1,6 @@
 # Fresh decisions (12-25-2026)
 Created: 12-25-2026 21:42 CST
-Last updated: 12-25-2026 21:42 CST
+Last updated: 12-25-2026 21:48 CST
 
 ## Goal
 Test fresh human preferences and held-out judge selection without a supplied answer. Existing pairs have already informed the policy.
@@ -16,3 +16,5 @@ Run scripts/collect.py with the verified off-repository data directory. Resume u
 None for this run.
 ## Log
 12-25-2026 21:42 CST -- Manifest prepared before scoring.
+12-25-2026 21:44 CST -- be8c324 verified on origin/main. cint37-local on the Apple GPU, 5.0 GB reported by Ollama, 8,192 context, model digest matched. Local model calls only.
+12-25-2026 21:47 CST -- CPU loading restarted without outcome access. Transformers 4.57.2 attempted attribute access on a JSON dict. Direct DebertaV2TokenizerFast uses the same files. No model, label, budget or method changes. Off-repository logs in /tmp/cint-fresh.gkSBp9, one writer per score file.

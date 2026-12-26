@@ -1,5 +1,7 @@
 # Correlation Is Not Trust: LLM Judges That Match Human Ratings Still Fail Axiomatic Properties (as of 12-25-2026)
 
+[Experiment 38](experiments/38_independent_preference_check_start_25Dec2026/README.md) checks whether separate human preferences agree with the two frontier judges on the ten earlier disputed responses and the ten planned controls (12-25-2026).
+
 [Experiment 37](experiments/37_fresh_human_preferences_start_25Dec2026/README.md) tests whether ratings lead to good choices on two imperfect natural answers, scored against separate human preferences (12-25-2026).
 
 **As of 12-25-2026, hold ICML submission.** A strong human-rating forecast can coexist with a bad decision. In [Experiment 34](experiments/34_matched_decision_loss_and_judge_selection_start_25Dec2026/RESULTS.md), keeping strict scores instead of comparing every natural response pair increased GPT-6 Astra's error by 4.02 percentage points [0.57, 8.05] on 87 prompts. [Experiment 35](experiments/35_tie_breaking_transfer_on_lean_start_25Dec2026/RESULTS.md) found lower loss from breaking ties on Lean, where an exact match to the supplied reference would solve all 169 pairs. These are retrospective tests. See the [review record](experiments/35_tie_breaking_transfer_on_lean_start_25Dec2026/review/ICML_READINESS.md), [dated Google Doc](https://docs.google.com/document/d/1mJ1CGWzhM8NUXrMib4TMtsSoX4aaaw8-EJ6TgoQuM3w/edit) and [offline score replay](paper_latex_and_notes/ICML_2027_CorrelationIsNotTrust/matched_replay.zip).

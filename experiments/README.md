@@ -4,6 +4,7 @@ Newest first. Each experiment is experiments/NN_<name>/ with README.md, PREREG.m
 
 | # | Name | Date | Status | Takeaway |
 |---|------|------|--------|----------|
+| 38 | [Independent preference check](38_independent_preference_check_start_25Dec2026/RESULTS.md) | 12-25-2026 | Registered | Revisit ten disputed pairs with the original control IDs and previously unused preference annotations. |
 | 37 | [Fresh human preferences](37_fresh_human_preferences_start_25Dec2026/RESULTS.md) | 12-25-2026 | Registered | 64 development and 200 fresh test prompts. |
 | 36 | [Comparisons without a gold file](36_comparisons_without_a_gold_file_start_25Dec2026/RESULTS.md) | 12-25-2026 | Measured | Lower error with tie-only comparison on 50 edited pairs. Inconclusive on 87 natural pairs. |
 | 35 | [35_tie_breaking_transfer_on_lean_start_25Dec2026](35_tie_breaking_transfer_on_lean_start_25Dec2026/RESULTS.md) | 12-25-2026 | Retrospective | Tie breaking reduces error on Lean relative to random tie breaking. Reference matching alone solves 169/169 pairs. |
