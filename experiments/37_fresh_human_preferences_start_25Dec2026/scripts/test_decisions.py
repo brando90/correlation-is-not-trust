@@ -85,3 +85,39 @@ def test_missing_cell_bounds():
     assert extrema(row)==(1,1)
     row.update(preference='1')
     assert extrema(row)==(-1,-1)
+
+
+@pytest.mark.skipif(not (OUT/'summary.json').exists(),reason='primary study still collecting')
+def test_stratified_interval_and_individual_votes():
+    # Score against explicit preference winners, then sum errors over actual voters.
+    summary=json.loads((OUT/'summary.json').read_text())
+    with (OUT/'panel.csv').open(newline='') as f:
+        rows=[r for r in csv.DictReader(f) if r['fold']!='dev']
+    diffs=[]
+    voter_diffs=[]
+    for row in rows:
+        p1,p2=int(row['s1']),int(row['s2'])
+        direct=(int(row['ab']=='B')+int(row['ba']=='A'))/2
+        routed=(int(p2>p1) if p2!=p1 else direct)
+        majority=int(int(row['preference'])>0)
+        diffs.append(abs(routed-majority)-abs(direct-majority))
+        votes=[0]*int(row['votes_1'])+[1]*int(row['votes_2'])+[None]*int(row['votes_tie'])
+        voter_diffs.append(np.mean([0 if v is None else abs(v-routed)-abs(v-direct) for v in votes]))
+    # An independent construction retains the registered sample and mixture size
+    # of each stratum and uses the same deterministic sequence of multinomials.
+    rng=np.random.default_rng(20261225)
+    paired=np.zeros((10000,2))
+    values=np.column_stack([diffs,voter_diffs])
+    for name,n in [('test',160),('validation',40)]:
+        sub=values[[r['fold']==name for r in rows]]
+        assert len(sub)==n
+        for i in range(10000):
+            mult=rng.multinomial(n,[1/n]*n)
+            paired[i]+=mult@sub/200
+    for j,name in enumerate(['test_all','votes']):
+        estimate,lo,hi=summary[name]['excess']
+        np.testing.assert_allclose([estimate,lo,hi],
+                  [values[:,j].mean(),*np.percentile(paired[:,j],[2.5,97.5])],atol=1e-12)
+    # The decision criterion uses strict bounds at the registered margin.
+    _,lo,hi=summary['test_all']['excess']
+    assert summary['verdict']==('harm' if lo>.01 else 'preservation' if hi<.01 else 'inconclusive')

@@ -1,6 +1,6 @@
 # Reproduction checks (12-25-2026)
 
-As of 12-25-2026 22:41 CST. 202 distinct tests passed across the two machines. One prediction-dependent test awaits collection. We counted a test only once even if it ran on multiple revisions or both machines. These checks assess the computations and saved files. They cannot validate a judgment or substitute for independent scientific review.
+As of 12-25-2026 22:41 CST. 202 distinct tests passed across the two machines. One prediction-dependent test awaits collection. Two further outcome checks were added at 23:07 CST for vote-level uncertainty and reselection. We counted a test only once even if it ran on multiple revisions or both machines. These checks assess the computations and saved files. They cannot validate a judgment or substitute for independent scientific review.
 
 ## Test accounting
 

@@ -1,6 +1,6 @@
 # Fresh decisions (12-25-2026)
 Created: 12-25-2026 21:42 CST
-Last updated: 12-25-2026 22:41 CST
+Last updated: 12-25-2026 23:07 CST
 
 ## Goal
 Test fresh human preferences and held-out judge selection without a supplied answer. Existing pairs have already informed the policy.
@@ -21,3 +21,4 @@ None for this run.
 12-25-2026 22:04 CST -- 80 Ollama journal entries and 348 CPU scores. The first 75 calls took about 19 minutes, longer than planned. Prospective contingency recorded before outcome access.
 12-25-2026 22:21 CST -- CPU arm complete 528/528, exit 0. Qwen 137/1056 entries. Neither journal has been opened for outcome analysis.
 12-25-2026 22:41 CST -- 375 of 1,056 Ollama cells complete, zero failed attempts. All eight host-dependent reproduction tests passed on skampere1.
+12-25-2026 23:07 CST -- 670/1056 valid scores and preferences with no failed attempts. Original time window still active. Predictions remain unopened.
