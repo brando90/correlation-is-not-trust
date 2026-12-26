@@ -1,7 +1,10 @@
 \begin{abstract}
 Can a judge that predicts human ratings also choose between answers reliably?
 In Lean, 29 of 56 configurations beat a constant rating forecast by our interval criterion. Of these, 17 frequently tied weaker statements with their references. The other 12 crossed only the threshold for variation across individual calls.
-On 200 response pairs, Qwen2.5 3B and Phi 3.5 Mini beat a constant forecast yet changed winners on 317 and 498 of 800 label exchanges, respectively, versus zero of 200 repeats each. We read the logits for A and B. Phi rarely generated a readable verdict.
-On 800 fresh dialogues, Qwen2.5 7B generated readable choices throughout. Exchanging labels changed the winner 20.78 percentage points more often than repetition. Combining both presentation orders reduced preference error from 32.67\% to 30.38\%, with no clear advantage over two separate ratings or resolving split votes by length.
+On 200 response pairs, Qwen2.5 7B beat a constant helpfulness forecast, though its advantage over a length baseline was uncertain.
+With the same answers in the same positions, exchanging their labels changed its generated choice 223 times in 800 comparisons, versus once in 200 identical repeats.
+Even on 63 pairs with unanimous votes and a large rating gap, 65 of 252 exchanges changed the winner.
+On 800 dialogues from another source, label exchanges produced 20.78 percentage points more switches than repeats.
+Combining opposite presentation orders reduced preference error from 32.67\% to 30.38\%, with no clear advantage over two separate ratings or resolving split votes by length.
 Evaluation should specify the readout, decision rule and call budget.
 \end{abstract}

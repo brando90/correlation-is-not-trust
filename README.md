@@ -4,7 +4,7 @@
 
 On 800 Helpful Base dialogues, Qwen2.5 7B changed its generated choice on 681/3,200 label exchanges and 4/800 identical repeats. The excess was 20.78 percentage points [18.34, 23.22]. The two-order margin reduced error by 3.00 points [1.44, 4.58] on a separate dialogue test but required two calls. Its error was similar to that of using two expected ratings.
 
-[Experiment 52](experiments/52_joint_forecast_and_generation_start_26Dec2026/PREREG.md) tests whether one judge beats both constant and response-length forecasts while changing its generated choice on the same prompts (12-26-2026).
+[Experiment 52](experiments/52_joint_forecast_and_generation_start_26Dec2026/RESULTS.md) · On the same 200 HelpSteer2 prompts, Qwen 7B beat the constant and changed its generated choice on 223/800 label exchanges versus 1/200 repeats. The improvement over a length-only rating forecast remains uncertain (12-26-2026).
 
 [Experiment 22B recovery](experiments/22_rubric_vs_aggregation_2x2_and_unnamed_defect_transfer_start_23Dec2026/RECOVERY_22B_QWEN.md) completed Qwen3.6-27B on all 279 Lean probes. Scores changed on 3/38 renamings and 26/45 reversals. The other two judges remain incomplete (12-26-2026).
 

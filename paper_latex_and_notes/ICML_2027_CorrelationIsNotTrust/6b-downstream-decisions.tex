@@ -225,6 +225,9 @@ Only Qwen and Phi also beat the constant rating forecast by the simultaneous int
 The modal scores tied on 95, 182 and 194 of 200 pairs, respectively. Phi gave 379 of 400 responses a three.
 With greedy generation, Qwen switched on 312/800 exchanges but Phi returned a readable letter on only 251/1,600 calls (Exp.~47).
 
+On the same 200 prompts, Qwen2.5~7B generated readable choices throughout (Exp.~52). Its rating forecast beat the constant but showed no clear gain over a length baseline with simultaneous intervals.
+Relabeling changed 223/800 choices versus 1/200 repeats. On 63 pairs with unanimous votes for an answer rated at least two points higher, it still changed 65/252 choices (exploratory, Figure~\ref{fig:matched_generation}).
+
 \paragraph{What does an extra comparison buy?}
 On those prompts, comparing score ties showed no clear advantage over taking the longer answer on ties in any of the three judges.
 On a different set of 86 high-contrast pairs, the four-judge mean improved over length. The gain over allocating comparisons uniformly was uncertain (5.84 points $[-3.12,14.79]$, Exp.~45).
@@ -245,15 +248,14 @@ See Figure~\ref{fig:remove} and Appendix~\ref{app:readout}.
 \paragraph{Transfer to another preference source.}
 We tested the same three smaller judges on 800 dialogues from Helpful Base (Exp.~48).
 Switches after relabeling exceeded identical repeats by 38.00 points $[35.63,40.46]$, averaging the judges equally.
-When the judge reads the same answers in opposite orders, we can orient both logit differences toward one answer and use the sign of their sum.
-We chose this rule after observing the earlier 200 pairs and registered it before collecting the dialogue predictions.
+We summed the logit differences from opposite orders after orienting both toward the same answer. We chose this rule on the earlier pairs and registered it before collecting dialogue predictions.
 Its error was 36.08\% versus 39.08\% for one random order, a gain of 3.00 points $[1.44,4.58]$.
 Two ratings compared by the expected digit gave 35.58\% error at the same call count and with fewer input tokens. Keeping unanimous decisions and taking the longer reply on a split gave 35.65\% post hoc.
 Comparing ties gained $-0.17$ points $[-2.88,2.52]$ over the longer-answer rule on ties.
 The three intervals are simultaneous across registered contrasts.
-Combining orders still left 293/1,200 opposite choices under relabeling in Experiment~44. Experiment~48 lacks the fourth layout needed to repeat that check.
+After combining orders, 293/1,200 choices still reversed under relabeling in Experiment~44. Experiment~48 lacks one required layout.
 
-\paragraph{Does the effect survive free generation?}
+\paragraph{Do generated choices also switch on dialogues?}
 On the next 800 dialogues, Qwen2.5~7B generated a readable letter on all 7,200 comparisons (Exp.~50).
 Changing only the labels switched winners 681/3,200 times versus 4/800 repeats, an excess of 20.78 points $[18.34,23.22]$.
 Combining orders left 131/1,600 opposite choices and 18 indeterminate cases. Its 30.38\% error showed no clear advantage over two expected ratings (31.38\%) or using length on split votes (29.52\%). Appendix~\ref{app:readout} gives all simultaneous intervals.

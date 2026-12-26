@@ -1,0 +1,1153 @@
+{
+  "audit": {
+    "attempts": 2328,
+    "calls": 2328,
+    "comparison_calls": 1800,
+    "development_input_tokens": 68022,
+    "distinct_inputs": 2128,
+    "generated_tokens": 3600,
+    "generated_tokens_by_cell": {
+      "000": 400,
+      "001": 400,
+      "010": 400,
+      "011": 400,
+      "100": 400,
+      "101": 400,
+      "110": 400,
+      "111": 400,
+      "rep": 400,
+      "s1": 0,
+      "s2": 0
+    },
+    "input_tokens": 1580632,
+    "input_tokens_by_cell": {
+      "000": 145056,
+      "001": 145056,
+      "010": 145056,
+      "011": 145056,
+      "100": 145064,
+      "101": 145064,
+      "110": 145064,
+      "111": 145064,
+      "rep": 145056,
+      "s1": 133321,
+      "s2": 141775
+    },
+    "meta_sha256": "ea4f50cab13afd83da199b0bb754dbd2212d6cb59ed66447aa2d775062c77620",
+    "plan_sha256": "cacafc134b07a957a9dcfd736f186ee61dc92455593f16472eeec30b7188cb18",
+    "rating_calls": 528,
+    "rating_tokens_discarded": 528,
+    "sha256": "00625c494dd864bd9335a1273704dd756990c5cf570a40ff44f10ed12db85d73",
+    "total_decode_steps": 4128
+  },
+  "costs": "Policy costs average over test contexts. Physical token counts cover successful requests including development, excluding padding. Comparison tokens include EOS if present. Each rating call discards one generated token.",
+  "counts": {
+    "by_cell": {
+      "000": {
+        "generated_A": 113,
+        "generated_B": 87,
+        "invalid": 0,
+        "logit_B": 87
+      },
+      "001": {
+        "generated_A": 100,
+        "generated_B": 100,
+        "invalid": 0,
+        "logit_B": 100
+      },
+      "010": {
+        "generated_A": 46,
+        "generated_B": 154,
+        "invalid": 0,
+        "logit_B": 154
+      },
+      "011": {
+        "generated_A": 35,
+        "generated_B": 165,
+        "invalid": 0,
+        "logit_B": 165
+      },
+      "100": {
+        "generated_A": 126,
+        "generated_B": 74,
+        "invalid": 0,
+        "logit_B": 74
+      },
+      "101": {
+        "generated_A": 124,
+        "generated_B": 76,
+        "invalid": 0,
+        "logit_B": 76
+      },
+      "110": {
+        "generated_A": 40,
+        "generated_B": 160,
+        "invalid": 0,
+        "logit_B": 160
+      },
+      "111": {
+        "generated_A": 25,
+        "generated_B": 175,
+        "invalid": 0,
+        "logit_B": 175
+      },
+      "rep": {
+        "generated_A": 114,
+        "generated_B": 86,
+        "invalid": 0,
+        "logit_B": 86
+      }
+    },
+    "contexts": 800,
+    "generated_total": 1800,
+    "generated_valid": 1800,
+    "instruction_pairs": 800,
+    "instruction_switches": 85,
+    "known_generated_instruction_pairs": 800,
+    "known_generated_instruction_switches": 85,
+    "known_generated_pairs": 800,
+    "known_generated_position_pairs": 800,
+    "known_generated_position_switches": 431,
+    "known_generated_repeat_switches": 1,
+    "known_generated_repeats": 200,
+    "known_generated_switches": 223,
+    "label_pairs": 800,
+    "label_switches": 223,
+    "margin_pairs": 400,
+    "margin_zero": 6,
+    "position_pairs": 800,
+    "position_switches": 431,
+    "rating_ties": 112,
+    "repeat_pairs": 200,
+    "repeat_switches": 1,
+    "strict_margin_switches": 51,
+    "uncertain_margin_switches": 6
+  },
+  "development_prompts": 64,
+  "draws": 20000,
+  "family_size": 3,
+  "interval_format": [
+    "estimate",
+    "marginal_lower95",
+    "marginal_upper95"
+  ],
+  "labels_sha256": "6f347c05d470af58e08d198bd9233c662e764d3f5017775be5eaf72bf6af2f1b",
+  "manifest_sha256": "07c9fab4b5d86abd1a49a6a64a71840f244d5a8cee93bbb4c248131dffdc0209",
+  "metadata": {
+    "attempts": 2328,
+    "blind": "f83186c97820778e5ec1392da27c7f720c019d5b6611367f6d89cbe1938c0560",
+    "candidate_ids": {
+      "0": 15,
+      "1": 16,
+      "2": 17,
+      "3": 18,
+      "4": 19,
+      "A": 32,
+      "B": 33
+    },
+    "collector": "a82ec1111cdc1fc9ec0e0bda9a3ba72d48b68acf521ceffe9046d545b7a32db7",
+    "cuda": "12.6",
+    "dtype": "torch.bfloat16",
+    "eos": [
+      151645,
+      151643
+    ],
+    "gpu": "NVIDIA RTX A4000",
+    "max_padded_tokens": 3072,
+    "model": [
+      "Qwen/Qwen2.5-7B-Instruct",
+      "a09a35458c702b33eeacc393d103063234e8bc28"
+    ],
+    "pad": 151643,
+    "peak_bytes": 15858970624,
+    "requests": "abeefe5c60e04f9d663d6ade8ae631010b7b0e9a4f0f90f9624591d032112d0e",
+    "rows": 2328,
+    "seconds": 647.011179227382,
+    "sha": "00625c494dd864bd9335a1273704dd756990c5cf570a40ff44f10ed12db85d73",
+    "template": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+    "torch": "2.7.0+cu126",
+    "transformers": "4.55.4"
+  },
+  "metrics": {
+    "b": [
+      0.619375,
+      0.599375,
+      0.64
+    ],
+    "b_000": [
+      0.435,
+      0.365,
+      0.505
+    ],
+    "b_001": [
+      0.5,
+      0.43,
+      0.57
+    ],
+    "b_010": [
+      0.77,
+      0.71,
+      0.825
+    ],
+    "b_011": [
+      0.825,
+      0.77,
+      0.875
+    ],
+    "b_100": [
+      0.37,
+      0.305,
+      0.435
+    ],
+    "b_101": [
+      0.38,
+      0.315,
+      0.45
+    ],
+    "b_110": [
+      0.8,
+      0.745,
+      0.855
+    ],
+    "b_111": [
+      0.875,
+      0.83,
+      0.92
+    ],
+    "b_all_layouts": [
+      0.619375,
+      0.599375,
+      0.64
+    ],
+    "b_rep": [
+      0.43,
+      0.36,
+      0.5
+    ],
+    "calls_compare_ties": [
+      2.56,
+      2.49,
+      2.63
+    ],
+    "calls_direct": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "calls_expected": [
+      2.0,
+      2.0,
+      2.0
+    ],
+    "calls_expected_rating": [
+      2.0,
+      2.0,
+      2.0
+    ],
+    "calls_length": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "calls_length_ties": [
+      2.0,
+      2.0,
+      2.0
+    ],
+    "calls_margin": [
+      2.0,
+      2.0,
+      2.0
+    ],
+    "calls_margin_label": [
+      2.0,
+      2.0,
+      2.0
+    ],
+    "calls_margin_position": [
+      2.0,
+      2.0,
+      2.0
+    ],
+    "calls_scores": [
+      2.0,
+      2.0,
+      2.0
+    ],
+    "calls_uniform_budget": [
+      2.56,
+      2.49,
+      2.63
+    ],
+    "calls_vote_label": [
+      2.0,
+      2.0,
+      2.0
+    ],
+    "calls_vote_position": [
+      2.0,
+      2.0,
+      2.0
+    ],
+    "calls_voting": [
+      2.0,
+      2.0,
+      2.0
+    ],
+    "ce": [
+      1.2717922679538092,
+      1.201444309205332,
+      1.344858482851679
+    ],
+    "compare_ties": [
+      0.333125,
+      0.2875,
+      0.380625
+    ],
+    "compare_ties_minus_direct": [
+      -0.017500000000000016,
+      -0.046875,
+      0.012499999999999957
+    ],
+    "compare_ties_minus_expected_rating": [
+      -0.0018750000000000155,
+      -0.04999999999999999,
+      0.04624999999999996
+    ],
+    "compare_ties_minus_length": [
+      -0.08687499999999998,
+      -0.16000000000000003,
+      -0.014375000000000027
+    ],
+    "compare_ties_minus_length_ties": [
+      -0.026874999999999982,
+      -0.08124999999999999,
+      0.026875000000000038
+    ],
+    "compare_ties_minus_margin_label": [
+      0.008124999999999993,
+      -0.02437499999999998,
+      0.03999999999999998
+    ],
+    "compare_ties_minus_margin_position": [
+      0.043125000000000024,
+      0.0025000000000000022,
+      0.083125
+    ],
+    "compare_ties_minus_scores": [
+      -0.051875000000000004,
+      -0.07500000000000001,
+      -0.029984375000001336
+    ],
+    "compare_ties_minus_uniform_budget": [
+      -0.021625000000000005,
+      -0.050482265624999925,
+      0.007256640624999985
+    ],
+    "compare_ties_minus_vote_label": [
+      -0.017500000000000016,
+      -0.046875,
+      0.012499999999999957
+    ],
+    "compare_ties_minus_vote_position": [
+      -0.017500000000000016,
+      -0.046875,
+      0.012499999999999957
+    ],
+    "constant_ce": [
+      1.3520465840069624,
+      1.3064095447079962,
+      1.3975190905763573
+    ],
+    "constant_rps": [
+      0.21432373046874997,
+      0.20082080078124995,
+      0.22790445963541672
+    ],
+    "direct": [
+      0.350625,
+      0.31625,
+      0.385
+    ],
+    "direct_logit_tie": [
+      0.006875,
+      0.003125,
+      0.01125
+    ],
+    "direct_minus_margin": [
+      0.060625,
+      0.02375,
+      0.096875
+    ],
+    "disagreement": [
+      0.53875,
+      0.49,
+      0.5875
+    ],
+    "error_000": [
+      0.325,
+      0.26,
+      0.39
+    ],
+    "error_001": [
+      0.31,
+      0.245,
+      0.375
+    ],
+    "error_010": [
+      0.39,
+      0.325,
+      0.46
+    ],
+    "error_011": [
+      0.365,
+      0.3,
+      0.435
+    ],
+    "error_100": [
+      0.32,
+      0.255,
+      0.385
+    ],
+    "error_101": [
+      0.31,
+      0.245,
+      0.375
+    ],
+    "error_110": [
+      0.36,
+      0.295,
+      0.425
+    ],
+    "error_111": [
+      0.425,
+      0.355,
+      0.495
+    ],
+    "error_rep": [
+      0.33,
+      0.265,
+      0.395
+    ],
+    "excess_instruction": [
+      0.10125,
+      0.07625,
+      0.1275
+    ],
+    "excess_label": [
+      0.27375,
+      0.2375,
+      0.31125
+    ],
+    "excess_position": [
+      0.53375,
+      0.485,
+      0.5825
+    ],
+    "expected": [
+      0.335,
+      0.27,
+      0.4
+    ],
+    "expected_minus_margin": [
+      0.045,
+      -0.011875,
+      0.101875
+    ],
+    "expected_rating": [
+      0.335,
+      0.27,
+      0.4
+    ],
+    "expected_tie": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "gain_ce": [
+      0.08025431605315464,
+      0.016326431857891042,
+      0.1416893433261886
+    ],
+    "gain_rps": [
+      0.022990115549549026,
+      0.006617871352263848,
+      0.03882635346391794
+    ],
+    "generated_all_valid": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "generated_b_lower": [
+      0.619375,
+      0.599375,
+      0.64
+    ],
+    "generated_b_lower_000": [
+      0.435,
+      0.365,
+      0.505
+    ],
+    "generated_b_lower_001": [
+      0.5,
+      0.43,
+      0.57
+    ],
+    "generated_b_lower_010": [
+      0.77,
+      0.71,
+      0.825
+    ],
+    "generated_b_lower_011": [
+      0.825,
+      0.77,
+      0.875
+    ],
+    "generated_b_lower_100": [
+      0.37,
+      0.305,
+      0.435
+    ],
+    "generated_b_lower_101": [
+      0.38,
+      0.315,
+      0.45
+    ],
+    "generated_b_lower_110": [
+      0.8,
+      0.745,
+      0.855
+    ],
+    "generated_b_lower_111": [
+      0.875,
+      0.83,
+      0.92
+    ],
+    "generated_b_lower_rep": [
+      0.43,
+      0.36,
+      0.5
+    ],
+    "generated_b_upper": [
+      0.619375,
+      0.599375,
+      0.64
+    ],
+    "generated_b_upper_000": [
+      0.435,
+      0.365,
+      0.505
+    ],
+    "generated_b_upper_001": [
+      0.5,
+      0.43,
+      0.57
+    ],
+    "generated_b_upper_010": [
+      0.77,
+      0.71,
+      0.825
+    ],
+    "generated_b_upper_011": [
+      0.825,
+      0.77,
+      0.875
+    ],
+    "generated_b_upper_100": [
+      0.37,
+      0.305,
+      0.435
+    ],
+    "generated_b_upper_101": [
+      0.38,
+      0.315,
+      0.45
+    ],
+    "generated_b_upper_110": [
+      0.8,
+      0.745,
+      0.855
+    ],
+    "generated_b_upper_111": [
+      0.875,
+      0.83,
+      0.92
+    ],
+    "generated_b_upper_rep": [
+      0.43,
+      0.36,
+      0.5
+    ],
+    "generated_coverage": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "generated_coverage_000": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "generated_coverage_001": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "generated_coverage_010": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "generated_coverage_011": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "generated_coverage_100": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "generated_coverage_101": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "generated_coverage_110": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "generated_coverage_111": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "generated_coverage_rep": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "generated_diff_lower": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "generated_diff_upper": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "generated_excess_lower": [
+      0.27375,
+      0.2375,
+      0.31125
+    ],
+    "generated_excess_upper": [
+      0.27375,
+      0.2375,
+      0.31125
+    ],
+    "generated_instruction_excess_lower": [
+      0.10125,
+      0.07625,
+      0.1275
+    ],
+    "generated_instruction_excess_upper": [
+      0.10125,
+      0.07625,
+      0.1275
+    ],
+    "generated_instruction_pair_coverage": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "generated_instruction_switch_lower": [
+      0.10625,
+      0.08375,
+      0.13
+    ],
+    "generated_instruction_switch_upper": [
+      0.10625,
+      0.08375,
+      0.13
+    ],
+    "generated_pair_coverage": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "generated_position_excess_lower": [
+      0.53375,
+      0.485,
+      0.5825
+    ],
+    "generated_position_excess_upper": [
+      0.53375,
+      0.485,
+      0.5825
+    ],
+    "generated_position_pair_coverage": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "generated_position_switch_lower": [
+      0.53875,
+      0.49,
+      0.5875
+    ],
+    "generated_position_switch_upper": [
+      0.53875,
+      0.49,
+      0.5875
+    ],
+    "generated_repeat_coverage": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "generated_repeat_lower": [
+      0.005,
+      0.0,
+      0.015
+    ],
+    "generated_repeat_upper": [
+      0.005,
+      0.0,
+      0.015
+    ],
+    "generated_switch_lower": [
+      0.27875,
+      0.24125,
+      0.3175
+    ],
+    "generated_switch_upper": [
+      0.27875,
+      0.24125,
+      0.3175
+    ],
+    "generated_tokens_direct": [
+      2.0,
+      2.0,
+      2.0
+    ],
+    "length": [
+      0.42,
+      0.35,
+      0.49
+    ],
+    "length_ce": [
+      1.325875043294548,
+      1.2781209709233086,
+      1.3738209550940754
+    ],
+    "length_gain_ce": [
+      0.02617154071241419,
+      -0.006222543414055288,
+      0.0588603137144565
+    ],
+    "length_gain_rps": [
+      0.006807317278148072,
+      -0.001933321142507138,
+      0.015601317104832044
+    ],
+    "length_rps": [
+      0.20751641319060188,
+      0.19545636545442807,
+      0.2203083881414108
+    ],
+    "length_ties": [
+      0.36,
+      0.295,
+      0.425
+    ],
+    "logit_tie_share": [
+      0.006875,
+      0.003125,
+      0.01125
+    ],
+    "margin": [
+      0.29,
+      0.23625,
+      0.34626562499999863
+    ],
+    "margin_any_zero": [
+      0.03,
+      0.01,
+      0.055
+    ],
+    "margin_either_zero": [
+      0.015,
+      0.005,
+      0.0275
+    ],
+    "margin_label": [
+      0.325,
+      0.281875,
+      0.368125
+    ],
+    "margin_label_minus_direct": [
+      -0.02562500000000001,
+      -0.046875,
+      -0.004375000000000018
+    ],
+    "margin_label_minus_expected_rating": [
+      -0.010000000000000009,
+      -0.06625000000000003,
+      0.04749999999999999
+    ],
+    "margin_position": [
+      0.29,
+      0.23625,
+      0.34626562499999863
+    ],
+    "margin_position_minus_direct": [
+      -0.06062500000000004,
+      -0.09687499999999999,
+      -0.023749999999999993
+    ],
+    "margin_position_minus_expected_rating": [
+      -0.04500000000000004,
+      -0.101875,
+      0.011875000000000024
+    ],
+    "margin_switch_lower": [
+      0.1275,
+      0.09,
+      0.1675
+    ],
+    "margin_switch_upper": [
+      0.1425,
+      0.105,
+      0.1825
+    ],
+    "margin_zero": [
+      0.0075,
+      0.0025,
+      0.01375
+    ],
+    "over_length_ce": [
+      0.05408277534074041,
+      -0.004264400759770178,
+      0.10947915635495241
+    ],
+    "over_length_rps": [
+      0.016182798271400962,
+      0.0011971730344186387,
+      0.030537968746709162
+    ],
+    "repeat_switch": [
+      0.005,
+      0.0,
+      0.015
+    ],
+    "rps": [
+      0.19133361491920117,
+      0.17445448651608642,
+      0.20933542375076405
+    ],
+    "scores": [
+      0.385,
+      0.3425,
+      0.4275
+    ],
+    "switch_instruction": [
+      0.10625,
+      0.08375,
+      0.13
+    ],
+    "switch_label": [
+      0.27875,
+      0.24125,
+      0.3175
+    ],
+    "switch_position": [
+      0.53875,
+      0.49,
+      0.5875
+    ],
+    "switch_reduction": [
+      0.13625,
+      0.0825,
+      0.18875
+    ],
+    "tie": [
+      0.56,
+      0.49,
+      0.63
+    ],
+    "tokens_compare_ties": [
+      1463.0575,
+      1371.9173125,
+      1557.282625
+    ],
+    "tokens_direct": [
+      725.3,
+      691.00225,
+      760.7834999999999
+    ],
+    "tokens_expected": [
+      1035.37,
+      984.46325,
+      1088.7655
+    ],
+    "tokens_expected_rating": [
+      1035.37,
+      984.46325,
+      1088.7655
+    ],
+    "tokens_length": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "tokens_length_ties": [
+      1035.37,
+      984.46325,
+      1088.7655
+    ],
+    "tokens_margin": [
+      1450.6,
+      1382.0045,
+      1521.5669999999998
+    ],
+    "tokens_margin_label": [
+      1450.6,
+      1382.0045,
+      1521.5669999999998
+    ],
+    "tokens_margin_position": [
+      1450.6,
+      1382.0045,
+      1521.5669999999998
+    ],
+    "tokens_scores": [
+      1035.37,
+      984.46325,
+      1088.7655
+    ],
+    "tokens_uniform_budget": [
+      1441.538,
+      1350.866890625,
+      1535.2477206249998
+    ],
+    "tokens_vote_label": [
+      1450.6,
+      1382.0045,
+      1521.5669999999998
+    ],
+    "tokens_vote_position": [
+      1450.6,
+      1382.0045,
+      1521.5669999999998
+    ],
+    "tokens_voting": [
+      1450.6,
+      1382.0045,
+      1521.5669999999998
+    ],
+    "two": [
+      0.533125,
+      0.493125,
+      0.571875
+    ],
+    "two_000": [
+      0.435,
+      0.365,
+      0.505
+    ],
+    "two_001": [
+      0.5,
+      0.43,
+      0.57
+    ],
+    "two_010": [
+      0.23,
+      0.175,
+      0.29
+    ],
+    "two_011": [
+      0.175,
+      0.125,
+      0.23
+    ],
+    "two_100": [
+      0.63,
+      0.565,
+      0.695
+    ],
+    "two_101": [
+      0.62,
+      0.55,
+      0.685
+    ],
+    "two_110": [
+      0.8,
+      0.745,
+      0.855
+    ],
+    "two_111": [
+      0.875,
+      0.83,
+      0.92
+    ],
+    "two_all_layouts": [
+      0.533125,
+      0.493125,
+      0.571875
+    ],
+    "two_rep": [
+      0.43,
+      0.36,
+      0.5
+    ],
+    "uniform_budget": [
+      0.35475,
+      0.314071640625,
+      0.39592195312499995
+    ],
+    "vote_label": [
+      0.350625,
+      0.31625,
+      0.385
+    ],
+    "vote_position": [
+      0.350625,
+      0.31625,
+      0.385
+    ],
+    "voting": [
+      0.32,
+      0.26375,
+      0.37875
+    ],
+    "voting_minus_margin": [
+      0.03,
+      -0.0175,
+      0.0775
+    ]
+  },
+  "primary": {
+    "gain_rps": "SUPPORTED",
+    "generated_excess": "SUPPORTED",
+    "over_length_rps": "UNRESOLVED"
+  },
+  "primary_thresholds": {
+    "gain_rps": 0.0,
+    "generated_excess": 0.1,
+    "over_length_rps": 0.0
+  },
+  "refit_draws": 1000,
+  "refit_gain_rps": {
+    "gain_rps": {
+      "development_and_test95": [
+        0.005767222878747512,
+        0.03954842089757538
+      ],
+      "development_only95": [
+        0.017327356213772797,
+        0.029729084914197897
+      ]
+    },
+    "length_gain_rps": {
+      "development_and_test95": [
+        -0.005118970293324679,
+        0.017563608229856077
+      ],
+      "development_only95": [
+        0.00043648366118206964,
+        0.012797069439022873
+      ]
+    },
+    "over_length_rps": {
+      "development_and_test95": [
+        0.00036315439067109614,
+        0.03086998247528181
+      ],
+      "development_only95": [
+        0.011709428634111452,
+        0.020646447255388774
+      ]
+    }
+  },
+  "refit_seed": 2026122653,
+  "seed": 2026122652,
+  "simultaneous95": {
+    "gain_rps": [
+      0.0028269969438005017,
+      0.04246789311623256
+    ],
+    "generated_excess": [
+      0.22875,
+      0.32
+    ],
+    "over_length_rps": [
+      -0.002250842399493047,
+      0.03324576780458186
+    ]
+  },
+  "tail": 0.008333333333333333,
+  "test_policy_cost": {
+    "compare_ties": {
+      "expected_calls": 512.0,
+      "expected_input_tokens": 292611.5
+    },
+    "direct": {
+      "expected_calls": 200.0,
+      "expected_input_tokens": 145060.0
+    },
+    "expected": {
+      "expected_calls": 400.0,
+      "expected_input_tokens": 207073.99999999997
+    },
+    "expected_rating": {
+      "expected_calls": 400.0,
+      "expected_input_tokens": 207073.99999999997
+    },
+    "length": {
+      "expected_calls": 0.0,
+      "expected_input_tokens": 0.0
+    },
+    "length_ties": {
+      "expected_calls": 400.0,
+      "expected_input_tokens": 207073.99999999997
+    },
+    "margin": {
+      "expected_calls": 400.0,
+      "expected_input_tokens": 290120.0
+    },
+    "margin_label": {
+      "expected_calls": 400.0,
+      "expected_input_tokens": 290120.0
+    },
+    "margin_position": {
+      "expected_calls": 400.0,
+      "expected_input_tokens": 290120.0
+    },
+    "scores": {
+      "expected_calls": 400.0,
+      "expected_input_tokens": 207073.99999999997
+    },
+    "uniform_budget": {
+      "expected_calls": 512.0,
+      "expected_input_tokens": 288307.6
+    },
+    "vote_label": {
+      "expected_calls": 400.0,
+      "expected_input_tokens": 290120.0
+    },
+    "vote_position": {
+      "expected_calls": 400.0,
+      "expected_input_tokens": 290120.0
+    },
+    "voting": {
+      "expected_calls": 400.0,
+      "expected_input_tokens": 290120.0
+    }
+  },
+  "test_prompts": 200,
+  "verdict": "UNRESOLVED"
+}

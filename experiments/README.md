@@ -4,7 +4,7 @@ Newest first. Each experiment is experiments/NN_<name>/ with README.md, PREREG.m
 
 | # | Name | Date | Status | Takeaway |
 |---|------|------|--------|----------|
-| 52 | [Matched forecasts and generation](52_joint_forecast_and_generation_start_26Dec2026/RESULTS.md) | 12-26-2026 | Registered | Compare against both rating baselines and measure switches under free generation on the same examples. |
+| 52 | [Matched forecasts and generation](52_joint_forecast_and_generation_start_26Dec2026/RESULTS.md) | 12-26-2026 | Measured | Qwen 7B beat the constant with 27.38 points of excess generated switches. The length contrast and joint claim remain unresolved. |
 | 51 | [Rater removal](51_rater_removal_bounds_start_26Dec2026/RESULTS.md) | 12-26-2026 | Measured | On 7,523 pairs, the error difference can have either sign under admissible matches. |
 | 50 | [Crossed dialogue choices](50_crossed_dialogue_choices_start_26Dec2026/RESULTS.md) | 12-26-2026 | Measured | Relabeling changed 681/3,200 generated decisions versus 4/800 repeats. The two-call advantage is unresolved. |
 | 49 | [Answer prefix](49_verdict_prefix_start_26Dec2026/RESULTS.md) | 12-26-2026 | Measured | Prefilling a verdict reduced valid single letters from 21/400 to 0/400 for Phi. Retain every original failure. |

@@ -17,6 +17,7 @@ FILES = {
     49: ('collect49', 'analyze49'),
     50: ('analyze50', 'collect50', 'sample50', 'verify50', 'crosscheck50'),
     51: ('analyze51',),
+    52: ('analyze52', 'collect52', 'verify52', 'crosscheck52', 'agreement52'),
 }
 README = """# Numerical reproduction for the choice experiments (12-26-2026)
 
@@ -35,7 +36,10 @@ Experiments 44, 47 and 49 reuse the same evaluation prompts. Experiment 45
 uses archived judgments on 86 matched prompts and a missing-label sensitivity.
 Experiment 46 compares ratings and votes from linked annotation tasks. Experiment
 51 bounds the effect of removing a voter under all possible rater assignments.
-Experiment 48 uses a separate dialogue sample. Experiment 50 crosses all field,
+Experiment 52 returns to the same 200 test prompts as 44 with a 7B model.
+The replay solves the ordinal calibration two ways and stratifies switch
+counts by a joint rating-gap and vote criterion. This stratification is
+exploratory. Experiment 48 uses a separate dialogue sample. Experiment 50 crosses all field,
 text and instruction orders on a disjoint slice of that data source. Two independent
 implementations must agree on each primary endpoint and interval. The additional
 scripts audit batching, residual changes after combining orders, and tie-breaking baselines. The model collectors
@@ -65,6 +69,10 @@ python3 -B experiments/50_*/scripts/analyze50.py
 python3 -B experiments/50_*/scripts/verify50.py --out experiments/50_crossed_dialogue_choices_start_26Dec2026/results/verification50.json
 python3 -B experiments/50_*/scripts/crosscheck50.py
 python3 -B experiments/51_*/scripts/analyze51.py
+python3 -B experiments/52_*/scripts/analyze52.py
+python3 -B experiments/52_*/scripts/verify52.py --out experiments/52_joint_forecast_and_generation_start_26Dec2026/results/verification52.json
+python3 -B experiments/52_*/scripts/crosscheck52.py
+python3 -B experiments/52_*/scripts/agreement52.py
 python3 -B verify.py
 python3 -B compare.py
 """
@@ -103,7 +111,8 @@ def build():
             files[name] = path.read_bytes()
             if path.name in {'analysis44.json', 'summary47.json', 'analysis48.json', 'summary49.json',
                              'summary.json', 'sensitivity.json', 'audit45.json',
-                             'batch_checks.json', 'selection46.json', 'posthoc48.json', 'analysis50.json', 'verification50.json', 'batch50.json', 'summary51.json'}:
+                             'batch_checks.json', 'selection46.json', 'posthoc48.json', 'analysis50.json', 'verification50.json', 'batch50.json', 'summary51.json',
+                             'analysis52.json', 'verification52.json', 'agreement52.json'}:
                 files['expected/'+name] = files.pop(name)
     with ZipFile(OUT, 'w') as z:
         for name, data in sorted(files.items()):

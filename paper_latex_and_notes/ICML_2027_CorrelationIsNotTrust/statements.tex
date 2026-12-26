@@ -5,7 +5,6 @@ Checks included reconstructing choices from display orders, testing the scoring 
 Experiment~32C lacks an independently documented adjudicator. We use it only as a sensitivity analysis.
 
 \section*{Impact Statement}
-A benchmark may rank judges by agreement with human ratings and then use the winner to select code or filter responses.
-A judge that scores two implementations equally can admit a faulty one. A system that reports a stable average score can still withdraw decisions from individual users.
-Reporting the resulting errors and abstentions alongside rating agreement can reveal both risks.
-The checks studied here cover particular tasks and interfaces. Treating passage as certification for other uses could give users unwarranted confidence.
+Choosing a judge by rating agreement can admit faulty code through score ties or hide changes in which users receive answers.
+Reporting decision errors and abstentions can expose these risks.
+An audit on one interface cannot certify another.

@@ -1,0 +1,46 @@
+{
+  "draws": 20000,
+  "labels_sha256": "6f347c05d470af58e08d198bd9233c662e764d3f5017775be5eaf72bf6af2f1b",
+  "log_sha256": "00625c494dd864bd9335a1273704dd756990c5cf570a40ff44f10ed12db85d73",
+  "plan_sha256": "cacafc134b07a957a9dcfd736f186ee61dc92455593f16472eeec30b7188cb18",
+  "primary": {
+    "constant_minus_model_rps": {
+      "bounds": [
+        0.02299015019207595,
+        0.02299015019207595
+      ],
+      "simultaneous95": [
+        0.002827047208673909,
+        0.04246789364069226
+      ]
+    },
+    "generated_switch_minus_repeat": {
+      "bounds": [
+        0.27375,
+        0.27375
+      ],
+      "simultaneous95": [
+        0.22875,
+        0.32
+      ]
+    },
+    "length_minus_model_rps": {
+      "bounds": [
+        0.016182846970596736,
+        0.016182846970596736
+      ],
+      "simultaneous95": [
+        -0.0022507782634255827,
+        0.033245775602379304
+      ]
+    }
+  },
+  "prompts": 200,
+  "rps": {
+    "constant": 0.21432373046875,
+    "length": 0.20751642724727076,
+    "model": 0.19133358027667405
+  },
+  "seed": 2026122652,
+  "verdict": "UNRESOLVED"
+}
