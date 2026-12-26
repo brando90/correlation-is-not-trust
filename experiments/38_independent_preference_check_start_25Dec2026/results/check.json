@@ -1,0 +1,1348 @@
+{
+  "categories": {
+    "ambiguous_tie": {
+      "cp95": [
+        0.0,
+        0.7075982261787133
+      ],
+      "cross_correctness": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "full_bounds": [
+        0.0,
+        0.0
+      ],
+      "higher": 3,
+      "lower": 0,
+      "matched": 3,
+      "n": 3,
+      "raw_preference": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ties": 0
+    },
+    "human_label_error_H2": {
+      "cp95": [
+        0.0,
+        0.5218237501049814
+      ],
+      "cross_correctness": [
+        0.11750000000000001,
+        0.0455,
+        0.187
+      ],
+      "full_bounds": [
+        0.0,
+        0.0
+      ],
+      "higher": 5,
+      "lower": 0,
+      "matched": 5,
+      "n": 5,
+      "raw_preference": [
+        0.17,
+        0.04,
+        0.3
+      ],
+      "ties": 0
+    },
+    "shared_frontier_error": {
+      "cp95": [
+        0.0,
+        0.841886116991607
+      ],
+      "cross_correctness": [
+        0.1,
+        0.04,
+        0.16
+      ],
+      "full_bounds": [
+        0.0,
+        0.0
+      ],
+      "higher": 2,
+      "lower": 0,
+      "matched": 2,
+      "n": 2,
+      "raw_preference": [
+        0.1,
+        0.0,
+        0.2
+      ],
+      "ties": 0
+    }
+  },
+  "comparison": {
+    "matrix": [
+      [
+        0,
+        10
+      ],
+      [
+        0,
+        10
+      ]
+    ],
+    "p": 1.0
+  },
+  "decision": {
+    "astra_codex": {
+      "n": 86,
+      "original": [
+        0.19767441860465115,
+        0.11627906976744186,
+        0.28488372093023256
+      ],
+      "preference": [
+        0.19767441860465115,
+        0.11627906976744186,
+        0.28488372093023256
+      ],
+      "preference_minus_original": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "opus55_claude": {
+      "n": 85,
+      "original": [
+        0.15294117647058825,
+        0.08235294117647059,
+        0.22941176470588234
+      ],
+      "preference": [
+        0.15294117647058825,
+        0.08235294117647059,
+        0.22941176470588234
+      ],
+      "preference_minus_original": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "group": {
+    "all": {
+      "cp95": [
+        0.00029434978646112583,
+        0.0630905162785018
+      ],
+      "cross_correctness": [
+        0.04063218390804598,
+        0.027298850574712645,
+        0.055086925287356314
+      ],
+      "full_bounds": [
+        0.011494252873563218,
+        0.022988505747126436
+      ],
+      "higher": 85,
+      "lower": 1,
+      "matched": 86,
+      "n": 87,
+      "raw_preference": [
+        0.07383720930232558,
+        0.04883720930232558,
+        0.1011627906976744
+      ],
+      "ties": 0
+    },
+    "control_pairs": {
+      "cp95": [
+        0.0,
+        0.3084971078187629
+      ],
+      "cross_correctness": [
+        0.044,
+        0.016,
+        0.076
+      ],
+      "full_bounds": [
+        0.0,
+        0.0
+      ],
+      "higher": 10,
+      "lower": 0,
+      "matched": 10,
+      "n": 10,
+      "raw_preference": [
+        0.08,
+        0.02,
+        0.14
+      ],
+      "ties": 0
+    },
+    "joint_inv_pairs": {
+      "cp95": [
+        0.0,
+        0.3084971078187629
+      ],
+      "cross_correctness": [
+        0.07875000000000001,
+        0.028000000000000004,
+        0.1295
+      ],
+      "full_bounds": [
+        0.0,
+        0.0
+      ],
+      "higher": 10,
+      "lower": 0,
+      "matched": 10,
+      "n": 10,
+      "raw_preference": [
+        0.10500000000000001,
+        0.02,
+        0.195
+      ],
+      "ties": 0
+    }
+  },
+  "items": [
+    {
+      "category": null,
+      "cross_correctness": 0.0,
+      "group": "other",
+      "id": "hs2val_0002_0003",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 0.0,
+        "opus55_claude": 0.0
+      },
+      "raw_preference": 0.0,
+      "votes": 3
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.0,
+      "group": "other",
+      "id": "hs2val_0063_0062",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 0.0,
+        "opus55_claude": 0.0
+      },
+      "raw_preference": 0.0,
+      "votes": 3
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.24,
+      "group": "other",
+      "id": "hs2val_0070_0071",
+      "orientation": 1,
+      "original_error": {
+        "astra_codex": 0.5,
+        "opus55_claude": 0.5
+      },
+      "raw_preference": 0.6,
+      "votes": 5
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.0,
+      "group": "other",
+      "id": "hs2val_0086_0087",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 0.0,
+        "opus55_claude": 0.0
+      },
+      "raw_preference": 0.0,
+      "votes": 3
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.0,
+      "group": "other",
+      "id": "hs2val_0102_0103",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 0.0,
+        "opus55_claude": 0.0
+      },
+      "raw_preference": 0.0,
+      "votes": 3
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.0,
+      "group": "other",
+      "id": "hs2val_0175_0174",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 0.0,
+        "opus55_claude": 0.0
+      },
+      "raw_preference": 0.0,
+      "votes": 3
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.12,
+      "group": "control_pairs",
+      "id": "hs2val_0177_0176",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 0.0,
+        "opus55_claude": 0.0
+      },
+      "raw_preference": 0.2,
+      "votes": 5
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.08,
+      "group": "other",
+      "id": "hs2val_0197_0196",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 0.0,
+        "opus55_claude": 0.0
+      },
+      "raw_preference": 0.2,
+      "votes": 5
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.28,
+      "group": "other",
+      "id": "hs2val_0201_0200",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 0.0,
+        "opus55_claude": 0.0
+      },
+      "raw_preference": 0.25,
+      "votes": 4
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.0,
+      "group": "other",
+      "id": "hs2val_0230_0231",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 0.0,
+        "opus55_claude": 0.0
+      },
+      "raw_preference": 0.0,
+      "votes": 3
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.0625,
+      "group": "other",
+      "id": "hs2val_0237_0236",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 0.0,
+        "opus55_claude": null
+      },
+      "raw_preference": 0.25,
+      "votes": 4
+    },
+    {
+      "category": "human_label_error_H2",
+      "cross_correctness": 0.1875,
+      "group": "joint_inv_pairs",
+      "id": "hs2val_0273_0272",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 1.0,
+        "opus55_claude": 1.0
+      },
+      "raw_preference": 0.25,
+      "votes": 4
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.0,
+      "group": "other",
+      "id": "hs2val_0276_0277",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 0.0,
+        "opus55_claude": 0.0
+      },
+      "raw_preference": 0.0,
+      "votes": 3
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.08,
+      "group": "control_pairs",
+      "id": "hs2val_0286_0287",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 0.0,
+        "opus55_claude": 0.0
+      },
+      "raw_preference": 0.0,
+      "votes": 4
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.0,
+      "group": "other",
+      "id": "hs2val_0299_0298",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 1.0,
+        "opus55_claude": 0.5
+      },
+      "raw_preference": 0.0,
+      "votes": 3
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.0,
+      "group": "control_pairs",
+      "id": "hs2val_0315_0314",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 0.0,
+        "opus55_claude": 0.0
+      },
+      "raw_preference": 0.0,
+      "votes": 3
+    },
+    {
+      "category": "ambiguous_tie",
+      "cross_correctness": 0.0,
+      "group": "joint_inv_pairs",
+      "id": "hs2val_0341_0340",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 1.0,
+        "opus55_claude": 1.0
+      },
+      "raw_preference": 0.0,
+      "votes": 3
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.08,
+      "group": "other",
+      "id": "hs2val_0348_0349",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 0.0,
+        "opus55_claude": 0.0
+      },
+      "raw_preference": 0.2,
+      "votes": 5
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.0,
+      "group": "other",
+      "id": "hs2val_0353_0352",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 0.0,
+        "opus55_claude": 0.0
+      },
+      "raw_preference": 0.0,
+      "votes": 4
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.04,
+      "group": "other",
+      "id": "hs2val_0387_0386",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 0.0,
+        "opus55_claude": 0.0
+      },
+      "raw_preference": 0.2,
+      "votes": 5
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.0,
+      "group": "other",
+      "id": "hs2val_0392_0393",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 0.0,
+        "opus55_claude": 0.0
+      },
+      "raw_preference": 0.0,
+      "votes": 3
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.0,
+      "group": "other",
+      "id": "hs2val_0446_0447",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 0.0,
+        "opus55_claude": 0.0
+      },
+      "raw_preference": 0.0,
+      "votes": 3
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.0,
+      "group": "other",
+      "id": "hs2val_0467_0466",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 0.0,
+        "opus55_claude": 0.0
+      },
+      "raw_preference": 0.0,
+      "votes": 3
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.125,
+      "group": "other",
+      "id": "hs2val_0477_0476",
+      "orientation": null,
+      "original_error": {
+        "astra_codex": 0.0,
+        "opus55_claude": 0.5
+      },
+      "raw_preference": null,
+      "votes": null
+    },
+    {
+      "category": "ambiguous_tie",
+      "cross_correctness": 0.0,
+      "group": "joint_inv_pairs",
+      "id": "hs2val_0486_0487",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 1.0,
+        "opus55_claude": 1.0
+      },
+      "raw_preference": 0.0,
+      "votes": 3
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.0,
+      "group": "other",
+      "id": "hs2val_0490_0491",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 0.0,
+        "opus55_claude": 0.0
+      },
+      "raw_preference": 0.0,
+      "votes": 3
+    },
+    {
+      "category": "human_label_error_H2",
+      "cross_correctness": 0.04,
+      "group": "joint_inv_pairs",
+      "id": "hs2val_0503_0502",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 1.0,
+        "opus55_claude": 1.0
+      },
+      "raw_preference": 0.2,
+      "votes": 5
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.0,
+      "group": "control_pairs",
+      "id": "hs2val_0511_0510",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 0.0,
+        "opus55_claude": 0.0
+      },
+      "raw_preference": 0.0,
+      "votes": 5
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.0,
+      "group": "other",
+      "id": "hs2val_0531_0530",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 0.0,
+        "opus55_claude": 0.0
+      },
+      "raw_preference": 0.0,
+      "votes": 3
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.0,
+      "group": "other",
+      "id": "hs2val_0547_0546",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 1.0,
+        "opus55_claude": 0.0
+      },
+      "raw_preference": 0.0,
+      "votes": 3
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.04,
+      "group": "other",
+      "id": "hs2val_0550_0551",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 0.0,
+        "opus55_claude": 0.0
+      },
+      "raw_preference": 0.0,
+      "votes": 5
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.0,
+      "group": "control_pairs",
+      "id": "hs2val_0565_0564",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 0.0,
+        "opus55_claude": 0.0
+      },
+      "raw_preference": 0.0,
+      "votes": 3
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.0,
+      "group": "other",
+      "id": "hs2val_0576_0577",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 0.0,
+        "opus55_claude": 0.0
+      },
+      "raw_preference": 0.0,
+      "votes": 3
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.0,
+      "group": "other",
+      "id": "hs2val_0578_0579",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 0.0,
+        "opus55_claude": 0.0
+      },
+      "raw_preference": 0.0,
+      "votes": 3
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.08,
+      "group": "other",
+      "id": "hs2val_0585_0584",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 0.0,
+        "opus55_claude": 0.0
+      },
+      "raw_preference": 0.2,
+      "votes": 5
+    },
+    {
+      "category": "human_label_error_H2",
+      "cross_correctness": 0.16,
+      "group": "joint_inv_pairs",
+      "id": "hs2val_0596_0597",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 1.0,
+        "opus55_claude": 1.0
+      },
+      "raw_preference": 0.0,
+      "votes": 3
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.0,
+      "group": "other",
+      "id": "hs2val_0604_0605",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 0.0,
+        "opus55_claude": 0.0
+      },
+      "raw_preference": 0.0,
+      "votes": 5
+    },
+    {
+      "category": "shared_frontier_error",
+      "cross_correctness": 0.16,
+      "group": "joint_inv_pairs",
+      "id": "hs2val_0615_0614",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 1.0,
+        "opus55_claude": 1.0
+      },
+      "raw_preference": 0.0,
+      "votes": 4
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.24,
+      "group": "other",
+      "id": "hs2val_0620_0621",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 0.0,
+        "opus55_claude": 0.0
+      },
+      "raw_preference": 0.4,
+      "votes": 5
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.0,
+      "group": "other",
+      "id": "hs2val_0622_0623",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 1.0,
+        "opus55_claude": 0.0
+      },
+      "raw_preference": 0.0,
+      "votes": 3
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.0,
+      "group": "other",
+      "id": "hs2val_0630_0631",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 0.0,
+        "opus55_claude": 0.0
+      },
+      "raw_preference": 0.2,
+      "votes": 5
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.08,
+      "group": "other",
+      "id": "hs2val_0635_0634",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 0.0,
+        "opus55_claude": 0.0
+      },
+      "raw_preference": 0.2,
+      "votes": 5
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.0,
+      "group": "other",
+      "id": "hs2val_0637_0636",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 0.0,
+        "opus55_claude": 0.0
+      },
+      "raw_preference": 0.0,
+      "votes": 3
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.0,
+      "group": "other",
+      "id": "hs2val_0639_0638",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 0.0,
+        "opus55_claude": 0.0
+      },
+      "raw_preference": 0.0,
+      "votes": 3
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.0,
+      "group": "other",
+      "id": "hs2val_0645_0644",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 0.0,
+        "opus55_claude": 0.0
+      },
+      "raw_preference": 0.0,
+      "votes": 3
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.04,
+      "group": "control_pairs",
+      "id": "hs2val_0647_0646",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 0.0,
+        "opus55_claude": 0.0
+      },
+      "raw_preference": 0.2,
+      "votes": 5
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.04,
+      "group": "other",
+      "id": "hs2val_0668_0669",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 0.0,
+        "opus55_claude": 0.0
+      },
+      "raw_preference": 0.2,
+      "votes": 5
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.0,
+      "group": "other",
+      "id": "hs2val_0694_0695",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 0.0,
+        "opus55_claude": 0.0
+      },
+      "raw_preference": 0.0,
+      "votes": 3
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.0,
+      "group": "other",
+      "id": "hs2val_0713_0712",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 0.5,
+        "opus55_claude": 0.0
+      },
+      "raw_preference": 0.0,
+      "votes": 3
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.0,
+      "group": "other",
+      "id": "hs2val_0728_0729",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 1.0,
+        "opus55_claude": 0.0
+      },
+      "raw_preference": 0.0,
+      "votes": 4
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.12,
+      "group": "other",
+      "id": "hs2val_0731_0730",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 0.0,
+        "opus55_claude": 0.0
+      },
+      "raw_preference": 0.2,
+      "votes": 5
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.0,
+      "group": "other",
+      "id": "hs2val_0743_0742",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 0.0,
+        "opus55_claude": 0.0
+      },
+      "raw_preference": 0.0,
+      "votes": 3
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.0,
+      "group": "other",
+      "id": "hs2val_0744_0745",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 0.0,
+        "opus55_claude": 0.0
+      },
+      "raw_preference": 0.0,
+      "votes": 3
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.0,
+      "group": "other",
+      "id": "hs2val_0748_0749",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 0.0,
+        "opus55_claude": 0.0
+      },
+      "raw_preference": 0.0,
+      "votes": 3
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.0,
+      "group": "control_pairs",
+      "id": "hs2val_0751_0750",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 0.0,
+        "opus55_claude": 0.0
+      },
+      "raw_preference": 0.0,
+      "votes": 3
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.0,
+      "group": "other",
+      "id": "hs2val_0755_0754",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 0.0,
+        "opus55_claude": 0.0
+      },
+      "raw_preference": 0.0,
+      "votes": 3
+    },
+    {
+      "category": "human_label_error_H2",
+      "cross_correctness": 0.2,
+      "group": "joint_inv_pairs",
+      "id": "hs2val_0757_0756",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 1.0,
+        "opus55_claude": 1.0
+      },
+      "raw_preference": 0.4,
+      "votes": 5
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.0,
+      "group": "other",
+      "id": "hs2val_0758_0759",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 0.0,
+        "opus55_claude": 0.0
+      },
+      "raw_preference": 0.0,
+      "votes": 3
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.0,
+      "group": "other",
+      "id": "hs2val_0761_0760",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 0.0,
+        "opus55_claude": 0.0
+      },
+      "raw_preference": 0.0,
+      "votes": 3
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.0,
+      "group": "other",
+      "id": "hs2val_0762_0763",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 0.0,
+        "opus55_claude": 0.0
+      },
+      "raw_preference": 0.0,
+      "votes": 3
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.08,
+      "group": "other",
+      "id": "hs2val_0765_0764",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 0.0,
+        "opus55_claude": 0.0
+      },
+      "raw_preference": 0.2,
+      "votes": 5
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.0,
+      "group": "other",
+      "id": "hs2val_0767_0766",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 0.0,
+        "opus55_claude": 0.0
+      },
+      "raw_preference": 0.0,
+      "votes": 5
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.0,
+      "group": "other",
+      "id": "hs2val_0773_0772",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 0.0,
+        "opus55_claude": 0.0
+      },
+      "raw_preference": 0.0,
+      "votes": 3
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.0,
+      "group": "control_pairs",
+      "id": "hs2val_0778_0779",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 0.0,
+        "opus55_claude": 0.0
+      },
+      "raw_preference": 0.0,
+      "votes": 3
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.16,
+      "group": "other",
+      "id": "hs2val_0782_0783",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 0.0,
+        "opus55_claude": 0.0
+      },
+      "raw_preference": 0.4,
+      "votes": 5
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.12,
+      "group": "control_pairs",
+      "id": "hs2val_0789_0788",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 0.0,
+        "opus55_claude": 0.0
+      },
+      "raw_preference": 0.2,
+      "votes": 5
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.0,
+      "group": "other",
+      "id": "hs2val_0790_0791",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 0.0,
+        "opus55_claude": 1.0
+      },
+      "raw_preference": 0.0,
+      "votes": 3
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.0,
+      "group": "other",
+      "id": "hs2val_0818_0819",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 0.0,
+        "opus55_claude": 0.0
+      },
+      "raw_preference": 0.0,
+      "votes": 4
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.0,
+      "group": "other",
+      "id": "hs2val_0820_0821",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 0.0,
+        "opus55_claude": 0.0
+      },
+      "raw_preference": 0.0,
+      "votes": 3
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.0,
+      "group": "other",
+      "id": "hs2val_0825_0824",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 0.0,
+        "opus55_claude": 0.0
+      },
+      "raw_preference": 0.0,
+      "votes": 5
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.2,
+      "group": "other",
+      "id": "hs2val_0835_0834",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 0.0,
+        "opus55_claude": 0.0
+      },
+      "raw_preference": 0.2,
+      "votes": 5
+    },
+    {
+      "category": "shared_frontier_error",
+      "cross_correctness": 0.04,
+      "group": "joint_inv_pairs",
+      "id": "hs2val_0852_0853",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 1.0,
+        "opus55_claude": 1.0
+      },
+      "raw_preference": 0.2,
+      "votes": 5
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.0,
+      "group": "other",
+      "id": "hs2val_0869_0868",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 0.0,
+        "opus55_claude": 0.0
+      },
+      "raw_preference": 0.0,
+      "votes": 5
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.0,
+      "group": "other",
+      "id": "hs2val_0889_0888",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 0.0,
+        "opus55_claude": 0.0
+      },
+      "raw_preference": 0.0,
+      "votes": 4
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.0,
+      "group": "other",
+      "id": "hs2val_0913_0912",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 0.0,
+        "opus55_claude": 0.0
+      },
+      "raw_preference": 0.0,
+      "votes": 3
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.0,
+      "group": "other",
+      "id": "hs2val_0933_0932",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 0.0,
+        "opus55_claude": 0.0
+      },
+      "raw_preference": 0.0,
+      "votes": 3
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.0,
+      "group": "other",
+      "id": "hs2val_0941_0940",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 0.0,
+        "opus55_claude": 0.0
+      },
+      "raw_preference": 0.0,
+      "votes": 3
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.08,
+      "group": "other",
+      "id": "hs2val_0943_0942",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 0.0,
+        "opus55_claude": 0.0
+      },
+      "raw_preference": 0.2,
+      "votes": 5
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.08,
+      "group": "control_pairs",
+      "id": "hs2val_0944_0945",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 0.0,
+        "opus55_claude": 0.0
+      },
+      "raw_preference": 0.2,
+      "votes": 5
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.08,
+      "group": "other",
+      "id": "hs2val_0952_0953",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 0.0,
+        "opus55_claude": 0.0
+      },
+      "raw_preference": 0.0,
+      "votes": 3
+    },
+    {
+      "category": "human_label_error_H2",
+      "cross_correctness": 0.0,
+      "group": "joint_inv_pairs",
+      "id": "hs2val_0954_0955",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 1.0,
+        "opus55_claude": 1.0
+      },
+      "raw_preference": 0.0,
+      "votes": 3
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.0,
+      "group": "other",
+      "id": "hs2val_0961_0960",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 1.0,
+        "opus55_claude": 0.5
+      },
+      "raw_preference": 0.0,
+      "votes": 3
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.0,
+      "group": "other",
+      "id": "hs2val_0963_0962",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 0.0,
+        "opus55_claude": 0.0
+      },
+      "raw_preference": 0.0,
+      "votes": 3
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.0,
+      "group": "other",
+      "id": "hs2val_0985_0984",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 0.0,
+        "opus55_claude": 0.0
+      },
+      "raw_preference": 0.0,
+      "votes": 3
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.08,
+      "group": "other",
+      "id": "hs2val_0994_0995",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 0.0,
+        "opus55_claude": 0.0
+      },
+      "raw_preference": 0.2,
+      "votes": 5
+    },
+    {
+      "category": null,
+      "cross_correctness": 0.12,
+      "group": "other",
+      "id": "hs2val_1008_1009",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 1.0,
+        "opus55_claude": 0.5
+      },
+      "raw_preference": 0.2,
+      "votes": 5
+    },
+    {
+      "category": "ambiguous_tie",
+      "cross_correctness": 0.0,
+      "group": "joint_inv_pairs",
+      "id": "hs2val_1031_1030",
+      "orientation": -1,
+      "original_error": {
+        "astra_codex": 1.0,
+        "opus55_claude": 1.0
+      },
+      "raw_preference": 0.0,
+      "votes": 3
+    }
+  ],
+  "sources": {
+    "31_natural_helpsteer2_pairs_and_5judge_selection_start_25Dec2026/results/choices_astra_codex_exp31a_pw.csv": "bff0366278776bdfa41aa68ea0cfa8254a72076a29e481b90d2459a6c0932041",
+    "31_natural_helpsteer2_pairs_and_5judge_selection_start_25Dec2026/results/choices_opus55_claude_exp31a_pw.csv": "044df1a7907361269bd7794cc6d766c14475b21a6ae55155cd8c4a1529fb6a5d",
+    "31_natural_helpsteer2_pairs_and_5judge_selection_start_25Dec2026/results/manifest_exp31a.json": "64e64a8408e32b1538d302cc49adb7950a2bf48bad1e2da094a9c810b5170a3e",
+    "32_clean_natural_helpsteer2_multi_family_and_adjudication_start_25Dec2026/results/adjudication_exp32c.json": "a359b1bf4a428b19ee6a58d863f4f7c249f8b2c59702e86af6b79bf24b533880",
+    "37_fresh_human_preferences_start_25Dec2026/results/manifest.json": "e8c626f979a9eed94b1041e45eb91a000f2e110e0edd09070aadc71e5e6f8d99",
+    "38_independent_preference_check_start_25Dec2026/results/frozen_ids.json": "49a378913fe74d9b2d79dbf870514599fce0cc84c72788b32ad6a5eeecc216af"
+  }
+}
