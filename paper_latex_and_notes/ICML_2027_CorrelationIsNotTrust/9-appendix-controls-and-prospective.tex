@@ -395,3 +395,17 @@ Its expected loss conditional on the logs is $(1-k/n)L_{\rm score}+(k/n)L_{\rm p
 Averaging these expectations across judges, random allocation costs 0.0574 $[0.0435,0.0678]$ more than targeting ties on bugs and 0.0675 $[0.0606,0.0732]$ more on statements.
 Each task bootstrap draw recomputes the tie fraction for each judge.
 These intervals cover variation in tasks, conditional on fixed model outputs.
+
+\paragraph{No supplied reference (Exp.~36).}
+We registered this retrospective analysis after inspecting the natural panel and earlier marginal results.
+Gemma~3 27B, Llama~3.1 8B, Mistral~7B v0.3 and Qwen2.5 7B used vLLM at temperature zero in Experiment~33.
+We resampled prompts jointly across judges (10,000 draws).
+We specified an upper limit of one percentage point on the upper interval endpoint for excess error from retaining strict scores.
+The edited sample meets this criterion. The descriptive natural comparison does not.
+People rated the originals only. The benchmark assumes that the edits make them worse.
+Excluding the one disputed edit in Experiment~30 leaves a 5.10 point reduction $[2.81,7.65]$ on 49 prompts.
+Using all 100 edited pairs gives 4.13 points $[2.25,6.00]$.
+There were 107 ties in 200 decisions in the primary panel.
+With existing scores a random order on ties costs 107 additional calls.
+Starting from scratch costs 507 calls, against 200 for one random order on every pair.
+Uniformly allocating the 107 calls within judges instead of targeting ties increases expected loss by 5.57 points $[3.78,7.18]$.

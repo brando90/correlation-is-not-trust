@@ -37,6 +37,7 @@
 33 & 12-25-2026 & 33 & An unused rating forecast is unchanged by a separate decision check. \\
 34 & 12-25-2026 & 34 & On 11 Lean tasks, mean decision loss fell by 0.338 [0.136, 0.464] for GPT-6 Astra via Codex (34 pairs) and 0.284 [0.053, 0.451] for Claude Opus 5.5 via Claude Code (37 pairs). \\
 35 & 12-25-2026 & 35 & On 132 statement pairs, the six-judge vLLM panel reduced mean loss by 0.180 [0.160, 0.200] by resolving ties. \\
+36 & 12-25-2026 & 36 & Comparing only ties reduced error on edited pairs. The natural-pair estimate was inconclusive. \\
 \bottomrule
 \end{longtable}
 
@@ -214,3 +215,8 @@
 \section{Tie breaking on other judges (12-25-2026)}
 \ResultMeta{35}{35}{12-25-2026 20:49}{35_tie_breaking_transfer_on_lean_start_25Dec2026}
 \input{results/35_tie_breaking_on_other_judges}
+
+\clearpage
+\section{Comparing answers without a supplied reference (12-25-2026)}
+\ResultMeta{36}{36}{12-25-2026 21:27}{36_comparisons_without_a_gold_file_start_25Dec2026}
+\input{results/36_comparisons_without_a_gold_file}

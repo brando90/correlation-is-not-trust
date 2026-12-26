@@ -1,6 +1,6 @@
 # Matched comparisons and review (12-25-2026)
 Created: 12-25-2026 20:25 CST
-Last updated: 12-25-2026 21:19 CST
+Last updated: 12-25-2026 21:33 CST
 
 ## Goal
 Compare decisions using the same loss and matched examples.
@@ -18,3 +18,4 @@ None for replay.
 12-25-2026 20:25 CST -- Registered the matched analysis before execution.
 12-25-2026 20:48 CST -- Scores reconstructed and checks passed. Preparing independent review.
 12-25-2026 21:19 CST -- Verified offline replay. Three reviews on ec2beab, two opposed landing. Cursor/Grok quota blocked. Added counterexamples and corrected scope. See RESULTS.md.
+12-25-2026 21:33 CST -- Fourth review obtained via Cursor after refresh. Same source and prompt as the other three. Three opposed landing the reviewed version. See the review record and Experiment 36.

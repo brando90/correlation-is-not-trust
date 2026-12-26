@@ -1,4 +1,4 @@
-"""Build and test the score-only anonymous reproduction archive for studies 34/35."""
+"""Build and test the score-only anonymous reproduction archive for studies 34–36."""
 import hashlib
 import json
 import os
@@ -11,12 +11,12 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[3]
 EX = ROOT/"experiments"
-A, B = (next(EX.glob(f"{n}_*")) for n in (34,35))
+A, B, C = (next(EX.glob(f"{n}_*")) for n in (34,35,36))
 
 
 def build(dest):
     files = {}
-    for study, receipt in [(A,"matched"),(B,"transfer")]:
+    for study, receipt in [(A,"matched"),(B,"transfer"),(C,"comparison")]:
         src = json.loads((study/"results"/(receipt+".json")).read_text())["sha256"]
         for name, digest in src.items():
             data = (EX/name).read_bytes()
@@ -45,19 +45,21 @@ python3 experiments/34_*/scripts/analyze.py
 python3 experiments/34_*/scripts/policy.py
 python3 experiments/35_*/scripts/transfer.py
 python3 experiments/35_*/scripts/budget.py
-python3 -m pytest -q experiments/{34,35}_*/scripts/test*.py
+python3 experiments/36_*/scripts/compare.py
+python3 -m pytest -q experiments/{34,35,36}_*/scripts/test*.py
 """
     files["README.md"] = b"""# Matched decision replay (12-25-2026)
 
 From the extracted directory use Python 3.11 with the packages in requirements.txt.
 Run `bash replay.sh`. The scripts print the matched tables and write JSON summaries
 in each study's results directory. Run time is CPU only. No model or network is needed
-after dependency installation. If a passed comparison turns out to be a tie, the expected
-error is half. Study 34 uses ordinary and structured choices on natural pairs and
+after dependency installation. A tied score or a change of choice across orders
+incurs half an error. Study 34 uses ordinary and structured choices on natural pairs and
 a separate implementation check on Lean. Study 35 replays comparisons only on ties
 using the six fixed open-weight judges, with a post hoc equal-budget control.
 
-This archive covers studies 34 and 35 only. It contains saved numerical judgments,
+Study 36 repeats the comparison on edited and natural responses with no gold file.
+This archive covers studies 34 through 36 only. It contains saved numerical judgments,
 identifiers and the disputed-pair categories. It omits response text, individual
 rater records and prompts. It cannot reproduce inference or independent annotations.
 Differences in numerical optimization across platforms can affect the last digits.
@@ -75,7 +77,7 @@ Differences in numerical optimization across platforms can affect the last digit
         with zipfile.ZipFile(tmp) as archive:
             archive.extractall(td)
         subprocess.run(["bash","replay.sh"],cwd=td,check=True,timeout=600)
-        for study,name in [(A,"matched"),(A,"routing"),(B,"transfer"),(B,"budget")]:
+        for study,name in [(A,"matched"),(A,"routing"),(B,"transfer"),(C,"comparison"),(B,"budget")]:
             path = (study/"results"/(name+".json")).relative_to(ROOT)
             expected, replay = [json.loads((root/path).read_text()) for root in [ROOT,Path(td)]]
             for receipt in [expected,replay]:
@@ -83,7 +85,7 @@ Differences in numerical optimization across platforms can affect the last digit
             if expected != replay:
                 raise ValueError(f"Replay mismatch: {name}")
     os.replace(tmp,dest)
-    print("Reproduced all four outputs. Files:",len(files))
+    print("Reproduced all five outputs. Files:",len(files))
 
 
 if __name__ == "__main__":

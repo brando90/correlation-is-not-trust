@@ -1,0 +1,1343 @@
+{
+  "estimates": {
+    "all": {
+      "models": {
+        "gemma3_27b": {
+          "always": [
+            0.145,
+            0.1,
+            0.19
+          ],
+          "calls": {
+            "always_both_orders": 200,
+            "always_one_order": 100,
+            "score_only": 200,
+            "ties_both_orders": 296,
+            "ties_one_order": 248
+          },
+          "excess": [
+            -0.004999999999999999,
+            -0.04,
+            0.030000000000000002
+          ],
+          "pair_errors_on_strict": 2.5,
+          "point": [
+            0.26000000000000006,
+            0.20500000000000002,
+            0.315
+          ],
+          "random_minus_ties": [
+            0.06480000000000002,
+            0.039000000000000035,
+            0.08810249999999996
+          ],
+          "retained_errors": 2,
+          "score_minus_ties": [
+            0.11999999999999998,
+            0.08,
+            0.16499999999999998
+          ],
+          "ties": 48,
+          "ties_only": [
+            0.14,
+            0.095,
+            0.19
+          ],
+          "total": 100
+        },
+        "llama31_8b": {
+          "always": [
+            0.2950000000000001,
+            0.24500000000000005,
+            0.3400000000000001
+          ],
+          "calls": {
+            "always_both_orders": 200,
+            "always_one_order": 100,
+            "score_only": 200,
+            "ties_both_orders": 326,
+            "ties_one_order": 263
+          },
+          "excess": [
+            -0.04,
+            -0.07,
+            -0.01
+          ],
+          "pair_errors_on_strict": 5.0,
+          "point": [
+            0.3250000000000001,
+            0.275,
+            0.375
+          ],
+          "random_minus_ties": [
+            0.051100000000000034,
+            0.02924875,
+            0.07300000000000001
+          ],
+          "retained_errors": 1,
+          "score_minus_ties": [
+            0.07,
+            0.04,
+            0.10500000000000001
+          ],
+          "ties": 63,
+          "ties_only": [
+            0.25500000000000006,
+            0.20500000000000002,
+            0.30500000000000005
+          ],
+          "total": 100
+        },
+        "mistral7b_v03": {
+          "always": [
+            0.4100000000000002,
+            0.3700000000000001,
+            0.4450000000000002
+          ],
+          "calls": {
+            "always_both_orders": 200,
+            "always_one_order": 100,
+            "score_only": 200,
+            "ties_both_orders": 344,
+            "ties_one_order": 272
+          },
+          "excess": [
+            -0.065,
+            -0.1,
+            -0.030000000000000002
+          ],
+          "pair_errors_on_strict": 7.5,
+          "point": [
+            0.37000000000000016,
+            0.32500000000000007,
+            0.4150000000000001
+          ],
+          "random_minus_ties": [
+            0.05380000000000007,
+            0.029000000000000026,
+            0.07690125000000006
+          ],
+          "retained_errors": 1,
+          "score_minus_ties": [
+            0.025,
+            0.005,
+            0.049999999999999996
+          ],
+          "ties": 72,
+          "ties_only": [
+            0.34500000000000014,
+            0.30000000000000004,
+            0.3900000000000001
+          ],
+          "total": 100
+        },
+        "qwen25_7b": {
+          "always": [
+            0.2,
+            0.15,
+            0.25499999999999995
+          ],
+          "calls": {
+            "always_both_orders": 200,
+            "always_one_order": 100,
+            "score_only": 200,
+            "ties_both_orders": 280,
+            "ties_one_order": 240
+          },
+          "excess": [
+            -0.055,
+            -0.09012499999999991,
+            -0.02
+          ],
+          "pair_errors_on_strict": 6.5,
+          "point": [
+            0.21000000000000005,
+            0.16,
+            0.26
+          ],
+          "random_minus_ties": [
+            0.061000000000000054,
+            0.03634875000000002,
+            0.08475125000000003
+          ],
+          "retained_errors": 1,
+          "score_minus_ties": [
+            0.065,
+            0.03,
+            0.105
+          ],
+          "ties": 40,
+          "ties_only": [
+            0.14499999999999996,
+            0.09999999999999999,
+            0.195
+          ],
+          "total": 100
+        }
+      },
+      "panel": {
+        "always": [
+          0.2625000000000001,
+          0.2300000000000001,
+          0.29500000000000015
+        ],
+        "calls": {
+          "always_both_orders": 800,
+          "always_one_order": 400,
+          "score_only": 800,
+          "ties_both_orders": 1246,
+          "ties_one_order": 1023
+        },
+        "excess": [
+          -0.041249999999999995,
+          -0.06,
+          -0.022500000000000003
+        ],
+        "pair_errors_on_strict": 21.5,
+        "point": [
+          0.2912500000000002,
+          0.2549687500000001,
+          0.32875000000000015
+        ],
+        "random_minus_ties": [
+          0.05767500000000003,
+          0.04497500000000004,
+          0.06955062500000002
+        ],
+        "retained_errors": 5,
+        "score_minus_ties": [
+          0.07,
+          0.05250000000000001,
+          0.08875
+        ],
+        "ties": 223,
+        "ties_only": [
+          0.2212500000000001,
+          0.18625000000000005,
+          0.2575000000000001
+        ],
+        "total": 400
+      },
+      "prompts": 100
+    },
+    "natural": {
+      "models": {
+        "gemma3_27b": {
+          "always": [
+            0.22988505747126436,
+            0.16091954022988506,
+            0.2988505747126437
+          ],
+          "calls": {
+            "always_both_orders": 174,
+            "always_one_order": 87,
+            "score_only": 174,
+            "ties_both_orders": 228,
+            "ties_one_order": 201
+          },
+          "excess": [
+            -0.040229885057471264,
+            -0.09195402298850575,
+            0.017241379310344827
+          ],
+          "pair_errors_on_strict": 8.5,
+          "point": [
+            0.21264367816091947,
+            0.14942528735632182,
+            0.27586206896551724
+          ],
+          "random_minus_ties": [
+            0.02833927863654373,
+            -0.007728894173602868,
+            0.0632183908045977
+          ],
+          "retained_errors": 5,
+          "score_minus_ties": [
+            0.022988505747126436,
+            -0.022988505747126436,
+            0.06896551724137931
+          ],
+          "ties": 27,
+          "ties_only": [
+            0.1896551724137931,
+            0.12068965517241378,
+            0.26436781609195403
+          ],
+          "total": 87
+        },
+        "llama31_8b": {
+          "always": [
+            0.29310344827586193,
+            0.22413793103448273,
+            0.36781609195402293
+          ],
+          "calls": {
+            "always_both_orders": 174,
+            "always_one_order": 87,
+            "score_only": 174,
+            "ties_both_orders": 276,
+            "ties_one_order": 225
+          },
+          "excess": [
+            -0.028735632183908046,
+            -0.05747126436781609,
+            -0.005747126436781609
+          ],
+          "pair_errors_on_strict": 6.5,
+          "point": [
+            0.33908045977011475,
+            0.2816091954022988,
+            0.396551724137931
+          ],
+          "random_minus_ties": [
+            0.04776060245739194,
+            0.02199762187871579,
+            0.07339476813317473
+          ],
+          "retained_errors": 4,
+          "score_minus_ties": [
+            0.07471264367816091,
+            0.022988505747126436,
+            0.132183908045977
+          ],
+          "ties": 51,
+          "ties_only": [
+            0.2643678160919539,
+            0.1954022988505747,
+            0.3390804597701149
+          ],
+          "total": 87
+        },
+        "mistral7b_v03": {
+          "always": [
+            0.37931034482758597,
+            0.31034482758620685,
+            0.44827586206896547
+          ],
+          "calls": {
+            "always_both_orders": 174,
+            "always_one_order": 87,
+            "score_only": 174,
+            "ties_both_orders": 250,
+            "ties_one_order": 212
+          },
+          "excess": [
+            0.04597701149425287,
+            -0.022988505747126436,
+            0.1149425287356322
+          ],
+          "pair_errors_on_strict": 15.0,
+          "point": [
+            0.4367816091954021,
+            0.3619252873563218,
+            0.5172413793103446
+          ],
+          "random_minus_ties": [
+            -0.013608138459505925,
+            -0.053904082441537826,
+            0.026357510899722547
+          ],
+          "retained_errors": 19,
+          "score_minus_ties": [
+            0.011494252873563218,
+            -0.034482758620689655,
+            0.05747126436781609
+          ],
+          "ties": 38,
+          "ties_only": [
+            0.4252873563218389,
+            0.33333333333333337,
+            0.5172413793103448
+          ],
+          "total": 87
+        },
+        "qwen25_7b": {
+          "always": [
+            0.2701149425287355,
+            0.20114942528735633,
+            0.3390804597701149
+          ],
+          "calls": {
+            "always_both_orders": 174,
+            "always_one_order": 87,
+            "score_only": 174,
+            "ties_both_orders": 236,
+            "ties_one_order": 205
+          },
+          "excess": [
+            -0.011494252873563218,
+            -0.06896551724137931,
+            0.04597701149425287
+          ],
+          "pair_errors_on_strict": 12.0,
+          "point": [
+            0.3045977011494252,
+            0.22988505747126436,
+            0.3793103448275862
+          ],
+          "random_minus_ties": [
+            0.03369005152596111,
+            0.0005945303210463937,
+            0.06546439423966174
+          ],
+          "retained_errors": 11,
+          "score_minus_ties": [
+            0.04597701149425287,
+            0.005747126436781609,
+            0.08620689655172414
+          ],
+          "ties": 31,
+          "ties_only": [
+            0.2586206896551724,
+            0.1839080459770115,
+            0.3390804597701149
+          ],
+          "total": 87
+        }
+      },
+      "panel": {
+        "always": [
+          0.2931034482758618,
+          0.24137931034482754,
+          0.3462643678160918
+        ],
+        "calls": {
+          "always_both_orders": 696,
+          "always_one_order": 348,
+          "score_only": 696,
+          "ties_both_orders": 990,
+          "ties_one_order": 843
+        },
+        "excess": [
+          -0.008620689655172412,
+          -0.034482758620689655,
+          0.018678160919540228
+        ],
+        "pair_errors_on_strict": 42.0,
+        "point": [
+          0.32327586206896525,
+          0.28017241379310337,
+          0.36637931034482746
+        ],
+        "random_minus_ties": [
+          0.024045448540097714,
+          0.004277315365305788,
+          0.043368096842383345
+        ],
+        "retained_errors": 39,
+        "score_minus_ties": [
+          0.038793103448275856,
+          0.010057471264367816,
+          0.06752873563218391
+        ],
+        "ties": 147,
+        "ties_only": [
+          0.2844827586206895,
+          0.23132183908045972,
+          0.34195402298850563
+        ],
+        "total": 348
+      },
+      "prompts": 87
+    },
+    "posthoc_audited": {
+      "models": {
+        "gemma3_27b": {
+          "always": [
+            0.1414141414141414,
+            0.09595959595959597,
+            0.18686868686868688
+          ],
+          "calls": {
+            "always_both_orders": 198,
+            "always_one_order": 99,
+            "score_only": 198,
+            "ties_both_orders": 292,
+            "ties_one_order": 245
+          },
+          "excess": [
+            -0.00505050505050505,
+            -0.04040404040404041,
+            0.030303030303030307
+          ],
+          "pair_errors_on_strict": 2.5,
+          "point": [
+            0.2575757575757577,
+            0.20707070707070707,
+            0.31313131313131315
+          ],
+          "random_minus_ties": [
+            0.06606468727680853,
+            0.040097949188858284,
+            0.08973574125089277
+          ],
+          "retained_errors": 2,
+          "score_minus_ties": [
+            0.1212121212121212,
+            0.08080808080808081,
+            0.16666666666666669
+          ],
+          "ties": 47,
+          "ties_only": [
+            0.13636363636363635,
+            0.09090909090909091,
+            0.18686868686868688
+          ],
+          "total": 99
+        },
+        "llama31_8b": {
+          "always": [
+            0.29292929292929304,
+            0.24747474747474746,
+            0.33838383838383845
+          ],
+          "calls": {
+            "always_both_orders": 198,
+            "always_one_order": 99,
+            "score_only": 198,
+            "ties_both_orders": 322,
+            "ties_one_order": 260
+          },
+          "excess": [
+            -0.04040404040404041,
+            -0.07070707070707072,
+            -0.010101010101010104
+          ],
+          "pair_errors_on_strict": 5.0,
+          "point": [
+            0.32323232323232337,
+            0.2727272727272728,
+            0.3737373737373738
+          ],
+          "random_minus_ties": [
+            0.05172941536577902,
+            0.029384756657483913,
+            0.07376798285889194
+          ],
+          "retained_errors": 1,
+          "score_minus_ties": [
+            0.07070707070707072,
+            0.03535353535353536,
+            0.10606060606060608
+          ],
+          "ties": 62,
+          "ties_only": [
+            0.2525252525252526,
+            0.20202020202020204,
+            0.3030303030303031
+          ],
+          "total": 99
+        },
+        "mistral7b_v03": {
+          "always": [
+            0.4090909090909093,
+            0.36868686868686884,
+            0.44444444444444464
+          ],
+          "calls": {
+            "always_both_orders": 198,
+            "always_one_order": 99,
+            "score_only": 198,
+            "ties_both_orders": 340,
+            "ties_one_order": 269
+          },
+          "excess": [
+            -0.06565656565656566,
+            -0.10101010101010102,
+            -0.030303030303030307
+          ],
+          "pair_errors_on_strict": 7.5,
+          "point": [
+            0.36868686868686884,
+            0.3232323232323233,
+            0.41414141414141425
+          ],
+          "random_minus_ties": [
+            0.054229160289766376,
+            0.029231711049892917,
+            0.07749464340373433
+          ],
+          "retained_errors": 1,
+          "score_minus_ties": [
+            0.025252525252525256,
+            0.005050505050505051,
+            0.050505050505050504
+          ],
+          "ties": 71,
+          "ties_only": [
+            0.3434343434343436,
+            0.29292929292929304,
+            0.38888888888888906
+          ],
+          "total": 99
+        },
+        "qwen25_7b": {
+          "always": [
+            0.19696969696969702,
+            0.14646464646464646,
+            0.24747474747474751
+          ],
+          "calls": {
+            "always_both_orders": 198,
+            "always_one_order": 99,
+            "score_only": 198,
+            "ties_both_orders": 276,
+            "ties_one_order": 237
+          },
+          "excess": [
+            -0.05555555555555556,
+            -0.09090909090909093,
+            -0.020202020202020204
+          ],
+          "pair_errors_on_strict": 6.5,
+          "point": [
+            0.20707070707070713,
+            0.15656565656565657,
+            0.2575757575757576
+          ],
+          "random_minus_ties": [
+            0.061677379859198106,
+            0.037137792062034464,
+            0.08585858585858586
+          ],
+          "retained_errors": 1,
+          "score_minus_ties": [
+            0.06565656565656566,
+            0.030303030303030307,
+            0.10101010101010102
+          ],
+          "ties": 39,
+          "ties_only": [
+            0.1414141414141414,
+            0.09595959595959597,
+            0.19191919191919193
+          ],
+          "total": 99
+        }
+      },
+      "panel": {
+        "always": [
+          0.26010101010101,
+          0.22727272727272732,
+          0.29292929292929293
+        ],
+        "calls": {
+          "always_both_orders": 792,
+          "always_one_order": 396,
+          "score_only": 792,
+          "ties_both_orders": 1230,
+          "ties_one_order": 1011
+        },
+        "excess": [
+          -0.041666666666666664,
+          -0.06060606060606061,
+          -0.022727272727272728
+        ],
+        "pair_errors_on_strict": 21.5,
+        "point": [
+          0.28914141414141403,
+          0.2512626262626263,
+          0.327020202020202
+        ],
+        "random_minus_ties": [
+          0.058425160697887835,
+          0.045926117232935375,
+          0.07037579073563918
+        ],
+        "retained_errors": 5,
+        "score_minus_ties": [
+          0.07070707070707072,
+          0.05303030303030304,
+          0.08964646464646464
+        ],
+        "ties": 219,
+        "ties_only": [
+          0.21843434343434343,
+          0.18308080808080812,
+          0.2537878787878788
+        ],
+        "total": 396
+      },
+      "prompts": 99
+    },
+    "posthoc_audited_primary": {
+      "models": {
+        "gemma3_27b": {
+          "always": [
+            0.15306122448979592,
+            0.09183673469387754,
+            0.22448979591836732
+          ],
+          "calls": {
+            "always_both_orders": 98,
+            "always_one_order": 49,
+            "score_only": 98,
+            "ties_both_orders": 142,
+            "ties_one_order": 120
+          },
+          "excess": [
+            -0.04081632653061224,
+            -0.0816326530612245,
+            -0.01020408163265306
+          ],
+          "pair_errors_on_strict": 2.0,
+          "point": [
+            0.22448979591836732,
+            0.15306122448979592,
+            0.29591836734693877
+          ],
+          "random_minus_ties": [
+            0.08017492711370264,
+            0.047896709704289886,
+            0.109954185755935
+          ],
+          "retained_errors": 0,
+          "score_minus_ties": [
+            0.11224489795918366,
+            0.06122448979591836,
+            0.173469387755102
+          ],
+          "ties": 22,
+          "ties_only": [
+            0.11224489795918366,
+            0.06122448979591836,
+            0.173469387755102
+          ],
+          "total": 49
+        },
+        "llama31_8b": {
+          "always": [
+            0.30612244897959184,
+            0.2346938775510204,
+            0.37755102040816324
+          ],
+          "calls": {
+            "always_both_orders": 98,
+            "always_one_order": 49,
+            "score_only": 98,
+            "ties_both_orders": 160,
+            "ties_one_order": 129
+          },
+          "excess": [
+            -0.04081632653061224,
+            -0.08163265306122448,
+            -0.01020408163265306
+          ],
+          "pair_errors_on_strict": 2.0,
+          "point": [
+            0.3163265306122449,
+            0.24489795918367346,
+            0.3775510204081633
+          ],
+          "random_minus_ties": [
+            0.04456476468138282,
+            0.01832569762598918,
+            0.07246980424822988
+          ],
+          "retained_errors": 0,
+          "score_minus_ties": [
+            0.05102040816326531,
+            0.01020408163265306,
+            0.09183673469387754
+          ],
+          "ties": 31,
+          "ties_only": [
+            0.26530612244897955,
+            0.19387755102040816,
+            0.336734693877551
+          ],
+          "total": 49
+        },
+        "mistral7b_v03": {
+          "always": [
+            0.40816326530612257,
+            0.356887755102041,
+            0.4591836734693878
+          ],
+          "calls": {
+            "always_both_orders": 98,
+            "always_one_order": 49,
+            "score_only": 98,
+            "ties_both_orders": 166,
+            "ties_one_order": 132
+          },
+          "excess": [
+            -0.07142857142857142,
+            -0.13265306122448978,
+            -0.02040816326530612
+          ],
+          "pair_errors_on_strict": 4.5,
+          "point": [
+            0.3673469387755103,
+            0.29591836734693877,
+            0.4285714285714286
+          ],
+          "random_minus_ties": [
+            0.05893377759266977,
+            0.020408163265306145,
+            0.09412744689712627
+          ],
+          "retained_errors": 1,
+          "score_minus_ties": [
+            0.030612244897959183,
+            0.0,
+            0.07142857142857142
+          ],
+          "ties": 34,
+          "ties_only": [
+            0.33673469387755106,
+            0.26530612244897955,
+            0.40816326530612246
+          ],
+          "total": 49
+        },
+        "qwen25_7b": {
+          "always": [
+            0.173469387755102,
+            0.10204081632653061,
+            0.24489795918367346
+          ],
+          "calls": {
+            "always_both_orders": 98,
+            "always_one_order": 49,
+            "score_only": 98,
+            "ties_both_orders": 130,
+            "ties_one_order": 114
+          },
+          "excess": [
+            -0.05102040816326531,
+            -0.09183673469387754,
+            -0.01020408163265306
+          ],
+          "pair_errors_on_strict": 2.5,
+          "point": [
+            0.16326530612244897,
+            0.1020408163265306,
+            0.22448979591836737
+          ],
+          "random_minus_ties": [
+            0.04414827155351936,
+            0.010204081632653073,
+            0.07788421491045394
+          ],
+          "retained_errors": 0,
+          "score_minus_ties": [
+            0.04081632653061224,
+            -3.469446951953614e-18,
+            0.09183673469387754
+          ],
+          "ties": 16,
+          "ties_only": [
+            0.12244897959183673,
+            0.06122448979591836,
+            0.19387755102040816
+          ],
+          "total": 49
+        }
+      },
+      "panel": {
+        "always": [
+          0.2602040816326532,
+          0.21428571428571436,
+          0.30612244897959184
+        ],
+        "calls": {
+          "always_both_orders": 392,
+          "always_one_order": 196,
+          "score_only": 392,
+          "ties_both_orders": 598,
+          "ties_one_order": 495
+        },
+        "excess": [
+          -0.05102040816326531,
+          -0.07653061224489796,
+          -0.028061224489795915
+        ],
+        "pair_errors_on_strict": 11.0,
+        "point": [
+          0.26785714285714296,
+          0.21428571428571436,
+          0.31887755102040827
+        ],
+        "random_minus_ties": [
+          0.05695543523531871,
+          0.03899286755518533,
+          0.07314660558100794
+        ],
+        "retained_errors": 1,
+        "score_minus_ties": [
+          0.0586734693877551,
+          0.03571428571428571,
+          0.08418367346938775
+        ],
+        "ties": 103,
+        "ties_only": [
+          0.20918367346938782,
+          0.15816326530612249,
+          0.2602040816326531
+        ],
+        "total": 196
+      },
+      "prompts": 49
+    },
+    "primary": {
+      "models": {
+        "gemma3_27b": {
+          "always": [
+            0.16,
+            0.1,
+            0.22999999999999998
+          ],
+          "calls": {
+            "always_both_orders": 100,
+            "always_one_order": 50,
+            "score_only": 100,
+            "ties_both_orders": 146,
+            "ties_one_order": 123
+          },
+          "excess": [
+            -0.04,
+            -0.08,
+            -0.01
+          ],
+          "pair_errors_on_strict": 2.0,
+          "point": [
+            0.22999999999999998,
+            0.16,
+            0.3
+          ],
+          "random_minus_ties": [
+            0.0778,
+            0.04620000000000002,
+            0.10719999999999998
+          ],
+          "retained_errors": 0,
+          "score_minus_ties": [
+            0.11000000000000001,
+            0.06,
+            0.16999999999999998
+          ],
+          "ties": 23,
+          "ties_only": [
+            0.12000000000000001,
+            0.06,
+            0.18
+          ],
+          "total": 50
+        },
+        "llama31_8b": {
+          "always": [
+            0.31,
+            0.24,
+            0.38
+          ],
+          "calls": {
+            "always_both_orders": 100,
+            "always_one_order": 50,
+            "score_only": 100,
+            "ties_both_orders": 164,
+            "ties_one_order": 132
+          },
+          "excess": [
+            -0.04,
+            -0.08,
+            -0.01
+          ],
+          "pair_errors_on_strict": 2.0,
+          "point": [
+            0.32,
+            0.25,
+            0.38000000000000006
+          ],
+          "random_minus_ties": [
+            0.04360000000000003,
+            0.017400000000000027,
+            0.07160000000000005
+          ],
+          "retained_errors": 0,
+          "score_minus_ties": [
+            0.05,
+            0.01,
+            0.09000000000000001
+          ],
+          "ties": 32,
+          "ties_only": [
+            0.26999999999999996,
+            0.2,
+            0.33999999999999997
+          ],
+          "total": 50
+        },
+        "mistral7b_v03": {
+          "always": [
+            0.4100000000000001,
+            0.3500000000000001,
+            0.46
+          ],
+          "calls": {
+            "always_both_orders": 100,
+            "always_one_order": 50,
+            "score_only": 100,
+            "ties_both_orders": 170,
+            "ties_one_order": 135
+          },
+          "excess": [
+            -0.07,
+            -0.13,
+            -0.019999999999999997
+          ],
+          "pair_errors_on_strict": 4.5,
+          "point": [
+            0.3700000000000001,
+            0.30000000000000004,
+            0.43000000000000005
+          ],
+          "random_minus_ties": [
+            0.057999999999999996,
+            0.020000000000000018,
+            0.0925999999999999
+          ],
+          "retained_errors": 1,
+          "score_minus_ties": [
+            0.03,
+            0.0,
+            0.06999999999999999
+          ],
+          "ties": 35,
+          "ties_only": [
+            0.3400000000000001,
+            0.27,
+            0.41000000000000003
+          ],
+          "total": 50
+        },
+        "qwen25_7b": {
+          "always": [
+            0.18,
+            0.11000000000000001,
+            0.25
+          ],
+          "calls": {
+            "always_both_orders": 100,
+            "always_one_order": 50,
+            "score_only": 100,
+            "ties_both_orders": 134,
+            "ties_one_order": 117
+          },
+          "excess": [
+            -0.05,
+            -0.09024999999999979,
+            -0.01
+          ],
+          "pair_errors_on_strict": 2.5,
+          "point": [
+            0.16999999999999998,
+            0.10999999999999999,
+            0.24
+          ],
+          "random_minus_ties": [
+            0.043399999999999994,
+            0.009999999999999981,
+            0.076
+          ],
+          "retained_errors": 0,
+          "score_minus_ties": [
+            0.04,
+            -0.009999999999999997,
+            0.09
+          ],
+          "ties": 17,
+          "ties_only": [
+            0.13,
+            0.07,
+            0.2
+          ],
+          "total": 50
+        }
+      },
+      "panel": {
+        "always": [
+          0.26500000000000007,
+          0.22000000000000003,
+          0.3100000000000001
+        ],
+        "calls": {
+          "always_both_orders": 400,
+          "always_one_order": 200,
+          "score_only": 400,
+          "ties_both_orders": 614,
+          "ties_one_order": 507
+        },
+        "excess": [
+          -0.05,
+          -0.075,
+          -0.0275
+        ],
+        "pair_errors_on_strict": 11.0,
+        "point": [
+          0.2725000000000001,
+          0.22000000000000003,
+          0.32250000000000006
+        ],
+        "random_minus_ties": [
+          0.0557,
+          0.037750000000000006,
+          0.0718
+        ],
+        "retained_errors": 1,
+        "score_minus_ties": [
+          0.057499999999999996,
+          0.034999999999999996,
+          0.0825
+        ],
+        "ties": 107,
+        "ties_only": [
+          0.21500000000000005,
+          0.165,
+          0.265
+        ],
+        "total": 200
+      },
+      "prompts": 50
+    },
+    "top": {
+      "models": {
+        "gemma3_27b": {
+          "always": [
+            0.12000000000000001,
+            0.04,
+            0.2
+          ],
+          "calls": {
+            "always_both_orders": 50,
+            "always_one_order": 25,
+            "score_only": 50,
+            "ties_both_orders": 66,
+            "ties_one_order": 58
+          },
+          "excess": [
+            -0.06,
+            -0.12000000000000001,
+            0.0
+          ],
+          "pair_errors_on_strict": 1.5,
+          "point": [
+            0.16,
+            0.08,
+            0.26
+          ],
+          "random_minus_ties": [
+            0.0872,
+            0.033600000000000005,
+            0.13119999999999998
+          ],
+          "retained_errors": 0,
+          "score_minus_ties": [
+            0.1,
+            0.02,
+            0.18
+          ],
+          "ties": 8,
+          "ties_only": [
+            0.06,
+            0.0,
+            0.12000000000000001
+          ],
+          "total": 25
+        },
+        "llama31_8b": {
+          "always": [
+            0.27999999999999997,
+            0.18,
+            0.38
+          ],
+          "calls": {
+            "always_both_orders": 50,
+            "always_one_order": 25,
+            "score_only": 50,
+            "ties_both_orders": 78,
+            "ties_one_order": 64
+          },
+          "excess": [
+            -0.02,
+            -0.06,
+            0.0
+          ],
+          "pair_errors_on_strict": 0.5,
+          "point": [
+            0.27999999999999997,
+            0.18,
+            0.38
+          ],
+          "random_minus_ties": [
+            0.019999999999999962,
+            0.0,
+            0.04959999999999998
+          ],
+          "retained_errors": 0,
+          "score_minus_ties": [
+            0.02,
+            0.0,
+            0.06
+          ],
+          "ties": 14,
+          "ties_only": [
+            0.26,
+            0.16,
+            0.36
+          ],
+          "total": 25
+        },
+        "mistral7b_v03": {
+          "always": [
+            0.38,
+            0.29999999999999993,
+            0.45999999999999996
+          ],
+          "calls": {
+            "always_both_orders": 50,
+            "always_one_order": 25,
+            "score_only": 50,
+            "ties_both_orders": 84,
+            "ties_one_order": 67
+          },
+          "excess": [
+            -0.04,
+            -0.12,
+            0.039999999999999994
+          ],
+          "pair_errors_on_strict": 2.0,
+          "point": [
+            0.38,
+            0.28,
+            0.48
+          ],
+          "random_minus_ties": [
+            0.040000000000000036,
+            -0.015199999999999936,
+            0.08800000000000002
+          ],
+          "retained_errors": 1,
+          "score_minus_ties": [
+            0.04,
+            0.0,
+            0.1
+          ],
+          "ties": 17,
+          "ties_only": [
+            0.33999999999999997,
+            0.24,
+            0.44000000000000006
+          ],
+          "total": 25
+        },
+        "qwen25_7b": {
+          "always": [
+            0.1,
+            0.02,
+            0.18
+          ],
+          "calls": {
+            "always_both_orders": 50,
+            "always_one_order": 25,
+            "score_only": 50,
+            "ties_both_orders": 64,
+            "ties_one_order": 57
+          },
+          "excess": [
+            -0.02,
+            -0.06,
+            0.0
+          ],
+          "pair_errors_on_strict": 0.5,
+          "point": [
+            0.14,
+            0.06,
+            0.24
+          ],
+          "random_minus_ties": [
+            0.048799999999999996,
+            0.004799999999999999,
+            0.08879999999999999
+          ],
+          "retained_errors": 0,
+          "score_minus_ties": [
+            0.06,
+            0.0,
+            0.12000000000000001
+          ],
+          "ties": 7,
+          "ties_only": [
+            0.08,
+            0.02,
+            0.16
+          ],
+          "total": 25
+        }
+      },
+      "panel": {
+        "always": [
+          0.22,
+          0.16,
+          0.27999999999999997
+        ],
+        "calls": {
+          "always_both_orders": 200,
+          "always_one_order": 100,
+          "score_only": 200,
+          "ties_both_orders": 292,
+          "ties_one_order": 246
+        },
+        "excess": [
+          -0.034999999999999996,
+          -0.07,
+          -0.004999999999999999
+        ],
+        "pair_errors_on_strict": 4.5,
+        "point": [
+          0.24000000000000002,
+          0.16999999999999998,
+          0.31
+        ],
+        "random_minus_ties": [
+          0.049000000000000044,
+          0.025399999999999978,
+          0.07020499999999993
+        ],
+        "retained_errors": 1,
+        "score_minus_ties": [
+          0.055,
+          0.03,
+          0.08499999999999999
+        ],
+        "ties": 46,
+        "ties_only": [
+          0.185,
+          0.12000000000000001,
+          0.25
+        ],
+        "total": 100
+      },
+      "prompts": 25
+    }
+  },
+  "seed": 20261225,
+  "sha256": {
+    "33_decoupled_two_channel_axiom_certified_judging_start_25Dec2026/results/choices_gemma3_27b_33a_dcj_pw_e27.csv": "78df55547b1292706c89502ca0a764b96fe33ae112d9df7b054802fa42b48ec9",
+    "33_decoupled_two_channel_axiom_certified_judging_start_25Dec2026/results/choices_gemma3_27b_33a_dcj_pw_nat.csv": "98ea9edcd11497d680da7774d6aba9fa40f928b22d6b67ee3a07e2e8ab621739",
+    "33_decoupled_two_channel_axiom_certified_judging_start_25Dec2026/results/choices_llama31_8b_33a_dcj_pw_e27.csv": "08ce4383b12f0e878d5b0a808a5085e11d6f37899f897cae342128b7ee991c1a",
+    "33_decoupled_two_channel_axiom_certified_judging_start_25Dec2026/results/choices_llama31_8b_33a_dcj_pw_nat.csv": "3edeac8853b1b25fdd96a12f67d47a8e197e027fd8dcfc29938c05528275aa41",
+    "33_decoupled_two_channel_axiom_certified_judging_start_25Dec2026/results/choices_mistral7b_v03_33a_dcj_pw_e27.csv": "d3e7b22b9463dbba6de76db5c7524a8828940e128d2116f7d20d0be7ad063a13",
+    "33_decoupled_two_channel_axiom_certified_judging_start_25Dec2026/results/choices_mistral7b_v03_33a_dcj_pw_nat.csv": "40d70ad56fbfcd1226a26fdbec1c01eab0b837f4e89f3dadbe818eac961f825e",
+    "33_decoupled_two_channel_axiom_certified_judging_start_25Dec2026/results/choices_qwen25_7b_33a_dcj_pw_e27.csv": "2ba166a25822a1873470b216b644bcc63ef1bf1c033baa96879af9d1912f6ced",
+    "33_decoupled_two_channel_axiom_certified_judging_start_25Dec2026/results/choices_qwen25_7b_33a_dcj_pw_nat.csv": "cbd1319479a541d3c6fa5707771c078c564d7f2584c21ac5962df58bcae2bca6",
+    "33_decoupled_two_channel_axiom_certified_judging_start_25Dec2026/results/scores_gemma3_27b_33a_bs1_e27.csv": "6d27066ab9a1b1133aeb6bc5c55f0d89553722805ea8ac2dc6d6e0beee0e66d9",
+    "33_decoupled_two_channel_axiom_certified_judging_start_25Dec2026/results/scores_gemma3_27b_33a_bs1_nat.csv": "f6290fc0668696427efdd7c42d1d00150b9173a177aa0245f348a8c844efeaf7",
+    "33_decoupled_two_channel_axiom_certified_judging_start_25Dec2026/results/scores_llama31_8b_33a_bs1_e27.csv": "58170418661e19f272730cb3226cabcaea6653d7260faed7d1154ee3ebb8a6ca",
+    "33_decoupled_two_channel_axiom_certified_judging_start_25Dec2026/results/scores_llama31_8b_33a_bs1_nat.csv": "a74eafb1f5fb4c2dc133f3fe82862d74005fdd3dcda38cbb23801dfea73eec88",
+    "33_decoupled_two_channel_axiom_certified_judging_start_25Dec2026/results/scores_mistral7b_v03_33a_bs1_e27.csv": "ea6958022b21ef57e3f78f6d334a982a7c2c3c91d1e044ed3723833396b62b0e",
+    "33_decoupled_two_channel_axiom_certified_judging_start_25Dec2026/results/scores_mistral7b_v03_33a_bs1_nat.csv": "1018f04270cb242dc67e4b2d931ad4cd16a5a05f63c43eb37f8254c782679167",
+    "33_decoupled_two_channel_axiom_certified_judging_start_25Dec2026/results/scores_qwen25_7b_33a_bs1_e27.csv": "28a0b6a1101bfd07661d0831de8b8f70a9be33870f0ab121b8f051b116f8ee93",
+    "33_decoupled_two_channel_axiom_certified_judging_start_25Dec2026/results/scores_qwen25_7b_33a_bs1_nat.csv": "a04e521ab39dec0e875f01ad0fc36792e344708cc16bf3bb9fd604b30b3d112a"
+  }
+}

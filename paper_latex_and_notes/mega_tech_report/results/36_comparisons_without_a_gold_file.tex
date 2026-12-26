@@ -1,0 +1,21 @@
+%% title: Comparing answers without a supplied reference (12-25-2026)
+%% result-date: 12-25-2026
+%% result-time: 21:27
+%% experiment: 36_comparisons_without_a_gold_file_start_25Dec2026
+%% headline: Comparing only ties reduced error on edited pairs. The natural-pair estimate was inconclusive.
+
+As of 12-25-2026, the \href{https://github.com/brando90/correlation-is-not-trust/blob/main/experiments/36_comparisons_without_a_gold_file_start_25Dec2026/RESULTS.md}{registered replay} uses four greedy vLLM judges from Experiment 33.
+Gemma 3 27B, Llama 3.1 8B, Mistral 7B v0.3 and Qwen2.5 7B score each response alone and compare the pair in both orders, without a gold file.
+The replay assumes that a deterministic edit makes an answer worse. People rated only the originals.
+
+\paragraph{Decisions.}
+Among 50 original responses rated at least three out of four, comparing only ties reduces mean error from 26.5 to 21.5 percent.
+The reduction is 5.00 percentage points [2.75, 7.50] over 10,000 paired prompt resamples.
+Excluding one disputed edit leaves a reduction of 5.10 points [2.81, 7.65].
+On the previously examined 87 natural pairs, the reduction is 0.86 points [\(-1.87, 3.45\)].
+The intervals condition on stored predictions and the four fixed judges.
+
+\paragraph{Cost.}
+Of 200 decisions, 107 needed a comparison. Sampling one order gives the same expected loss as taking the average of the two orders.
+With scores in hand this requires 107 additional calls. From scratch it requires 507 calls, versus 200 for comparing every pair in a random order.
+See the \href{https://docs.google.com/document/d/1mJ1CGWzhM8NUXrMib4TMtsSoX4aaaw8-EJ6TgoQuM3w/edit}{dated tables} for the costs and limitations.

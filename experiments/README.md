@@ -4,7 +4,7 @@ Newest first. Each experiment is experiments/NN_<name>/ with README.md, PREREG.m
 
 | # | Name | Date | Status | Takeaway |
 |---|------|------|--------|----------|
-| 36 | [Comparisons without a gold file](36_comparisons_without_a_gold_file_start_25Dec2026/RESULTS.md) | 12-25-2026 | Registered | Replays four open-weight judges on edited answers and natural pairs. |
+| 36 | [Comparisons without a gold file](36_comparisons_without_a_gold_file_start_25Dec2026/RESULTS.md) | 12-25-2026 | Measured | Lower error with tie-only comparison on 50 edited pairs. Inconclusive on 87 natural pairs. |
 | 35 | [35_tie_breaking_transfer_on_lean_start_25Dec2026](35_tie_breaking_transfer_on_lean_start_25Dec2026/RESULTS.md) | 12-25-2026 | Retrospective | Tie breaking reduces error on Lean relative to random tie breaking. Reference matching alone solves 169/169 pairs. |
 | 34 | [34_matched_decision_loss_and_judge_selection_start_25Dec2026](34_matched_decision_loss_and_judge_selection_start_25Dec2026/RESULTS.md) | 12-25-2026 | Measured | Matched Lean loss fell. Natural-pair checklist contrasts were inconclusive for all six judges. |
 | 33 | [decoupled_two_channel_axiom_certified_judging_start_25Dec2026](33_decoupled_two_channel_axiom_certified_judging_start_25Dec2026/RESULTS.md) | 2026-12-25 | Historical thresholds | See 34 for matched denominators. Isolation removes batch order by design. Rating preservation across all six is unproven. |

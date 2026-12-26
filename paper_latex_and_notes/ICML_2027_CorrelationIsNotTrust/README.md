@@ -11,4 +11,4 @@
 bash build.sh
 ```
 
-As of 12-25-2026, [matched_replay.zip](matched_replay.zip) reproduces the score analyses of Experiments 34 and 35. Install its requirements in Python 3.11 and run `bash replay.sh` inside the extracted folder. It excludes private prompts and does not rerun model inference. See the [independent reviews and remaining limitations](../../experiments/35_tie_breaking_transfer_on_lean_start_25Dec2026/review/ICML_READINESS.md).
+As of 12-25-2026, [matched_replay.zip](matched_replay.zip) reproduces the score analyses of Experiments 34 through 36. Install its requirements in Python 3.11 and run `bash replay.sh` inside the extracted folder. It excludes private prompts and does not rerun model inference. See the [independent reviews and remaining limitations](../../experiments/35_tie_breaking_transfer_on_lean_start_25Dec2026/review/ICML_READINESS.md).

@@ -42,11 +42,13 @@ Experiment 11 used batches of five and temperature zero. Experiment 15 used at m
 
 ## Follow-up checks (post hoc)
 
+The judges greedy at both steps were Qwen3.6 27B, Qwen3 Coder 30B and Phi-4. Across these three vLLM judges the mean reduction from breaking ties versus random tie breaking was 0.1802 [0.1476, 0.2095] on bugs and 0.1705 [0.1514, 0.1905] on statement changes. This alters panel membership. It cannot isolate temperature or establish the missing greedy results for the other three judges. The supplied-reference shortcut remains.
+
 - With the same number of extra comparison calls, uniformly allocating comparisons costs an additional 0.0574 [0.0435, 0.0678] on bugs and 0.0675 [0.0606, 0.0732] on statements relative to targeting ties. These are paired 95% task intervals. The random baseline is the exact expectation conditional on each judge's tie fraction, recomputed in each resample.
 - Choosing a single uniformly random order on ties has exactly the same expected decision loss under the specified loss. That costs 159 and 452 calls respectively. Two orders reveal instability. Neither comparison includes the scoring cost.
 - Replacing the verbatim reference with a declaration-renamed version gives Qwen3.5 9B via vLLM 7/37 strict bug errors (18.9%, 95% interval 0.0–43.8%) and Qwen3 Coder 30B via vLLM 27/132 strict statement errors (20.5%, 6.0–37.6%). No paired judgment exists for these renamed comparisons, so this only tests scoring. See [all six judges](results/budget.json).
 - Keeping strict scores can increase loss on [natural responses](../34_matched_decision_loss_and_judge_selection_start_25Dec2026/RESULTS.md). It increased Astra's structured comparison loss by 0.0402 [0.0057, 0.0805] on 87 prompts.
 
-Run `python3 scripts/budget.py` from this directory for the follow-up checks. To rebuild and verify the [offline replay](../../paper_latex_and_notes/ICML_2027_CorrelationIsNotTrust/matched_replay.zip), run `python3 scripts/package_replay.py /tmp/matched_replay.zip`. The script checks input digests, runs four outputs and tests in a clean temporary directory, and compares numerical outputs with the repository.
+Run `python3 scripts/budget.py` from this directory for the follow-up checks. To rebuild and verify the [offline replay](../../paper_latex_and_notes/ICML_2027_CorrelationIsNotTrust/matched_replay.zip), run `python3 scripts/package_replay.py /tmp/matched_replay.zip`. The script checks input digests, reconstructs five outputs and tests in a clean temporary directory, and compares numerical outputs with the repository.
 
 [Review and limitations](review/ICML_READINESS.md) · [Dated Google Doc](https://docs.google.com/document/d/1mJ1CGWzhM8NUXrMib4TMtsSoX4aaaw8-EJ6TgoQuM3w/edit)

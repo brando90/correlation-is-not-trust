@@ -57,7 +57,11 @@ def main():
                          leave_one_task_out_gain=[float(min(by_task)),float(max(by_task))])
         out[name]["reference_check"] = {
             m:check_reference(m,kinds,keys,tasks,w) for m in MODELS}
-        print(name,out[name])
+        # The first three judges have greedy scoring and comparison logs.
+        # This changes panel membership, so it cannot identify a temperature effect.
+        from transfer import summarize
+        out[name]["greedy_subset"] = dict(models=MODELS[:3], **summarize(x[:3],w[1:]))
+        print(name,out[name]["greedy_subset"])
     (HERE/"results"/"budget.json").write_text(json.dumps(out,indent=2,sort_keys=True)+"\n")
 
 

@@ -2,13 +2,13 @@
 
 **As of 12-25-2026, hold ICML submission.** A strong human-rating forecast can coexist with a bad decision. In [Experiment 34](experiments/34_matched_decision_loss_and_judge_selection_start_25Dec2026/RESULTS.md), keeping strict scores instead of comparing every natural response pair increased GPT-6 Astra's error by 4.02 percentage points [0.57, 8.05] on 87 prompts. [Experiment 35](experiments/35_tie_breaking_transfer_on_lean_start_25Dec2026/RESULTS.md) found lower loss from breaking ties on Lean, where an exact match to the supplied reference would solve all 169 pairs. These are retrospective tests. See the [review record](experiments/35_tie_breaking_transfer_on_lean_start_25Dec2026/review/ICML_READINESS.md), [dated Google Doc](https://docs.google.com/document/d/1mJ1CGWzhM8NUXrMib4TMtsSoX4aaaw8-EJ6TgoQuM3w/edit) and [offline score replay](paper_latex_and_notes/ICML_2027_CorrelationIsNotTrust/matched_replay.zip).
 
-[Experiment 36](experiments/36_comparisons_without_a_gold_file_start_25Dec2026/README.md) tests whether preserving strict scores helps when no gold solution is supplied.
+[Experiment 36](experiments/36_comparisons_without_a_gold_file_start_25Dec2026/RESULTS.md) removes the supplied reference. Across four greedy vLLM judges, comparing only ties reduced error by 5.00 percentage points [2.75, 7.50] on 50 edited pairs versus always comparing. On 87 natural pairs the estimate was inconclusive at 0.86 points [−1.87, 3.45].
 
 **Main question being de-risked:** Do judge LLMs and judge agents that match or outperform human raters on proper scores (`RPS`, `CE`), the distribution distance `TVD`, or rank correlation still fail foundational axiomatic trust properties—and are human rater pools themselves consistent enough to serve as the sole validation target?
 
 [Full experiment index](experiments/README.md) · [Open work](NEXT.md)
 
-**Quick Links:** [ICML-27 Anonymous Submission PDF](paper_latex_and_notes/ICML_2027_CorrelationIsNotTrust/00_main_icml_2027_submission.pdf) · [ICML Preprint PDF (SDR/arXiv)](paper_latex_and_notes/ICML_2027_CorrelationIsNotTrust/00_main_icml_2027_preprint.pdf) · [Mega Tech Report (38p)](paper_latex_and_notes/mega_tech_report/mega_tech_report.pdf) · [Live Google Slides (19p)](https://docs.google.com/presentation/d/1s5kxKWdi0_FUkuVxSDAvWBG2ewaepplvvLGjMSdCGCs/edit) · [Slides Drive PDF (19p)](https://drive.google.com/file/d/1UXyhE9uVv1SXj48340YlKGwAa1O89lQZ/view) · [Slides Repo Exports](slides/aaai27_phd_defense_style/) · [Evidence Ledger](docs/STATE_OF_EVIDENCE.md) · [Google Drive PDFs](https://drive.google.com/drive/folders/10IuFZUAcPmzNGjixCH0nomuxR6I9Hb2F)
+**Quick Links:** [ICML-27 Anonymous Submission PDF](paper_latex_and_notes/ICML_2027_CorrelationIsNotTrust/00_main_icml_2027_submission.pdf) · [ICML Preprint PDF (SDR/arXiv)](paper_latex_and_notes/ICML_2027_CorrelationIsNotTrust/00_main_icml_2027_preprint.pdf) · [Mega Tech Report (39p)](paper_latex_and_notes/mega_tech_report/mega_tech_report.pdf) · [Live Google Slides (19p)](https://docs.google.com/presentation/d/1s5kxKWdi0_FUkuVxSDAvWBG2ewaepplvvLGjMSdCGCs/edit) · [Slides Drive PDF (19p)](https://drive.google.com/file/d/1UXyhE9uVv1SXj48340YlKGwAa1O89lQZ/view) · [Slides Repo Exports](slides/aaai27_phd_defense_style/) · [Evidence Ledger](docs/STATE_OF_EVIDENCE.md) · [Google Drive PDFs](https://drive.google.com/drive/folders/10IuFZUAcPmzNGjixCH0nomuxR6I9Hb2F)
 
 **Sibling Repo Boundary (never mix experiments):**
 - `brando90/correlation-is-not-trust` (this repo): axiomatic failures & human ceiling despite high human alignment.
@@ -17,7 +17,7 @@
 
 ---
 
-## Early experiments (01–24). See the [full index](experiments/README.md) for 25–35
+## Early experiments (01–24). See the [full index](experiments/README.md) for 25–36
 
 Full numbers, 95% intervals, harnesses, models, and negative controls live in [`docs/STATE_OF_EVIDENCE.md`](docs/STATE_OF_EVIDENCE.md) and [`experiments/README.md`](experiments/README.md).
 
@@ -54,11 +54,11 @@ Full numbers, 95% intervals, harnesses, models, and negative controls live in [`
 
 | Artifact | Purpose | Path / Link |
 |---|---|---|
-| **Evidence Ledger** | Canonical verified metrics, 95% CIs, `Gate_all`, fixed `ATI` weights, and verdicts (`Exps 01–35`) | [docs/STATE_OF_EVIDENCE.md](docs/STATE_OF_EVIDENCE.md) |
+| **Evidence Ledger** | Canonical verified metrics, 95% CIs, `Gate_all`, fixed `ATI` weights, and verdicts (`Exps 01–36`) | [docs/STATE_OF_EVIDENCE.md](docs/STATE_OF_EVIDENCE.md) |
 | **ICML-27 Paper (canonical since 12-20-2026)** | Anonymous ICML-27 submission (23 pages including the appendix, main content through page 7) [submission PDF](paper_latex_and_notes/ICML_2027_CorrelationIsNotTrust/00_main_icml_2027_submission.pdf); named ICML preprint for SDR/arXiv [preprint PDF](paper_latex_and_notes/ICML_2027_CorrelationIsNotTrust/00_main_icml_2027_preprint.pdf). The older AAAI-27 builds below are kept for history. | [paper_latex_and_notes/ICML_2027_CorrelationIsNotTrust/](paper_latex_and_notes/ICML_2027_CorrelationIsNotTrust/) |
 | **AAAI-27 Paper (with appendix, archived)** | AAAI-format build including the appendix (`12` pages); the submission build without appendix is [00_main_aaai_2027_submission_no_appendix.pdf](paper_latex_and_notes/AAAI_2027_CorrelationIsNotTrust/00_main_aaai_2027_submission_no_appendix.pdf) (`8` pages: content ends on page 7, references on pages 7–8) | [paper_latex_and_notes/AAAI_2027_CorrelationIsNotTrust/00_main_aaai_2027.pdf](paper_latex_and_notes/AAAI_2027_CorrelationIsNotTrust/00_main_aaai_2027.pdf) |
 | **arXiv Preprint (Full PDF, archived AAAI build)** | Superseded by the ICML preprint above. Named authors + supplementary appendix (`13` pages) | [paper_latex_and_notes/AAAI_2027_CorrelationIsNotTrust/00_main_arxiv.pdf](paper_latex_and_notes/AAAI_2027_CorrelationIsNotTrust/00_main_arxiv.pdf) |
-| **Mega Tech Report (PDF)** | Chronological record through Experiment 35 (38 pages) | [paper_latex_and_notes/mega_tech_report/mega_tech_report.pdf](paper_latex_and_notes/mega_tech_report/mega_tech_report.pdf) |
+| **Mega Tech Report (PDF)** | Chronological record through Experiment 36 (39 pages) | [paper_latex_and_notes/mega_tech_report/mega_tech_report.pdf](paper_latex_and_notes/mega_tech_report/mega_tech_report.pdf) |
 | **PhD-Defense Slides (Live)** | Stanford crimson 19-slide deck (`14` main + `5` executive backup `BACKUP · 1/5`–`5/5`; Mid QA `2` stages + Mega QA `3` stages closed `11-29-2026`) | [Google Slides Deck](https://docs.google.com/presentation/d/1s5kxKWdi0_FUkuVxSDAvWBG2ewaepplvvLGjMSdCGCs/edit) |
 | **Slides Repo Mirror** | Deterministic exports (`.pptx`, `.pdf`, `.txt` with speaker notes, `.sha256.json`) | [slides/aaai27_phd_defense_style/](slides/aaai27_phd_defense_style/) |
 | **Google Drive PDF Mirror** | Updated `2026-11-29_correlation-is-not-trust_slides.pdf` & folder (`Agent Sync (human-readable)/correlation-is-not-trust`) | [Slides PDF](https://drive.google.com/file/d/1UXyhE9uVv1SXj48340YlKGwAa1O89lQZ/view) · [Drive Folder](https://drive.google.com/drive/folders/10IuFZUAcPmzNGjixCH0nomuxR6I9Hb2F) |

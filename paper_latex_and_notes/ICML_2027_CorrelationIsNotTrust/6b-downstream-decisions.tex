@@ -106,7 +106,10 @@ Statements (132 pairs) & .285 & .118 & .105 & .180 $[.160,.200]$ & .013 $[.008,.
 
 \paragraph{What the reference reveals.}
 Experiment~35 replays the rule on other judges using existing logs (Table~\ref{tab:transfer}).
-The baseline losses were already known from Experiment~20.
+The baselines were known from Experiment~20.
+Three of the six judges used sampled scores and greedy comparisons.
+For the other three, greedy at both steps, the reduction relative to random tie breaking was 0.180 $[0.148,0.210]$ on bugs and 0.170 $[0.151,0.190]$ on statements.
+This post hoc subset changes the judges as well as the decoding conditions.
 Pointwise judges saw the gold file. Pairwise judges did not.
 One candidate is the reference itself, so an exact text match could solve all 169 pairs without a model.
 The reference received five out of five on all 1,014 model--pair observations.
@@ -114,6 +117,15 @@ Consequently all 63 strict bug preferences and 340 strict statement preferences 
 Keeping those choices can only improve or match unconditional comparison on these data.
 Even so, among 159 tied bug judgments, both orders were wrong six times and disagreed 89 times.
 The error reduction relative to random tie breaking varied by judge, from 0.014 $[-0.118,0.134]$ for Qwen2.5-7B to 0.311 $[0.242,0.378]$ for Qwen3.6-27B on bugs.
+
+\paragraph{Removing the supplied reference.}
+We next used four open-weight judges with isolated scores and structured choices on both edited and natural \textsc{HelpSteer2} responses (Exp.~36).
+Neither prompt revealed a gold answer.
+For 50 original responses rated at least three out of four and paired with deliberate edits, keeping strict scores reduced error from 26.5\% to 21.5\% (reduction 5.00 percentage points $[2.75,7.50]$).
+Across 200 decisions the rule retained one strict error but avoided 11 expected pairwise errors.
+On 87 natural pairs the same judges retained 39 errors and avoided 42 across 348 decisions.
+The reduction was only 0.86 points $[-1.87,3.45]$.
+These populations differ in selection and labels, so the difference cannot be attributed to editing alone.
 
 \paragraph{A counterexample on natural responses.}
 The gain from retaining a strict preference is the pairwise error minus the pointwise error on that pair.

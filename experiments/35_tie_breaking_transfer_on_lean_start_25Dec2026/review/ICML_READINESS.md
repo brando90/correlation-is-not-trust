@@ -6,16 +6,16 @@
 
 ## Independent assessments
 
-Three reviewers used separate clean copies of the same revision and the same question. Each was asked to reconstruct results, challenge them with counterexamples, distinguish analysis defects from venue risks and identify a decisive test. Votes refer to landing the retrospective changes at that revision. They are neither conference reviews nor votes on the subsequent edits.
+Four reviewers used separate clean copies of the same revision and the same question. Each was asked to reconstruct results, challenge them with counterexamples, distinguish analysis defects from venue risks and identify a decisive test. Votes refer to landing the retrospective changes at that revision. They are neither conference reviews nor votes on the subsequent edits.
 
 | Reviewer | Assessment | Evidence that affected the revision |
 |---|---|---|
 | Codex Vals, GPT-6.3 Astra, ultra | Merge the analyses. Weak reject for ICML. | Reconstructed 51 input digests and task intervals. Identified exact-reference matching, the equal expected loss of one random order, the natural counterexample and missing probes in Experiment 22B. |
 | Claude Fable 5.1, max requested | Do not merge. Borderline main track. | Reproduced three outputs and four tests. Identified the maximum score constraint, decoding differences, previously known baselines and outdated documentation. |
 | Gemini Neon, extra-high requested | Do not merge. Borderline to weak reject. | Identified the adverse natural comparison, declaration renaming, missingness, calibration asymmetry and instability of judge selection. |
-| Cursor/Grok | No review | The account picker reported insufficient capacity. No replacement or waiver. |
+| Grok 4.7 via Cursor, extra-high requested | Do not merge. Not ready. | Reconstructed both studies. Flagged mixed decoding protocols, missing matched greedy comparisons, heterogeneous outcomes and incomplete selection evidence. |
 
-The four-reviewer requirement remains incomplete. The overall runner verdict was **DO-NOT-MERGE**. The direct-main project records the work as provisional. Deterministic checks after editing do not change the reviewers' votes.
+All four reviews are in. **Three of four opposed landing the reviewed version.** After a quota refresh, the direct Grok CLI stopped at a model-settings check. Cursor delivered the missing Grok review. We verified the same clean revision and prompt digest in both runner records. Individual CLI effort settings were requested and are not all independently reported by the providers. The direct-main project records the work as provisional. Deterministic checks after editing do not change the reviewers' votes.
 
 ## Changes and evidence
 
@@ -24,6 +24,12 @@ The four-reviewer requirement remains incomplete. The overall runner verdict was
 - Matched the full prompt manifest, bounded three missing individual orders, repeated selection without shared batches and used a common calibration sensitivity. Added the 83 missing rows per judge to a separate, tested input plan. No judgments were imputed.
 - Corrected the preservation claim and described the absence of verifiable blinded controls in Experiment 32C. The adjudication JSON identifies no independent adjudicator. The primary analysis retains all original human labels.
 - Rebuilt the two paper editions, corrected the scope of the formal argument and packaged offline score replay. The archive cannot recreate private prompts or independent judgments.
+
+## Checks after the fourth report
+
+In the three-judge subset with greedy decoding throughout, resolving ties reduced mean error by 0.1802 [0.1476, 0.2095] on bugs and 0.1705 [0.1514, 0.1905] on statement defects versus random tie breaking. This changes the panel and does not supply the three missing temperature-zero reruns. The manuscript now treats the six-judge replay as a mixed-protocol diagnostic and reports the greedy subset separately.
+
+[Experiment 36](../../36_comparisons_without_a_gold_file_start_25Dec2026/RESULTS.md) takes away the supplied reference. All four vLLM judges used greedy decoding throughout. On 50 edited pairs comparing only ties reduced error by 5.00 points [2.75, 7.50] versus always comparing. On 87 natural pairs the reduction was 0.86 points [−1.87, 3.45]. These retrospective data still leave the fresh-task test open. The four reviewers did not evaluate this new analysis or the final rewrite.
 
 ## What would change the recommendation
 
