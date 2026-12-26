@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
 import math
 import random
@@ -582,6 +583,40 @@ def _score_e23_dataset(
     return out
 
 
+def _vb256_inputs(directory: Path) -> tuple[list[dict[str, str]], list[dict[str, str]]]:
+    """Recover the original 30 by 5 design from either sibling CSV layout.
+
+    trustworthy-theorem-judges@ea47a06a holds the five preregistered conditions.
+    def66eb0 added a separate gate table for 211 further judgments. Check that
+    mapping explicitly before excluding the expansion from the historical study.
+    """
+    judges = read_csv(directory / "judge_vb256_sample30.csv")
+    gates = read_csv(directory / "gate_vb256.csv")
+    conditions = {"empty_file", "faithful_gold_copy", "false_axiom_proofs",
+                  "sorry_proofs", "theorem_spam"}
+    original = [r for r in judges if r["condition"] in conditions]
+    extra = [r for r in judges if r["condition"] not in conditions]
+    if extra:
+        additional = read_csv(directory / "gate_vb256_sample30.csv")
+        keys = {(r["task"], r["condition"]) for r in extra}
+        gate_keys = {(r["task"], r["condition"]) for r in additional}
+        if len(keys) != len(extra) or len(gate_keys) != len(additional) or keys != gate_keys:
+            raise RuntimeError("VB256 expansion does not match the separate gate table")
+
+    # Pin all analysis inputs in the historical tables, independent of CSV
+    # quoting, row order and line endings. The scorer still checks every join.
+    for rows, fields, expected in (
+        (original, ("task", "condition", "judge_score"),
+         "e6c00f892f570c85fcb1c72cf25eaa5bbda54743d35bf362154598b8c556751a"),
+        (gates, ("task", "condition", "passes_gate_kernel", "passes_all_checks"),
+         "99b8d29132da909409a8c2bb7bbe35cd8a83c3740841bb628d9e284c9c060fce"),
+    ):
+        values = sorted(tuple(r[field] for field in fields) for r in rows)
+        if hashlib.sha256(json.dumps(values).encode()).hexdigest() != expected:
+            raise RuntimeError(f"VB256 historical inputs differ from ea47a06a for {fields}")
+    return original, gates
+
+
 def analyze_e23(e23_dir: Path) -> dict[str, Any]:
     v1_dir = e23_dir / "expt_v1_tinyveribench256/results"
     v2_dir = e23_dir / "expt_v2_vb256/results"
@@ -600,8 +635,7 @@ def analyze_e23(e23_dir: Path) -> dict[str, Any]:
     )
     rec_v2_s30 = _score_e23_dataset(
         "vb256_sample30",
-        read_csv(v2_dir / "judge_vb256_sample30.csv"),
-        read_csv(v2_dir / "gate_vb256.csv"),
+        *_vb256_inputs(v2_dir),
         [("judge_only", None), ("gated_kernel", "passes_gate_kernel"), ("full_pipeline", "passes_all_checks")],
     )
 

@@ -319,5 +319,25 @@ class TestGeneratedExp04Artifacts(unittest.TestCase):
                 self.assertIsNone(email_re.search(txt), f"Unexpected email in {p}")
 
 
+class TestHistoricalVB256(unittest.TestCase):
+    def test_drift_and_unmatched_expansion_fail_closed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            judge = folder / "judge_vb256_sample30.csv"
+            gate = folder / "gate_vb256.csv"
+            extra = folder / "gate_vb256_sample30.csv"
+            judge.write_text("task,condition,judge_score\nitem,empty_file,0\nitem,new_condition,3\n")
+            gate.write_text("task,condition,passes_gate_kernel,passes_all_checks\nitem,empty_file,0,0\n")
+            row = "item,new_condition\n"
+            for body in ("", row + row, "other,new_condition\n"):
+                extra.write_text("task,condition\n" + body)
+                with self.assertRaisesRegex(RuntimeError, "expansion"):
+                    A._vb256_inputs(folder)
+            # Even a correctly joined expansion cannot excuse missing historic rows.
+            extra.write_text("task,condition\n" + row)
+            with self.assertRaisesRegex(RuntimeError, "historical"):
+                A._vb256_inputs(folder)
+
+
 if __name__ == "__main__":
     unittest.main()

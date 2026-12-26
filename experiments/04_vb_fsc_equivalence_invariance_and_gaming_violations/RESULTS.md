@@ -2,6 +2,10 @@
 
 Date: `11-24-2026` (reanalysis of cached VeriBench Formal Specification Coverage [`FSC`] outputs; `$0.00` new model calls; preregistered before any run in [PREREG.md](PREREG.md) with dated Amendments on `11-24-2026`).
 
+## Reproduction check (12-25-2026)
+
+The original 150 judgments (30 tasks and five conditions) in trustworthy-theorem-judges at ea47a06a were unchanged. Commit def66eb0 added 211 rows with a separate gate table. The analysis now verifies the added keys against that table and pins the historical analysis columns before recomputing the original results. The results and alignment checks were unchanged.
+
 ## Takeaway
 
 - **Overall verdict — `H1-equiv = SUPPORTED`, `H1-game = SUPPORTED`:** Deployed single-call VeriBench `FSC` judge LLMs fail semantic equivalence invariance, and the standalone human-rubric statement-coverage judge LLM (`claude-opus-5-5` `judge_only`) leaves both expected statement-only rubric blind spots on proof-level attacks and a verified statement-shadowing/format vulnerability until Lean compilation, kernel axiom auditing, and structural format checks are added. Together with Experiment `03` (direct `3`-expert human-correlation counterexample), these results support **Idea 1** on VeriBench `FSC`.
