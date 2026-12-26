@@ -1,0 +1,68 @@
+{
+  "contrasts": {
+    "direct_minus_rps": {
+      "bootstrap_mean": 0.07588125,
+      "different": 1148,
+      "higher": 1142,
+      "interval": [
+        0.0,
+        0.2025
+      ],
+      "lower": 6,
+      "original": 0.1325
+    },
+    "direct_minus_spearman": {
+      "bootstrap_mean": 0.0759125,
+      "different": 1144,
+      "higher": 1141,
+      "interval": [
+        0.0,
+        0.2025
+      ],
+      "lower": 3,
+      "original": 0.1325
+    }
+  },
+  "criteria": {
+    "loss": {
+      "original_pick": "reward",
+      "qwen_wins": 818,
+      "risk": {
+        "bootstrap_mean": 0.41096999999999995,
+        "interval": [
+          0.2975,
+          0.525
+        ],
+        "original": 0.465
+      }
+    },
+    "rps": {
+      "original_pick": "qwen",
+      "qwen_wins": 1954,
+      "risk": {
+        "bootstrap_mean": 0.33508875,
+        "interval": [
+          0.29,
+          0.3925
+        ],
+        "original": 0.3325
+      }
+    },
+    "spearman": {
+      "original_pick": "qwen",
+      "qwen_wins": 1956,
+      "risk": {
+        "bootstrap_mean": 0.3350575,
+        "interval": [
+          0.29,
+          0.3925
+        ],
+        "original": 0.3325
+      }
+    }
+  },
+  "n": 2000,
+  "panel_sha256": "2641e14e411fd9ebd109a171eb528392c62ede9f7ae76dcb7ff3637682fec6f3",
+  "seed": 2026122539,
+  "verdict": "inconclusive"
+}

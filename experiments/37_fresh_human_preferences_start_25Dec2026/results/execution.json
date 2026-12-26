@@ -1,0 +1,32 @@
+{
+  "complete": true,
+  "cpu_missing": [],
+  "cpu_planned": 528,
+  "cpu_truncated": 108,
+  "cpu_valid": 528,
+  "failed_attempts": [],
+  "files": {
+    "added_tokens.json": "dc046d04c9b0ada7ae6f1dc89c465801799acdf0c9a6aab8c15a1b2d5ca4e91f",
+    "config.json": "5fe0e20d658c06812bb7f7f03c2f296652f3861e79701ced16e11915a6aaeaa5",
+    "special_tokens_map.json": "311de3f4eed9d76a43bf0d71f10e62e086ca65ccce9f15d5da0d2098bf519ecc",
+    "spm.model": "c679fbf93643d19aab7ee10c0b99e460bdbc02fedf34b92b05af343b4af586fd",
+    "tokenizer.json": "83c3d52712509f2941a90a2510cd5452ef25af247452478c9f5f0c5280a2729f",
+    "tokenizer_config.json": "1560a1b03bfda76a38b3c6027fcfd754d5ab9b323a2ffac5d50527b009f6dce8"
+  },
+  "input_tokens": 642717,
+  "journals": {
+    "qwen.jsonl": "580b80bb03bb18e00a346f8a7c21fd23d02c85bed2f7ea6eb00a024e6c5dee07",
+    "reward.jsonl": "75c983200b60e3e36ed9ad54601cd0987b61eab8c5506fe050441e32da0679ce"
+  },
+  "output_tokens": 3012,
+  "panel_sha256": "2641e14e411fd9ebd109a171eb528392c62ede9f7ae76dcb7ff3637682fec6f3",
+  "qwen_attempted": 1056,
+  "qwen_missing": [],
+  "qwen_planned": 1056,
+  "qwen_valid": 1056,
+  "revision": "c355404efa9ad2ad069f3a197cae0523c14244fc",
+  "tokenizer": "DebertaV2TokenizerFast",
+  "torch": "2.7.0",
+  "transformers": "4.57.2",
+  "weights": "bb3306045ebdcf84e3dbd51a55338b6ed255a832cfe179bbd65051b282c5e244"
+}
