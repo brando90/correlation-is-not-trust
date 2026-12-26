@@ -6,6 +6,8 @@ Relabeling the same answers changed choices far more than an identical repeat in
 
 [Experiment 22B recovery](experiments/22_rubric_vs_aggregation_2x2_and_unnamed_defect_transfer_start_23Dec2026/RECOVERY_22B_QWEN.md) tests whether the entailment rubric transfers to missing name and order changes on the registered Lean probes (12-26-2026).
 
+[Experiment 51](experiments/51_rater_removal_bounds_start_26Dec2026/PREREG.md) tests whether an advantage for ratings can survive removing a target voter under every possible rater alignment (12-26-2026).
+
 [Experiment 50](experiments/50_crossed_dialogue_choices_start_26Dec2026/PREREG.md) tests whether combining opposite orders can both stabilize choices and beat two other uses of the same call budget on 800 fresh dialogues (12-26-2026).
 
 [Experiment 49](experiments/49_verdict_prefix_start_26Dec2026/RESULTS.md) · Prefilling a verdict reduced valid single letters from 21/400 to 0/400 for Phi. Retain every original failure. (12-26-2026)
