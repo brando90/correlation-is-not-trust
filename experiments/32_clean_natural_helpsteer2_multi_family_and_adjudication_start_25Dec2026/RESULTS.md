@@ -1,5 +1,7 @@
 # Results: Experiment 32 — Clean Mixed-Batch Natural HelpSteer2, Direct-API Multi-Family Open-Weight Judges (T=0), and Selected Disagreements (date: 2026-12-25)
 
+**12-25-2026 update.** [Experiment 38](../38_independent_preference_check_start_25Dec2026/RESULTS.md) found all ten disputed pairs and ten controls in a separate human preference release. All 20 support the higher-rated answer. The earlier interpretations are unverified. Keep the original labels.
+
 As of: 2026-12-25
 PREREG commit: `68ca04b` (committed before any Exp 32 judge calls)
 Harnesses (`$0.00` extra spend):

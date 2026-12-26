@@ -1,6 +1,8 @@
 # Correlation Is Not Trust: LLM Judges That Match Human Ratings Still Fail Axiomatic Properties (as of 12-25-2026)
 
-[Experiment 38](experiments/38_independent_preference_check_start_25Dec2026/README.md) checks whether separate human preferences agree with the two frontier judges on the ten earlier disputed responses and the ten planned controls (12-25-2026).
+[Experiment 39](experiments/39_judge_selection_uncertainty_start_25Dec2026/PREREG.md) tests whether selecting judges by human preference error improves held-out choices when the development sample changes (12-25-2026).
+
+[Experiment 38](experiments/38_independent_preference_check_start_25Dec2026/README.md) found that separate human preferences supported the higher correctness rating on ten disputed pairs and ten controls (12-25-2026).
 
 [Experiment 37](experiments/37_fresh_human_preferences_start_25Dec2026/README.md) tests whether ratings lead to good choices on two imperfect natural answers, scored against separate human preferences (12-25-2026).
 
@@ -12,7 +14,7 @@
 
 [Full experiment index](experiments/README.md) · [Open work](NEXT.md)
 
-**Quick Links:** [ICML-27 Anonymous Submission PDF](paper_latex_and_notes/ICML_2027_CorrelationIsNotTrust/00_main_icml_2027_submission.pdf) · [ICML Preprint PDF (SDR/arXiv)](paper_latex_and_notes/ICML_2027_CorrelationIsNotTrust/00_main_icml_2027_preprint.pdf) · [Mega Tech Report (39p)](paper_latex_and_notes/mega_tech_report/mega_tech_report.pdf) · [Live Google Slides (19p)](https://docs.google.com/presentation/d/1s5kxKWdi0_FUkuVxSDAvWBG2ewaepplvvLGjMSdCGCs/edit) · [Slides Drive PDF (19p)](https://drive.google.com/file/d/1UXyhE9uVv1SXj48340YlKGwAa1O89lQZ/view) · [Slides Repo Exports](slides/aaai27_phd_defense_style/) · [Evidence Ledger](docs/STATE_OF_EVIDENCE.md) · [Google Drive PDFs](https://drive.google.com/drive/folders/10IuFZUAcPmzNGjixCH0nomuxR6I9Hb2F)
+**Quick Links:** [ICML-27 Anonymous Submission PDF](paper_latex_and_notes/ICML_2027_CorrelationIsNotTrust/00_main_icml_2027_submission.pdf) · [ICML Preprint PDF (SDR/arXiv)](paper_latex_and_notes/ICML_2027_CorrelationIsNotTrust/00_main_icml_2027_preprint.pdf) · [Mega Tech Report (40p)](paper_latex_and_notes/mega_tech_report/mega_tech_report.pdf) · [Live Google Slides (19p)](https://docs.google.com/presentation/d/1s5kxKWdi0_FUkuVxSDAvWBG2ewaepplvvLGjMSdCGCs/edit) · [Slides Drive PDF (19p)](https://drive.google.com/file/d/1UXyhE9uVv1SXj48340YlKGwAa1O89lQZ/view) · [Slides Repo Exports](slides/aaai27_phd_defense_style/) · [Evidence Ledger](docs/STATE_OF_EVIDENCE.md) · [Google Drive PDFs](https://drive.google.com/drive/folders/10IuFZUAcPmzNGjixCH0nomuxR6I9Hb2F)
 
 **Sibling Repo Boundary (never mix experiments):**
 - `brando90/correlation-is-not-trust` (this repo): axiomatic failures & human ceiling despite high human alignment.

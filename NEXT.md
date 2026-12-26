@@ -2,10 +2,10 @@
 
 Hold submission. See the [review record](experiments/35_tie_breaking_transfer_on_lean_start_25Dec2026/review/ICML_READINESS.md) for the judgments and scope.
 
-1. [p 8/10] A fresh test needs two independently produced imperfect candidates per task, equal access to references, blinded labels and an evaluation split disjoint from selection. Include one random order, both orders, random allocation and a score-only baseline. Count total inference cost.
+1. [p 8/10] [Experiment 37](experiments/37_fresh_human_preferences_start_25Dec2026/PREREG.md) is measuring the frozen policy on independent prompts. [Experiment 39](experiments/39_judge_selection_uncertainty_start_25Dec2026/PREREG.md) will repeat selection within the bootstrap. The annotation source does not establish independent answer generators.
 2. [p 8/10] Restore missing coverage without mixing execution plans. On skampere1 all eight GPUs were occupied at the 21:08 CST check. Experiment 31B requires that node. Experiment 22A has 55/212 Astra batches and an exhausted Opus retry limit. Part B lacks 83 rows per judge. The [recovery builder](experiments/22_rubric_vs_aggregation_2x2_and_unnamed_defect_transfer_start_23Dec2026/scripts/complete_part_b.py) passes the public manifest tests.
 3. [p 7/10] Experiment 23 Stage 1 stopped at its retry boundary. Keep local off-protocol rows separate. The effort ablation in Experiment 28B has 20/30 low-effort runs and no high-effort results. The pinned Stanford Codex account was at 85% weekly use, above the 80% stop. No model substitutions. The fourth review completed through Cursor after a quota refresh. The optional Experiment 10 continuation requires the original Grok CLI. Its global settings check stopped the direct invocation. The original per-batch attempt logs were absent in /tmp/exp10_run and the pinned at3610_exp10 directory on skampere1. Cursor cannot substitute for the registered harness.
-4. [p 7/10] Collect independent repeat human ratings and the ten blinded controls for 32C before estimating label error. No new raters were contacted.
+4. [p 7/10] [Experiment 38](experiments/38_independent_preference_check_start_25Dec2026/RESULTS.md) checks all 20 planned cases against published direct preferences. A new blinded factual panel and within-rater repeats remain open. No raters were contacted.
 
 ## Historical queue (11-30-2026)
 

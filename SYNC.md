@@ -1,5 +1,10 @@
 # correlation-is-not-trust: shared state (as of 2026-12-25)
 
+## Codex (12-25-2026, separate preference labels)
+- updated: 2026-12-25T22:05:00-06:00
+- branch: main. [Experiment 38](experiments/38_independent_preference_check_start_25Dec2026/RESULTS.md) matched the original ten disputed pairs and ten controls to separately collected preferences. All 20 support the higher-rated answer. The labels do not adjudicate factual truth.
+- [Experiment 37](experiments/37_fresh_human_preferences_start_25Dec2026/CKPT_cint-fresh.md) is collecting predictions locally. [Experiment 39](experiments/39_judge_selection_uncertainty_start_25Dec2026/PREREG.md) registers repeat judge selection. The automated Claude hold applies to every account. The earlier Claude review ran despite that hold and will not be repeated.
+
 ## Codex (12-25-2026, matched decisions)
 - updated: 2026-12-25T21:19:53-06:00
 - branch: main. The reviews used ec2beab. This entry supersedes earlier preservation and experimental completeness claims.

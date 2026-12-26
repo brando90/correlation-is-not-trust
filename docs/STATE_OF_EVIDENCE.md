@@ -4,6 +4,14 @@
 
 As of 12-25-2026. The evidence supports a distinction between predicting ratings and making correct decisions. It does not establish that choosing a judge by an audit generally improves decisions. The newest corrections below supersede earlier interpretations.
 
+## Comparing two sources of human labels (12-25-2026)
+
+[Experiment 38](../experiments/38_independent_preference_check_start_25Dec2026/RESULTS.md) recovered separate HelpSteer2-Preference annotations for all ten cases in which GPT-6 Astra via Codex and Opus 5.5 via Claude Code both chose the lower correctness rating in both orders. They agreed in both orders on 76 of 86 complete pairs. The lower-rated answer won **0/10** disputes and **0/10** agreement controls (exact 95% interval [0, 30.85%] in each group, two-sided Fisher p = 1). The small comparison is inconclusive. Independent factual adjudication and within-rater repeats remain open.
+
+Across 86 matched human labels out of 87, the lower-rated answer won 1/86 [0.03%, 6.31%]. Both judges changed with order there. Substituting aggregate preferences leaves expected error unchanged on the common subset, 19.77% [11.63%, 28.49%] for Astra (86 pairs) and 15.29% [8.24%, 22.94%] for Opus (85 pairs).
+
+[Experiment 37](../experiments/37_fresh_human_preferences_start_25Dec2026/RESULTS.md) is running on 264 other prompt pairs. [Experiment 39](../experiments/39_judge_selection_uncertainty_start_25Dec2026/PREREG.md) uses the same numerical panel to measure selection uncertainty. Neither is evidence until the outcomes are checked.
+
 ## Matched tests and changed conclusions (12-25-2026)
 
 All intervals below are marginal 95% paired bootstrap intervals using 10,000 task or prompt draws, conditional on the fixed judges and predictions. Error charges one per wrong choice and half per tie or change of order. The studies reused saved judgments. [Tables](https://docs.google.com/document/d/1mJ1CGWzhM8NUXrMib4TMtsSoX4aaaw8-EJ6TgoQuM3w/edit) · [Independent review](../experiments/35_tie_breaking_transfer_on_lean_start_25Dec2026/review/ICML_READINESS.md)
