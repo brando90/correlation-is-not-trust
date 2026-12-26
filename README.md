@@ -2,6 +2,8 @@
 
 **Hold the ICML 2027 submission (12-26-2026).** [Review and corrections](experiments/37_fresh_human_preferences_start_25Dec2026/review/ICML_READINESS.md) · [Numerical replay](paper_latex_and_notes/ICML_2027_CorrelationIsNotTrust/fresh_replay.zip) · [Evidence ledger](docs/STATE_OF_EVIDENCE.md). All three available reviewers opposed the reviewed draft. One review is missing. The newer corrections are provisional.
 
+[Experiment 22B recovery](experiments/22_rubric_vs_aggregation_2x2_and_unnamed_defect_transfer_start_23Dec2026/RECOVERY_22B_QWEN.md) tests whether the entailment rubric transfers to missing name and order changes on the registered Lean probes (12-26-2026).
+
 [Experiment 49](experiments/49_verdict_prefix_start_26Dec2026/PREREG.md) checks whether an answer prefix makes otherwise unreadable decisions measurable (12-26-2026).
 
 [Experiment 48](experiments/48_transfer_to_dialogues_start_26Dec2026/PREREG.md) tests whether decision failures and two comparison policies transfer to a separate human preference dataset (12-26-2026).
