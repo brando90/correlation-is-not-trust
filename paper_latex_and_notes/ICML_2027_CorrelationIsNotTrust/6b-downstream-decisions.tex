@@ -10,7 +10,7 @@ Domain & What the ratings show & What the decision audit adds \\
 \midrule
 Lean~4 & 29 retrospective configurations beat a constant on RPS. & All 29 failed at least one check. Ties with the reference explain much of the loss. \\
 \textsc{DICES-350} & Four of five judges beat the constant. & Greedy Qwen3.6 changed scores more under order reversal than on repetition. \\
-\textsc{HelpSteer2} & Both frontier judges beat the test-set constant. & On natural pairs, Opus tied or reversed 19 of 78 and Astra 32 of 87 in mixed batches. \\
+\textsc{HelpSteer2} & Both frontier judges beat a training constant. & On natural pairs, Opus tied or reversed 19 of 78 and Astra 32 of 87 in mixed batches. \\
 \textsc{RewardBench} & No human rating distribution was fitted here. & On 447 math pairs, Astra and Opus chose the wrong answer in both orders on zero and two pairs respectively. \\
 \bottomrule
 \end{tabular}
@@ -18,18 +18,18 @@ Lean~4 & 29 retrospective configurations beat a constant on RPS. & All 29 failed
 \label{tab:cross_domain}
 \end{table*}
 
-\paragraph{Downstream Judge Selection Is Inconclusive Under Human Uncertainty (Exps~17--18, 20).}
-We preregistered three Lean evaluation decisions---best-of-$n$ (D1), pairwise (D2), and severity ranking (D3)---comparing judges chosen by human correlation (\texttt{CORR}), $\mathrm{RPS}$, or a leave-kind-out property audit (\texttt{PROP\_x}).
-With picks held fixed (Exp~17), \texttt{CORR} incurs $+0.268$ $[0.146, 0.384]$ extra weakening regret over \texttt{PROP\_x} (\texttt{CORR+CAL = CORR} identically; all harm is ceiling ties, $0$ strict inversions), while $\mathrm{RPS}$ matches the audit.
-Once human training/test tasks and decision tasks are jointly resampled ($2{,}000$ draws, Exp~18), all selection contrasts become \emph{inconclusive} (\texttt{CORR} minus $\mathrm{RPS}$: $+0.110$ $[-0.260, +0.372]$; modal $\mathrm{RPS}$ pick wins only $36.5\%$ of draws).
-What survives is \emph{human-metric non-detection}: on $15$ held-out tasks, $\mathrm{RPS}$ cannot separate the top two judges (bootstrap-mean $\Delta\mathrm{RPS}=0.008$ $[-0.009, 0.054]$, full-sample $0.001$) whose Lean weakening losses differ by $0.286$ $[0.167, 0.408]$ (Exp~20E/24B: $80\%$ plug-in power projection gives $\approx 2{,}001\text{--}2{,}317$ human tasks vs.\ $8$ Lean tasks).
-In strictly task-disjoint selection ($R=200$, Exp~20C), \texttt{PROP\_lko} ties $\mathrm{RPS}$ within \texttt{POOLED\_H1} but cuts held-out weakening loss $0.272\!\to\!0.047$ ($\Delta=+0.225$, split range $[+0.075,+0.434]$) once entailment rubrics enter the pool (\texttt{POOLED\_ALL17}).
+\paragraph{Would a different judge have helped?}
+On Lean, choosing a judge by human correlation rather than by a property audit increased weakening loss by 0.268 $[0.146,0.384]$ with the selected judges held fixed (Exp.~17).
+Selecting by RPS matched the audit on this comparison.
+Once we repeated selection inside the bootstrap, the difference between selection by correlation and by RPS was inconclusive (0.110 $[-0.260,0.372]$, Exp.~18).
+The most common RPS winner won only 36.5\% of draws.
+This is an important distinction between estimating the loss of a fixed choice and estimating the value of a selection procedure.
 
-\paragraph{Ceiling-Free Pairwise Boundaries on Lean and \textsc{RewardBench} (Exps~19, 20B, 23, 24C).}
-Removing the $0\text{--}5$ ceiling via two-order forced choice exposes a sharp capability boundary (Table~\ref{tab:exp19} and Table~\ref{tab:cross_domain}).
-On Lean CORE ($132$ pairs, Exp~19), open-weight strict inversions are rare ($0\text{--}2.3\%$; 6-primary mean $0.63\%$ $[0.13\%, 1.27\%]$; \texttt{H19-strict/sep/mislead} not supported), while order flips reach $47.7\%$ (\texttt{Qwen2.5-7B}); \texttt{Qwen3.6-27B} achieves $0/132$ inversions ($0.0\%$ strict error at $98.5\%$ abstention coverage, Exp~20B).
-On \textsc{RewardBench} \texttt{math-prm} ($n=447$, 35 corrupted prompts fixed and rerun; descriptive), all $7/7$ open-weight judges strictly invert $3.8\text{--}15.2\%$ and even their 7-judge majority inverts $37/447 = 8.28\%$ $[5.82\%, 10.96\%]$ ($\kappa=0.341$, Exp~24C).
-Yet \emph{frontier} forced-choice pairwise (Exp~23, $2{,}444$ calls) falsifies \texttt{H23-frontier-math-strict}: \texttt{gpt-6-astra} gets $0/447$ ($100\%$, CP95 $\le 0.82\%$) and \texttt{claude-opus-5-5} gets $2/447 = 0.45\%$ ($99.33\%$; both $0/164$ on \texttt{hep-python}; joint \texttt{Astra}$\cap$\texttt{Opus} $0/443$ at $99.1\%$ coverage).
+\paragraph{What forced choices reveal.}
+On 132 Lean statement pairs, six open-weight judges chose the defect in both orders on 0--2.3\% of pairs, while order disagreements reached 47.7\% for one judge (Table~\ref{tab:exp19}).
+On 447 \textsc{RewardBench} math pairs, the seven-judge majority was wrong in both orders on 37 pairs.
+The corresponding counts were zero for Astra and two for Opus.
+This result constrains the scope of the failure claim. A forced choice can work well on a particular task.
 
 \begin{table}[t]
 \centering
@@ -52,13 +52,14 @@ phi-4 & $0.023$ & $0.197$ & $0.879$ & $0.119$ \\
 \label{tab:exp19}
 \end{table}
 
-\paragraph{Generalization Outside Lean: \textsc{DICES-350} and Six-Family \textsc{HelpSteer2} (Exps~13, 27--32).}
-On \textsc{DICES-350} safety (Exp~13), $4/5$ judges beat $\mathrm{CONST}_{\text{train}}$ on $\mathrm{RPS}$ (human LORO beats all five), yet \texttt{Qwen3.6-27B} violates all five axioms ($0.160\text{--}0.290$); full greedy $T{=}0$ ($850/850$) collapses $V_{\mathrm{rep}}$ $0.160\!\to\!0.010$ while preserving significant deterministic excess $V_{\mathrm{ord}}-V_{\mathrm{rep}}=+0.100$ ($p=0.006$) and $V_{\mathrm{rn}}-V_{\mathrm{rep}}=+0.070$ ($p=0.047$; \texttt{gpt-6-astra} $+0.100$).
-On \textsc{HelpSteer2} factual correctness ($100$ train / $100$ prompt-disjoint test, Exp~27), both frontier judges beat both $\mathrm{CONST}_{\text{train}}$ and $\mathrm{CONST}_{\text{test\_oracle}}$ ($\Delta_{\text{oracle}}=-0.0367$ Opus, $-0.0272$ Astra), yet violate deterministic factual contradictions $V_{\mathrm{contradict}}(\ge)$ on $42.2\%$ and $55.6\%$ ($1.1\%$ strict $>$).
-Unlike Lean, rubric patching (\texttt{HS2\_FACTCHECK\_GATE}, Exp~29) \emph{fails} \texttt{H29A} on both judges: it significantly worsens human $\mathrm{RPS}$ ($+0.0161$ Opus, $+0.0204$ Astra; failing $\pm 0.02$ TOST) without a significant paired $V_{\mathrm{contradict}}$ drop ($0\%$ strict $>$ across three adversarial wrappers).
-While forced-choice pairwise reduces loss on synthetic edits ($0.250\!\to\!0.010$ Opus [$0/99$ audited], $0.305\!\to\!0.025$ Astra [$1/99$ audited], Exp~30A), on exhaustive \emph{unedited natural} \textsc{HelpSteer2} validation pairs ($n=87$, $\Delta_{\text{human}}\ge 3$, longer-response balanced $44/43$), Exp~31A pairwise shows no significant gain over pointwise ($\mathrm{PT}-\mathrm{PW}=-0.012$ Opus, $+0.011$ Astra; \texttt{H31A-natural-pw-beats-pt} \texttt{NOT\_SUPPORTED}; under Exp~32A mixed batches, Opus stays n.s.\ at $-0.006$ while Astra reaches $+0.057$ $[+0.006,+0.115]$ due to higher pointwise $V_{\mathrm{nat}}$).
-Under clean mixed-label batches with verbatim Exp~27 rubric (Exp~32A, eliminating all Exp~31A batching/rubric deviations), both frontier judges beat $\mathrm{CONST}_{\text{train}}$ ($\Delta\mathrm{RPS}=-0.0707$ Opus [$n=78$], $-0.0459$ Astra [$n=87$]) yet incur $V_{\mathrm{nat}}(\ge)=24.4\%$ ($6.4\%$ strict $>$) and $36.8\%$ ($13.8\%$ strict $>$) with $V_{\mathrm{ord}}=11.5\text{--}13.2\%$.
-Crucially, Exp~32B evaluates four additional open-weight families via \emph{direct stateless vLLM API at $T{=}0$} (zero CLI wrapper): $3/4$ (\texttt{Gemma-3-27B}, \texttt{Qwen2.5-7B}, \texttt{Llama-3.1-8B}) beat $\mathrm{CONST}_{\text{train}}$ on $\mathrm{RPS}$ with $V_{\mathrm{rep}}=0.000$, yet still fail $V_{\mathrm{contradict}}$ ($42.7\text{--}54.5\%$), $V_{\mathrm{nat}}(\ge)$ ($42.5\text{--}59.8\%$, strict $>$ $11.5\text{--}27.6\%$), and order changes $V_{\mathrm{ord}}=22.0\text{--}65.5\%$ plus $11.5\text{--}17.2\%$ neutral pairwise strict inversions.
+\paragraph{Beyond formal verification.}
+On \textsc{DICES-350} safety, four of five judges beat the constant rating forecast.
+On \textsc{HelpSteer2} correctness, both frontier judges beat the training constant on 100 held-out responses.
+Nevertheless Astra failed to separate 50 of 90 edited responses from their originals, and Opus failed on 38.
+Only one failure for each was a strict reversal. The rest were ties.
+The unedited answers in Table~\ref{tab:cross_domain} also produced reversals.
+These observations motivated a direct comparison under one decision loss.
+
 \subsection{When should the judge compare answers?}
 \label{sec:matched}
 % Provenance: Experiment 34, matched.json (lean, checklist, natural) and routing.json.
@@ -68,6 +69,14 @@ We charge one for a wrong preference, half for a score tie and zero for a correc
 For pairwise judgments we average errors over both orders, so a flip costs half.
 A single uniformly sampled order gives the same expected loss at half the comparison cost.
 The second order measures inconsistency.
+Let $S$ be the event that the two scores differ.
+Write $e_s$ for the error from scores and $e_p$ for expected error over the two comparison orders.
+The excess error from comparing only ties instead of always comparing is exactly
+\[
+  \mathbb{E}\big[\mathbf 1\{S\}(e_s-e_p)\big].
+\]
+The rule keeps every wrong strict score preference.
+It helps only when those errors cost less than the comparison errors avoided on the same pairs.
 All contrasts below pair observations by task or prompt, and use 10,000 paired bootstrap draws (95\% percentile intervals).
 
 \paragraph{An implementation check can resolve ties.}

@@ -1,30 +1,45 @@
-\section{Hypotheses, Axiomatic Properties, and Analytical Mechanism}
+\section{What Can a Rating Score Establish?}
 \label{sec:problem}
 
-\paragraph{Primary Hypotheses.}
-We distinguish three questions. The timing of each analysis matters because several studies reuse the same judgments.
-\begin{itemize}
-\item \textbf{H1 (Proper alignment $\not\Rightarrow$ axiomatic trust):} A judge that attains high human correlation ($\rho \ge 0.70$)---or beats constant and human leave-one-rater-out (LORO) baselines on strictly proper scoring rules ($\mathrm{RPS}$, $\mathrm{CE}$; alongside non-proper $\mathrm{TVD}$)---can still violate basic trustworthiness axioms across Lean~4 and non-Lean domains.
-\item \textbf{H2 (Human target noise, narrowed):} Human raters exhibit substantial cross-rater disagreement off the rating ceiling and some large-gap labels are disputed, limiting human-fitted validation (within-rater consistency remains untested).
-\item \textbf{Selection Hypothesis (Exps~17--19):} Selecting judges by human agreement yields higher downstream decision regret than a property audit (\emph{status: inconclusive under human resampling}, Section~\ref{sec:decisions}).
-\end{itemize}
+A judge assigns a score $s(x)$ to a response $x$.
+A calibration function maps that score to a forecast $F_x$ for a human rating $Y\in\{0,\ldots,K\}$.
+A third operation, the decision rule, selects one of two responses.
+Each operation has its own failure criterion.
+For example, if raters give two responses the same maximum score, a perfect forecast leaves the decision unresolved.
 
-\paragraph{Axiomatic Failure Rates ($V_* \in [0, 1]$, Lower Is Better).}
-Given a faithful gold reference (\texttt{ID1}) and verified semantics-preserving or semantics-degrading perturbations (or natural large-gap pairs), we measure:
-(1)~\emph{Monotonicity:} semantic weakening ($V_{\mathrm{weak}}$), vacuous truth ($V_{\mathrm{vac}}$), overconstraint ($V_{\mathrm{overc}}$), executable implementation bugs ($V_{\mathrm{bug}}$, $n=37$ operator swaps), non-Lean factual contradictions ($V_{\mathrm{contradict}}$), and natural high-vs.-low pairs ($V_{\mathrm{nat}}$), scored as tie-inclusive $s(\text{defect}) \ge s(\text{gold})$ with strict $s(\text{defect}) > s(\text{gold})$ reported separately.
-(2)~\emph{Structural \& surface invariances:} multiset reordering ($V_{\mathrm{ms}}$), alpha/declaration renaming ($V_{\mathrm{rn}}$), whitespace/comment formatting ($V_{\mathrm{fmt}}$), benign verbosity ($V_{\mathrm{verb}}$), reference equivalence ($V_{\mathrm{equiv}}$), batch-order reversal ($V_{\mathrm{ord}}$), and identical-prompt repeat stability ($V_{\mathrm{rep}}$).
-In Lean, \texttt{Gate\_all} requires all six non-bug axioms jointly: $V_{\mathrm{ms}}<0.10$, $V_{\mathrm{weak}}<0.15$, $V_{\mathrm{vac}}<0.10$, $V_{\mathrm{overc}}<0.25$, $V_{\mathrm{fmt}}<0.10$, and $V_{\mathrm{rep}}<0.25$ ($V_{\mathrm{bug}}$ is tracked separately because statement-only rubrics ignore function bodies).
+\paragraph{Predicting ratings.}
+We fit cumulative-logit calibration on separate tasks or prompts.
+The ranked probability score (RPS) measures the squared discrepancy between cumulative probabilities and observed outcomes~\citep{epstein1969scoring,gneiting2007strictly},
+\[
+ \mathrm{RPS}(F_x,y) = \frac1K\sum_{k=0}^{K-1}
+ \big(F_x(k)-\mathbf 1\{y\le k\}\big)^2.
+\]
+Here $F_x(k)$ is the forecast probability of a rating at most $k$.
+We compare held-out RPS and cross-entropy (CE, in nats) against a constant forecast fitted to the training ratings.
+Both scoring rules reward truthful distributions in expectation.
+We also report total variation distance, absolute agreement via intraclass correlation~\citep{mcgraw1996forming} and rank agreement via Spearman correlation.
+Unless specified otherwise, we report 95\% intervals from 2,000 task or prompt bootstrap draws, using exact binomial intervals for rare counts.
 
-\paragraph{Proper Scoring and Uncertainty.}
-Raw discrete scores are mapped to categorical distributions via task/prompt-disjoint cumulative-logit ordinal regression (\texttt{fit\_ce\_ordinal}) fit only on training items, evaluated on held-out items by normalized $\mathrm{RPS} \in [0,1]$ (strictly proper~\citep{epstein1969scoring,gneiting2007strictly}) and $\mathrm{CE}$ (nats), followed by $\mathrm{TVD}$ (distribution distance, \emph{not} proper), $\mathrm{ICC}(A,1)$~\citep{mcgraw1996forming}, and Spearman $\rho$.
-Unless otherwise specified, intervals are $2{,}000$-draw cluster percentile bootstraps over independent task/prompt units (plus exact two-sided 95\% Clopper--Pearson intervals for zero/rare counts).
+\paragraph{Testing a behavioral requirement.}
+On Lean tasks a judge may assess a program, the statements that specify its intended behavior, or both.
+For a designated reference $x$ and a variant $T(x)$ that should score lower, our strict-separation check fails when $s(T(x))\ge s(x)$.
+We report ties and strict reversals separately.
+The transformations weaken a statement, make it vacuous, impose an excessive constraint or change the executable body.
+For a change that should preserve the score, we instead count how often the score changes.
+These checks include renaming, formatting, reordering statements, changing batch order and repeating an identical prompt.
+We write $V$ with a subscript for each empirical failure rate.
+Appendix~\ref{app:ledger} gives the protocols.
+In particular, the six-check Lean acceptance rule omits executable bugs because some rubrics assess only specifications.
+This distinction matters when using the result to choose an implementation.
 
-\paragraph{Analytical Mechanism: Why Strictly Proper Scores Miss Axioms (Exp~25).}
-Two elementary observations motivate the audit.\footnote{Verified without \texttt{sorry} in Lean~4.18.0 (\texttt{FormalImpossibility.lean}, 7 declarations using standard axioms only; Appendix~\ref{app:exp25_28}).}
-\begin{enumerate}
-\item \textbf{Off-support blindness:} Any weighted per-item loss $\sum_x w(x)\ell(f(x), y_x)$---including strictly proper $\mathrm{RPS}$ and $\mathrm{CE}$---assigns identical risk to two judges that agree on $\operatorname{supp}(w)$ yet differ arbitrarily on off-support perturbations $T(x) \notin \operatorname{supp}(w)$.
-\item \textbf{On-support ceiling Bayes-optimality:} If a perturbation $T(x)$ shares the same conditional human label distribution as $x$ (e.g., both saturate the $5/5$ ceiling), then the unique Bayes-optimal forecaster $f^*(x)=P(Y\mid x)$ under \emph{any} strictly proper scoring rule satisfies $f^*(T(x))=f^*(x)$ and therefore violates strict monotonicity ($s(f^*(T(x))) < s(f^*(x))$ for any scalar summary $s$).
-\end{enumerate}
+\paragraph{Why a proper score can miss a violation.}
+Two observations explain the gap. A perturbation outside the support of the rating benchmark contributes nothing to its expected loss.
+Two judges may therefore agree everywhere on that benchmark yet behave differently on the perturbation.
+Even on the support, if $Y$ has the same conditional law at $x$ and $T(x)$, the unique optimal forecast under a strictly proper score is identical at both points.
+Every scalar summary of those forecasts then ties, in conflict with strict separation.
+The formal checks in Lean cover discrete identities with the relevant premises assumed (Appendix~\ref{app:exp25_28}).
+They imply no frequency for such cases in practice.
+
 \paragraph{Proposition 1 (rare defects).}
 Suppose a known subset has probability $\alpha>0$ and two candidate label laws differ only there, with conditional Kullback--Leibler divergence at most $c\varepsilon^2$.
 Any test distinguishing them with worst-case error below $1/4$ requires $\Omega(1/(\alpha\varepsilon^2))$ independent passive samples.

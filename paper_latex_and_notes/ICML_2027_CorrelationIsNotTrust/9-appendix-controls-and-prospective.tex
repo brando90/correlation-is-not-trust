@@ -409,3 +409,13 @@ There were 107 ties in 200 decisions in the primary panel.
 With existing scores a random order on ties costs 107 additional calls.
 Starting from scratch costs 507 calls, against 200 for one random order on every pair.
 Uniformly allocating the 107 calls within judges instead of targeting ties increases expected loss by 5.57 points $[3.78,7.18]$.
+
+\paragraph{Separate human preferences (Exp.~38).}
+The preference release contains 86 of the 87 natural response pairs from Experiment~31.
+Of these, 85 agreed with the previously used correctness ordering.
+The sole reversal was a pair on which both frontier judges changed their choice when we swapped order, leaving expected error unchanged.
+With complete comparison orders, mean error under either human target was 0.198 $[0.116,0.285]$ for Astra ($n=86$) and 0.153 $[0.082,0.229]$ for Opus ($n=85$).
+In each selected group of ten, the exact 95\% interval for the share favoring the lower-rated response was $[0,0.309]$.
+The two-sided Fisher test gave $p=1$.
+Counting individual votes instead of aggregate preferences, with indifference counting half and each prompt weighted equally, support for the lower-rated answer was 10.5\% $[2.0,19.5]$ in the disputed group and 8.0\% $[2.0,14.0]$ in the controls.
+The released data do not identify repeat ratings by the same person.

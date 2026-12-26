@@ -1,4 +1,4 @@
-\section{Human Target Noise and Ceiling Saturation (H2, narrowed)}
+\section{How Consistent Are the Human Targets?}
 \label{sec:human_inconsistency}
 
 \begin{figure*}[t]
@@ -16,9 +16,12 @@ On \textsc{DICES-350} ($350$ conversations $\times$ $123$ raters~\citep{aroyo202
 On Lean~4 (Exp~03, $5$ fixed-rubric raters, $75$ items), pairwise exact agreement is only $0.294$ $[0.237, 0.353]$, with $\ge 2$-point cross-rater range on $69.3\%$ $[54.7\%, 84.0\%]$ of items; deliberate strictness and rubric-wording shifts within one annotator (\texttt{P1}) drop exact agreement to $0.194\text{--}0.387$.
 Comparing the Old ($195$ ratings) vs.\ New ($247$ ratings) Lean waves (Exp~07; Figure~\ref{fig:exp07_h2_new}), rating-weighted $5/5$ ceiling share surges from $0.113$ to $0.729$ ($0.726$ on a 318-rating snapshot), driving apparent unanimity up to $0.610$---yet on the $44/100$ non-ceiling items, raters still disagree on \textbf{$88.6\%$ $[77.3\%, 97.7\%]$} of items (exact agreement $0.235$).
 
-\paragraph{Disputed natural pairs (Exp.~32C).}
-An exploratory review examined ten pairs selected because both frontier judges consistently preferred the lower-rated response among 76 common prompts.
-The review flagged five possible reference errors, two apparent judge errors involving politeness and three ambiguous cases.
-The planned ten controls and blinding cannot be verified in the saved adjudication record, which also does not identify an independent adjudicator.
-We treat these as exploratory interpretations.
-We retain the original labels in the primary analysis.
+\paragraph{An independent preference check.}
+Of 86 natural \textsc{HelpSteer2} pairs with complete comparisons, the two frontier judges agreed in both orders on 76. On ten of these 76 both chose the lower-rated answer.
+An exploratory review suggested five possible reference errors.
+The saved record does not establish blinding or identify an independent adjudicator.
+We therefore checked the ten cases and the ten originally planned agreement controls against a separate release of human preference annotations~\citep{wang2024preferences} (Exp.~38).
+In both groups all ten aggregate preferences favored the higher-rated answer.
+This weakens the interpretation that people preferred the alternative the judges chose.
+It leaves factual adjudication open because overall preference and factual correctness can differ.
+We retain the original labels throughout.
