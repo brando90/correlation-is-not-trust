@@ -1,0 +1,2159 @@
+{
+  "correctness": {
+    "ordinary": {
+      "gemma3_27b": {
+        "C": {
+          "ci95": [
+            0.16666666666666669,
+            0.31609195402298845
+          ],
+          "point": 0.24137931034482746
+        },
+        "F": {
+          "ci95": [
+            0.16091954022988508,
+            0.3448275862068965
+          ],
+          "point": 0.25287356321839066
+        },
+        "F_minus_T": {
+          "ci95": [
+            0.00574712643678163,
+            0.15517241379310343
+          ],
+          "point": 0.08045977011494243
+        },
+        "L": {
+          "ci95": [
+            0.3908045977011493,
+            0.5977011494252872
+          ],
+          "point": 0.49425287356321795
+        },
+        "S": {
+          "ci95": [
+            0.14942528735632182,
+            0.2758620689655172
+          ],
+          "point": 0.2126436781609194
+        },
+        "T": {
+          "ci95": [
+            0.10344827586206898,
+            0.24712643678160912
+          ],
+          "point": 0.17241379310344823
+        },
+        "U": {
+          "ci95": [
+            0.17703626634958378,
+            0.3198573127229488
+          ],
+          "point": 0.24930638129211247
+        },
+        "U_minus_T": {
+          "ci95": [
+            0.02146915048223022,
+            0.1296076099881093
+          ],
+          "point": 0.07689258818866423
+        },
+        "flip_rate": {
+          "ci95": [
+            0.14942528735632182,
+            0.32183908045977005
+          ],
+          "point": 0.22988505747126425
+        },
+        "tie_rate": {
+          "ci95": [
+            0.2183908045977011,
+            0.41379310344827575
+          ],
+          "point": 0.3103448275862067
+        }
+      },
+      "llama31_8b": {
+        "C": {
+          "ci95": [
+            0.1781609195402299,
+            0.3390804597701149
+          ],
+          "point": 0.25862068965517226
+        },
+        "F": {
+          "ci95": [
+            0.28735632183908044,
+            0.49425287356321823
+          ],
+          "point": 0.3908045977011491
+        },
+        "F_minus_T": {
+          "ci95": [
+            0.08045977011494243,
+            0.24712643678160912
+          ],
+          "point": 0.16091954022988486
+        },
+        "L": {
+          "ci95": [
+            0.3908045977011493,
+            0.5977011494252872
+          ],
+          "point": 0.49425287356321795
+        },
+        "S": {
+          "ci95": [
+            0.28160919540229873,
+            0.3965517241379309
+          ],
+          "point": 0.33908045977011464
+        },
+        "T": {
+          "ci95": [
+            0.14942528735632182,
+            0.31034482758620685
+          ],
+          "point": 0.22988505747126425
+        },
+        "U": {
+          "ci95": [
+            0.2387336504161712,
+            0.38829435856784245
+          ],
+          "point": 0.3133174791914386
+        },
+        "U_minus_T": {
+          "ci95": [
+            0.04379706698374952,
+            0.123796076099881
+          ],
+          "point": 0.08343242172017434
+        },
+        "flip_rate": {
+          "ci95": [
+            0.09195402298850575,
+            0.25287356321839083
+          ],
+          "point": 0.17241379310344823
+        },
+        "tie_rate": {
+          "ci95": [
+            0.48275862068965497,
+            0.6896551724137927
+          ],
+          "point": 0.5862068965517236
+        }
+      },
+      "mistral7b_v03": {
+        "C": {
+          "ci95": [
+            0.32183908045977005,
+            0.4712643678160917
+          ],
+          "point": 0.39655172413793066
+        },
+        "F": {
+          "ci95": [
+            0.3908045977011493,
+            0.5977011494252872
+          ],
+          "point": 0.49425287356321795
+        },
+        "F_minus_T": {
+          "ci95": [
+            -0.005747126436781769,
+            0.13218390804597702
+          ],
+          "point": 0.06321839080459762
+        },
+        "L": {
+          "ci95": [
+            0.3908045977011493,
+            0.5977011494252872
+          ],
+          "point": 0.49425287356321795
+        },
+        "S": {
+          "ci95": [
+            0.3620689655172411,
+            0.5172413793103446
+          ],
+          "point": 0.43678160919540193
+        },
+        "T": {
+          "ci95": [
+            0.33908045977011486,
+            0.5229885057471263
+          ],
+          "point": 0.43103448275862033
+        },
+        "U": {
+          "ci95": [
+            0.3733617386708942,
+            0.527348394768133
+          ],
+          "point": 0.45157880829700053
+        },
+        "U_minus_T": {
+          "ci95": [
+            -0.029133637204386414,
+            0.06771204914783974
+          ],
+          "point": 0.020544325538380204
+        },
+        "flip_rate": {
+          "ci95": [
+            0.3678160919540229,
+            0.5747126436781608
+          ],
+          "point": 0.47126436781609155
+        },
+        "tie_rate": {
+          "ci95": [
+            0.33333333333333326,
+            0.5402298850574712
+          ],
+          "point": 0.43678160919540193
+        }
+      },
+      "panel": {
+        "C": {
+          "ci95": [
+            0.23132183908045972,
+            0.34773706896551404
+          ],
+          "point": 0.28879310344827563
+        },
+        "F": {
+          "ci95": [
+            0.3017241379310344,
+            0.4482758620689653
+          ],
+          "point": 0.3735632183908043
+        },
+        "F_minus_T": {
+          "ci95": [
+            0.05459770114942528,
+            0.16522988505747122
+          ],
+          "point": 0.10919540229885044
+        },
+        "L": {
+          "ci95": [
+            0.3908045977011493,
+            0.5977011494252872
+          ],
+          "point": 0.49425287356321795
+        },
+        "S": {
+          "ci95": [
+            0.2816091954022988,
+            0.3663793103448274
+          ],
+          "point": 0.32327586206896525
+        },
+        "T": {
+          "ci95": [
+            0.2112068965517241,
+            0.3189655172413792
+          ],
+          "point": 0.26436781609195387
+        },
+        "U": {
+          "ci95": [
+            0.27599377394636004,
+            0.39017868939093653
+          ],
+          "point": 0.33392786365437954
+        },
+        "U_minus_T": {
+          "ci95": [
+            0.03505994847403882,
+            0.1014343043995243
+          ],
+          "point": 0.06956004756242563
+        },
+        "flip_rate": {
+          "ci95": [
+            0.23850574712643674,
+            0.3419540229885057
+          ],
+          "point": 0.29022988505747105
+        },
+        "tie_rate": {
+          "ci95": [
+            0.36206896551724127,
+            0.482758620689655
+          ],
+          "point": 0.42241379310344795
+        }
+      },
+      "qwen25_7b": {
+        "C": {
+          "ci95": [
+            0.18965517241379304,
+            0.33333333333333326
+          ],
+          "point": 0.2586206896551722
+        },
+        "F": {
+          "ci95": [
+            0.25287356321839083,
+            0.4597701149425286
+          ],
+          "point": 0.3563218390804595
+        },
+        "F_minus_T": {
+          "ci95": [
+            0.05747126436781613,
+            0.20689655172413796
+          ],
+          "point": 0.13218390804597685
+        },
+        "L": {
+          "ci95": [
+            0.3908045977011493,
+            0.5977011494252872
+          ],
+          "point": 0.49425287356321795
+        },
+        "S": {
+          "ci95": [
+            0.22988505747126434,
+            0.3793103448275861
+          ],
+          "point": 0.304597701149425
+        },
+        "T": {
+          "ci95": [
+            0.14942528735632182,
+            0.3045977011494252
+          ],
+          "point": 0.22413793103448265
+        },
+        "U": {
+          "ci95": [
+            0.24520907649623455,
+            0.39635354736424877
+          ],
+          "point": 0.3215087858369664
+        },
+        "U_minus_T": {
+          "ci95": [
+            0.04723213106090629,
+            0.1436781609195402
+          ],
+          "point": 0.09737085480248375
+        },
+        "flip_rate": {
+          "ci95": [
+            0.1954022988505747,
+            0.3793103448275862
+          ],
+          "point": 0.2873563218390803
+        },
+        "tie_rate": {
+          "ci95": [
+            0.25287356321839083,
+            0.4597701149425286
+          ],
+          "point": 0.3563218390804595
+        }
+      }
+    },
+    "structured": {
+      "gemma3_27b": {
+        "C": {
+          "ci95": [
+            0.16091954022988503,
+            0.3045977011494252
+          ],
+          "point": 0.2298850574712642
+        },
+        "F": {
+          "ci95": [
+            0.16091954022988508,
+            0.3448275862068965
+          ],
+          "point": 0.25287356321839066
+        },
+        "F_minus_T": {
+          "ci95": [
+            0.0,
+            0.12643678160919547
+          ],
+          "point": 0.06321839080459762
+        },
+        "L": {
+          "ci95": [
+            0.3908045977011493,
+            0.5977011494252872
+          ],
+          "point": 0.49425287356321795
+        },
+        "S": {
+          "ci95": [
+            0.14942528735632182,
+            0.2758620689655172
+          ],
+          "point": 0.2126436781609194
+        },
+        "T": {
+          "ci95": [
+            0.12068965517241378,
+            0.26436781609195403
+          ],
+          "point": 0.18965517241379304
+        },
+        "U": {
+          "ci95": [
+            0.17241214163033422,
+            0.32038578411943436
+          ],
+          "point": 0.24573919936583422
+        },
+        "U_minus_T": {
+          "ci95": [
+            0.009775069361870831,
+            0.10153256704980843
+          ],
+          "point": 0.05608402695204118
+        },
+        "flip_rate": {
+          "ci95": [
+            0.16091954022988506,
+            0.3448275862068965
+          ],
+          "point": 0.25287356321839066
+        },
+        "tie_rate": {
+          "ci95": [
+            0.2183908045977011,
+            0.41379310344827575
+          ],
+          "point": 0.3103448275862067
+        }
+      },
+      "llama31_8b": {
+        "C": {
+          "ci95": [
+            0.22413793103448265,
+            0.3678160919540228
+          ],
+          "point": 0.2931034482758618
+        },
+        "F": {
+          "ci95": [
+            0.28735632183908044,
+            0.49425287356321823
+          ],
+          "point": 0.3908045977011491
+        },
+        "F_minus_T": {
+          "ci95": [
+            0.05747126436781602,
+            0.2011494252873562
+          ],
+          "point": 0.1264367816091953
+        },
+        "L": {
+          "ci95": [
+            0.3908045977011493,
+            0.5977011494252872
+          ],
+          "point": 0.49425287356321795
+        },
+        "S": {
+          "ci95": [
+            0.28160919540229873,
+            0.3965517241379309
+          ],
+          "point": 0.33908045977011464
+        },
+        "T": {
+          "ci95": [
+            0.19540229885057464,
+            0.33908045977011486
+          ],
+          "point": 0.2643678160919538
+        },
+        "U": {
+          "ci95": [
+            0.26040428061831145,
+            0.4064605628220371
+          ],
+          "point": 0.3335315101070152
+        },
+        "U_minus_T": {
+          "ci95": [
+            0.037059056678557356,
+            0.10060774210595846
+          ],
+          "point": 0.0691636940150614
+        },
+        "flip_rate": {
+          "ci95": [
+            0.25287356321839083,
+            0.4597701149425286
+          ],
+          "point": 0.3563218390804595
+        },
+        "tie_rate": {
+          "ci95": [
+            0.48275862068965497,
+            0.6896551724137927
+          ],
+          "point": 0.5862068965517236
+        }
+      },
+      "mistral7b_v03": {
+        "C": {
+          "ci95": [
+            0.31034482758620674,
+            0.45402298850574685
+          ],
+          "point": 0.37931034482758585
+        },
+        "F": {
+          "ci95": [
+            0.3908045977011493,
+            0.5977011494252872
+          ],
+          "point": 0.49425287356321795
+        },
+        "F_minus_T": {
+          "ci95": [
+            -0.005747126436781658,
+            0.14367816091954017
+          ],
+          "point": 0.06896551724137923
+        },
+        "L": {
+          "ci95": [
+            0.3908045977011493,
+            0.5977011494252872
+          ],
+          "point": 0.49425287356321795
+        },
+        "S": {
+          "ci95": [
+            0.3620689655172411,
+            0.5172413793103446
+          ],
+          "point": 0.43678160919540193
+        },
+        "T": {
+          "ci95": [
+            0.3333333333333333,
+            0.5172413793103448
+          ],
+          "point": 0.4252873563218387
+        },
+        "U": {
+          "ci95": [
+            0.36860879904875143,
+            0.5177698507068302
+          ],
+          "point": 0.44404809089707986
+        },
+        "U_minus_T": {
+          "ci95": [
+            -0.03415411547100009,
+            0.06856916369401495
+          ],
+          "point": 0.018760734575241134
+        },
+        "flip_rate": {
+          "ci95": [
+            0.3793103448275861,
+            0.586206896551724
+          ],
+          "point": 0.48275862068965475
+        },
+        "tie_rate": {
+          "ci95": [
+            0.33333333333333326,
+            0.5402298850574712
+          ],
+          "point": 0.43678160919540193
+        }
+      },
+      "panel": {
+        "C": {
+          "ci95": [
+            0.24137931034482754,
+            0.3462643678160918
+          ],
+          "point": 0.2931034482758618
+        },
+        "F": {
+          "ci95": [
+            0.3017241379310344,
+            0.4482758620689653
+          ],
+          "point": 0.3735632183908043
+        },
+        "F_minus_T": {
+          "ci95": [
+            0.03879310344827584,
+            0.14080459770114936
+          ],
+          "point": 0.08908045977011485
+        },
+        "L": {
+          "ci95": [
+            0.3908045977011493,
+            0.5977011494252872
+          ],
+          "point": 0.49425287356321795
+        },
+        "S": {
+          "ci95": [
+            0.2816091954022988,
+            0.3663793103448274
+          ],
+          "point": 0.32327586206896525
+        },
+        "T": {
+          "ci95": [
+            0.22988505747126434,
+            0.3405172413793102
+          ],
+          "point": 0.2844827586206895
+        },
+        "U": {
+          "ci95": [
+            0.2806674428590302,
+            0.3927863654379706
+          ],
+          "point": 0.33723080988241483
+        },
+        "U_minus_T": {
+          "ci95": [
+            0.021138442991148094,
+            0.0821938168846611
+          ],
+          "point": 0.05274805126172542
+        },
+        "flip_rate": {
+          "ci95": [
+            0.2988505747126436,
+            0.4281609195402297
+          ],
+          "point": 0.3620689655172411
+        },
+        "tie_rate": {
+          "ci95": [
+            0.36206896551724127,
+            0.482758620689655
+          ],
+          "point": 0.42241379310344795
+        }
+      },
+      "qwen25_7b": {
+        "C": {
+          "ci95": [
+            0.20114942528735627,
+            0.33908045977011486
+          ],
+          "point": 0.2701149425287354
+        },
+        "F": {
+          "ci95": [
+            0.25287356321839083,
+            0.4597701149425286
+          ],
+          "point": 0.3563218390804595
+        },
+        "F_minus_T": {
+          "ci95": [
+            0.028735632183908066,
+            0.16666666666666669
+          ],
+          "point": 0.09770114942528724
+        },
+        "L": {
+          "ci95": [
+            0.3908045977011493,
+            0.5977011494252872
+          ],
+          "point": 0.49425287356321795
+        },
+        "S": {
+          "ci95": [
+            0.22988505747126434,
+            0.3793103448275861
+          ],
+          "point": 0.304597701149425
+        },
+        "T": {
+          "ci95": [
+            0.18390804597701144,
+            0.33908045977011486
+          ],
+          "point": 0.25862068965517226
+        },
+        "U": {
+          "ci95": [
+            0.2481173206500198,
+            0.40058462148236185
+          ],
+          "point": 0.32560443915973025
+        },
+        "U_minus_T": {
+          "ci95": [
+            0.019091029198044673,
+            0.11236623067776458
+          ],
+          "point": 0.06698374950455799
+        },
+        "flip_rate": {
+          "ci95": [
+            0.25287356321839083,
+            0.4597701149425286
+          ],
+          "point": 0.3563218390804595
+        },
+        "tie_rate": {
+          "ci95": [
+            0.25287356321839083,
+            0.4597701149425286
+          ],
+          "point": 0.3563218390804595
+        }
+      }
+    }
+  },
+  "cost": {
+    "all": {
+      "gemma3_27b": {
+        "decisions": 87,
+        "rules": {
+          "C": {
+            "both_order_comparisons": 174,
+            "one_order_comparisons": 87,
+            "score_calls": 0,
+            "total_both_orders": 174,
+            "total_one_order": 87
+          },
+          "F": {
+            "both_order_comparisons": 0,
+            "one_order_comparisons": 0,
+            "score_calls": 174,
+            "total_both_orders": 174,
+            "total_one_order": 174
+          },
+          "L": {
+            "both_order_comparisons": 0,
+            "one_order_comparisons": 0,
+            "score_calls": 0,
+            "total_both_orders": 0,
+            "total_one_order": 0
+          },
+          "S": {
+            "both_order_comparisons": 0,
+            "one_order_comparisons": 0,
+            "score_calls": 174,
+            "total_both_orders": 174,
+            "total_one_order": 174
+          },
+          "T": {
+            "both_order_comparisons": 54,
+            "one_order_comparisons": 27,
+            "score_calls": 174,
+            "total_both_orders": 228,
+            "total_one_order": 201
+          },
+          "U": {
+            "both_order_comparisons": 54,
+            "one_order_comparisons": 27,
+            "score_calls": 174,
+            "total_both_orders": 228,
+            "total_one_order": 201
+          }
+        },
+        "ties": 27
+      },
+      "llama31_8b": {
+        "decisions": 87,
+        "rules": {
+          "C": {
+            "both_order_comparisons": 174,
+            "one_order_comparisons": 87,
+            "score_calls": 0,
+            "total_both_orders": 174,
+            "total_one_order": 87
+          },
+          "F": {
+            "both_order_comparisons": 0,
+            "one_order_comparisons": 0,
+            "score_calls": 174,
+            "total_both_orders": 174,
+            "total_one_order": 174
+          },
+          "L": {
+            "both_order_comparisons": 0,
+            "one_order_comparisons": 0,
+            "score_calls": 0,
+            "total_both_orders": 0,
+            "total_one_order": 0
+          },
+          "S": {
+            "both_order_comparisons": 0,
+            "one_order_comparisons": 0,
+            "score_calls": 174,
+            "total_both_orders": 174,
+            "total_one_order": 174
+          },
+          "T": {
+            "both_order_comparisons": 102,
+            "one_order_comparisons": 51,
+            "score_calls": 174,
+            "total_both_orders": 276,
+            "total_one_order": 225
+          },
+          "U": {
+            "both_order_comparisons": 102,
+            "one_order_comparisons": 51,
+            "score_calls": 174,
+            "total_both_orders": 276,
+            "total_one_order": 225
+          }
+        },
+        "ties": 51
+      },
+      "mistral7b_v03": {
+        "decisions": 87,
+        "rules": {
+          "C": {
+            "both_order_comparisons": 174,
+            "one_order_comparisons": 87,
+            "score_calls": 0,
+            "total_both_orders": 174,
+            "total_one_order": 87
+          },
+          "F": {
+            "both_order_comparisons": 0,
+            "one_order_comparisons": 0,
+            "score_calls": 174,
+            "total_both_orders": 174,
+            "total_one_order": 174
+          },
+          "L": {
+            "both_order_comparisons": 0,
+            "one_order_comparisons": 0,
+            "score_calls": 0,
+            "total_both_orders": 0,
+            "total_one_order": 0
+          },
+          "S": {
+            "both_order_comparisons": 0,
+            "one_order_comparisons": 0,
+            "score_calls": 174,
+            "total_both_orders": 174,
+            "total_one_order": 174
+          },
+          "T": {
+            "both_order_comparisons": 76,
+            "one_order_comparisons": 38,
+            "score_calls": 174,
+            "total_both_orders": 250,
+            "total_one_order": 212
+          },
+          "U": {
+            "both_order_comparisons": 76,
+            "one_order_comparisons": 38,
+            "score_calls": 174,
+            "total_both_orders": 250,
+            "total_one_order": 212
+          }
+        },
+        "ties": 38
+      },
+      "panel": {
+        "decisions": 348,
+        "rules": {
+          "C": {
+            "both_order_comparisons": 696,
+            "one_order_comparisons": 348,
+            "score_calls": 0,
+            "total_both_orders": 696,
+            "total_one_order": 348
+          },
+          "F": {
+            "both_order_comparisons": 0,
+            "one_order_comparisons": 0,
+            "score_calls": 696,
+            "total_both_orders": 696,
+            "total_one_order": 696
+          },
+          "L": {
+            "both_order_comparisons": 0,
+            "one_order_comparisons": 0,
+            "score_calls": 0,
+            "total_both_orders": 0,
+            "total_one_order": 0
+          },
+          "S": {
+            "both_order_comparisons": 0,
+            "one_order_comparisons": 0,
+            "score_calls": 696,
+            "total_both_orders": 696,
+            "total_one_order": 696
+          },
+          "T": {
+            "both_order_comparisons": 294,
+            "one_order_comparisons": 147,
+            "score_calls": 696,
+            "total_both_orders": 990,
+            "total_one_order": 843
+          },
+          "U": {
+            "both_order_comparisons": 294,
+            "one_order_comparisons": 147,
+            "score_calls": 696,
+            "total_both_orders": 990,
+            "total_one_order": 843
+          }
+        },
+        "ties": 147
+      },
+      "qwen25_7b": {
+        "decisions": 87,
+        "rules": {
+          "C": {
+            "both_order_comparisons": 174,
+            "one_order_comparisons": 87,
+            "score_calls": 0,
+            "total_both_orders": 174,
+            "total_one_order": 87
+          },
+          "F": {
+            "both_order_comparisons": 0,
+            "one_order_comparisons": 0,
+            "score_calls": 174,
+            "total_both_orders": 174,
+            "total_one_order": 174
+          },
+          "L": {
+            "both_order_comparisons": 0,
+            "one_order_comparisons": 0,
+            "score_calls": 0,
+            "total_both_orders": 0,
+            "total_one_order": 0
+          },
+          "S": {
+            "both_order_comparisons": 0,
+            "one_order_comparisons": 0,
+            "score_calls": 174,
+            "total_both_orders": 174,
+            "total_one_order": 174
+          },
+          "T": {
+            "both_order_comparisons": 62,
+            "one_order_comparisons": 31,
+            "score_calls": 174,
+            "total_both_orders": 236,
+            "total_one_order": 205
+          },
+          "U": {
+            "both_order_comparisons": 62,
+            "one_order_comparisons": 31,
+            "score_calls": 174,
+            "total_both_orders": 236,
+            "total_one_order": 205
+          }
+        },
+        "ties": 31
+      }
+    },
+    "observed": {
+      "gemma3_27b": {
+        "decisions": 86,
+        "rules": {
+          "C": {
+            "both_order_comparisons": 172,
+            "one_order_comparisons": 86,
+            "score_calls": 0,
+            "total_both_orders": 172,
+            "total_one_order": 86
+          },
+          "F": {
+            "both_order_comparisons": 0,
+            "one_order_comparisons": 0,
+            "score_calls": 172,
+            "total_both_orders": 172,
+            "total_one_order": 172
+          },
+          "L": {
+            "both_order_comparisons": 0,
+            "one_order_comparisons": 0,
+            "score_calls": 0,
+            "total_both_orders": 0,
+            "total_one_order": 0
+          },
+          "S": {
+            "both_order_comparisons": 0,
+            "one_order_comparisons": 0,
+            "score_calls": 172,
+            "total_both_orders": 172,
+            "total_one_order": 172
+          },
+          "T": {
+            "both_order_comparisons": 52,
+            "one_order_comparisons": 26,
+            "score_calls": 172,
+            "total_both_orders": 224,
+            "total_one_order": 198
+          },
+          "U": {
+            "both_order_comparisons": 52,
+            "one_order_comparisons": 26,
+            "score_calls": 172,
+            "total_both_orders": 224,
+            "total_one_order": 198
+          }
+        },
+        "ties": 26
+      },
+      "llama31_8b": {
+        "decisions": 86,
+        "rules": {
+          "C": {
+            "both_order_comparisons": 172,
+            "one_order_comparisons": 86,
+            "score_calls": 0,
+            "total_both_orders": 172,
+            "total_one_order": 86
+          },
+          "F": {
+            "both_order_comparisons": 0,
+            "one_order_comparisons": 0,
+            "score_calls": 172,
+            "total_both_orders": 172,
+            "total_one_order": 172
+          },
+          "L": {
+            "both_order_comparisons": 0,
+            "one_order_comparisons": 0,
+            "score_calls": 0,
+            "total_both_orders": 0,
+            "total_one_order": 0
+          },
+          "S": {
+            "both_order_comparisons": 0,
+            "one_order_comparisons": 0,
+            "score_calls": 172,
+            "total_both_orders": 172,
+            "total_one_order": 172
+          },
+          "T": {
+            "both_order_comparisons": 102,
+            "one_order_comparisons": 51,
+            "score_calls": 172,
+            "total_both_orders": 274,
+            "total_one_order": 223
+          },
+          "U": {
+            "both_order_comparisons": 102,
+            "one_order_comparisons": 51,
+            "score_calls": 172,
+            "total_both_orders": 274,
+            "total_one_order": 223
+          }
+        },
+        "ties": 51
+      },
+      "mistral7b_v03": {
+        "decisions": 86,
+        "rules": {
+          "C": {
+            "both_order_comparisons": 172,
+            "one_order_comparisons": 86,
+            "score_calls": 0,
+            "total_both_orders": 172,
+            "total_one_order": 86
+          },
+          "F": {
+            "both_order_comparisons": 0,
+            "one_order_comparisons": 0,
+            "score_calls": 172,
+            "total_both_orders": 172,
+            "total_one_order": 172
+          },
+          "L": {
+            "both_order_comparisons": 0,
+            "one_order_comparisons": 0,
+            "score_calls": 0,
+            "total_both_orders": 0,
+            "total_one_order": 0
+          },
+          "S": {
+            "both_order_comparisons": 0,
+            "one_order_comparisons": 0,
+            "score_calls": 172,
+            "total_both_orders": 172,
+            "total_one_order": 172
+          },
+          "T": {
+            "both_order_comparisons": 76,
+            "one_order_comparisons": 38,
+            "score_calls": 172,
+            "total_both_orders": 248,
+            "total_one_order": 210
+          },
+          "U": {
+            "both_order_comparisons": 76,
+            "one_order_comparisons": 38,
+            "score_calls": 172,
+            "total_both_orders": 248,
+            "total_one_order": 210
+          }
+        },
+        "ties": 38
+      },
+      "panel": {
+        "decisions": 344,
+        "rules": {
+          "C": {
+            "both_order_comparisons": 688,
+            "one_order_comparisons": 344,
+            "score_calls": 0,
+            "total_both_orders": 688,
+            "total_one_order": 344
+          },
+          "F": {
+            "both_order_comparisons": 0,
+            "one_order_comparisons": 0,
+            "score_calls": 688,
+            "total_both_orders": 688,
+            "total_one_order": 688
+          },
+          "L": {
+            "both_order_comparisons": 0,
+            "one_order_comparisons": 0,
+            "score_calls": 0,
+            "total_both_orders": 0,
+            "total_one_order": 0
+          },
+          "S": {
+            "both_order_comparisons": 0,
+            "one_order_comparisons": 0,
+            "score_calls": 688,
+            "total_both_orders": 688,
+            "total_one_order": 688
+          },
+          "T": {
+            "both_order_comparisons": 292,
+            "one_order_comparisons": 146,
+            "score_calls": 688,
+            "total_both_orders": 980,
+            "total_one_order": 834
+          },
+          "U": {
+            "both_order_comparisons": 292,
+            "one_order_comparisons": 146,
+            "score_calls": 688,
+            "total_both_orders": 980,
+            "total_one_order": 834
+          }
+        },
+        "ties": 146
+      },
+      "qwen25_7b": {
+        "decisions": 86,
+        "rules": {
+          "C": {
+            "both_order_comparisons": 172,
+            "one_order_comparisons": 86,
+            "score_calls": 0,
+            "total_both_orders": 172,
+            "total_one_order": 86
+          },
+          "F": {
+            "both_order_comparisons": 0,
+            "one_order_comparisons": 0,
+            "score_calls": 172,
+            "total_both_orders": 172,
+            "total_one_order": 172
+          },
+          "L": {
+            "both_order_comparisons": 0,
+            "one_order_comparisons": 0,
+            "score_calls": 0,
+            "total_both_orders": 0,
+            "total_one_order": 0
+          },
+          "S": {
+            "both_order_comparisons": 0,
+            "one_order_comparisons": 0,
+            "score_calls": 172,
+            "total_both_orders": 172,
+            "total_one_order": 172
+          },
+          "T": {
+            "both_order_comparisons": 62,
+            "one_order_comparisons": 31,
+            "score_calls": 172,
+            "total_both_orders": 234,
+            "total_one_order": 203
+          },
+          "U": {
+            "both_order_comparisons": 62,
+            "one_order_comparisons": 31,
+            "score_calls": 172,
+            "total_both_orders": 234,
+            "total_one_order": 203
+          }
+        },
+        "ties": 31
+      }
+    }
+  },
+  "draws": 20000,
+  "full_gain_bounds": {
+    "ordinary": {
+      "gemma3_27b": {
+        "F_minus_T": [
+          0.05632183908045976,
+          0.0793103448275862
+        ],
+        "U_minus_T": [
+          0.05632183908045976,
+          0.07217598097502975
+        ]
+      },
+      "llama31_8b": {
+        "F_minus_T": [
+          0.15057471264367822,
+          0.15057471264367822
+        ],
+        "U_minus_T": [
+          0.07746730083234254,
+          0.07746730083234254
+        ]
+      },
+      "mistral7b_v03": {
+        "F_minus_T": [
+          0.049425287356321845,
+          0.049425287356321845
+        ],
+        "U_minus_T": [
+          0.012273748183379618,
+          0.017294226449993344
+        ]
+      },
+      "panel": {
+        "F_minus_T": [
+          0.09080459770114944,
+          0.09655172413793106
+        ],
+        "U_minus_T": [
+          0.055458118641828556,
+          0.060676773682124485
+        ]
+      },
+      "qwen25_7b": {
+        "F_minus_T": [
+          0.10689655172413798,
+          0.10689655172413798
+        ],
+        "U_minus_T": [
+          0.0757695864711323,
+          0.0757695864711323
+        ]
+      }
+    },
+    "structured": {
+      "gemma3_27b": {
+        "F_minus_T": [
+          0.047126436781609216,
+          0.07011494252873562
+        ],
+        "U_minus_T": [
+          0.04248910027744751,
+          0.05834324217201747
+        ]
+      },
+      "llama31_8b": {
+        "F_minus_T": [
+          0.1057471264367818,
+          0.1057471264367818
+        ],
+        "U_minus_T": [
+          0.059254855330955314,
+          0.059254855330955314
+        ]
+      },
+      "mistral7b_v03": {
+        "F_minus_T": [
+          0.05977011494252871,
+          0.05977011494252876
+        ],
+        "U_minus_T": [
+          0.02211652794292507,
+          0.02713700620953885
+        ]
+      },
+      "panel": {
+        "F_minus_T": [
+          0.07241379310344835,
+          0.07816091954022997
+        ],
+        "U_minus_T": [
+          0.04346016646848995,
+          0.048678821508785886
+        ]
+      },
+      "qwen25_7b": {
+        "F_minus_T": [
+          0.07701149425287368,
+          0.07701149425287368
+        ],
+        "U_minus_T": [
+          0.049980182322631905,
+          0.049980182322631905
+        ]
+      }
+    }
+  },
+  "missing": [
+    "hs2val_0477_0476"
+  ],
+  "numpy": "2.2.6",
+  "primary": {
+    "ordinary": {
+      "gemma3_27b": {
+        "C": {
+          "ci95": [
+            0.19418604651162796,
+            0.3279069767441861
+          ],
+          "point": 0.25988372093023265
+        },
+        "F": {
+          "ci95": [
+            0.1924418604651163,
+            0.35348837209302336
+          ],
+          "point": 0.27151162790697675
+        },
+        "F_minus_T": {
+          "ci95": [
+            0.004651162790697715,
+            0.1325581395348838
+          ],
+          "point": 0.06860465116279066,
+          "simultaneous95": [
+            -0.02093023255813939,
+            0.1581395348837207
+          ]
+        },
+        "L": {
+          "ci95": [
+            0.39069767441860487,
+            0.5784883720930235
+          ],
+          "point": 0.48430232558139574
+        },
+        "S": {
+          "ci95": [
+            0.19011627906976744,
+            0.305232558139535
+          ],
+          "point": 0.24651162790697687
+        },
+        "T": {
+          "ci95": [
+            0.14244186046511628,
+            0.2686046511627908
+          ],
+          "point": 0.2029069767441861
+        },
+        "U": {
+          "ci95": [
+            0.20295970795024335,
+            0.3308818956192537
+          ],
+          "point": 0.26799621416982156
+        },
+        "U_minus_T": {
+          "ci95": [
+            0.01729313142239053,
+            0.11037148458626282
+          ],
+          "point": 0.06508923742563547,
+          "simultaneous95": [
+            -0.024445646295294582,
+            0.1546241211465655
+          ]
+        },
+        "flip_rate": {
+          "ci95": [
+            0.15116279069767438,
+            0.32558139534883723
+          ],
+          "point": 0.23255813953488363
+        },
+        "tie_rate": {
+          "ci95": [
+            0.2093023255813953,
+            0.3953488372093025
+          ],
+          "point": 0.3023255813953488
+        }
+      },
+      "llama31_8b": {
+        "C": {
+          "ci95": [
+            0.20232558139534884,
+            0.3436046511627907
+          ],
+          "point": 0.2709302325581396
+        },
+        "F": {
+          "ci95": [
+            0.3075581395348838,
+            0.48895348837209296
+          ],
+          "point": 0.39709302325581414
+        },
+        "F_minus_T": {
+          "ci95": [
+            0.08488372093023258,
+            0.22441860465116287
+          ],
+          "point": 0.15232558139534896,
+          "simultaneous95": [
+            0.06279069767441892,
+            0.241860465116279
+          ]
+        },
+        "L": {
+          "ci95": [
+            0.39069767441860487,
+            0.5784883720930235
+          ],
+          "point": 0.48430232558139574
+        },
+        "S": {
+          "ci95": [
+            0.297093023255814,
+            0.4040697674418607
+          ],
+          "point": 0.3511627906976747
+        },
+        "T": {
+          "ci95": [
+            0.1784883720930233,
+            0.3133866279069756
+          ],
+          "point": 0.24476744186046517
+        },
+        "U": {
+          "ci95": [
+            0.25707138994050843,
+            0.38756270281233085
+          ],
+          "point": 0.32227555435370475
+        },
+        "U_minus_T": {
+          "ci95": [
+            0.044091231746890204,
+            0.11233927122769051
+          ],
+          "point": 0.07750811249323958,
+          "simultaneous95": [
+            -0.01202677122769047,
+            0.16704299621416963
+          ]
+        },
+        "flip_rate": {
+          "ci95": [
+            0.09302325581395349,
+            0.2558139534883721
+          ],
+          "point": 0.17441860465116274
+        },
+        "tie_rate": {
+          "ci95": [
+            0.4883720930232559,
+            0.6976744186046513
+          ],
+          "point": 0.593023255813954
+        }
+      },
+      "mistral7b_v03": {
+        "C": {
+          "ci95": [
+            0.3296511627906978,
+            0.4639534883720932
+          ],
+          "point": 0.3959302325581398
+        },
+        "F": {
+          "ci95": [
+            0.38372093023255827,
+            0.5697674418604655
+          ],
+          "point": 0.47616279069767475
+        },
+        "F_minus_T": {
+          "ci95": [
+            -0.019767441860465085,
+            0.11744186046511634
+          ],
+          "point": 0.050000000000000044,
+          "simultaneous95": [
+            -0.03953488372093,
+            0.1395348837209301
+          ]
+        },
+        "L": {
+          "ci95": [
+            0.39069767441860487,
+            0.5784883720930235
+          ],
+          "point": 0.48430232558139574
+        },
+        "S": {
+          "ci95": [
+            0.36104651162790713,
+            0.4941860465116281
+          ],
+          "point": 0.4273255813953492
+        },
+        "T": {
+          "ci95": [
+            0.3476744186046512,
+            0.5063953488372095
+          ],
+          "point": 0.4261627906976747
+        },
+        "U": {
+          "ci95": [
+            0.3718831124932396,
+            0.5090476270957274
+          ],
+          "point": 0.4407111952406709
+        },
+        "U_minus_T": {
+          "ci95": [
+            -0.031341941590048744,
+            0.05823468766901018
+          ],
+          "point": 0.014548404542996218,
+          "simultaneous95": [
+            -0.07498647917793383,
+            0.10408328826392627
+          ]
+        },
+        "flip_rate": {
+          "ci95": [
+            0.36046511627906985,
+            0.5697674418604652
+          ],
+          "point": 0.4651162790697677
+        },
+        "tie_rate": {
+          "ci95": [
+            0.3372093023255814,
+            0.5465116279069768
+          ],
+          "point": 0.4418604651162793
+        }
+      },
+      "panel": {
+        "C": {
+          "ci95": [
+            0.24752906976744188,
+            0.3552325581395349
+          ],
+          "point": 0.3007267441860466
+        },
+        "F": {
+          "ci95": [
+            0.31133720930232556,
+            0.4438953488372094
+          ],
+          "point": 0.377325581395349
+        },
+        "F_minus_T": {
+          "ci95": [
+            0.045639534883720925,
+            0.14709302325581405
+          ],
+          "point": 0.09476744186046518,
+          "simultaneous95": [
+            0.005232558139535132,
+            0.18430232558139523
+          ]
+        },
+        "L": {
+          "ci95": [
+            0.39069767441860487,
+            0.5784883720930235
+          ],
+          "point": 0.48430232558139574
+        },
+        "S": {
+          "ci95": [
+            0.2973800872093024,
+            0.377325581395349
+          ],
+          "point": 0.3377906976744188
+        },
+        "T": {
+          "ci95": [
+            0.23459302325581394,
+            0.33197674418604656
+          ],
+          "point": 0.28255813953488385
+        },
+        "U": {
+          "ci95": [
+            0.28825978569497035,
+            0.392412241414278
+          ],
+          "point": 0.3409156976744187
+        },
+        "U_minus_T": {
+          "ci95": [
+            0.0270605732828556,
+            0.08830317908328822
+          ],
+          "point": 0.05835755813953491,
+          "simultaneous95": [
+            -0.03117732558139514,
+            0.14789244186046496
+          ]
+        },
+        "flip_rate": {
+          "ci95": [
+            0.23837209302325585,
+            0.34593023255813954
+          ],
+          "point": 0.29069767441860467
+        },
+        "tie_rate": {
+          "ci95": [
+            0.3633720930232558,
+            0.48546511627906985
+          ],
+          "point": 0.424418604651163
+        }
+      },
+      "qwen25_7b": {
+        "C": {
+          "ci95": [
+            0.2122093023255814,
+            0.3430232558139536
+          ],
+          "point": 0.2761627906976745
+        },
+        "F": {
+          "ci95": [
+            0.27674418604651163,
+            0.4540697674418606
+          ],
+          "point": 0.3645348837209304
+        },
+        "F_minus_T": {
+          "ci95": [
+            0.04186046511627903,
+            0.1790697674418605
+          ],
+          "point": 0.10813953488372108,
+          "simultaneous95": [
+            0.01860465116279103,
+            0.19767441860465113
+          ]
+        },
+        "L": {
+          "ci95": [
+            0.39069767441860487,
+            0.5784883720930235
+          ],
+          "point": 0.48430232558139574
+        },
+        "S": {
+          "ci95": [
+            0.26104651162790704,
+            0.39244186046511637
+          ],
+          "point": 0.3261627906976746
+        },
+        "T": {
+          "ci95": [
+            0.19127906976744186,
+            0.3255813953488373
+          ],
+          "point": 0.2563953488372093
+        },
+        "U": {
+          "ci95": [
+            0.26485938345051385,
+            0.3994328015143321
+          ],
+          "point": 0.3326798269334777
+        },
+        "U_minus_T": {
+          "ci95": [
+            0.03155692266089779,
+            0.1189984451054623
+          ],
+          "point": 0.07628447809626837,
+          "simultaneous95": [
+            -0.013250405624661676,
+            0.16581936181719842
+          ]
+        },
+        "flip_rate": {
+          "ci95": [
+            0.19767441860465113,
+            0.39534883720930225
+          ],
+          "point": 0.2906976744186046
+        },
+        "tie_rate": {
+          "ci95": [
+            0.2558139534883721,
+            0.46511627906976744
+          ],
+          "point": 0.36046511627906985
+        }
+      }
+    },
+    "structured": {
+      "gemma3_27b": {
+        "C": {
+          "ci95": [
+            0.18604651162790697,
+            0.3058139534883722
+          ],
+          "point": 0.24476744186046517
+        },
+        "F": {
+          "ci95": [
+            0.1924418604651163,
+            0.35348837209302336
+          ],
+          "point": 0.27151162790697675
+        },
+        "F_minus_T": {
+          "ci95": [
+            0.009302325581395376,
+            0.11395348837209304
+          ],
+          "point": 0.05930232558139531,
+          "simultaneous95": [
+            -0.030232558139534738,
+            0.14883720930232536
+          ]
+        },
+        "L": {
+          "ci95": [
+            0.39069767441860487,
+            0.5784883720930235
+          ],
+          "point": 0.48430232558139574
+        },
+        "S": {
+          "ci95": [
+            0.19011627906976744,
+            0.305232558139535
+          ],
+          "point": 0.24651162790697687
+        },
+        "T": {
+          "ci95": [
+            0.15000000000000005,
+            0.2779069767441861
+          ],
+          "point": 0.21220930232558144
+        },
+        "U": {
+          "ci95": [
+            0.19736276365603028,
+            0.32775858572201194
+          ],
+          "point": 0.26342617631151977
+        },
+        "U_minus_T": {
+          "ci95": [
+            0.01393996755002702,
+            0.08868340995132502
+          ],
+          "point": 0.05121687398593833,
+          "simultaneous95": [
+            -0.03831800973499172,
+            0.14075175770686837
+          ]
+        },
+        "flip_rate": {
+          "ci95": [
+            0.16279069767441862,
+            0.34883720930232565
+          ],
+          "point": 0.255813953488372
+        },
+        "tie_rate": {
+          "ci95": [
+            0.2093023255813953,
+            0.3953488372093025
+          ],
+          "point": 0.3023255813953488
+        }
+      },
+      "llama31_8b": {
+        "C": {
+          "ci95": [
+            0.2534883720930232,
+            0.383139534883721
+          ],
+          "point": 0.31686046511627924
+        },
+        "F": {
+          "ci95": [
+            0.3075581395348838,
+            0.48895348837209296
+          ],
+          "point": 0.39709302325581414
+        },
+        "F_minus_T": {
+          "ci95": [
+            0.04534883720930244,
+            0.1709302325581396
+          ],
+          "point": 0.10697674418604658,
+          "simultaneous95": [
+            0.017441860465116532,
+            0.19651162790697663
+          ]
+        },
+        "L": {
+          "ci95": [
+            0.39069767441860487,
+            0.5784883720930235
+          ],
+          "point": 0.48430232558139574
+        },
+        "S": {
+          "ci95": [
+            0.297093023255814,
+            0.4040697674418607
+          ],
+          "point": 0.3511627906976747
+        },
+        "T": {
+          "ci95": [
+            0.2255813953488372,
+            0.35640988372092913
+          ],
+          "point": 0.29011627906976756
+        },
+        "U": {
+          "ci95": [
+            0.2834089372633857,
+            0.41465690914007575
+          ],
+          "point": 0.3495132504056248
+        },
+        "U_minus_T": {
+          "ci95": [
+            0.03169246890210921,
+            0.08743949432125471
+          ],
+          "point": 0.05939697133585725,
+          "simultaneous95": [
+            -0.030137912385072796,
+            0.1489318550567873
+          ]
+        },
+        "flip_rate": {
+          "ci95": [
+            0.2558139534883721,
+            0.4651162790697675
+          ],
+          "point": 0.36046511627906985
+        },
+        "tie_rate": {
+          "ci95": [
+            0.4883720930232559,
+            0.6976744186046513
+          ],
+          "point": 0.593023255813954
+        }
+      },
+      "mistral7b_v03": {
+        "C": {
+          "ci95": [
+            0.3290697674418605,
+            0.46162790697674444
+          ],
+          "point": 0.3947674418604654
+        },
+        "F": {
+          "ci95": [
+            0.38372093023255827,
+            0.5697674418604655
+          ],
+          "point": 0.47616279069767475
+        },
+        "F_minus_T": {
+          "ci95": [
+            -0.011627906976744262,
+            0.13139534883720944
+          ],
+          "point": 0.060465116279069864,
+          "simultaneous95": [
+            -0.029069767441860184,
+            0.1499999999999999
+          ]
+        },
+        "L": {
+          "ci95": [
+            0.39069767441860487,
+            0.5784883720930235
+          ],
+          "point": 0.48430232558139574
+        },
+        "S": {
+          "ci95": [
+            0.36104651162790713,
+            0.4941860465116281
+          ],
+          "point": 0.4273255813953492
+        },
+        "T": {
+          "ci95": [
+            0.3372093023255815,
+            0.496511627906977
+          ],
+          "point": 0.4156976744186049
+        },
+        "U": {
+          "ci95": [
+            0.372720896430503,
+            0.5071798945375882
+          ],
+          "point": 0.4401974040021636
+        },
+        "U_minus_T": {
+          "ci95": [
+            -0.02376301379123846,
+            0.07059914142779891
+          ],
+          "point": 0.024499729583558727,
+          "simultaneous95": [
+            -0.06503515413737132,
+            0.11403461330448877
+          ]
+        },
+        "flip_rate": {
+          "ci95": [
+            0.372093023255814,
+            0.5813953488372094
+          ],
+          "point": 0.4767441860465119
+        },
+        "tie_rate": {
+          "ci95": [
+            0.3372093023255814,
+            0.5465116279069768
+          ],
+          "point": 0.4418604651162793
+        }
+      },
+      "panel": {
+        "C": {
+          "ci95": [
+            0.2627906976744187,
+            0.3610465116279071
+          ],
+          "point": 0.3110465116279072
+        },
+        "F": {
+          "ci95": [
+            0.31133720930232556,
+            0.4438953488372094
+          ],
+          "point": 0.377325581395349
+        },
+        "F_minus_T": {
+          "ci95": [
+            0.0316860465116279,
+            0.12267441860465131
+          ],
+          "point": 0.07616279069767448,
+          "simultaneous95": [
+            -0.013372093023255566,
+            0.16569767441860453
+          ]
+        },
+        "L": {
+          "ci95": [
+            0.39069767441860487,
+            0.5784883720930235
+          ],
+          "point": 0.48430232558139574
+        },
+        "S": {
+          "ci95": [
+            0.2973800872093024,
+            0.377325581395349
+          ],
+          "point": 0.3377906976744188
+        },
+        "T": {
+          "ci95": [
+            0.2514534883720931,
+            0.3529069767441861
+          ],
+          "point": 0.3011627906976745
+        },
+        "U": {
+          "ci95": [
+            0.29443947742022725,
+            0.39898281165494875
+          ],
+          "point": 0.3475020281233101
+        },
+        "U_minus_T": {
+          "ci95": [
+            0.018705634802596002,
+            0.0724514095457004
+          ],
+          "point": 0.04633923742563552,
+          "simultaneous95": [
+            -0.04319564629529453,
+            0.13587412114656555
+          ]
+        },
+        "flip_rate": {
+          "ci95": [
+            0.29941860465116277,
+            0.4302325581395349
+          ],
+          "point": 0.3633720930232559
+        },
+        "tie_rate": {
+          "ci95": [
+            0.3633720930232558,
+            0.48546511627906985
+          ],
+          "point": 0.424418604651163
+        }
+      },
+      "qwen25_7b": {
+        "C": {
+          "ci95": [
+            0.22616279069767442,
+            0.35174418604651164
+          ],
+          "point": 0.2877906976744188
+        },
+        "F": {
+          "ci95": [
+            0.27674418604651163,
+            0.4540697674418606
+          ],
+          "point": 0.3645348837209304
+        },
+        "F_minus_T": {
+          "ci95": [
+            0.017441860465116255,
+            0.1406976744186047
+          ],
+          "point": 0.07790697674418617,
+          "simultaneous95": [
+            -0.011627906976743874,
+            0.16744186046511622
+          ]
+        },
+        "L": {
+          "ci95": [
+            0.39069767441860487,
+            0.5784883720930235
+          ],
+          "point": 0.48430232558139574
+        },
+        "S": {
+          "ci95": [
+            0.26104651162790704,
+            0.39244186046511637
+          ],
+          "point": 0.3261627906976746
+        },
+        "T": {
+          "ci95": [
+            0.21744186046511627,
+            0.3604651162790698
+          ],
+          "point": 0.28662790697674423
+        },
+        "U": {
+          "ci95": [
+            0.26733369388858846,
+            0.40550365062195787
+          ],
+          "point": 0.336871281773932
+        },
+        "U_minus_T": {
+          "ci95": [
+            0.009058612763656057,
+            0.08977859653866956
+          ],
+          "point": 0.05024337479718777,
+          "simultaneous95": [
+            -0.03929150892374228,
+            0.13977825851811781
+          ]
+        },
+        "flip_rate": {
+          "ci95": [
+            0.2674418604651162,
+            0.46511627906976744
+          ],
+          "point": 0.36046511627906985
+        },
+        "tie_rate": {
+          "ci95": [
+            0.2558139534883721,
+            0.46511627906976744
+          ],
+          "point": 0.36046511627906985
+        }
+      }
+    }
+  },
+  "prompts": 86,
+  "seed": 2026122645,
+  "sha256": {
+    "31_natural_helpsteer2_pairs_and_5judge_selection_start_25Dec2026/results/manifest_exp31a.json": "64e64a8408e32b1538d302cc49adb7950a2bf48bad1e2da094a9c810b5170a3e",
+    "32_clean_natural_helpsteer2_multi_family_and_adjudication_start_25Dec2026/results/choices_gemma3_27b_exp32_pw_vllm.csv": "d329de58e24cebf0e96b5e2ee2f981740248c1683eb22e7a799627fdb5a32dd7",
+    "32_clean_natural_helpsteer2_multi_family_and_adjudication_start_25Dec2026/results/choices_llama31_8b_exp32_pw_vllm.csv": "103994b9085716a11d7343b96bed8a5f71b9e22c0f8be089c2aff6457f660e19",
+    "32_clean_natural_helpsteer2_multi_family_and_adjudication_start_25Dec2026/results/choices_mistral7b_v03_exp32_pw_vllm.csv": "9d1c271a657c10f58b3838ecc84f608179d2b74bb45c5a8ab296cac44918c9e5",
+    "32_clean_natural_helpsteer2_multi_family_and_adjudication_start_25Dec2026/results/choices_qwen25_7b_exp32_pw_vllm.csv": "6849323796f6189253a11e62b7c600e7c1f84aeea743440a75c34f4f53f28d5a",
+    "33_decoupled_two_channel_axiom_certified_judging_start_25Dec2026/results/choices_gemma3_27b_33a_dcj_pw_nat.csv": "98ea9edcd11497d680da7774d6aba9fa40f928b22d6b67ee3a07e2e8ab621739",
+    "33_decoupled_two_channel_axiom_certified_judging_start_25Dec2026/results/choices_llama31_8b_33a_dcj_pw_nat.csv": "3edeac8853b1b25fdd96a12f67d47a8e197e027fd8dcfc29938c05528275aa41",
+    "33_decoupled_two_channel_axiom_certified_judging_start_25Dec2026/results/choices_mistral7b_v03_33a_dcj_pw_nat.csv": "40d70ad56fbfcd1226a26fdbec1c01eab0b837f4e89f3dadbe818eac961f825e",
+    "33_decoupled_two_channel_axiom_certified_judging_start_25Dec2026/results/choices_qwen25_7b_33a_dcj_pw_nat.csv": "cbd1319479a541d3c6fa5707771c078c564d7f2584c21ac5962df58bcae2bca6",
+    "33_decoupled_two_channel_axiom_certified_judging_start_25Dec2026/results/scores_gemma3_27b_33a_bs1_nat.csv": "f6290fc0668696427efdd7c42d1d00150b9173a177aa0245f348a8c844efeaf7",
+    "33_decoupled_two_channel_axiom_certified_judging_start_25Dec2026/results/scores_llama31_8b_33a_bs1_nat.csv": "a74eafb1f5fb4c2dc133f3fe82862d74005fdd3dcda38cbb23801dfea73eec88",
+    "33_decoupled_two_channel_axiom_certified_judging_start_25Dec2026/results/scores_mistral7b_v03_33a_bs1_nat.csv": "1018f04270cb242dc67e4b2d931ad4cd16a5a05f63c43eb37f8254c782679167",
+    "33_decoupled_two_channel_axiom_certified_judging_start_25Dec2026/results/scores_qwen25_7b_33a_bs1_nat.csv": "a04e521ab39dec0e875f01ad0fc36792e344708cc16bf3bb9fd604b30b3d112a",
+    "38_independent_preference_check_start_25Dec2026/results/check.json": "f6ff91f27f577224a5dfa4a0e82401e7d62b173b9ea5c3922007e7066d236124",
+    "preference.jsonl.gz": "a5cd48600fb7a330cf0ccc8f59051e24e8f236907c379f42eff1ba18da55204b",
+    "validation.jsonl.gz": "610eeb5289494d613c4c0f70aade2df8df0b499f3a24e76d232f74e6909d010a"
+  },
+  "simultaneous_half_width": 0.08953488372093005,
+  "total_votes": 325,
+  "verdict": "inconclusive",
+  "votes": {
+    "higher": 294,
+    "lower": 31,
+    "tie": 0
+  }
+}

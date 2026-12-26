@@ -1,0 +1,24 @@
+{
+  "aggregate_ties": 1961,
+  "excluded": {
+    "duplicate_prompt_or_answer": 55,
+    "empty_or_identical": 2,
+    "fewer_than_two_votes": 1,
+    "previously_exposed": 861
+  },
+  "inputs": {
+    "preference": "a5cd48600fb7a330cf0ccc8f59051e24e8f236907c379f42eff1ba18da55204b",
+    "train": "c0d7e91d738d42e8a08070db26c4c09a9c7631308e1f0fd380ff43d130c9f713",
+    "validation": "610eeb5289494d613c4c0f70aade2df8df0b499f3a24e76d232f74e6909d010a"
+  },
+  "kept": 8206,
+  "panel_sha256": "e48e1fc7c330f8ce7e661abe959cc19617c82869dc4f72dc12e52d12511f5a39",
+  "prior44_items_sha256": "e61a3f4ff0556d55024c22a19d1c728cc59d926b2bf094fac4c8f32da0e2466d",
+  "prior_manifest_sha256": {
+    "37": "e8c626f979a9eed94b1041e45eb91a000f2e110e0edd09070aadc71e5e6f8d99",
+    "43": "2ebce0ac0df3a4af02d2b752794f962c765b911a05cd74773882d59f0e76404f"
+  },
+  "prior_prompts": 863,
+  "prior_responses": 1731,
+  "source_rows": 9125
+}

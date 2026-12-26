@@ -73,10 +73,12 @@ def partition(plan, max_tokens=8192):
 def single_tokens(tok):
     mapping = {}
     for c in 'AB01234':
-        encoded = tok.encode(c, add_special_tokens=False)
-        if len(encoded) != 1 or tok.decode(encoded).strip() != c:
-            raise ValueError(f'{c} needs {encoded}')
-        mapping[c] = encoded[0]
+        # SentencePiece may prepend a dummy space in encode("0"). Select
+        # the lexical token itself, then verify it in the current vocabulary.
+        token = tok.get_vocab()[c]
+        if tok.convert_ids_to_tokens(token) != c or tok.decode([token]) != c:
+            raise ValueError(f'Unexpected bare token for {c}')
+        mapping[c] = token
     assert len(set(mapping.values())) == len(mapping)
     return mapping
 

@@ -1,0 +1,25 @@
+{
+  "aggregate_ties": 1989,
+  "excluded": {
+    "duplicate_prompt_or_answer": 83,
+    "empty_or_identical": 2,
+    "fewer_than_two_votes": 1
+  },
+  "inputs": {
+    "preference": "a5cd48600fb7a330cf0ccc8f59051e24e8f236907c379f42eff1ba18da55204b",
+    "train": "c0d7e91d738d42e8a08070db26c4c09a9c7631308e1f0fd380ff43d130c9f713",
+    "validation": "610eeb5289494d613c4c0f70aade2df8df0b499f3a24e76d232f74e6909d010a"
+  },
+  "kept": 9039,
+  "panel_sha256": "d09b5728c59df0a47ad11678b25ddfca56fdf8d18c23563204cdfd71ff4f9cb5",
+  "post_hoc": true,
+  "prior44_items_sha256": "e61a3f4ff0556d55024c22a19d1c728cc59d926b2bf094fac4c8f32da0e2466d",
+  "prior_exposure_filter": false,
+  "prior_manifest_sha256": {
+    "37": "e8c626f979a9eed94b1041e45eb91a000f2e110e0edd09070aadc71e5e6f8d99",
+    "43": "2ebce0ac0df3a4af02d2b752794f962c765b911a05cd74773882d59f0e76404f"
+  },
+  "prior_prompts": 863,
+  "prior_responses": 1731,
+  "source_rows": 9125
+}

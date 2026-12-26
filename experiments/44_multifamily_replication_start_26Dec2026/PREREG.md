@@ -31,3 +31,7 @@ Secondary policies use aggregate preference direction and expected error with ha
 ## Cost estimate
 
 2,328 forward evaluations per model, 6,984 total. One idle GPU per model for up to two hours, no extra spend. No new human labels.
+
+## Implementation clarification before inference (12-26-2026)
+
+The Phi tokenizer's standalone encoder inserts a leading space before a digit. A tokenizer-only check stopped before loading model weights. For every model use the exact vocabulary entry for each bare symbol and verify that its isolated token decodes to that symbol, as specified above. No space-prefixed alternative enters the candidate set.
