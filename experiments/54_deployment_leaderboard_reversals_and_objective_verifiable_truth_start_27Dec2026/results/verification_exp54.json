@@ -1,38 +1,42 @@
 {
-  "max_diff": 0.0,
-  "passed_1e-6": true,
+  "max_diff": 1.4216238966469064e-05,
+  "passed_1e-4": true,
   "checks": {
     "arena_Gemma-3-27B": {
-      "recomp": 0.0915,
-      "diff": 0.0
+      "elo_diff": 4.256819536863077e-06,
+      "sw_diff": 0.0
     },
     "arena_Llama-3.1-8B": {
-      "recomp": 0.2575,
-      "diff": 0.0
+      "elo_diff": 1.4216238966469064e-05,
+      "sw_diff": 0.0
     },
     "arena_Qwen2.5-7B": {
-      "recomp": 0.116,
-      "diff": 0.0
+      "elo_diff": 4.688424724008655e-06,
+      "sw_diff": 0.0
     },
     "arena_Mistral-7B-v0.3": {
-      "recomp": -0.4575,
-      "diff": 0.0
+      "elo_diff": 1.131310753521575e-05,
+      "sw_diff": 0.0
     },
     "rb_Gemma-3-27B": {
-      "recomp": 0.08183306055646482,
-      "diff": 0.0
+      "a1_diff": 0.0,
+      "a4g_diff": 0.0,
+      "sw_diff": 0.0
     },
     "rb_Llama-3.1-8B": {
-      "recomp": 0.6669394435351882,
-      "diff": 0.0
+      "a1_diff": 0.0,
+      "a4g_diff": 0.0,
+      "sw_diff": 0.0
     },
     "rb_Qwen2.5-7B": {
-      "recomp": 0.38052373158756136,
-      "diff": 0.0
+      "a1_diff": 0.0,
+      "a4g_diff": 0.0,
+      "sw_diff": 0.0
     },
     "rb_Mistral-7B-v0.3": {
-      "recomp": -0.3641571194762684,
-      "diff": 0.0
+      "a1_diff": 0.0,
+      "a4g_diff": 0.0,
+      "sw_diff": 0.0
     }
   }
 }

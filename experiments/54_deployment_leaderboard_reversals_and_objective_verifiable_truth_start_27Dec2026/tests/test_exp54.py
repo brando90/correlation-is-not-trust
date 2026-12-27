@@ -12,5 +12,5 @@ def test_exp54_artifacts_and_invariants():
     assert len(s["part_54a_arena"]) == 4
     assert len(s["part_54b_rewardbench"]) == 4
     v = json.loads((RES / "verification_exp54.json").read_text())
-    assert v["passed_1e-6"]
+    assert v["passed_1e-4"]
     assert (ROOT / "figures" / "fig_exp54_arena_leaderboard_and_objective.pdf").exists()

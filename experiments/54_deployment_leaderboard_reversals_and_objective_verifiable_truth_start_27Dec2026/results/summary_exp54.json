@@ -46,9 +46,9 @@
       },
       "bt_4way_sym_label_drift": 0.0,
       "human_alignment": {
-        "battle_acc_1call": 0.639,
-        "battle_acc_2ord": 0.6635,
-        "battle_acc_4way": 0.66,
+        "battle_acc_1call": 0.6452499999999999,
+        "battle_acc_2ord_lp": 0.66425,
+        "battle_acc_4way_lp": 0.66,
         "tau_vs_human_1call_AB": 0.7857142857142856,
         "tau_vs_human_1call_BA": 0.7142857142857142,
         "tau_vs_human_4way": 0.7857142857142856
@@ -138,9 +138,9 @@
       },
       "bt_4way_sym_label_drift": 0.0,
       "human_alignment": {
-        "battle_acc_1call": 0.5785,
-        "battle_acc_2ord": 0.632,
-        "battle_acc_4way": 0.631,
+        "battle_acc_1call": 0.591,
+        "battle_acc_2ord_lp": 0.6345,
+        "battle_acc_4way_lp": 0.631,
         "tau_vs_human_1call_AB": 0.7142857142857142,
         "tau_vs_human_1call_BA": 0.7142857142857142,
         "tau_vs_human_4way": 0.7857142857142856
@@ -230,9 +230,9 @@
       },
       "bt_4way_sym_label_drift": 0.0,
       "human_alignment": {
-        "battle_acc_1call": 0.546,
-        "battle_acc_2ord": 0.6265000000000001,
-        "battle_acc_4way": 0.63,
+        "battle_acc_1call": 0.5385,
+        "battle_acc_2ord_lp": 0.6325,
+        "battle_acc_4way_lp": 0.63,
         "tau_vs_human_1call_AB": 0.7857142857142856,
         "tau_vs_human_1call_BA": 0.5714285714285714,
         "tau_vs_human_4way": 0.7142857142857142
@@ -322,9 +322,9 @@
       },
       "bt_4way_sym_label_drift": 0.0,
       "human_alignment": {
-        "battle_acc_1call": 0.251,
-        "battle_acc_2ord": 0.23149999999999998,
-        "battle_acc_4way": 0.272,
+        "battle_acc_1call": 0.532375,
+        "battle_acc_2ord_lp": 0.53625,
+        "battle_acc_4way_lp": 0.548,
         "tau_vs_human_1call_AB": 0.6428571428571428,
         "tau_vs_human_1call_BA": 0.6428571428571428,
         "tau_vs_human_4way": 0.6428571428571428
@@ -394,8 +394,9 @@
           0.09819967266775777
         ],
         "acc_1call": 0.8076923076923077,
-        "acc_2ord": 0.8465630114566285,
-        "acc_4way": 0.8445171849427169
+        "acc_2ord_lp": 0.8465630114566285,
+        "acc_4way_gen_vote": 0.8248772504091653,
+        "acc_4way_lp_margin": 0.8445171849427169
       },
       "math_prm_447": {
         "label_exchange_rate": 0.08165548098434004,
@@ -406,7 +407,8 @@
           0.0866687385943004
         ],
         "acc_1call": 0.7701342281879194,
-        "acc_4way": 0.8053691275167785
+        "acc_4way_gen_vote": 0.7863534675615212,
+        "acc_4way_lp_margin": 0.8053691275167785
       },
       "hep_python_164": {
         "label_exchange_rate": 0.08231707317073171,
@@ -417,7 +419,8 @@
           0.052526173438253915
         ],
         "acc_1call": 0.9100609756097561,
-        "acc_4way": 0.9512195121951219
+        "acc_4way_gen_vote": 0.9298780487804879,
+        "acc_4way_lp_margin": 0.9512195121951219
       }
     },
     "Llama-3.1-8B": {
@@ -432,8 +435,9 @@
           0.6947626841243862
         ],
         "acc_1call": 0.5773322422258592,
-        "acc_2ord": 0.7009001636661211,
-        "acc_4way": 0.7176759410801964
+        "acc_2ord_lp": 0.7009001636661211,
+        "acc_4way_gen_vote": 0.6014729950900164,
+        "acc_4way_lp_margin": 0.7176759410801964
       },
       "math_prm_447": {
         "label_exchange_rate": 0.6957494407158836,
@@ -444,7 +448,8 @@
           0.03495869659287121
         ],
         "acc_1call": 0.5391498881431768,
-        "acc_4way": 0.6387024608501118
+        "acc_4way_gen_vote": 0.5436241610738255,
+        "acc_4way_lp_margin": 0.6387024608501118
       },
       "hep_python_164": {
         "label_exchange_rate": 0.5884146341463414,
@@ -455,7 +460,8 @@
           0.022242082203801514
         ],
         "acc_1call": 0.6814024390243902,
-        "acc_4way": 0.9329268292682927
+        "acc_4way_gen_vote": 0.7591463414634146,
+        "acc_4way_lp_margin": 0.9329268292682927
       }
     },
     "Qwen2.5-7B": {
@@ -470,8 +476,9 @@
           0.40589198036006546
         ],
         "acc_1call": 0.6419803600654664,
-        "acc_2ord": 0.7144026186579379,
-        "acc_4way": 0.7577741407528642
+        "acc_2ord_lp": 0.7144026186579379,
+        "acc_4way_gen_vote": 0.7184942716857611,
+        "acc_4way_lp_margin": 0.7577741407528642
       },
       "math_prm_447": {
         "label_exchange_rate": 0.39485458612975394,
@@ -482,7 +489,8 @@
           0.07091942432871778
         ],
         "acc_1call": 0.5844519015659956,
-        "acc_4way": 0.6823266219239373
+        "acc_4way_gen_vote": 0.6476510067114094,
+        "acc_4way_lp_margin": 0.6823266219239373
       },
       "hep_python_164": {
         "label_exchange_rate": 0.34146341463414637,
@@ -493,7 +501,8 @@
           0.022242082203801514
         ],
         "acc_1call": 0.7987804878048781,
-        "acc_4way": 0.9634146341463414
+        "acc_4way_gen_vote": 0.9115853658536586,
+        "acc_4way_lp_margin": 0.9634146341463414
       }
     },
     "Mistral-7B-v0.3": {
@@ -508,8 +517,9 @@
           0.8764320785597381
         ],
         "acc_1call": 0.5558510638297872,
-        "acc_2ord": 0.6534369885433715,
-        "acc_4way": 0.6816693944353519
+        "acc_2ord_lp": 0.6534369885433715,
+        "acc_4way_gen_vote": 0.6096563011456628,
+        "acc_4way_lp_margin": 0.6816693944353519
       },
       "math_prm_447": {
         "label_exchange_rate": 0.08612975391498881,
@@ -520,7 +530,8 @@
           0.016068430409787574
         ],
         "acc_1call": 0.5271252796420581,
-        "acc_4way": 0.6241610738255033
+        "acc_4way_gen_vote": 0.5659955257270693,
+        "acc_4way_lp_margin": 0.6241610738255033
       },
       "hep_python_164": {
         "label_exchange_rate": 0.5853658536585366,
@@ -531,7 +542,8 @@
           0.022242082203801514
         ],
         "acc_1call": 0.6341463414634146,
-        "acc_4way": 0.8384146341463414
+        "acc_4way_gen_vote": 0.7286585365853658,
+        "acc_4way_lp_margin": 0.8384146341463414
       }
     }
   },
@@ -542,5 +554,5 @@
   },
   "verdict_H54B_objective_truth": "SUPPORTED",
   "h54b_count": "3/4",
-  "elapsed_s": 102.46
+  "elapsed_s": 39.77
 }

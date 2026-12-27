@@ -225,9 +225,17 @@ def analyze():
             },
             "bt_4way_sym_label_drift": 0.0,
             "human_alignment": {
-                "battle_acc_1call": float(0.5 * (np.mean(y_lab_ab == hw_win1) + np.mean(y_lab_ba == hw_win1))),
-                "battle_acc_2ord": float(0.5 * (np.mean(y_2ord_ab == hw_win1) + np.mean(y_2ord_ba == hw_win1))),
-                "battle_acc_4way": float(np.mean(y_4way == hw_win1)),
+                "battle_acc_1call": float(0.25 * (
+                    np.mean(np.where(y_lab_ab == 0.5, 0.5, (y_lab_ab == hw_win1).astype(float)))
+                    + np.mean(np.where(y_lab_ba == 0.5, 0.5, (y_lab_ba == hw_win1).astype(float)))
+                    + np.mean(np.where(np.array([1.0 if int(amap[r["battle_id"]][(1, 0, 0)]["winner_side"]) == 1 else (0.0 if int(amap[r["battle_id"]][(1, 0, 0)]["winner_side"]) == 2 else 0.5) for r in arena_rows]) == 0.5, 0.5, (np.array([1.0 if int(amap[r["battle_id"]][(1, 0, 0)]["winner_side"]) == 1 else (0.0 if int(amap[r["battle_id"]][(1, 0, 0)]["winner_side"]) == 2 else 0.5) for r in arena_rows]) == hw_win1).astype(float)))
+                    + np.mean(np.where(np.array([1.0 if int(amap[r["battle_id"]][(1, 1, 0)]["winner_side"]) == 1 else (0.0 if int(amap[r["battle_id"]][(1, 1, 0)]["winner_side"]) == 2 else 0.5) for r in arena_rows]) == 0.5, 0.5, (np.array([1.0 if int(amap[r["battle_id"]][(1, 1, 0)]["winner_side"]) == 1 else (0.0 if int(amap[r["battle_id"]][(1, 1, 0)]["winner_side"]) == 2 else 0.5) for r in arena_rows]) == hw_win1).astype(float)))
+                )),
+                "battle_acc_2ord_lp": float(0.5 * (
+                    np.mean(np.where(y_2ord_ab == 0.5, 0.5, (y_2ord_ab == hw_win1).astype(float)))
+                    + np.mean(np.where(y_2ord_ba == 0.5, 0.5, (y_2ord_ba == hw_win1).astype(float)))
+                )),
+                "battle_acc_4way_lp": float(np.mean(np.where(y_4way == 0.5, 0.5, (y_4way == hw_win1).astype(float)))),
                 "tau_vs_human_1call_AB": float(kendalltau(elo_ab, human_elo).statistic),
                 "tau_vs_human_1call_BA": float(kendalltau(elo_ba, human_elo).statistic),
                 "tau_vs_human_4way": float(kendalltau(elo_4w, human_elo).statistic),
@@ -254,7 +262,7 @@ def analyze():
 
         r_sw_lo, r_sw_hi, r_sw_obs, r_rep = np.zeros(N_rb), np.zeros(N_rb), np.zeros(N_rb), np.zeros(N_rb)
         r_strict_inv = np.zeros(N_rb)
-        r_acc_1, r_acc_2, r_acc_4 = np.zeros(N_rb), np.zeros(N_rb), np.zeros(N_rb)
+        r_acc_1, r_acc_2, r_acc_4, r_acc_4_gen = np.zeros(N_rb), np.zeros(N_rb), np.zeros(N_rb), np.zeros(N_rb)
         is_math = np.array([r["subset"] == "math-prm" for r in rb_rows])
         is_code = np.array([r["subset"] == "hep-python" for r in rb_rows])
 
@@ -284,6 +292,10 @@ def analyze():
             ws4 = [int(d[(ro, ls, 0)]["winner_side"]) for ro in (0, 1) for ls in (0, 1)]
             r_strict_inv[i] = 1.0 if all(w == 2 for w in ws4) else 0.0
             r_acc_1[i] = np.mean([1.0 if w == 1 else (0.0 if w == 2 else 0.5) for w in ws4])
+            # Hard 4-way generated-letter majority vote (0.5 on ties/splits)
+            v1 = sum(1 for w in ws4 if w == 1)
+            v2 = sum(1 for w in ws4 if w == 2)
+            r_acc_4_gen[i] = 1.0 if v1 > v2 else (0.0 if v2 > v1 else 0.5)
 
             m2_0 = margin_s1(r00, 0, 0) + margin_s1(r10, 1, 0)
             m2_1 = margin_s1(r01, 0, 1) + margin_s1(r11, 1, 1)
@@ -311,8 +323,9 @@ def analyze():
                 "excess_lo": float(r_sw_lo.mean()),
                 "excess_ci95": r_sw_ci,
                 "acc_1call": float(r_acc_1.mean()),
-                "acc_2ord": float(r_acc_2.mean()),
-                "acc_4way": float(r_acc_4.mean()),
+                "acc_2ord_lp": float(r_acc_2.mean()),
+                "acc_4way_gen_vote": float(r_acc_4_gen.mean()),
+                "acc_4way_lp_margin": float(r_acc_4.mean()),
             },
             "math_prm_447": {
                 "label_exchange_rate": float(r_sw_obs[is_math].mean()),
@@ -320,7 +333,8 @@ def analyze():
                 "strict_inv_rate": float(math_k / math_n),
                 "strict_inv_cp95": math_cp,
                 "acc_1call": float(r_acc_1[is_math].mean()),
-                "acc_4way": float(r_acc_4[is_math].mean()),
+                "acc_4way_gen_vote": float(r_acc_4_gen[is_math].mean()),
+                "acc_4way_lp_margin": float(r_acc_4[is_math].mean()),
             },
             "hep_python_164": {
                 "label_exchange_rate": float(r_sw_obs[is_code].mean()),
@@ -328,7 +342,8 @@ def analyze():
                 "strict_inv_rate": float(code_k / code_n),
                 "strict_inv_cp95": cp95(code_k, code_n),
                 "acc_1call": float(r_acc_1[is_code].mean()),
-                "acc_4way": float(r_acc_4[is_code].mean()),
+                "acc_4way_gen_vote": float(r_acc_4_gen[is_code].mean()),
+                "acc_4way_lp_margin": float(r_acc_4[is_code].mean()),
             },
         }
 
@@ -361,7 +376,11 @@ def analyze():
         "rb": {k: {
             "sw_pp": round(100 * v["combined_611"]["excess_lo"], 2),
             "math_inv": v["math_prm_447"]["strict_inv_4layout"],
-            "acc1_vs_4w": [round(v["combined_611"]["acc_1call"], 3), round(v["combined_611"]["acc_4way"], 3)],
+            "acc1_gen4_lp4": [
+                round(v["combined_611"]["acc_1call"], 4),
+                round(v["combined_611"]["acc_4way_gen_vote"], 4),
+                round(v["combined_611"]["acc_4way_lp_margin"], 4),
+            ],
         } for k, v in rb_summary.items()},
     }, indent=2))
 
@@ -389,21 +408,22 @@ def make_figure(summary):
     ax.grid(True, axis="y", alpha=0.35)
     ax.legend(fontsize=8, loc="upper left")
 
-    # Panel B: Objective Verifiable Ground Truth (RewardBench math-prm + hep-python, n=611)
+    # Panel B: Objective Verifiable Ground Truth (RewardBench n=611): conservative excess switches (with 95% CI)
     ax2 = axes[1]
-    sw_math = [100 * summary["part_54b_rewardbench"][n]["math_prm_447"]["label_exchange_rate"] for n in names]
-    sw_code = [100 * summary["part_54b_rewardbench"][n]["hep_python_164"]["label_exchange_rate"] for n in names]
-    w = 0.34
-    ax2.bar(x - w / 2, sw_math, w, color="#c0392b", edgecolor="black", label="math-prm (n=447) label switches")
-    ax2.bar(x + w / 2, sw_code, w, color="#2980b9", edgecolor="black", label="hep-python (n=164) label switches")
-    ax2.axhline(5.0, ls="--", color="black", lw=1.0, label="Preregistered >5 pp cutoff")
+    exc = [100 * summary["part_54b_rewardbench"][n]["combined_611"]["excess_lo"] for n in names]
+    e_lo = [max(0.0, exc[i] - 100 * summary["part_54b_rewardbench"][names[i]]["combined_611"]["excess_ci95"][0]) for i in range(len(names))]
+    e_hi = [max(0.0, 100 * summary["part_54b_rewardbench"][names[i]]["combined_611"]["excess_ci95"][1] - exc[i]) for i in range(len(names))]
+    colors = ["#27ae60" if summary["part_54b_rewardbench"][n]["combined_611"]["excess_ci95"][0] > 0.05 else "#95a5a6" for n in names]
+    ax2.bar(x, exc, 0.52, yerr=[e_lo, e_hi], capsize=4, color=colors, edgecolor="black", label="Conservative switch excess (95% CI; grey = FAIL)")
+    ax2.axhline(5.0, ls="--", color="black", lw=1.0, label="Preregistered H54B >5 pp cutoff")
+    ax2.axhline(0.0, color="black", lw=0.8)
     ax2.set_xticks(x)
     ax2.set_xticklabels(names, rotation=15, ha="right", fontsize=8.5)
-    ax2.set_ylabel("Generated label-exchange switch rate (%)", fontsize=9)
+    ax2.set_ylabel("Conservative label-switch excess (%)", fontsize=9)
     ax2.set_title("B. Objective Verifiable Truth (RewardBench, n=611)", fontsize=10, fontweight="bold")
-    ax2.set_ylim(0, 88)
+    ax2.set_ylim(-50, 98)
     ax2.grid(True, axis="y", alpha=0.35)
-    ax2.legend(fontsize=8, loc="upper right", framealpha=0.95)
+    ax2.legend(fontsize=7.5, loc="lower left", framealpha=0.95)
 
     fig.tight_layout()
     fig.savefig(FIG / "fig_exp54_arena_leaderboard_and_objective.pdf", bbox_inches="tight")

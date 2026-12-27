@@ -197,23 +197,9 @@ The advantage over unconditional comparison mainly reflects avoiding a particula
 
 \paragraph{The same answers with different labels.}
 Was the judge choosing B or the last answer?
-We subsequently registered a test that changes only the JSON field names, keeping each answer in place and the choice instruction unchanged (Exp.~42).
-When B appeared first, the judge still chose it on 292/400 presentations (73.0\% $[68.3,77.5]$), down 18.0 points $[13.5,22.5]$.
-On 274/400 presentations the judge kept the same letter and therefore chose the other answer.
-The instruction and allowed outputs both still listed B last. Choosing the last named letter would favor B in either layout.
-
-Averaging both layouts and orders, comparing ties reduced error by 2.88 points $[0.75,5.00]$ against random tie breaking.
-But simply taking the longer answer on ties gave 29.0\% error versus 30.38\% for comparison (comparison minus length, 1.38 points $[-3.88,6.75]$).
-This control needs no further judge calls.
-The follow-up conditions on the same 200 prompts and ran after the original layout, so it does not control for drift between runs.
-
-\paragraph{Does listing B last explain the choices?}
-On 48 new prompts we interleaved all eight combinations of input field order, instruction order and allowed-output order (Exp.~43).
-The judge chose B in 330/384 comparisons (85.94\% $[78.65,92.19]$), including 85/96 when both lists ended in A.
-Swapping field labels without moving the responses switched the selected answer in 150/192 matched comparisons. Identical repeats switched none of 48.
-This rules out always choosing the last named option in this interface.
-Comparing only ties incurred 47.40\% error versus 43.23\% for direct comparison (difference 4.17 points $[-5.21,13.54]$).
-On the 25 strict pairs it retained 13 errors while avoiding only 11 expected comparison errors.
+\paragraph{Label reversal and counterbalancing (Exps.~42--43).}
+Swapping only JSON field names on the 200 prompts (Exp.~42) kept \texttt{Qwen3.5~9B} picking B on 292/400 presentations (switching 274/400 winners); comparing ties gave 30.38\% error vs.\ 29.0\% for length on ties.
+On 48 new prompts counterbalancing field, instruction, and output-list order (Exp.~43), it still chose B in 330/384 presentations (85.94\% $[78.65,92.19]$), switching 150/192 on label swaps vs.\ 0/48 repeats, with tie comparison inconclusive (47.40\% vs.\ 43.23\% direct).
 
 \paragraph{Do these failures transfer across judges?}
 We crossed text order, field labels and instruction order on 200 new prompts for three Instruct models in Transformers 4.55.4 (Exp.~44).
@@ -261,10 +247,9 @@ Changing only the labels switched winners 681/3,200 times versus 4/800 repeats, 
 Combining orders left 131/1,600 opposite choices and 18 indeterminate cases. Its 30.38\% error showed no clear advantage over two expected ratings (31.38\%) or using length on split votes (29.52\%). Appendix~\ref{app:readout} gives all simultaneous intervals.
 
 \paragraph{Unseen multi-family generalization, Arena leaderboard harm, and objective truth (Exps.~53--54).}
-To test whether generated-choice instability persists on strictly unseen prompts across stronger families, we evaluated five native-\texttt{bfloat16} families (\texttt{vLLM} $T{=}0$) on 400 zero-overlap \textsc{HelpSteer2} prompts (150 dev calibration, Exp.~53; Appendix~\ref{app:readout}, Figure~\ref{fig:exp53}).
-Flagship \texttt{Gemma-3-27B} ($\Delta_{\text{const}}{=}+0.0214$, $\Delta_{\text{len}}{=}+0.0199\ [0.0117,0.0283]$, $\Delta_{\text{surf}}{=}+0.0215$) and \texttt{Qwen2.5-7B} ($\Delta_{\text{len}}{=}+0.0111\ [0.0025,0.0195]$) strictly cleared all three simultaneous 95\% Bonferroni cutoffs on modal ratings yet switched $+19.69$ $[16.06,29.56]$ and $+13.06$ $[10.94,15.31]$ points more on label exchanges than repeats (0\%); \texttt{Llama-3.1-8B} cleared all three on expected ratings ($+65.38$ points), while \texttt{Mistral-7B-v0.3} and \texttt{OLMo-2-7B} did not beat length.
-Finally, on 1,000 unseen \textsc{Chatbot Arena} battles across eight frontier LLMs (Exp.~54; Figure~\ref{fig:exp54}), purely swapping \texttt{A}/\texttt{B} labels distorted Bradley--Terry leaderboards by $18.6\text{--}44.3$ mean $|\Delta\mathrm{Elo}|$ across all $4/4$ families (up to $84.3$ max $|\Delta\mathrm{Elo}|$ on \texttt{Llama-3.1-8B} and $3/28$ rank inversions on \texttt{Qwen2.5-7B}, dropping Kendall's $\tau$ vs.\ human Arena from $0.786$ to $0.571$).
-On 611 objective verifiable math/code pairs (\textsc{RewardBench}, zero human subjectivity), $3/4$ families still switched $+8.18\text{--}66.69$ points on label swaps with $8\text{--}27/447$ four-layout \texttt{math-prm} inversions, whereas four-way (order $\times$ label) symmetrization sets label Elo drift to $0$ and lifts objective accuracy by $+3.7\text{--}14.1$ points ($+4.1\text{--}25.2$ on \texttt{hep-python}).
+On 400 zero-overlap unseen \textsc{HelpSteer2} prompts across five native-\texttt{bfloat16} families (\texttt{vLLM} $T{=}0$, Exp.~53; \texttt{H53} partial, $2/5$ modal, $3/5$ expected; Figure~\ref{fig:exp53}), flagship \texttt{Gemma-3-27B} ($\Delta_{\text{const}}{=}+0.0214$, $\Delta_{\text{len}}{=}+0.0199\ [0.0117,0.0283]$; marginal $\Delta_{\text{surf}}{=}+0.0215$) and \texttt{Qwen2.5-7B} ($\Delta_{\text{len}}{=}+0.0111\ [0.0025,0.0195]$) strictly cleared all three simultaneous 95\% Bonferroni cutoffs on modal digits yet switched $+19.69$ $[16.06,29.56]$ and $+13.06$ $[10.94,15.31]$ points more on label exchanges than repeats ($0\%$); \texttt{Llama-3.1-8B} ($53.6\%$ bare-digit rating parse, logprob fallback) cleared all three on expected ratings ($+65.38$ points), while \texttt{Mistral-7B-v0.3} and \texttt{OLMo-2-7B} did not beat length (on high-gap pairs, 2-call isolated expected ratings still beat 4-way pairwise on \texttt{Gemma-3-27B}, $25.2\%$ vs.\ $27.5\%$).
+On 1,000 unseen \textsc{Chatbot Arena} battles among eight LLMs (6 Claude, \texttt{mistral-medium-2505}, \texttt{qwen3-235b}; Exp.~54A, partial: $4/4$ Elo $>5$, $2/4$ switches $>10$ pp; Figure~\ref{fig:exp54}), pure label swaps shifted Bradley--Terry Elo by $18.6\text{--}44.3$ mean $|\Delta\mathrm{Elo}|$ (up to $84.3$ max; $3/28$ rank flips on \texttt{Qwen2.5-7B}, CIs include $0$, $\tau$ vs.\ human $0.786\to 0.571$).
+On 611 objective verifiable pairs (\textsc{RewardBench}, Exp.~54B, supported $3/4$), $3/4$ families switched $+8.18\text{--}66.69$ points on label swaps with $8\text{--}27/447$ \texttt{math-prm} inversions; four-way (order $\times$ label) symmetrization sets label Elo drift to $0$ and lifts objective accuracy by $+1.7\text{--}7.7$ points under hard generated-letter voting ($+3.7\text{--}14.0$ points using continuous first-token logprob margins).
 
 \subsection{When does the system answer?}
 \label{sec:abstention}

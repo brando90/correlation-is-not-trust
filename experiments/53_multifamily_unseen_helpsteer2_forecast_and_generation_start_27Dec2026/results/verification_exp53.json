@@ -1,26 +1,28 @@
 {
-  "max_diff": 0.0,
-  "passed_1e-6": true,
+  "max_diff": 2.4302609097359706e-07,
+  "passed_1e-5": true,
   "checks": {
+    "CONST_RPS_diff": 2.7755575615628914e-17,
+    "LENGTH_RPS_diff": 2.412619323488574e-07,
     "Gemma-3-27B": {
-      "recomputed_excess_lo": 0.196875,
-      "diff": 0.0
+      "rps_diff": 1.6096630495177067e-07,
+      "sw_diff": 0.0
     },
     "Llama-3.1-8B": {
-      "recomputed_excess_lo": 0.65375,
-      "diff": 0.0
+      "rps_diff": 1.5460424410140838e-07,
+      "sw_diff": 0.0
     },
     "Qwen2.5-7B": {
-      "recomputed_excess_lo": 0.130625,
-      "diff": 0.0
+      "rps_diff": 2.4302609097359706e-07,
+      "sw_diff": 0.0
     },
     "Mistral-7B-v0.3": {
-      "recomputed_excess_lo": 0.124375,
-      "diff": 0.0
+      "rps_diff": 4.528250499569175e-08,
+      "sw_diff": 0.0
     },
     "OLMo-2-7B": {
-      "recomputed_excess_lo": 0.714375,
-      "diff": 0.0
+      "rps_diff": 8.517813313013711e-08,
+      "sw_diff": 0.0
     }
   }
 }

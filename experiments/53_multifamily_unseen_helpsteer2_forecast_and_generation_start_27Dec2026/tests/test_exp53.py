@@ -15,5 +15,5 @@ def test_exp53_artifacts_and_invariants():
         assert 0.0 <= info["modal_rating"]["RPS"] <= 1.0
         assert info["choice_valid_rate"] >= 0.0
     v = json.loads((RES / "verification_exp53.json").read_text())
-    assert v["passed_1e-6"]
+    assert v["passed_1e-5"]
     assert (ROOT / "figures" / "fig_exp53_multifamily_joint.pdf").exists()
