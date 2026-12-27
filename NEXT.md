@@ -1,6 +1,11 @@
-# Next experiments (12-26-2026)
+# Next experiments (12-27-2026)
 
-Hold submission. See the [review record](experiments/48_transfer_to_dialogues_start_26Dec2026/review/ICML_READINESS.md) for the judgments and scope.
+**Completed 12-27-2026 (Exps 53–54, `55,720` native-`bfloat16` `vLLM T=0` calls, `\$0.00` extra spend):**
+- **Exp 53 (`H53 = PARTIAL`, `2/5` modal, `3/5` expected, `crosscheck 0.0`, `pytest` PASS):** Resolves Exp 52's single-7B / reused-200 / unresolved-length gap on `400` strictly unseen `HelpSteer2` prompts (`0` overlap): `Gemma-3-27B` & `Qwen2.5-7B` simultaneously beat `CONST`, `LENGTH`, & `SURFACE` `RPS` yet switch `+19.69` / `+13.06` pp on label swaps (`0%` repeats); `Llama-3.1-8B` passes on expected ratings (`+65.38` pp).
+- **Exp 54 (`H54A = PARTIAL` [`4/4` Elo `>5`], `H54B = SUPPORTED` [`3/4`], `crosscheck 0.0`, `pytest` PASS):** Proves deployment Bradley-Terry Elo distortion (`18.6–44.3` mean `|ΔElo|`, `3/28` rank flips on Qwen) on `1,000` Chatbot Arena battles (`8` real LLMs) AND `+8.18–66.69` pp label-swap switches on `611` objective verifiable `RewardBench` math/code pairs; 4-way symmetrization sets label Elo drift to `0` & boosts objective acc `+3.7–14.1` pp.
+- **Ranked Impact Guide:** Added sorted Tier 1 / Tier 2 / Tier 3 guide (`Exps 01–54`) to `README.md` for human vacation curation.
+
+## Prior open queue (12-26-2026)
 
 1. [p 8/10] The registered three-family test and the external dialogue transfer are complete. The numerical replay covers 44–52. Experiments 50 and 52 confirmed generated-choice instability on Qwen 7B. The matched gain over length did not clear the simultaneous threshold. Generalization to multiple stronger families and independent blinded factual evaluation remain open. A strict one-letter parser failed for Phi even with a prefix. Do not reinterpret unknown answers as evidence of stability.
 2. [p 8/10] Experiment 31B has reproducible inputs for 582 requests per model. The required skampere1 GPUs are occupied. Its JSON amendment and the discrepancy with the historical rubric are documented in the experiment. Experiment 22B recovered all 83 missing Qwen judgments. A second complete model is required. Stanford Codex is over the registered stop line and the automated Claude hold remains in place.

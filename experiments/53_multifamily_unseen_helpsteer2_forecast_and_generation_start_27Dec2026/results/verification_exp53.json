@@ -1,0 +1,26 @@
+{
+  "max_diff": 0.0,
+  "passed_1e-6": true,
+  "checks": {
+    "Gemma-3-27B": {
+      "recomputed_excess_lo": 0.196875,
+      "diff": 0.0
+    },
+    "Llama-3.1-8B": {
+      "recomputed_excess_lo": 0.65375,
+      "diff": 0.0
+    },
+    "Qwen2.5-7B": {
+      "recomputed_excess_lo": 0.130625,
+      "diff": 0.0
+    },
+    "Mistral-7B-v0.3": {
+      "recomputed_excess_lo": 0.124375,
+      "diff": 0.0
+    },
+    "OLMo-2-7B": {
+      "recomputed_excess_lo": 0.714375,
+      "diff": 0.0
+    }
+  }
+}

@@ -1,9 +1,11 @@
-# Experiments index (as of 12-26-2026)
+# Experiments index (as of 12-27-2026)
 
 Newest first. Each experiment is experiments/NN_<name>/ with README.md, PREREG.md (committed before any run), scripts, results, RESULTS.md. Start from 00_template/PREREG.md.
 
 | # | Name | Date | Status | Takeaway |
 |---|------|------|--------|----------|
+| 54 | [Deployment leaderboard reversals & objective verifiable truth](54_deployment_leaderboard_reversals_and_objective_verifiable_truth_start_27Dec2026/RESULTS.md) | 12-27-2026 | COMPLETE (`H54A` PARTIAL [`4/4` Elo `>5`, `2/4` `>10`pp], `H54B` SUPPORTED `3/4`, `crosscheck 0.0`, `pytest` PASS) | On `1,000` Chatbot Arena battles (`8` real LLMs), pure label swaps shift Bradley-Terry Elo by `18.6–44.3` mean `\|ΔElo\|` (`3/28` rank flips on Qwen, $\tau$ `0.786->0.571`). On `611` objective verifiable `RewardBench` math/code pairs, `3/4` families flip `+8.2–66.7` pp on label swaps; 4-way symmetrization sets Elo drift to `0` & boosts objective acc `+3.7–14.1` pp (`+4.1–25.2` pp `hep-python`). |
+| 53 | [Five-family unseen HelpSteer2 forecast & generation](53_multifamily_unseen_helpsteer2_forecast_and_generation_start_27Dec2026/RESULTS.md) | 12-27-2026 | COMPLETE (`H53` PARTIAL [`2/5` modal, `3/5` expected], `crosscheck 0.0`, `pytest` PASS) | On `400` strictly unseen `HelpSteer2` prompts (`0` overlap), flagship `Gemma-3-27B` (`ΔLENGTH=+0.0199 [+0.0117, +0.0283]`) & `Qwen2.5-7B` (`+0.0111 [+0.0025, +0.0195]`) simultaneously beat `CONST`, `LENGTH`, & `SURFACE` `RPS` yet switch `+19.7` / `+13.1` pp on label exchanges (`0%` repeats); `Llama-3.1-8B` passes on expected ratings (`+65.4` pp). |
 | 52 | [Matched forecasts and generation](52_joint_forecast_and_generation_start_26Dec2026/RESULTS.md) | 12-26-2026 | Measured | Qwen 7B beat the constant with 27.38 points of excess generated switches. The length contrast and joint claim remain unresolved. |
 | 51 | [Rater removal](51_rater_removal_bounds_start_26Dec2026/RESULTS.md) | 12-26-2026 | Measured | On 7,523 pairs, the error difference can have either sign under admissible matches. |
 | 50 | [Crossed dialogue choices](50_crossed_dialogue_choices_start_26Dec2026/RESULTS.md) | 12-26-2026 | Measured | Relabeling changed 681/3,200 generated decisions versus 4/800 repeats. The two-call advantage is unresolved. |

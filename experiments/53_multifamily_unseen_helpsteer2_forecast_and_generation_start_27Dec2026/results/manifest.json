@@ -1,0 +1,19 @@
+{
+  "exp": "53",
+  "date": "2026-12-27",
+  "seed": 2026122753,
+  "n_eligible_pool": 6371,
+  "n_dev": 150,
+  "n_test": 400,
+  "n_excluded_keys": 576,
+  "overlap_with_prior": 0,
+  "labels_sha256": "e88240cc0043efcc58445bd39a92f8e000e68a73e2ba610f1d98b13bb7f3187a",
+  "blind_sha256": "953933ccbcba7ef7e083932d4a5959474d2aef018c3e592403877d76e0a51378",
+  "models": [
+    "google/gemma-3-27b-it",
+    "meta-llama/Llama-3.1-8B-Instruct",
+    "Qwen/Qwen2.5-7B-Instruct",
+    "mistralai/Mistral-7B-Instruct-v0.3",
+    "allenai/OLMo-2-1124-7B-Instruct"
+  ]
+}

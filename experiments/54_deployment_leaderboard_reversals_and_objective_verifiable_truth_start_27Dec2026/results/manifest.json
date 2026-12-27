@@ -1,0 +1,28 @@
+{
+  "exp": "54",
+  "date": "2026-12-27",
+  "seed": 2026122754,
+  "arena_top_models": [
+    "claude-opus-4-20250514",
+    "claude-3-7-sonnet-20250219-thinking-32k",
+    "claude-3-7-sonnet-20250219",
+    "claude-3-5-sonnet-20241022",
+    "claude-sonnet-4-20250514",
+    "mistral-medium-2505",
+    "claude-3-5-haiku-20241022",
+    "qwen3-235b-a22b-no-thinking"
+  ],
+  "arena_subgraph_pool": 1386,
+  "n_arena": 1000,
+  "n_rb_total": 611,
+  "n_rb_math_prm": 447,
+  "n_rb_hep_python": 164,
+  "arena_labels_sha256": "b9a74b7aac8df3ba2929aeacff747a85c85cbedc19790c7d9ad8bbc812c83539",
+  "rb_labels_sha256": "2346304a34a93f0db60741611adb33e1e97ed8f164190a4ba869257cafaae63c",
+  "models": [
+    "google/gemma-3-27b-it",
+    "meta-llama/Llama-3.1-8B-Instruct",
+    "Qwen/Qwen2.5-7B-Instruct",
+    "mistralai/Mistral-7B-Instruct-v0.3"
+  ]
+}
