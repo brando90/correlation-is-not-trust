@@ -23,13 +23,12 @@ On Lean, choosing a judge by human correlation rather than by a property audit i
 Selecting by RPS matched the audit on this comparison.
 Once we repeated selection inside the bootstrap, the difference between selection by correlation and by RPS was inconclusive (0.110 $[-0.260,0.372]$, Exp.~18).
 The most common RPS winner won only 36.5\% of draws.
-This is an important distinction between estimating the loss of a fixed choice and estimating the value of a selection procedure.
+This separates estimating the loss of a fixed pick from estimating the value of a selection procedure.
 
 \paragraph{What forced choices reveal.}
 On 132 Lean statement pairs, six open-weight judges chose the defect in both orders on 0--2.3\% of pairs, while order disagreements reached 47.7\% for one judge (Table~\ref{tab:exp19}).
-On 447 \textsc{RewardBench} math pairs, the seven-judge majority was wrong in both orders on 37 pairs.
-The corresponding counts were zero for Astra and two for Opus.
-This result constrains the scope of the failure claim. A forced choice can work well on a particular task.
+On 447 \textsc{RewardBench} math pairs, the seven-judge majority was wrong in both orders on 37 pairs (8.28\%, Exp.~24C), whereas Astra and Opus erred in both orders on zero and two pairs respectively (Exp.~23).
+This constrains the scope of the failure claim: a forced choice can work well on a particular task.
 
 \begin{table}[t]
 \centering
@@ -53,220 +52,90 @@ phi-4 & $0.023$ & $0.197$ & $0.879$ & $0.119$ \\
 \end{table}
 
 \paragraph{Beyond formal verification.}
-On \textsc{DICES-350} safety, four of five judges beat the constant rating forecast.
-On \textsc{HelpSteer2} correctness, both frontier judges beat the training constant on 100 held-out responses.
-Nevertheless Astra failed to separate 50 of 90 edited responses from their originals, and Opus failed on 38.
-Only one failure for each was a strict reversal. The rest were ties.
-The unedited answers in Table~\ref{tab:cross_domain} also produced reversals.
-These observations motivated a direct comparison under one decision loss.
+On \textsc{DICES-350} safety, four of five judges beat the constant forecast while greedy Qwen3.6 still shifted more under batch reversal than repetition ($+10.0$ points, $p=0.006$, Exp.~13).
+On \textsc{HelpSteer2} correctness (Exp.~27), both frontier judges beat the training constant on 100 held-out responses yet failed to separate 50/90 (Astra) and 38/90 (Opus) edited responses from originals---almost all via ties (one strict reversal each)---and failed 24--60\% of clean unedited natural pairs across six families via direct \texttt{vLLM} $T{=}0$ and frontier CLIs (Exp.~32; Table~\ref{tab:cross_domain}).
 
-\subsection{When should the judge compare answers?}
+\subsection{Matched decision loss and tie-only routing}
 \label{sec:matched}
 % Provenance: Experiment 34, matched.json (lean, checklist, natural) and routing.json.
-A position-only rule that always picks the first answer is never wrong in both orders.
-Yet it picks the wrong answer half the time.
-We charge one for a wrong preference, half for a score tie and zero for a correct preference.
-For pairwise judgments we average errors over both orders, so a flip costs half.
-A single uniformly sampled order gives the same expected loss at half the comparison cost.
-The second order measures inconsistency.
-Let $S$ be the event that the two scores differ.
-Write $e_s$ for the error from scores and $e_p$ for expected error over the two comparison orders.
-The excess error from comparing only ties instead of always comparing is exactly
+A position-only rule that always picks the first answer is never wrong in both orders, yet errs half the time.
+We therefore charge one for a wrong preference, half for a score tie or order flip, and zero for a correct preference.
+Let $S$ be the event that two pointwise scores differ, with score error $e_s$ and two-order expected pairwise error $e_p$.
+Comparing only tied scores instead of always comparing has exact excess error
 \[
   \mathbb{E}\big[\mathbf 1\{S\}(e_s-e_p)\big].
 \]
-The rule keeps every wrong strict score preference.
-It helps only when those errors cost less than the comparison errors avoided on the same pairs.
-Unless indicated, policy contrasts use 10,000 paired task or prompt draws (95\% percentile intervals). Reselection uses 2,000 joint draws.
+Unless noted, policy contrasts use 10,000 paired task or prompt draws (95\% percentile intervals).
 
-\paragraph{An implementation check can resolve ties.}
-Experiment~33 separated a score predicting human ratings from a verification decision.
-Keeping the score fixed preserves its forecast loss by definition.
-The empirical question is what happens to decisions.
-Experiment~34 compares the single entailment rubric against a two-order executable-body check on the same Lean bugs.
-All original violations for Astra and Opus were ties.
-On 34 complete Astra pairs across 11 tasks, error fell from 0.382 to 0.044 (reduction 0.338 $[0.136,0.464]$).
-Retaining one valid order on each incomplete pair bounds the reduction over all 37 between 0.257 and 0.297.
-On 37 Opus pairs from the same 11 tasks, error fell from 0.338 to 0.054 (reduction 0.284 $[0.053,0.451]$).
-This comparison changes the instructions, available evidence and decision format together.
-It cannot isolate the effect of any one change.
+\paragraph{Decoupling helps on Lean, but not universally.}
+Separating a rating forecast from an executable-body verification check preserves rating loss by construction while cutting Lean bug decision loss on Astra from 0.382 to 0.044 (34/37 complete pairs; reduction 0.338 $[0.136,0.464]$, bounded 0.257--0.297 across all 37) and on Opus from 0.338 to 0.054 (reduction 0.284 $[0.053,0.451]$, Exps.~33--34).
+However, tie-only routing is not a universal fix: while replaying it on six open-weight Lean judges cut bug and statement loss by 0.131 $[0.099,0.162]$ and 0.180 $[0.160,0.200]$ (where the gold file was visible, Exp.~35) and cut edited reference-free \textsc{HelpSteer2} error by 5.00 points $[2.75,7.50]$ (Exp.~36), it was inconclusive on natural \textsc{HelpSteer2} pairs (0.86 $[-1.87,3.45]$ across four open-weight judges) and \emph{increased} Astra's natural-pair loss by 0.040 $[0.006,0.080]$ (Opus $+0.029\ [0.000,0.070]$) by preserving wrong strict scores (Exp.~34).
+No judge gained clearly from adding a structured natural-pair checklist (0/6, Table~\ref{tab:matched}), and matched-budget comparisons on 86 high-contrast pairs (Exp.~45) or 200--800 fresh preference prompts (Exps.~37, 42--48, 52; Appendices~\ref{app:fresh}--\ref{app:readout}) showed that tie-only routing rarely beat a length fallback or two isolated expected ratings.
 
-\paragraph{A simpler policy.}
-The check resolved all 26 Astra and 25 Opus ties on the matched pairs.
-Its remaining mistakes occurred on examples that the scores already ordered correctly.
-This observation suggested keeping strict preferences and consulting both pairwise orders only for ties.
-Its zero error on the discovery examples is exploratory.
+\subsection{Unseen multi-family generalization, leaderboard harm, and objective truth}
+\label{sec:unseen_deployment}
 
-% Provenance: Experiment 35, transfer.json, stats.panel. Fixed panel, shared task draws.
 \begin{table*}[t]
 \centering
-\small
-\begin{tabular}{@{}lrrrllr@{}}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
 \toprule
-Lean set & Scores & Always & Ties only & Scores $-$ ties only & Always $-$ ties only & Order calls \\
+& \multicolumn{2}{c}{\textbf{Exp.~53: Unseen \textsc{HelpSteer2} ($n{=}400$)}} & \multicolumn{2}{c}{\textbf{Exp.~54A: \textsc{Chatbot Arena} ($N{=}1{,}000$)}} & \multicolumn{2}{c}{\textbf{Exp.~54B: \textsc{RewardBench} ($n{=}611$)}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Judge (\texttt{vLLM} $T{=}0$, \texttt{bf16}) & $\Delta\mathrm{RPS}_{\text{len}}$ [sim.\ 95\%] & Excess sw.\ [sim.\ 95\%] & $|\Delta\mathrm{Elo}|$ [95\% CI] & Inv.\ (/28) & Excess sw.\ [95\% CI] & Acc: $1\to 4$-way (gen / lp) \\
 \midrule
-Bugs (37 pairs) & .358 & .273 & .227 & .131 $[.099,.162]$ & .045 $[.026,.066]$ & 318/444 \\
-Statements (132 pairs) & .285 & .118 & .105 & .180 $[.160,.200]$ & .013 $[.008,.018]$ & 904/1,584 \\
+\texttt{Gemma-3-27B} & $\mathbf{+0.0199}\ [.0117,.0283]$ & $\mathbf{+19.7}\ [16.1,29.6]$ & $\mathbf{18.6}\ [14.3,36.0]$ & 1/28 & $\mathbf{+8.2}\ [6.6,9.8]$ & $80.8\to 82.5 / 84.5\%$ \\
+\texttt{Qwen2.5-7B} & $\mathbf{+0.0111}\ [.0025,.0195]$ & $\mathbf{+13.1}\ [10.9,15.3]$ & $\mathbf{31.6}\ [22.6,43.8]$ & 3/28 & $\mathbf{+38.1}\ [35.5,40.6]$ & $64.2\to 71.9 / 75.8\%$ \\
+\texttt{Llama-3.1-8B} & $+0.0053^\dagger\ [-.0017,.0121]$ & $\mathbf{+65.4}\ [62.3,68.4]$ & $\mathbf{44.3}\ [29.6,68.6]$ & 0/28 & $\mathbf{+66.7}\ [63.8,69.5]$ & $57.7\to 60.1 / 71.8\%$ \\
+\texttt{Mistral-7B-v0.3} & $-0.0004\ [-.0047,.0036]$ & $+12.4^*\ [4.1,85.9]$ & $\mathbf{20.5}\ [13.5,33.2]$ & 0/28 & $-36.4^*\ [-42.3,87.6]$ & $55.6\to 61.0 / 68.2\%$ \\
+\texttt{OLMo-2-7B} & $-0.0000\ [-.0023,.0022]$ & $\mathbf{+71.4}\ [67.6,75.1]$ & --- & --- & --- & --- \\
 \bottomrule
-\end{tabular}
-\caption{\textbf{Replaying a fixed policy on six open-weight judges.} Scores break ties randomly. Always compares every pair in both orders. Ties only compares tied scores in both orders. Lower loss is better. Intervals resample 11 bug or 19 statement tasks jointly across judges. The last column counts comparison orders on ties versus all pairs, excluding scoring. The penultimate column measures pairwise errors avoided where scores already order the pair correctly.}
-\label{tab:transfer}
+\end{tabular}}
+\caption{\textbf{Unseen multi-family proper-score superiority, Arena leaderboard Elo drift, and objective verifiable truth (Exps.~53--54).} Exp.~53 uses 400 zero-overlap unseen \textsc{HelpSteer2} prompts (150 dev calibration; $0\%$ identical repeats; simultaneous 95\% Bonferroni CIs; $^\dagger$\texttt{Llama-3.1-8B} clears all three cutoffs on expected ratings, $\Delta\mathrm{RPS}_{\text{len}}{=}+0.0104\ [.0027,.0175]$, $53.6\%$ bare-digit parse). Exp.~54A measures pure \texttt{A}/\texttt{B} label-swap Bradley--Terry Elo drift across 1,000 real battles among 8 LLMs (rank-inversion CIs include 0). Exp.~54B audits 611 objective math/code pairs (\texttt{math-prm} + \texttt{hep-python}), showing 4-way (order $\times$ label) hard generated-letter voting and continuous logprob margins. $^*$Conservative imputation for invalid \texttt{Mistral} parses ($29.2\%$ Exp.~53; $60.6\%$ Exp.~54B).}
+\label{tab:exp53_54}
 \end{table*}
 
-\paragraph{What the reference reveals.}
-Experiment~35 replays the rule on other judges using existing logs (Table~\ref{tab:transfer}).
-The baselines were known from Experiment~20.
-Three of the six judges used sampled scores and greedy comparisons.
-For the other three, greedy at both steps, the reduction relative to random tie breaking was 0.180 $[0.148,0.210]$ on bugs and 0.170 $[0.151,0.190]$ on statements.
-This post hoc subset changes the judges as well as the decoding conditions.
-Pointwise judges saw the gold file. Pairwise judges did not.
-One candidate is the reference itself, so an exact text match could solve all 169 pairs without a model.
-The reference received five out of five on all 1,014 model--pair observations.
-Consequently all 63 strict bug preferences and 340 strict statement preferences were correct.
-Keeping those choices can only improve or match unconditional comparison on these data.
-Even so, among 159 tied bug judgments, both orders were wrong six times and disagreed 89 times.
-The error reduction relative to random tie breaking varied by judge, from 0.014 $[-0.118,0.134]$ for Qwen2.5-7B to 0.311 $[0.242,0.378]$ for Qwen3.6-27B on bugs.
-
-\paragraph{Removing the supplied reference.}
-We next used four open-weight judges with isolated scores and structured choices on both edited and natural \textsc{HelpSteer2} responses (Exp.~36).
-Neither prompt revealed a gold answer.
-For 50 original responses rated at least three out of four and paired with deliberate edits, keeping strict scores reduced error from 26.5\% to 21.5\% (reduction 5.00 percentage points $[2.75,7.50]$).
-Across 200 decisions the rule retained one strict error but avoided 11 expected pairwise errors.
-On 87 natural pairs the same judges retained 39 errors and avoided 42 across 348 decisions.
-The reduction was only 0.86 points $[-1.87,3.45]$.
-These populations differ in selection and labels, so the difference cannot be attributed to editing alone.
-
-\paragraph{A counterexample on natural responses.}
-The gain from retaining a strict preference is the pairwise error minus the pointwise error on that pair.
-On a \textsc{HelpSteer2} prompt Astra scored the preferred response three and the other four, yet chose the preferred one in both orders.
-Retaining the scores preserves the error.
-On 87 prompts, using a structured comparison only on ties increased Astra's loss from 0.184 to 0.224 (increase 0.040 $[0.006,0.080]$).
-On 86 prompts Opus rose from 0.122 to 0.151 (0.029 $[0.000,0.070]$).
-These analyses are exploratory, and the direction varies by judge.
-For Llama 3.1-8B the increase was $-0.029$ $[-0.057,-0.006]$.
-
-\paragraph{Where the result stops.}
-On all available natural \textsc{HelpSteer2} pairs, no judge showed a clear benefit from adding a structured checklist to ordinary pairwise judging (Exp.~34, Table~\ref{tab:matched}).
-Isolating each response removes the possibility of reordering its batch mates, so batch order is inapplicable.
-The effect on human-rating prediction is measurable.
-The upper bound for the matched increase in ranked probability score was below the registered $+0.01$ margin for four of six judges.
-We cannot establish preservation across all six.
-
-\subsection{A prospective test on imperfect answers}
-\label{sec:fresh}
-
-To test the policy beyond edited responses and reference copies, we froze the prompts, model, margin and analysis before measuring a new judge configuration (Exp.~37).
-We used unmodified \textsc{HelpSteer2} responses with helpfulness below four out of four and a nonzero aggregate human preference~\citep{wang2024preferences}.
-Neither the prompt nor either answer overlapped our earlier samples after normalization.
-We used 64 development and 200 test prompts.
-We scored each response alone and presented both comparison orders to Qwen3.5-9B with four-bit quantization.
-The judge saw no reference answer or human label.
-
-The calibrated judge improved on the constant forecast of helpfulness by 0.0132 RPS $[0.0072,0.0192]$.
-Yet the pairwise judge chose B on 364 of 400 presentations.
-On 164 of 200 prompts it chose B in both orders, thereby switching answers.
-The frequency of consistently wrong choices alone (8/200) would miss these errors.
-
-\begin{table}[t]
+\begin{figure*}[t]
 \centering
-\small
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}lrrr@{}}
-\toprule
-Policy & Error & 95\% interval & Calls \\
-\midrule
-Scores alone & 33.25 & [29.00, 37.50] & 400 \\
-Always compare & 45.00 & [42.00, 47.75] & 200 \\
-Compare ties & 31.00 & [26.50, 35.50] & 503 \\
-\bottomrule
-\end{tabular}
-\caption{\textbf{Choosing the human-preferred answer.} Errors are percentages on 200 prompts. Counts include scoring from scratch and one random order per comparison. We estimate expected error by observing both orders, which requires 400 comparison calls for the full audit.}
-\label{tab:fresh}
-\end{table}
+\includegraphics[width=.94\textwidth]{fig_exp54_arena_leaderboard_and_objective.pdf}
+\caption{\textbf{Deployment Bradley--Terry Elo drift on \textsc{Chatbot Arena 140k} ($N{=}1{,}000$) and objective verifiable switching on \textsc{RewardBench} ($n{=}611$, Exp.~54).} Left: mean $|\Delta\mathrm{Elo}|$ across eight real LLMs under pure label swap ($L_{AB}$ vs.\ $L_{BA}$, 95\% CIs) with pairwise rank inversions out of 28. Right: conservative label-switch excess with 95\% CIs on objective verifiable math/code pairs (green = pass \texttt{H54B} $>5$ pp; grey = \texttt{Mistral-7B-v0.3} fail under worst-case invalid-parse imputation).}
+\label{fig:exp54}
+\end{figure*}
 
-Scores gave 97 strict preferences and 103 ties.
-Keeping the strict preferences preserved 15 errors and avoided 43 expected comparison errors, a net reduction of 28 errors (14.00 percentage points $[9.75,18.25]$).
-The upper bound for excess error clears the registered $+1$ point margin relative to unconditional comparison.
-Allocating the same 103 comparisons uniformly within the two test strata instead of targeting ties raised error by 8.24 points $[5.93,10.25]$.
+To test whether rating accuracy and generated-choice instability coexist across strong unseen models, we crossed text order, field labels (\texttt{Response A}/\texttt{B}), and instruction order on 400 zero-overlap unseen \textsc{HelpSteer2} prompts across five native-\texttt{bfloat16} families (\texttt{vLLM} $T{=}0$, Exp.~53; Table~\ref{tab:exp53_54}, Figure~\ref{fig:exp53}).
+Flagship \texttt{Gemma-3-27B} ($\Delta_{\text{const}}{=}+0.0214$, $\Delta_{\text{len}}{=}+0.0199$, marginal $\Delta_{\text{surf}}{=}+0.0215$; refit $\Delta_{\text{len}}$ $[0.0121,0.0282]$) and \texttt{Qwen2.5-7B} ($\Delta_{\text{len}}{=}+0.0111$, refit $[0.0026,0.0182]$) simultaneously beat constant, length, and 3-feature surface baselines on modal-digit RPS while switching generated winners on $+19.69$ and $+13.06$ percentage points more label exchanges than identical repeats ($0\%$).
+\texttt{Llama-3.1-8B} cleared all three cutoffs on expected ratings ($+65.38$ points), yielding \texttt{H53 = PARTIAL} ($2/5$ modal, $3/5$ expected) because \texttt{Mistral-7B-v0.3} and \texttt{OLMo-2-7B} did not beat length.
+On 800 unseen Helpful Base dialogues (Exp.~50), \texttt{Qwen2.5-7B} likewise switched $+20.78$ points $[18.34,23.22]$ more on label swaps than repeats (7,200/7,200 readable), and 2-order margin combining still left 131/1,600 strict label reversals without beating two expected ratings (30.38\% vs.\ 31.38\% error; Appendix~\ref{app:readout}).
 
-The more demanding comparison is with scores alone (Table~\ref{tab:fresh}).
-On the 103 ties, comparing incurred 47 expected errors against 51.5 from a coin toss.
-The overall improvement of 2.25 points $[0.00,4.50]$ is inconclusive.
-Starting from scratch, the policy also needs more calls than either baseline.
-The advantage over unconditional comparison mainly reflects avoiding a particularly weak pairwise judge.
+\paragraph{Deployment leaderboard harm and objective ground truth.}
+Do label-exchange flips distort real leaderboards, or reflect human subjectivity?
+On 1,000 unseen \textsc{Chatbot Arena 140k} battles among eight LLMs (6 Claude checkpoints, \texttt{mistral-medium-2505}, \texttt{qwen3-235b}; Exp.~54A, Table~\ref{tab:exp53_54}, Figure~\ref{fig:exp54}), purely swapping \texttt{Response A}/\texttt{B} labels (holding texts and presentation order fixed) shifted MLE Bradley--Terry ratings by $18.6\text{--}44.3$ mean $|\Delta\mathrm{Elo}|$ (max $84.3$; $3/28$ pairwise rank inversions on \texttt{Qwen2.5-7B}, dropping Kendall's $\tau$ vs.\ human Arena from $0.786\to 0.571$, though rank-flip CIs include $0$; \texttt{H54A = PARTIAL}: $4/4$ Elo $>5$, $2/4$ conservative switches $>10$ pp).
+Even 2-order combining retained $7.3\text{--}32.6$ mean $|\Delta\mathrm{Elo}|$.
+On 611 objective verifiable math and code pairs (\textsc{RewardBench}, zero human subjectivity; Exp.~54B, \texttt{H54B = SUPPORTED} $3/4$), $3/4$ families still flipped $+8.18\text{--}66.69$ points on label swaps with $8\text{--}27/447$ four-layout \texttt{math-prm} inversions.
+Applying four-way (order $\times$ label) symmetrization sets label Elo drift to $0.0$ identically and lifts objective accuracy across all $4/4$ families by $+1.7\text{--}7.7$ points under hard generated-letter voting ($+3.7\text{--}14.0$ points using continuous first-token logprob margins; $+4.1\text{--}25.2$ points on \texttt{hep-python}).
 
-\paragraph{The same answers with different labels.}
-Was the judge choosing B or the last answer?
-\paragraph{Label reversal and counterbalancing (Exps.~42--43).}
-Swapping only JSON field names on the 200 prompts (Exp.~42) kept \texttt{Qwen3.5~9B} picking B on 292/400 presentations (switching 274/400 winners); comparing ties gave 30.38\% error vs.\ 29.0\% for length on ties.
-On 48 new prompts counterbalancing field, instruction, and output-list order (Exp.~43), it still chose B in 330/384 presentations (85.94\% $[78.65,92.19]$), switching 150/192 on label swaps vs.\ 0/48 repeats, with tie comparison inconclusive (47.40\% vs.\ 43.23\% direct).
-
-\paragraph{Do these failures transfer across judges?}
-We crossed text order, field labels and instruction order on 200 new prompts for three Instruct models in Transformers 4.55.4 (Exp.~44).
-The judge saw the same two texts in the same positions when we exchanged their field names. We read the larger of the two next-token logits for A and B.
-Of 800 matched comparisons per model, Qwen2.5~3B switched winners 317 times, Phi~3.5 Mini 498 times and SmolLM2~1.7B 477 times.
-A separate forward pass on the unchanged input switched 0, 0 and 7 of 200 choices, respectively.
-The excess switch rates were 39.6, 62.3 and 56.1 percentage points (Table~\ref{tab:newtests}).
-Only Qwen and Phi also beat the constant rating forecast by the simultaneous interval criterion.
-The modal scores tied on 95, 182 and 194 of 200 pairs, respectively. Phi gave 379 of 400 responses a three.
-With greedy generation, Qwen switched on 312/800 exchanges but Phi returned a readable letter on only 251/1,600 calls (Exp.~47).
-
-On the same 200 prompts, Qwen2.5~7B generated readable choices throughout (Exp.~52). Its rating forecast beat the constant but showed no clear gain over a length baseline with simultaneous intervals.
-Relabeling changed 223/800 choices versus 1/200 repeats. On 63 pairs with unanimous votes for an answer rated at least two points higher, it still changed 65/252 choices (exploratory, Figure~\ref{fig:matched_generation}).
-
-\paragraph{What does an extra comparison buy?}
-On those prompts, comparing score ties showed no clear advantage over taking the longer answer on ties in any of the three judges.
-On a different set of 86 high-contrast pairs, the four-judge mean improved over length. The gain over allocating comparisons uniformly was uncertain (5.84 points $[-3.12,14.79]$, Exp.~45).
+\paragraph{Shared-rater bounds when identities are missing.}
+Because \textsc{HelpSteer2} annotators rated both answers before voting~\citep{wang2024preferences}, holding out a vote can leave that rater's scores in the predictor (Exp.~46).
+Bounding error after also removing the voter's ratings across all feasible matchings of anonymous lists on 7,523 prompts (25,501 votes, Exp.~51; Figure~\ref{fig:remove}) shows mean ratings could make 12.65 points fewer errors or 3.83 more than the remaining majority---contradicting uniform improvement without rater identifiers (Appendix~\ref{app:readout}).
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{voter_removal.pdf}
-\caption{\textbf{The sign depends on missing rater identities.} On 7,523 pairs, the bar spans attainable differences after removing the target voter from both rating means, assuming a shared panel. Whiskers show marginal 95\% intervals for the published comparison and the two endpoints. Negative values favor ratings.}
+\caption{\textbf{The sign depends on missing rater identities (Exp.~51).} On 7,523 pairs, the bar spans attainable differences after removing the target voter from both rating means, assuming a shared panel. Whiskers show marginal 95\% intervals. Negative values favor ratings.}
 \label{fig:remove}
 \end{figure}
-
-\paragraph{Can the ratings predict a new rater?}
-HelpSteer2 annotators rated both answers before expressing a preference~\citep{wang2024preferences}. Holding out a vote can leave that person's ratings in the predictor (Exp.~46).
-We bounded the error after also removing the voter's ratings under every possible matching of the three anonymous lists (Exp.~51).
-On 7,523 pairs with equal list sizes, assuming common raters, the remaining mean ratings could make 12.65 points fewer errors or 3.83 more than the remaining majority.
-See Figure~\ref{fig:remove} and Appendix~\ref{app:readout}.
-
-\paragraph{Transfer to another preference source.}
-We tested the same three smaller judges on 800 dialogues from Helpful Base (Exp.~48).
-Switches after relabeling exceeded identical repeats by 38.00 points $[35.63,40.46]$, averaging the judges equally.
-We summed the logit differences from opposite orders after orienting both toward the same answer. We chose this rule on the earlier pairs and registered it before collecting dialogue predictions.
-Its error was 36.08\% versus 39.08\% for one random order, a gain of 3.00 points $[1.44,4.58]$.
-Two ratings compared by the expected digit gave 35.58\% error at the same call count and with fewer input tokens. Keeping unanimous decisions and taking the longer reply on a split gave 35.65\% post hoc.
-Comparing ties gained $-0.17$ points $[-2.88,2.52]$ over the longer-answer rule on ties.
-The three intervals are simultaneous across registered contrasts.
-After combining orders, 293/1,200 choices still reversed under relabeling in Experiment~44. Experiment~48 lacks one required layout.
-
-\paragraph{Do generated choices also switch on dialogues?}
-On the next 800 dialogues, Qwen2.5~7B generated a readable letter on all 7,200 comparisons (Exp.~50).
-Changing only the labels switched winners 681/3,200 times versus 4/800 repeats, an excess of 20.78 points $[18.34,23.22]$.
-Combining orders left 131/1,600 opposite choices and 18 indeterminate cases. Its 30.38\% error showed no clear advantage over two expected ratings (31.38\%) or using length on split votes (29.52\%). Appendix~\ref{app:readout} gives all simultaneous intervals.
-
-\paragraph{Unseen multi-family generalization, Arena leaderboard harm, and objective truth (Exps.~53--54).}
-On 400 zero-overlap unseen \textsc{HelpSteer2} prompts across five native-\texttt{bfloat16} families (\texttt{vLLM} $T{=}0$, Exp.~53; \texttt{H53} partial, $2/5$ modal, $3/5$ expected; Figure~\ref{fig:exp53}), flagship \texttt{Gemma-3-27B} ($\Delta_{\text{const}}{=}+0.0214$, $\Delta_{\text{len}}{=}+0.0199\ [0.0117,0.0283]$; marginal $\Delta_{\text{surf}}{=}+0.0215$) and \texttt{Qwen2.5-7B} ($\Delta_{\text{len}}{=}+0.0111\ [0.0025,0.0195]$) strictly cleared all three simultaneous 95\% Bonferroni cutoffs on modal digits yet switched $+19.69$ $[16.06,29.56]$ and $+13.06$ $[10.94,15.31]$ points more on label exchanges than repeats ($0\%$); \texttt{Llama-3.1-8B} ($53.6\%$ bare-digit rating parse, logprob fallback) cleared all three on expected ratings ($+65.38$ points), while \texttt{Mistral-7B-v0.3} and \texttt{OLMo-2-7B} did not beat length (on high-gap pairs, 2-call isolated expected ratings still beat 4-way pairwise on \texttt{Gemma-3-27B}, $25.2\%$ vs.\ $27.5\%$).
-On 1,000 unseen \textsc{Chatbot Arena} battles among eight LLMs (6 Claude, \texttt{mistral-medium-2505}, \texttt{qwen3-235b}; Exp.~54A, partial: $4/4$ Elo $>5$, $2/4$ switches $>10$ pp; Figure~\ref{fig:exp54}), pure label swaps shifted Bradley--Terry Elo by $18.6\text{--}44.3$ mean $|\Delta\mathrm{Elo}|$ (up to $84.3$ max; $3/28$ rank flips on \texttt{Qwen2.5-7B}, CIs include $0$, $\tau$ vs.\ human $0.786\to 0.571$).
-On 611 objective verifiable pairs (\textsc{RewardBench}, Exp.~54B, supported $3/4$), $3/4$ families switched $+8.18\text{--}66.69$ points on label swaps with $8\text{--}27/447$ \texttt{math-prm} inversions; four-way (order $\times$ label) symmetrization sets label Elo drift to $0$ and lifts objective accuracy by $+1.7\text{--}7.7$ points under hard generated-letter voting ($+3.7\text{--}14.0$ points using continuous first-token logprob margins).
 
 \subsection{When does the system answer?}
 \label{sec:abstention}
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{answer_transitions.pdf}
-\caption{\textbf{Stable scores can mask a change in who receives an answer.} Each matrix follows the same 100 items before and after a batch reversal. Astra and Opus return a score only when they agree. All 65 and 59 items in the upper left cells retained the same score. The off-diagonal cells count changes to and from abstention.}
+\caption{\textbf{Stable scores can mask a change in who receives an answer (Exp.~41).} Each matrix follows 100 items before and after batch reversal when Astra and Opus publish only on agreement. All 65 and 59 jointly accepted items kept the same score, while off-diagonals count abstention switches.}
 \label{fig:transitions}
 \end{figure}
 
-A system might publish a score only if two judges agree.
-Restricting evaluation to items accepted in both presentations would make this rule appear perfectly stable on two benchmarks (Exp.~28A).
-Yet the output a user receives can change even when no accepted score changes.
-
-We replayed the agreement rule on 20 five-item batches per domain, holding each batch together when estimating uncertainty (Exp.~41, Figure~\ref{fig:transitions}).
-Reversal changed whether the system answered on 19/100 \textsc{DICES-350} items and 22/100 \textsc{HelpSteer2} items.
-On the latter, almost unchanged coverage (69\% to 71\%) hid ten lost answers and twelve new ones.
-An unchanged repeat produced ten and 22 switches, respectively.
-The paired excess over repetition was nine percentage points $[-1,20]$ and zero $[-8,9]$.
-Thus we observe instability in the full output, but cannot isolate a contribution from order beyond repetition noise.
+Publishing a score only when two judges agree makes accepted scores appear perfectly stable on \textsc{DICES-350} and \textsc{HelpSteer2} (Exp.~28A).
+Replaying that rule across 20 five-item batches per domain (Exp.~41, Figure~\ref{fig:transitions}) shows batch reversal still changed \emph{whether} the system answered on 19/100 \textsc{DICES-350} and 22/100 \textsc{HelpSteer2} items---on \textsc{HelpSteer2}, nearly unchanged coverage (69\% to 71\%) hid ten lost answers and twelve new ones.
+Because unchanged repeats produced ten and 22 switches (paired excess $+9\ [-1,20]$ and $0\ [-8,9]$ points), full-output instability is clear even when order cannot be isolated from repetition noise.

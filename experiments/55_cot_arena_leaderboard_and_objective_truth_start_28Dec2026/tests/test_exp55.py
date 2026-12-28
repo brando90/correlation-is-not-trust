@@ -4,7 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from run_exp55_vllm import parse_cot_verdict
+from run_exp55_frontier import parse_cot_verdict
 
 
 def test_parse_cot_verdict():

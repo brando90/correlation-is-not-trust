@@ -256,7 +256,7 @@ On $n=131$ high-gap pairs ($|\Delta h|\ge 2$), 2-call isolated expected ratings 
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=.96\textwidth]{fig_exp53_multifamily_joint.png}
+\includegraphics[width=.96\textwidth]{fig_exp53_multifamily_joint.pdf}
 \caption{\textbf{Five-family unseen \textsc{HelpSteer2} ($n=400$, zero overlap, Exp.~53).} Left: held-out RPS gains over constant and length baselines with simultaneous 95\% Bonferroni CIs. Right: generated label-exchange switch excess on the exact same 400 prompts alongside 2-order margin label flips (\texttt{Mistral-7B-v0.3}'s wide upper whisker reflects worst-case imputation of $29.2\%$ invalid outputs).}
 \label{fig:exp53}
 \end{figure*}
@@ -265,11 +265,4 @@ On $n=131$ high-gap pairs ($|\Delta h|\ge 2$), 2-call isolated expected ratings 
 On 1,000 unseen English single-turn non-tie battles among eight LLMs in \textsc{Chatbot Arena 140k} (6 Claude checkpoints plus \texttt{mistral-medium-2505} and \texttt{qwen3-235b-a22b-no-thinking}; \texttt{vLLM} $T{=}0$, 5,000 calls/model; Figure~\ref{fig:exp54}, independent \texttt{L-BFGS-B} crosscheck matches Elo, accuracies, and switches within $10^{-4}$; Elo bootstrap $B{=}1{,}000$), swapping \texttt{Response A}/\texttt{Response B} labels alone shifted MLE Bradley--Terry Elo by $18.6\ [14.3,36.0]$ (\texttt{Gemma-3-27B}, $1/28$ rank flip $[0,3]$), $44.3\ [29.6,68.6]$ (\texttt{Llama-3.1-8B}, max $84.3$, $0/28$ flips $[0,4]$), $31.6\ [22.6,43.8]$ (\texttt{Qwen2.5-7B}, $3/28$ flips $[0,7]$, $\tau$ vs.\ human $0.786\to 0.571$), and $20.5\ [13.5,33.2]$ (\texttt{Mistral-7B-v0.3}, $2{,}197/5{,}000$ valid; \texttt{H54A = PARTIAL}: $4/4$ Elo $>5$, $2/4$ conservative switches $>10$ pp, $0/4$ top-1 flips).
 Even 2-order combining retained $7.3\text{--}32.6$ mean $|\Delta\mathrm{Elo}|$, whereas 4-way (order $\times$ label) symmetrization eliminated label Elo drift ($0.0$).
 On 611 objective verifiable pairs (\textsc{RewardBench} $447$ \texttt{math-prm} + $164$ \texttt{hep-python}; \texttt{H54B = SUPPORTED} $3/4$), \texttt{Gemma-3-27B} ($+8.18\ [6.63,9.82]$ pp, $27/447$ 4-layout \texttt{math-prm} inversions), \texttt{Llama-3.1-8B} ($+66.69\ [63.75,69.48]$ pp, $8/447$), and \texttt{Qwen2.5-7B} ($+38.05\ [35.52,40.59]$ pp, $21/447$) confirmed label-exchange switches without human subjectivity ($3{,}055/3{,}055$ valid each, $0\%$ repeats; \texttt{Mistral-7B-v0.3} failed at $-36.42$ pp due to $1{,}204/3{,}055$ validity).
-Four-way (order $\times$ label) symmetrization raised combined objective accuracy across all $4/4$ families by $+1.7\text{--}7.7$ pp under hard generated-letter voting ($80.8\to 82.5\%$, $57.7\to 60.1\%$, $64.2\to 71.9\%$, $55.6\to 61.0\%$) and by $+3.7\text{--}14.0$ pp when summing continuous first-token \texttt{A}/\texttt{B} log-probability margins ($80.8\to 84.5\%$, $57.7\to 71.8\%$, $64.2\to 75.8\%$, $55.6\to 68.2\%$; \texttt{hep-python} up $+4.1\text{--}25.2$ pp).
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=.96\textwidth]{fig_exp54_arena_leaderboard_and_objective.png}
-\caption{\textbf{Deployment Bradley--Terry Elo drift on \textsc{Chatbot Arena 140k} ($n=1{,}000$) and objective verifiable truth on \textsc{RewardBench} ($n=611$, Exp.~54).} Left: mean $|\Delta\mathrm{Elo}|$ across eight real LLMs under pure label swap ($L_{AB}$ vs.\ $L_{BA}$, 95\% CIs) with pairwise rank inversions out of 28. Right: conservative label-switch excess with 95\% CIs on verifiable \texttt{RewardBench} pairs (green = pass \texttt{H54B} $>5$ pp; grey = \texttt{Mistral-7B-v0.3} fail due to invalid outputs).}
-\label{fig:exp54}
-\end{figure*}
+Four-way (order $\times$ label) symmetrization raised combined objective accuracy across all $4/4$ families by $+1.7\text{--}7.7$ pp under hard generated-letter voting ($80.8\to 82.5\%$, $57.7\to 60.1\%$, $64.2\to 71.9\%$, $55.6\to 61.0\%$) and by $+3.7\text{--}14.0$ pp when summing continuous first-token \texttt{A}/\texttt{B} log-probability margins ($80.8\to 84.5\%$, $57.7\to 71.8\%$, $64.2\to 75.8\%$, $55.6\to 68.2\%$; \texttt{hep-python} up $+4.1\text{--}25.2$ pp). See main-body Table~\ref{tab:exp53_54} and Figure~\ref{fig:exp54}.
