@@ -25,5 +25,6 @@
   "frontier_plan_calls_rb": 500,
   "gpu_model": "google/gemma-3-27b-it",
   "gpu_max_tokens": 512,
-  "frontier_model": "claude-opus-5-5"
+  "frontier_model_initial_prereg": "claude-opus-5-5",
+  "frontier_model": "gpt-6-astra"
 }

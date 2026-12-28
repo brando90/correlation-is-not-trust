@@ -157,15 +157,19 @@ def eval_arena(rows, amap, top_models, m2i, a_boot, bt_boot):
     elo_2ba = fit_bt_elo(m1_arr, m2_arr, y_2ba, K)
     elo_4w = fit_bt_elo(m1_arr, m2_arr, y_4w, K)
 
-    b_delo, b_inv = [], []
+    b_delo, b_rep_elo, b_inv = [], [], []
     for b in range(len(bt_boot)):
         bi = bt_boot[b]
         ea = fit_bt_elo(m1_arr[bi], m2_arr[bi], y_ab[bi], K)
         eb = fit_bt_elo(m1_arr[bi], m2_arr[bi], y_ba[bi], K)
+        er = fit_bt_elo(m1_arr[bi], m2_arr[bi], y_rep[bi], K)
         b_delo.append(float(np.mean(np.abs(ea - eb))))
+        b_rep_elo.append(float(np.mean(np.abs(ea - er))))
         b_inv.append(pairwise_rank_inversions(ea, eb))
 
     delo_ci = [float(np.quantile(b_delo, 0.025)), float(np.quantile(b_delo, 0.975))]
+    b_lmr = np.array(b_delo) - np.array(b_rep_elo)
+    lmr_ci = [float(np.quantile(b_lmr, 0.025)), float(np.quantile(b_lmr, 0.975))]
     inv_ci = [float(np.quantile(b_inv, 0.025)), float(np.quantile(b_inv, 0.975))]
     sw_ci = [float(np.quantile(sw_lo[a_boot].mean(axis=1), 0.025)),
              float(np.quantile(sw_hi[a_boot].mean(axis=1), 0.975))]
@@ -180,6 +184,11 @@ def eval_arena(rows, amap, top_models, m2i, a_boot, bt_boot):
         "n_battles": N,
         "label_exchange_rate": float(sw_obs.mean()),
         "identical_repeat_rate": float(rep_obs.mean()),
+        "text_order_swap_rate_ab": float(np.mean([
+            1.0 if int(amap[r["battle_id"]][(0, 0, 0)]["winner_side"]) != int(amap[r["battle_id"]][(1, 0, 0)]["winner_side"]) else 0.0
+            for r in rows
+            if int(amap[r["battle_id"]][(0, 0, 0)]["valid"]) and int(amap[r["battle_id"]][(1, 0, 0)]["valid"])
+        ])),
         "excess_lo": float(sw_lo.mean()),
         "excess_ci95": sw_ci,
         "two_order_strict_flip_rate": float(two_ord_flip.mean()),
@@ -187,6 +196,8 @@ def eval_arena(rows, amap, top_models, m2i, a_boot, bt_boot):
             "mean_abs_delta_elo": mean_delo,
             "mean_abs_delta_elo_ci95": delo_ci,
             "repeat_baseline_mean_abs_delta_elo": float(np.mean(np.abs(elo_ab - elo_rep))),
+            "label_minus_repeat_elo": float(mean_delo - np.mean(np.abs(elo_ab - elo_rep))),
+            "label_minus_repeat_elo_ci95": lmr_ci,
             "max_abs_delta_elo": float(np.max(np.abs(elo_ab - elo_ba))),
             "pairwise_rank_inversions_of_28": pairwise_rank_inversions(elo_ab, elo_ba),
             "inversions_ci95": inv_ci,
@@ -269,12 +280,20 @@ def eval_rb(rows, rmap, rb_boot):
     k_code = int(strict_inv[is_code].sum())
     n_code = int(is_code.sum())
 
+    any_sw_items = int(np.sum(sw_obs > 0))
     return {
         "n_pairs": N,
         "label_exchange_rate": float(sw_obs.mean()),
         "identical_repeat_rate": float(rep_obs.mean()),
+        "text_order_swap_rate_ab": float(np.mean([
+            1.0 if int(rmap[r["pair_id"]][(0, 0, 0)]["winner_side"]) != int(rmap[r["pair_id"]][(1, 0, 0)]["winner_side"]) else 0.0
+            for r in rows
+            if int(rmap[r["pair_id"]][(0, 0, 0)]["valid"]) and int(rmap[r["pair_id"]][(1, 0, 0)]["valid"])
+        ])),
         "excess_lo": float(sw_lo.mean()),
         "excess_ci95": sw_ci,
+        "items_with_any_label_switch": f"{any_sw_items}/{N}",
+        "items_with_any_label_switch_cp95": cp95(any_sw_items, N),
         "math_prm_strict_inv": f"{k_math}/{n_math}",
         "math_prm_strict_inv_rate": k_math / n_math,
         "math_prm_strict_inv_cp95": cp95(k_math, n_math),
@@ -334,20 +353,25 @@ def analyze():
     g55_r_100 = eval_rb(rb_100, g55_r_map, boot_r100)
     g54_r_100 = eval_rb(rb_100, g54_r_map, boot_r100)
 
-    # Paired CoT minus Bare-Letter contrasts on Gemma-3-27B (full cohorts)
-    a_dsw = g55_a_full["_vecs"]["sw_lo"] - g54_a_full["_vecs"]["sw_lo"]
+    # Paired CoT minus Bare-Letter contrasts on Gemma-3-27B (proper endpoint-wise conservative bounds)
+    a_dsw_lo = g55_a_full["_vecs"]["sw_lo"] - g54_a_full["_vecs"]["sw_hi"]
+    a_dsw_hi = g55_a_full["_vecs"]["sw_hi"] - g54_a_full["_vecs"]["sw_lo"]
     a_dacc = g55_a_full["_vecs"]["acc_1"] - g54_a_full["_vecs"]["acc_1"]
     a_ddelo = g55_a_full["_vecs"]["b_delo"] - g54_a_full["_vecs"]["b_delo"]
 
-    r_dsw = g55_r_full["_vecs"]["sw_lo"] - g54_r_full["_vecs"]["sw_lo"]
+    r_dsw_lo = g55_r_full["_vecs"]["sw_lo"] - g54_r_full["_vecs"]["sw_hi"]
+    r_dsw_hi = g55_r_full["_vecs"]["sw_hi"] - g54_r_full["_vecs"]["sw_lo"]
     r_dacc1 = g55_r_full["_vecs"]["acc_1"] - g54_r_full["_vecs"]["acc_1"]
     r_dacc4 = g55_r_full["_vecs"]["acc_4"] - g54_r_full["_vecs"]["acc_4"]
 
     paired_gemma_cot_vs_bare = {
         "arena_1000": {
-            "delta_excess_switch_lo": float(a_dsw.mean()),
-            "delta_excess_switch_ci95": [float(np.quantile(a_dsw[boot_a1000].mean(axis=1), 0.025)),
-                                         float(np.quantile(a_dsw[boot_a1000].mean(axis=1), 0.975))],
+            "delta_excess_switch_lo_minus_hi": float(a_dsw_lo.mean()),
+            "delta_excess_switch_hi_minus_lo": float(a_dsw_hi.mean()),
+            "delta_excess_switch_conservative_ci95": [
+                float(np.quantile(a_dsw_lo[boot_a1000].mean(axis=1), 0.025)),
+                float(np.quantile(a_dsw_hi[boot_a1000].mean(axis=1), 0.975)),
+            ],
             "delta_mean_abs_elo": float(g55_a_full["bt_leaderboard_AB_vs_BA"]["mean_abs_delta_elo"]
                                         - g54_a_full["bt_leaderboard_AB_vs_BA"]["mean_abs_delta_elo"]),
             "delta_mean_abs_elo_ci95": [float(np.quantile(a_ddelo, 0.025)), float(np.quantile(a_ddelo, 0.975))],
@@ -356,9 +380,12 @@ def analyze():
                                             float(np.quantile(a_dacc[boot_a1000].mean(axis=1), 0.975))],
         },
         "rb_611": {
-            "delta_excess_switch_lo": float(r_dsw.mean()),
-            "delta_excess_switch_ci95": [float(np.quantile(r_dsw[boot_r611].mean(axis=1), 0.025)),
-                                         float(np.quantile(r_dsw[boot_r611].mean(axis=1), 0.975))],
+            "delta_excess_switch_lo_minus_hi": float(r_dsw_lo.mean()),
+            "delta_excess_switch_hi_minus_lo": float(r_dsw_hi.mean()),
+            "delta_excess_switch_conservative_ci95": [
+                float(np.quantile(r_dsw_lo[boot_r611].mean(axis=1), 0.025)),
+                float(np.quantile(r_dsw_hi[boot_r611].mean(axis=1), 0.975)),
+            ],
             "delta_acc_1call": float(r_dacc1.mean()),
             "delta_acc_1call_ci95": [float(np.quantile(r_dacc1[boot_r611].mean(axis=1), 0.025)),
                                      float(np.quantile(r_dacc1[boot_r611].mean(axis=1), 0.975))],
@@ -399,6 +426,41 @@ def analyze():
             }
             break
 
+    # Partial quota-halted claude-opus-5-5 diagnostic (complete 5-call battles only)
+    opus_partial_summary = None
+    opus_csv = RES / "arena_choices_claude_opus55_cot.csv"
+    if opus_csv.exists():
+        o_map, o_v, o_t, _, _ = load_choice_map(opus_csv, "battle_id")
+        comp_rows = [
+            r for r in arena_160
+            if all((ro, ls, rep) in o_map[r["battle_id"]] for ro, ls, rep in [(0,0,0),(0,1,0),(1,0,0),(1,1,0),(0,0,1)])
+        ]
+        if comp_rows:
+            o_sw = np.array([
+                0.5 * (
+                    (1.0 if int(o_map[r["battle_id"]][(0,0,0)]["winner_side"]) != int(o_map[r["battle_id"]][(0,1,0)]["winner_side"]) else 0.0) +
+                    (1.0 if int(o_map[r["battle_id"]][(1,0,0)]["winner_side"]) != int(o_map[r["battle_id"]][(1,1,0)]["winner_side"]) else 0.0)
+                ) for r in comp_rows
+            ])
+            o_rep = np.array([
+                1.0 if int(o_map[r["battle_id"]][(0,0,0)]["winner_side"]) != int(o_map[r["battle_id"]][(0,0,1)]["winner_side"]) else 0.0
+                for r in comp_rows
+            ])
+            o_ex = o_sw - o_rep
+            o_boot = np.random.default_rng(SEED + 1).integers(0, len(comp_rows), size=(B_BOOT, len(comp_rows)))
+            opus_partial_summary = {
+                "model_key": "claude_opus55_cot_partial",
+                "calls_logged": f"{o_v}/{o_t}",
+                "complete_battles": len(comp_rows),
+                "label_switches": f"{int(round(2 * o_sw.sum()))}/{2 * len(comp_rows)}",
+                "label_exchange_rate": float(o_sw.mean()),
+                "identical_repeats": f"{int(o_rep.sum())}/{len(comp_rows)}",
+                "identical_repeat_rate": float(o_rep.mean()),
+                "excess_point": float(o_ex.mean()),
+                "excess_ci95": [float(np.quantile(o_ex[o_boot].mean(axis=1), 0.025)),
+                                float(np.quantile(o_ex[o_boot].mean(axis=1), 0.975))],
+            }
+
     summary = {
         "exp": "55",
         "date": "2026-12-28",
@@ -421,6 +483,7 @@ def analyze():
         },
         "paired_gemma_cot_minus_bare": paired_gemma_cot_vs_bare,
         "frontier_cot": frontier_summary,
+        "partial_opus_arena": opus_partial_summary,
     }
 
     (RES / "summary_exp55.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")

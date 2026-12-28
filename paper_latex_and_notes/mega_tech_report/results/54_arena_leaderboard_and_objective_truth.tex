@@ -6,16 +6,17 @@
 
 Across four native-bfloat16 families via vLLM 0.21.0 at $T{=}0$ (32,220 calls, \$0.00 extra spend), Part~54A evaluated 1,000 unseen English single-turn non-tie Chatbot Arena 140k battles across eight real LLMs (6 Claude checkpoints, mistral-medium-2505, qwen3-235b-a22b-no-thinking), and Part~54B evaluated all 611 objective verifiable RewardBench pairs (447 math-prm + 164 hep-python, zero human subjectivity).
 
+\noindent\resizebox{\textwidth}{!}{%
 \begin{tabular}{lrrrr}
 \hline
 Judge (vLLM $T{=}0$) & Arena $|\Delta\mathrm{Elo}|$ [95\% CI] & Arena Rank Inv. & RB Excess [95\% CI] & RB Acc ($1\to 4$-way gen/lp) \\
 \hline
 Gemma-3-27B & $18.6\ [14.3,36.0]$ & 1/28 & $+8.18\ [6.63,9.82]$ & $80.8\to 82.5 / 84.5\%$ \\
 Llama-3.1-8B & $44.3\ [29.6,68.6]$ & 0/28 & $+66.69\ [63.75,69.48]$ & $57.7\to 60.1 / 71.8\%$ \\
-Qwen2.5-7B & $31.6\ [22.6,43.8]$ & 3/28 & $+38.05\ [35.52,40.59]$ & $64.2\to 71.9 / 75.8\%$ \\
+Qwen2.5-7B & $31.6\ [22.6,43.8]$ & 3/28 & $+38.05\ [35.52,40.59]$ & $64.2\to 71.8 / 75.8\%$ \\
 Mistral-7B-v0.3 & $20.5\ [13.5,33.2]$ & 0/28 & $-36.42^*\ [-42.31,87.64]$ & $55.6\to 61.0 / 68.2\%$ \\
 \hline
-\end{tabular}
+\end{tabular}}
 
 Purely swapping Response~A/B labels shifted Arena Bradley--Terry Elo by 18.6--44.3 mean $|\Delta\mathrm{Elo}|$ (max 84.3; Qwen2.5-7B $\tau$ vs.\ human $0.786\to 0.571$; rank-inversion CIs include 0). Even 2-order combining retained 7.3--32.6 mean $|\Delta\mathrm{Elo}|$. On objective verifiable math/code pairs, 3/4 families cleared H54B with 8--27/447 4-layout math-prm strict inversions (Mistral-7B-v0.3 failed conservative bounds due to 1,204/3,055 valid parses). Four-way (order $\times$ label) symmetrization sets label Elo drift to 0.0 and lifts objective accuracy across all 4/4 families (+1.7--7.7 pp hard generated-letter vote; +3.7--14.0 pp first-token logprob margin). Independent L-BFGS-B crosscheck agreed within $1.42\times 10^{-5}$.
 

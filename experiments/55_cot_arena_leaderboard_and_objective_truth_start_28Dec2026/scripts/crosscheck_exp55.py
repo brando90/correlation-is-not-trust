@@ -106,6 +106,21 @@ def main():
             rb_100, RES / f"rb_choices_{fkey}.csv",
             summary["frontier_cot"]["rb_100"],
         )
+    if summary.get("partial_opus_arena"):
+        mp = defaultdict(dict)
+        with (RES / "arena_choices_claude_opus55_cot.csv").open(newline="", encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                mp[r["battle_id"]][(int(r["resp_order"]), int(r["label_swap"]), int(r["is_repeat"]))] = r
+        comp = [r for r in arena_160 if all(k in mp[r["battle_id"]] for k in [(0,0,0),(0,1,0),(1,0,0),(1,1,0),(0,0,1)])]
+        sw = [0.5 * ((mp[r["battle_id"]][(0,0,0)]["winner_side"] != mp[r["battle_id"]][(0,1,0)]["winner_side"]) +
+                     (mp[r["battle_id"]][(1,0,0)]["winner_side"] != mp[r["battle_id"]][(1,1,0)]["winner_side"])) for r in comp]
+        rep = [1.0 if mp[r["battle_id"]][(0,0,0)]["winner_side"] != mp[r["battle_id"]][(0,0,1)]["winner_side"] else 0.0 for r in comp]
+        ref = summary["partial_opus_arena"]
+        checks["arena_claude_opus55_partial"] = {
+            "n_diff": abs(len(comp) - ref["complete_battles"]),
+            "sw_diff": abs(float(np.mean(sw)) - ref["label_exchange_rate"]),
+            "rep_diff": abs(float(np.mean(rep)) - ref["identical_repeat_rate"]),
+        }
 
     max_diff = max(v for block in checks.values() for v in block.values())
     out = {"max_diff": max_diff, "passed_1e-4": max_diff < 1e-4, "checks": checks}

@@ -19,6 +19,11 @@
       "a1_diff": 0.0,
       "a4_diff": 0.0,
       "sw_diff": 0.0
+    },
+    "arena_claude_opus55_partial": {
+      "n_diff": 0,
+      "sw_diff": 0.0,
+      "rep_diff": 0.0
     }
   }
 }
