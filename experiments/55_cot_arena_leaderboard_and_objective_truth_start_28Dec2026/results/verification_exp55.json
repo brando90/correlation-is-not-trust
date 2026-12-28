@@ -1,0 +1,24 @@
+{
+  "max_diff": 1.4906889902022158e-05,
+  "passed_1e-4": true,
+  "checks": {
+    "arena_gemma3_27b_cot_1000": {
+      "elo_diff": 1.4906889902022158e-05,
+      "sw_diff": 0.0
+    },
+    "rb_gemma3_27b_cot_611": {
+      "a1_diff": 0.0,
+      "a4_diff": 0.0,
+      "sw_diff": 0.0
+    },
+    "arena_gpt6_astra_cot_160": {
+      "elo_diff": 9.072396608189592e-06,
+      "sw_diff": 0.0
+    },
+    "rb_gpt6_astra_cot_100": {
+      "a1_diff": 0.0,
+      "a4_diff": 0.0,
+      "sw_diff": 0.0
+    }
+  }
+}

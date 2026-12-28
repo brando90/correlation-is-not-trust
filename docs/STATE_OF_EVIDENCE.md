@@ -1,8 +1,18 @@
-# State of Evidence: Correlation Is Not Trust (updated 12-27-2026)
+# State of Evidence: Correlation Is Not Trust (updated 12-28-2026)
 
 **Doc link:** <https://github.com/brando90/correlation-is-not-trust/blob/main/docs/STATE_OF_EVIDENCE.md>
 
-As of 12-27-2026. Exps 53–54 (`55,720` native-`bfloat16` greedy `vLLM` calls, `$0.00` extra spend) directly address the Dec 26 `ICML_READINESS.md` scientific-scope reservations: multi-family unseen-prompt simultaneous proper-score superiority over both constant and length/surface baselines alongside generated label-exchange instability (`Exp 53`), plus real deployment Bradley-Terry leaderboard distortion on Chatbot Arena 140k and objective verifiable ground-truth instability on RewardBench (`Exp 54`).
+As of 12-28-2026. Exps 53–55 (`65,448` verified calls, `$0.00` extra spend) address the Dec 26 `ICML_READINESS.md` scientific-scope reservations AND test production Chain-of-Thought (CoT) judging (`max_tokens=512`): multi-family unseen-prompt simultaneous proper-score superiority over both constant and length/surface baselines alongside generated label-exchange instability (`Exp 53`), real deployment Bradley-Terry leaderboard distortion on Chatbot Arena 140k and objective verifiable ground-truth instability on RewardBench (`Exp 54`), and an open-weight vs. frontier CoT capability boundary (`Exp 55`).
+
+## Update 12-28-2026: Production Chain-of-Thought Judging on Chatbot Arena 140k & RewardBench (Exp 55)
+
+- **[Experiment 55](../experiments/55_cot_arena_leaderboard_and_objective_truth_start_28Dec2026/RESULTS.md) (`PREREG` `60f90d2`, pre-run frontier amendment `8b4b1c7`, `crosscheck max_diff = 1.49e-5`, `pytest` `2/2` PASS, `$0.00` extra spend):**
+  - **Flagship `Gemma-3-27B` CoT (`vLLM 0.21.0`, `T=0`, `bfloat16`, `max_tokens=512`, `8,055/8,055` calls: `5,000/5,000` Arena `100.0%` valid [`mean 96.4` toks], `3,013/3,055 = 98.6%` RB valid [`mean 119.3` toks]) — `H55A = RETAINED`, `H55B = RETAINED`:**
+    - **Arena `N=1,000`:** CoT improves 1-call battle accuracy (`64.5% -> 65.4%`, `+0.88 pp [+0.03, +1.73]`) yet **retains full label-swap Elo drift**: `L_AB` vs. `L_BA` mean `|ΔElo| = 21.7 [15.1, 38.8]` (**`9.1×`** its `2.4` identical-repeat Elo baseline; `max 39.3`, `2/28` rank flips, $\tau$ vs. human `0.786 -> 0.643`; paired vs. Exp 54 bare `Δ = +3.1 [-13.9, +16.8]` Elo) and `+9.50 pp [+8.05, +11.00]` excess switches (`9.70%` vs. `0.20%` repeats). Four-way hard voting drives label drift to `0.0` and lifts battle accuracy to `66.4%` (`+0.95 pp [+0.38, +1.53]`).
+    - **Objective `RewardBench` `n=611`:** CoT lifts accuracy substantially (`80.8% -> 84.0%` 1-call, `+3.23 pp [+1.53, +5.05]`; 4-way hard vote `82.5% -> 86.4%`, `+3.93 pp [+1.80, +6.14]`, `hep-python` `97.3%`), yet **retains `+6.71 pp [+4.58, +13.26]`** conservative excess switches (`9.98%` vs. `0.49%` repeats) and `22/447` (`4.92%` `[3.11%, 7.36%]`) 4-layout `math-prm` strict inversions (`2/164` `hep-python`).
+  - **Frontier `gpt-6-astra` CoT (`Codex CLI`, `--effort low`, `1,300/1,300 = 100.0%` valid on pre-registered `N=160` Arena [`28/28` pairs] + `n=100` RB [`50` `math-prm` + `50` `hep-python`]):**
+    - **Arena `N=160`:** Suppresses systematic label-swap excess to stochastic repeat-noise levels (`3.13%` vs. `1.88%` repeats; excess `+1.25 pp [-1.56, +4.06]`; `0.0%` 2-order strict flips; literal `L_AB` vs. `L_BA` mean `|ΔElo| = 12.4 [6.2, 44.6]` sits **below** its own `15.8` identical-repeat Elo jitter, vs. `Gemma-3-27B` CoT `60.1 [34.7, 115.8]` vs. `0.0` repeat on the exact same `160` battles). Partial quota-halted `claude-opus-5-5` CoT (`373/800` calls, `74` complete battles, `100%` valid) matches this frontier pattern (`4.05%` label vs. `4.05%` repeat switches).
+    - **Objective `RewardBench` `n=100`:** `100.0%` (`500/500`) accuracy, `0.0%` label switches, `0.0%` repeats, `0/50` (`CP95 [0, 7.1%]`) strict inversions on both subsets (vs. `Gemma-3-27B` CoT `+10.50 pp [5.50, 17.50]` and `2/50` `math-prm` inversions on the same `100` pairs).
 
 ## Update 12-27-2026: Five-Family Unseen HelpSteer2 (Exp 53), Chatbot Arena Leaderboard Harm & Objective Truth (Exp 54)
 

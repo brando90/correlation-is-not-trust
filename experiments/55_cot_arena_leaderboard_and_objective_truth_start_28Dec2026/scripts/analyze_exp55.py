@@ -98,6 +98,7 @@ def eval_arena(rows, amap, top_models, m2i, a_boot, bt_boot):
 
     y_ab = np.zeros(N)
     y_ba = np.zeros(N)
+    y_rep = np.zeros(N)
     y_2ab = np.zeros(N)
     y_2ba = np.zeros(N)
     y_4w = np.zeros(N)
@@ -115,6 +116,7 @@ def eval_arena(rows, amap, top_models, m2i, a_boot, bt_boot):
         r00, r01, r10, r11, rep = d[(0, 0, 0)], d[(0, 1, 0)], d[(1, 0, 0)], d[(1, 1, 0)], d[(0, 0, 1)]
         y_ab[i] = hard_vote_win1([r00])
         y_ba[i] = hard_vote_win1([r01])
+        y_rep[i] = hard_vote_win1([rep])
         y_2ab[i] = hard_vote_win1([r00, r10])
         y_2ba[i] = hard_vote_win1([r01, r11])
         y_4w[i] = hard_vote_win1([r00, r01, r10, r11])
@@ -150,6 +152,7 @@ def eval_arena(rows, amap, top_models, m2i, a_boot, bt_boot):
 
     elo_ab = fit_bt_elo(m1_arr, m2_arr, y_ab, K)
     elo_ba = fit_bt_elo(m1_arr, m2_arr, y_ba, K)
+    elo_rep = fit_bt_elo(m1_arr, m2_arr, y_rep, K)
     elo_2ab = fit_bt_elo(m1_arr, m2_arr, y_2ab, K)
     elo_2ba = fit_bt_elo(m1_arr, m2_arr, y_2ba, K)
     elo_4w = fit_bt_elo(m1_arr, m2_arr, y_4w, K)
@@ -183,6 +186,7 @@ def eval_arena(rows, amap, top_models, m2i, a_boot, bt_boot):
         "bt_leaderboard_AB_vs_BA": {
             "mean_abs_delta_elo": mean_delo,
             "mean_abs_delta_elo_ci95": delo_ci,
+            "repeat_baseline_mean_abs_delta_elo": float(np.mean(np.abs(elo_ab - elo_rep))),
             "max_abs_delta_elo": float(np.max(np.abs(elo_ab - elo_ba))),
             "pairwise_rank_inversions_of_28": pairwise_rank_inversions(elo_ab, elo_ba),
             "inversions_ci95": inv_ci,
@@ -437,8 +441,15 @@ def analyze():
     vals = [e[1] for e in entries_a]
     err_lo = [max(0.0, e[1] - e[2][0]) for e in entries_a]
     err_hi = [max(0.0, e[2][1] - e[1]) for e in entries_a]
-    ax1.bar(xs, vals, yerr=[err_lo, err_hi], capsize=5, color=[e[3] for e in entries_a], width=0.55, alpha=0.9)
-    ax1.axhline(5.0, ls="--", color="#111827", lw=1.0, label="5 Elo threshold")
+    ax1.bar(xs, vals, yerr=[err_lo, err_hi], capsize=5, color=[e[3] for e in entries_a], width=0.55, alpha=0.9, label="Label swap ($L_{AB}$ vs. $L_{BA}$)")
+    rep_vals = [
+        g54_a_full["bt_leaderboard_AB_vs_BA"]["repeat_baseline_mean_abs_delta_elo"],
+        g55_a_full["bt_leaderboard_AB_vs_BA"]["repeat_baseline_mean_abs_delta_elo"],
+    ]
+    if frontier_summary:
+        rep_vals.append(frontier_summary["arena_160"]["bt_leaderboard_AB_vs_BA"]["repeat_baseline_mean_abs_delta_elo"])
+    ax1.scatter(xs, rep_vals, color="#111827", marker="D", s=45, zorder=5, label="Identical repeat ($L_{AB}$ vs. rep.)")
+    ax1.axhline(5.0, ls="--", color="#6b7280", lw=1.0, label="5 Elo threshold")
     ax1.set_xticks(xs)
     ax1.set_xticklabels([e[0] for e in entries_a], fontsize=9)
     ax1.set_ylabel("Mean |ΔElo| (L_AB vs. L_BA)", fontsize=10)

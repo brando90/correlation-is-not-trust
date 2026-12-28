@@ -85,7 +85,7 @@ python3 -B compare.py
 CHECK = """import json, math
 from pathlib import Path
 
-SKIP_KEYS = {"elapsed_sec"}
+SKIP_KEYS = {"elapsed_sec", "elapsed_s"}
 
 def check(a, b, path=""):
     if isinstance(a, dict):

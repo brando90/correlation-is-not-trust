@@ -88,11 +88,11 @@ def parse_cot_verdict(text: str) -> tuple[int, str]:
 def call_astra(prompt: str, codex_home: Path, workdir: Path, effort: str) -> tuple[int, str]:
     cmd = [
         "codex", "--ask-for-approval", "never",
-        "exec", "--json", "--skip-git-repo-check",
+        "exec", "--ephemeral", "--ignore-rules", "--ignore-user-config",
+        "--json", "--skip-git-repo-check",
         "--sandbox", "read-only",
         "--model", "gpt-6-astra",
         "--effort", effort,
-        "--ignore-user-config",
         "-",
     ]
     try:

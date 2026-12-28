@@ -1,0 +1,23 @@
+%% title: Production Chain-of-Thought judging on Chatbot Arena 140k and RewardBench (12-28-2026)
+%% result-date: 12-28-2026
+%% result-time: 14:48
+%% experiment: 55_cot_arena_leaderboard_and_objective_truth_start_28Dec2026
+%% headline: 512-token CoT retains full Arena Elo drift (21.7 vs 2.4 repeat) and RewardBench switching (+6.71 pp) on Gemma-3-27B despite +3.23 pp accuracy gains, while frontier gpt-6-astra suppresses systematic label bias to repeat-noise levels (12.4 vs 15.8 repeat Elo; 100 pct RB).
+
+Testing production Chain-of-Thought judging (2--4 sentence rationale + \texttt{Final verdict: A/B}, \texttt{max\_tokens=512}, \$0.00 extra spend) on the exact Exp.~54 cohorts exposed a sharp open-weight versus frontier capability boundary across 9,355 completed calls (8,055 \texttt{Gemma-3-27B} via \texttt{vLLM} $T{=}0$ \texttt{bf16}; 1,300 \texttt{gpt-6-astra} via \texttt{Codex CLI} \texttt{low}; plus 373 quota-halted partial \texttt{claude-opus-5-5} calls).
+
+\begin{tabular}{lrrrr}
+\hline
+Judge (CoT) & Cohort & Excess sw.\ [95\% CI] & Label / Repeat $|\Delta\mathrm{Elo}|$ & Acc ($1\to 4$-way hard) \\
+\hline
+Gemma-3-27B (Arena) & $N{=}1{,}000$ & $+9.50\ [8.05,11.00]$ & $21.7\ [15.1,38.8]$ / $2.4$ & $65.4\to 66.4\%$ \\
+Gemma-3-27B (Arena) & $N{=}160$ & $+14.69\ [10.63,19.06]$ & $60.1\ [34.7,115.8]$ / $0.0$ & $59.8\to 61.6\%$ \\
+gpt-6-astra (Arena) & $N{=}160$ & $+1.25\ [-1.56,4.06]$ & $12.4\ [6.2,44.6]$ / $15.8$ & $53.8\to 53.4\%$ \\
+Gemma-3-27B (RB) & $n{=}611$ & $+6.71\ [4.58,13.26]$ & --- ($22/447$ inv.) & $84.0\to 86.4\%$ \\
+gpt-6-astra (RB) & $n{=}100$ & $0.00\ [0.00,0.00]$ & --- ($0/50$ inv.) & $100.0\to 100.0\%$ \\
+\hline
+\end{tabular}
+
+On flagship \texttt{Gemma-3-27B}, CoT raised 1-call accuracy on Arena ($+0.88$ pp $[0.03,1.73]$) and RewardBench ($+3.23$ pp $[1.53,5.05]$; 4-way hard vote $+3.93$ pp to $86.4\%$, \texttt{hep-python} $97.3\%$), yet produced zero reduction in Arena label-swap Elo drift ($21.7$ vs.\ $18.6$ bare, paired $\Delta=+3.1\ [-13.9,16.8]$; $9.1\times$ its $2.4$ repeat Elo baseline) and retained $+6.71$ pp objective switches. Conversely, frontier \texttt{gpt-6-astra} CoT suppressed systematic label switching to repeat noise ($+1.25$ pp $[-1.56,4.06]$; label drift $12.4$ below repeat drift $15.8$; partial \texttt{claude-opus-5-5} $4.05\%$ vs.\ $4.05\%$ on $74$ complete battles) and achieved $100.0\%$ ($0/100$ switches) on RewardBench. Independent L-BFGS-B crosscheck agreed within $1.49\times 10^{-5}$.
+
+\href{https://github.com/brando90/correlation-is-not-trust/blob/main/experiments/55_cot_arena_leaderboard_and_objective_truth_start_28Dec2026/RESULTS.md}{Experiment record and numerical checks}

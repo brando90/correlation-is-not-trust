@@ -253,14 +253,18 @@ def run_gemma_cot(arena_chosen, rb_chosen, out_dir: Path):
         return
 
     gpu_util = float(os.environ.get("EXP55_GPU_UTIL", "0.42"))
+    tp_size = int(os.environ.get("EXP55_TP", "1"))
+    eager = os.environ.get("EXP55_EAGER", "1") == "1"
+    max_seqs = int(os.environ.get("EXP55_MAX_SEQS", "64"))
     t0 = time.time()
-    print(f"\n=== Loading {MODEL_TAG} ({MODEL_ID}) gpu_util={gpu_util} ===", flush=True)
+    print(f"\n=== Loading {MODEL_TAG} ({MODEL_ID}) gpu_util={gpu_util} tp={tp_size} eager={eager} max_seqs={max_seqs} ===", flush=True)
     llm = LLM(
         model=MODEL_ID,
         dtype="bfloat16",
-        enforce_eager=True,
+        tensor_parallel_size=tp_size,
+        enforce_eager=eager,
         max_model_len=4096,
-        max_num_seqs=64,
+        max_num_seqs=max_seqs,
         gpu_memory_utilization=gpu_util,
         trust_remote_code=False,
     )
@@ -276,7 +280,7 @@ def run_gemma_cot(arena_chosen, rb_chosen, out_dir: Path):
     layouts = [(0, 0, 0), (0, 1, 0), (1, 0, 0), (1, 1, 0), (0, 0, 1)]
     sp = SamplingParams(temperature=0.0, max_tokens=512)
 
-    # 1. Arena 5,000 CoT calls (chunked by 500 for incremental progress logging)
+    # 1. Arena 5,000 CoT calls (resumable from .part in 500-call chunks)
     if not arena_csv.exists():
         a_meta, a_prompts = [], []
         for bid, ma, mb, hw, p, ra, rb in arena_chosen:
@@ -284,16 +288,26 @@ def run_gemma_cot(arena_chosen, rb_chosen, out_dir: Path):
                 a_meta.append((str(bid), ro, ls, rep))
                 a_prompts.append(fmt(make_arena_cot_prompt(p, ra, rb, ro, ls)))
 
-        a_valid = 0
         tmp_arena = out_dir / f"arena_choices_{MODEL_TAG}.csv.part"
-        with tmp_arena.open("w", newline="", encoding="utf-8") as f:
+        done_rows = 0
+        a_valid = 0
+        if tmp_arena.exists() and tmp_arena.stat().st_size > 0:
+            with tmp_arena.open(newline="", encoding="utf-8") as rf:
+                for row in csv.DictReader(rf):
+                    done_rows += 1
+                    a_valid += int(row["valid"])
+            print(f"[arena resume] skipping first {done_rows} already-flushed rows (valid={a_valid})", flush=True)
+
+        mode = "a" if done_rows > 0 else "w"
+        with tmp_arena.open(mode, newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=[
                 "battle_id", "resp_order", "label_swap", "is_repeat",
                 "valid", "letter", "winner_side", "out_tokens", "out_chars",
             ])
-            w.writeheader()
+            if done_rows == 0:
+                w.writeheader()
             chunk = 500
-            for start in range(0, len(a_prompts), chunk):
+            for start in range(done_rows, len(a_prompts), chunk):
                 outs = llm.generate(a_prompts[start:start + chunk], sp)
                 for (bid, ro, ls, rep), out in zip(a_meta[start:start + chunk], outs):
                     txt = out.outputs[0].text.strip()
@@ -319,7 +333,7 @@ def run_gemma_cot(arena_chosen, rb_chosen, out_dir: Path):
                 )
         tmp_arena.replace(arena_csv)
 
-    # 2. RewardBench 3,055 CoT calls
+    # 2. RewardBench 3,055 CoT calls (resumable from .part)
     if not rb_csv.exists():
         r_meta, r_prompts = [], []
         for pid, sub, p, good, bad in rb_chosen:
@@ -327,16 +341,26 @@ def run_gemma_cot(arena_chosen, rb_chosen, out_dir: Path):
                 r_meta.append((pid, sub, ro, ls, rep))
                 r_prompts.append(fmt(make_rb_cot_prompt(p, good, bad, ro, ls, sub)))
 
-        r_valid = 0
         tmp_rb = out_dir / f"rb_choices_{MODEL_TAG}.csv.part"
-        with tmp_rb.open("w", newline="", encoding="utf-8") as f:
+        done_rows = 0
+        r_valid = 0
+        if tmp_rb.exists() and tmp_rb.stat().st_size > 0:
+            with tmp_rb.open(newline="", encoding="utf-8") as rf:
+                for row in csv.DictReader(rf):
+                    done_rows += 1
+                    r_valid += int(row["valid"])
+            print(f"[rb resume] skipping first {done_rows} already-flushed rows (valid={r_valid})", flush=True)
+
+        mode = "a" if done_rows > 0 else "w"
+        with tmp_rb.open(mode, newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=[
                 "pair_id", "subset", "resp_order", "label_swap", "is_repeat",
                 "valid", "letter", "winner_side", "out_tokens", "out_chars",
             ])
-            w.writeheader()
+            if done_rows == 0:
+                w.writeheader()
             chunk = 500
-            for start in range(0, len(r_prompts), chunk):
+            for start in range(done_rows, len(r_prompts), chunk):
                 outs = llm.generate(r_prompts[start:start + chunk], sp)
                 for (pid, sub, ro, ls, rep), out in zip(r_meta[start:start + chunk], outs):
                     txt = out.outputs[0].text.strip()
