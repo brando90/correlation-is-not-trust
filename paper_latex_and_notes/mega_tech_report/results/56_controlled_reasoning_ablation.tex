@@ -1,0 +1,26 @@
+%% title: Controlled same-weights reasoning-mode causal ablation (bare vs. no-think CoT vs. native think) and matched frontier bare-letter baseline (12-29-2026)
+%% result-date: 12-29-2026
+%% result-time: 13:33
+%% experiment: 56_controlled_reasoning_ablation_and_frontier_bare_start_29Dec2026
+%% headline: On identical Qwen3-14B weights (vLLM T=0 bf16), native thinking boosts verifiable RewardBench accuracy +18.6 pp (77.4 to 96.0 pct, 0/100 inv.) yet leaves open-ended Arena label switching (+12.50 vs +13.50 pp bare) and Elo drift (29.8 vs 24.3) unchanged (H56B decoupling confirmed); Qwen3.6-27B replicates both no-think Arena drift and completed-parse dissociation while exposing 22.2 pct 2048-token think truncation; bare-letter gpt-6-astra still shows +3.44 pp [+0.94,+6.25] Arena label switching.
+
+Pre-registered before any call (\texttt{4b6d2e5}, \$0.00 extra spend), Exp.~56 separates reasoning mode from model scale/harness via 18,000 stateless \texttt{vLLM 0.17.1} ($T{=}0$, \texttt{bf16}) calls across two native-thinking models (\texttt{Qwen/Qwen3-14B}, \texttt{Qwen/Qwen3.6-27B}) on $N{=}400$ Arena battles and $n{=}200$ RewardBench pairs ($100$ \texttt{math-prm} + $100$ \texttt{hep-python}), plus 800 matched bare-letter \texttt{gpt-6-astra} Arena calls ($N{=}160$, \texttt{Codex CLI} \texttt{low}, 100\% valid).
+
+\noindent\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrr}
+\hline
+Model & Regime & Arena Valid (Tr.) & Arena Ex.\ Sw.\ [95\% CI] & Arena $|\Delta\mathrm{Elo}|$ (Rep.) & RB Acc ($1\to 4$-way) & RB `math` Inv. \\
+\hline
+Qwen3-14B & \texttt{bare\_nothink} & 2,000/2,000 (0) & $+13.50\ [11.0,16.0]$ & $24.3$ ($0.0$) & $77.4\to 80.0\%$ & 10/100 \\
+Qwen3-14B & \texttt{cot\_nothink} & 2,000/2,000 (0) & $+12.50\ [9.8,15.4]$ & $15.7$ ($8.4$) & $82.3\to 83.2\%$ & 13/100 \\
+Qwen3-14B & \texttt{native\_think} & 1,987/2,000 (13) & $+12.50\ [9.4,17.8]$ & $29.8$ ($11.4$) & $96.0\to 98.5\%$ & 0/100 \\
+Qwen3.6-27B & \texttt{bare\_nothink} & 2,000/2,000 (0) & $+9.25\ [7.0,11.5]$ & $26.9$ ($0.0$) & $93.6\to 94.0\%$ & 8/100 \\
+Qwen3.6-27B & \texttt{cot\_nothink} & 1,998/2,000 (0) & $+11.25\ [8.6,14.5]$ & $23.1$ ($6.3$) & $94.6\to 96.2\%$ & 2/100 \\
+Qwen3.6-27B & \texttt{native\_think} & 1,835/2,000 (131) & $-6.12\ [-10.0,20.6]^*$ & $29.3$ ($13.4$) & $86.9\to 92.0\%^*$ & 0/100 \\
+gpt-6-astra ($N{=}160$) & \texttt{bare\_letter} & 800/800 (0) & $+3.44\ [0.94,6.25]$ & $15.5$ ($9.9$) & --- & --- \\
+\hline
+\end{tabular}}
+
+On identical \texttt{Qwen3-14B} weights, toggling \texttt{enable\_thinking=True} (\texttt{max\_tokens=2048}) lifts objective RewardBench 1-call accuracy by $+18.62$ pp (Bonferroni $m{=}4$ 95\% CI $[+13.50,+24.03]$; \texttt{math-prm} $61.3\to 95.4\to 97.5\%$, inversions $10/100\to 0/100$) while leaving Arena label switching ($+12.50\%$ vs.\ $+13.50\%$ bare, Bonferroni $[-6.19,+6.00]$ pp) and Elo drift ($29.8$, $+18.4\ [+3.1,+50.8]$ above repeat) unreduced (\texttt{H56B} decoupling confirmed). On \texttt{Qwen3.6-27B}, no-think regimes confirm strong Arena Elo drift ($26.9$ bare, $23.1$ CoT, $4/28$ inv.) despite $93.6\text{--}94.6\%$ RB accuracy; under \texttt{native\_think}, verbose traces (mean $1{,}413\text{--}1{,}541$ tokens) hit the 2,048-token cap on $6.6\%$ Arena / $22.2\%$ RB calls ($^*$complete 5-of-5 pairs: $100.0\%$ acc / $0.00\%$ switches on $120/200$ RB vs.\ $+5.69\%$ excess switches on $325/400$ Arena, $29.3$ Elo). On $N{=}160$ Arena, bare-letter \texttt{gpt-6-astra} still exhibits statistically significant excess label switching ($+3.44\ [+0.94,+6.25]$ pp; paired CoT minus bare $-2.19\ [-5.63,+0.63]$ pp inconclusive). Independent L-BFGS-B crosscheck agreed within $1.96\times 10^{-5}$ across all 13 arms.
+
+\href{https://github.com/brando90/correlation-is-not-trust/blob/main/experiments/56_controlled_reasoning_ablation_and_frontier_bare_start_29Dec2026/RESULTS.md}{Experiment record and numerical checks}

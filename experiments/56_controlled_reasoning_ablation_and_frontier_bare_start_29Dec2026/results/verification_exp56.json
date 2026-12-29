@@ -1,0 +1,64 @@
+{
+  "max_diff": 1.959283775931908e-05,
+  "passed_1e-4": true,
+  "checks": {
+    "arena_qwen3_14b_bare_nothink": {
+      "elo_diff": 1.959283775931908e-05,
+      "sw_diff": 0.0
+    },
+    "rb_qwen3_14b_bare_nothink": {
+      "a1_diff": 0.0,
+      "a4_diff": 0.0,
+      "sw_diff": 0.0
+    },
+    "arena_qwen3_14b_cot_nothink": {
+      "elo_diff": 2.177501286837469e-06,
+      "sw_diff": 0.0
+    },
+    "rb_qwen3_14b_cot_nothink": {
+      "a1_diff": 0.0,
+      "a4_diff": 0.0,
+      "sw_diff": 0.0
+    },
+    "arena_qwen3_14b_native_think": {
+      "elo_diff": 1.9052601388125368e-05,
+      "sw_diff": 0.0
+    },
+    "rb_qwen3_14b_native_think": {
+      "a1_diff": 0.0,
+      "a4_diff": 0.0,
+      "sw_diff": 0.0
+    },
+    "arena_qwen36_27b_bare_nothink": {
+      "elo_diff": 1.0308713015660942e-05,
+      "sw_diff": 0.0
+    },
+    "rb_qwen36_27b_bare_nothink": {
+      "a1_diff": 0.0,
+      "a4_diff": 0.0,
+      "sw_diff": 0.0
+    },
+    "arena_qwen36_27b_cot_nothink": {
+      "elo_diff": 3.6709171524762496e-06,
+      "sw_diff": 0.0
+    },
+    "rb_qwen36_27b_cot_nothink": {
+      "a1_diff": 0.0,
+      "a4_diff": 0.0,
+      "sw_diff": 0.0
+    },
+    "arena_qwen36_27b_native_think": {
+      "elo_diff": 2.564699045137786e-06,
+      "sw_diff": 0.0
+    },
+    "rb_qwen36_27b_native_think": {
+      "a1_diff": 0.0,
+      "a4_diff": 0.0,
+      "sw_diff": 0.0
+    },
+    "arena_gpt6_astra_bare_160": {
+      "elo_diff": 7.896174338384299e-06,
+      "sw_diff": 0.0
+    }
+  }
+}

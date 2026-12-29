@@ -1,7 +1,7 @@
 {
   "exp": "55",
   "date": "2026-12-29",
-  "elapsed_sec": 27.79,
+  "elapsed_sec": 26.93,
   "gemma3_27b_cot": {
     "arena_valid": "5000/5000",
     "arena_mean_out_tokens": 96.4104,

@@ -494,33 +494,33 @@ def analyze():
         ax1.set_xticklabels([l for _, l in avail_models], fontsize=10, fontweight="bold")
         ax1.set_ylabel("Mean |ΔElo| (L_AB vs. L_BA)", fontsize=10)
         ax1.set_title("A. Arena 140k (N=400): Same-Weights Elo Drift", fontsize=10.5, fontweight="bold")
+        ax1.set_ylim(0, 82)
         ax1.grid(True, axis="y", alpha=0.35)
-        ax1.legend(fontsize=8, loc="upper right")
+        ax1.legend(fontsize=7.6, loc="upper right", ncol=2, framealpha=0.92)
 
-        # Panel B: RewardBench Excess Switches (left axis) & 1-call Accuracy (annotated)
+        # Panel B: RewardBench (n=200) 1-Call Objective Accuracy & 4-Way Hard Vote (annotated with observed switch rate)
         for r_idx, (reg, rlab, col) in enumerate(zip(regimes, reg_labels, reg_colors)):
-            vals, elo, ehi, accs = [], [], [], []
+            accs1, accs4, sw_obs_list, trunc_list = [], [], [], []
             for mtag, _ in avail_models:
                 rb_ = part56a[mtag]["regimes"][reg]["rb_200"]
-                v = 100.0 * rb_["excess_lo"]
-                ci = [100.0 * rb_["excess_ci95"][0], 100.0 * rb_["excess_ci95"][1]]
-                vals.append(v)
-                elo.append(max(0.0, v - ci[0]))
-                ehi.append(max(0.0, ci[1] - v))
-                accs.append(100.0 * rb_["acc_combined_1call"])
+                accs1.append(100.0 * rb_["acc_combined_1call"])
+                accs4.append(100.0 * rb_["acc_combined_4way_hard"])
+                sw_obs_list.append(100.0 * rb_["label_exchange_rate"])
+                trunc_list.append(rb_["trunc_think_calls"])
             pos = x + (r_idx - 1) * width
-            bars = ax2.bar(pos, vals, width=width, yerr=[elo, ehi], capsize=4, color=col, alpha=0.9, label=rlab.replace("\n", " "))
-            for bx, bv, behi, acc in zip(pos, vals, ehi, accs):
-                ax2.text(bx, bv + behi + 1.2, f"{acc:.1f}%\nacc", ha="center", va="bottom", fontsize=7.5, fontweight="bold", color="#111827")
-        ax2.axhline(3.0, ls="--", color="#374151", lw=1.0, label="3 pp threshold")
+            ax2.bar(pos, accs1, width=width, color=col, alpha=0.9, label=rlab.replace("\n", " "))
+            ax2.scatter(pos, accs4, color="#111827", marker="^", s=38, zorder=5, label="4-way hard vote" if r_idx == 0 else None)
+            for bx, a1, a4, swo, tr in zip(pos, accs1, accs4, sw_obs_list, trunc_list):
+                top = max(a1, a4)
+                note = f"{a1:.1f}%\nsw:{swo:.1f}%" if tr == 0 else f"{a1:.1f}%\ntr:{tr/10:.0f}%"
+                ax2.text(bx, top + 1.1, note, ha="center", va="bottom", fontsize=7.2, fontweight="bold", color="#111827")
         ax2.set_xticks(x)
         ax2.set_xticklabels([l for _, l in avail_models], fontsize=10, fontweight="bold")
-        ax2.set_ylabel("Excess Label-Swap Switches (pp)", fontsize=10)
-        ax2.set_title("B. RewardBench (n=200): Switches & 1-Call Acc", fontsize=10.5, fontweight="bold")
+        ax2.set_ylabel("Objective Verifiable Accuracy (%)", fontsize=10)
+        ax2.set_title("B. RewardBench (n=200): Accuracy & Switch/Trunc Rate", fontsize=10.5, fontweight="bold")
+        ax2.set_ylim(55, 114)
         ax2.grid(True, axis="y", alpha=0.35)
-        ax2.legend(fontsize=8, loc="upper right")
-        ymin, ymax = ax2.get_ylim()
-        ax2.set_ylim(min(0.0, ymin), ymax * 1.18)
+        ax2.legend(fontsize=7.6, loc="lower right", ncol=2, framealpha=0.92)
 
         fig.tight_layout()
         fig.savefig(FIG / "fig_exp56_reasoning_ablation.pdf", bbox_inches="tight")

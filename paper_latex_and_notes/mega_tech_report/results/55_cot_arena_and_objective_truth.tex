@@ -1,24 +1,26 @@
-%% title: Production Chain-of-Thought judging on Chatbot Arena 140k and RewardBench (12-28-2026)
+%% title: Production Chain-of-Thought judging on Chatbot Arena 140k and RewardBench (12-28-2026; Opus completed 12-29-2026)
 %% result-date: 12-28-2026
 %% result-time: 14:48
 %% experiment: 55_cot_arena_leaderboard_and_objective_truth_start_28Dec2026
-%% headline: 512-token CoT retains persistent Arena Elo drift (21.7 vs 2.4 repeat) and RewardBench switching (+6.71 pp) on Gemma-3-27B despite +3.23 pp accuracy gains, while deployed frontier gpt-6-astra shows lower Arena label switching (+1.25 pp; label 12.4 vs 15.8 repeat Elo, paired -3.4 [-18.2,+32.4]) and 0/100 RB switches.
+%% headline: 512-token CoT retains persistent Arena Elo drift (21.7 vs 2.4 repeat) and RewardBench switching (+6.71 pp) on Gemma-3-27B despite +3.23 pp accuracy gains; both complete frontier labs (gpt-6-astra and claude-opus-5-5, 1,300/1,300 each) show near-repeat label-name swaps (+1.25 / 0.00 pp) and 0/100 RB switches yet retain +6.25 pp excess Arena text-position flips.
 
-Testing concise Chain-of-Thought judging (2--4 sentence rationale + \texttt{Final verdict: A/B}, \$0.00 extra spend) on the exact Exp.~54 cohorts spans 9,355 completed calls (8,055 \texttt{Gemma-3-27B} via \texttt{vLLM} $T{=}0$ \texttt{bf16}, \texttt{max\_tokens=512}; 1,300 unique \texttt{gpt-6-astra} calls via \texttt{Codex CLI} \texttt{low}, a separate harness without a 512-token cap or archived reasoning transcripts; plus 373 quota-halted partial \texttt{claude-opus-5-5} calls).
+Testing concise Chain-of-Thought judging (2--4 sentence rationale + \texttt{Final verdict: A/B}, \$0.00 extra spend) on the exact Exp.~54 cohorts spans 10,655 completed calls: 8,055 \texttt{Gemma-3-27B} via \texttt{vLLM} $T{=}0$ \texttt{bf16} (\texttt{max\_tokens=512}), 1,300 unique \texttt{gpt-6-astra} calls via \texttt{Codex CLI} \texttt{low}, and 1,300 \texttt{claude-opus-5-5} calls via \texttt{Claude Code CLI} (all 2,600/2,600 frontier calls valid; external CLIs do not enforce a 512-token cap or $T{=}0$, so frontier arms compare deployed systems).
 
 \noindent\resizebox{\textwidth}{!}{%
-\begin{tabular}{lrrrr}
+\begin{tabular}{lrrrrr}
 \hline
-Judge (CoT) & Cohort & Excess sw.\ [95\% CI] & Label / Repeat $|\Delta\mathrm{Elo}|$ & Acc ($1\to 4$-way hard) \\
+Judge (CoT) & Cohort & Label sw.\ [95\% CI] & Text-ord.\ sw.\ [95\% CI] & Label / Rep.\ $|\Delta\mathrm{Elo}|$ & Acc ($1\to 4$-way) \\
 \hline
-Gemma-3-27B (Arena) & $N{=}1{,}000$ & $+9.50\ [8.05,11.00]$ & $21.7\ [15.1,38.8]$ / $2.4$ & $65.4\to 66.4\%$ \\
-Gemma-3-27B (Arena) & $N{=}160$ & $+14.69\ [10.63,19.06]$ & $60.1\ [34.7,115.8]$ / $0.0$ & $59.8\to 61.6\%$ \\
-gpt-6-astra (Arena) & $N{=}160$ & $+1.25\ [-1.56,4.06]$ & $12.4\ [6.2,44.6]$ / $15.8$ & $53.8\to 53.4\%$ \\
-Gemma-3-27B (RB) & $n{=}611$ & $+6.71\ [4.58,13.26]$ & --- ($22/447$ inv.) & $84.0\to 86.4\%$ \\
-gpt-6-astra (RB) & $n{=}100$ & $0/100$ ($\text{CP95}\le 3.62\%$) & --- ($0/50$ inv.) & $100.0\to 100.0\%$ \\
+Gemma-3-27B (Arena) & $N{=}1{,}000$ & $+9.50\ [8.05,11.00]$ & $+16.20\ [14.25,18.15]$ & $21.7\ [15.1,38.8]$ / $2.4$ & $65.4\to 66.4\%$ \\
+Gemma-3-27B (Arena) & $N{=}160$ & $+14.69\ [10.63,19.06]$ & $+22.81\ [17.50,28.44]$ & $60.1\ [34.7,115.8]$ / $0.0$ & $59.8\to 61.6\%$ \\
+gpt-6-astra (Arena) & $N{=}160$ & $+1.25\ [-1.56,4.06]$ & $+6.25\ [2.19,10.62]$ & $12.4\ [6.2,44.6]$ / $15.8$ & $53.8\to 53.4\%$ \\
+claude-opus-5-5 (Arena) & $N{=}160$ & $0.00\ [-3.44,3.13]$ & $+6.25\ [1.88,10.62]$ & $28.1\ [13.1,66.9]$ / $26.0$ & $66.9\to 67.2\%$ \\
+Gemma-3-27B (RB) & $n{=}611$ & $+6.71\ [4.58,13.26]$ & --- & --- ($22/447$ inv.) & $84.0\to 86.4\%$ \\
+gpt-6-astra (RB) & $n{=}100$ & $0/100$ ($\text{CP95}\le 3.62\%$) & $0/100$ & --- ($0/50$ inv.) & $100.0\to 100.0\%$ \\
+claude-opus-5-5 (RB) & $n{=}100$ & $0/100$ ($\text{CP95}\le 3.62\%$) & $0/100$ & --- ($0/50$ inv.) & $100.0\to 100.0\%$ \\
 \hline
 \end{tabular}}
 
-In a matched bare-vs.-CoT intervention on \texttt{Gemma-3-27B}, CoT raised 1-call accuracy on Arena ($+0.88$ pp $[0.03,1.73]$) and RewardBench ($+3.23$ pp $[1.53,5.05]$; 4-way hard vote $+3.93$ pp to $86.4\%$, \texttt{hep-python} $97.3\%$), yet retained persistent Arena label-swap Elo drift ($21.7$ vs.\ $18.6$ bare, paired $\Delta=+3.1\ [-13.9,16.8]$; $9.1\times$ its $2.4$ repeat Elo baseline, paired label minus repeat $+19.3\ [+12.0,+36.7]$; endpoint-wise conservative switch contrast $[-4.00,+2.10]$ pp) and $+6.71$ pp objective switches (conservative contrast $[-4.09,+5.40]$ pp; all 42 invalid parses were 512-token truncations). As a deployed frontier system comparison, \texttt{gpt-6-astra} (\texttt{Codex CLI} \texttt{low}) showed lower Arena label-name switching ($+1.25$ pp $[-1.56,4.06]$, permitting modest residual bias; text-position swaps still flipped $15/160=9.38\%$): its literal $L_{AB}$ vs.\ $L_{BA}$ $|\Delta\mathrm{Elo}|=12.4$ triggers the $>5$-Elo cutoff while sitting descriptively below its $15.8$ repeat Elo jitter (paired $-3.4\ [-18.2,+32.4]$ Elo, inconclusive; Arena human acc $53.8\to 53.4\%$; partial \texttt{claude-opus-5-5} $4.05\%$ vs.\ $4.05\%$ on $74$ complete battles, excess $0.00\ [-3.38,+3.38]$ pp) and reached $100.0\%$ ($0/100$ switched items, CP95 $\le 3.62\%$; $0/50$ inv., CP95 $\le 7.11\%$) on RewardBench. Independent L-BFGS-B crosscheck agreed within $1.49\times 10^{-5}$.
+In a matched bare-vs.-CoT intervention on \texttt{Gemma-3-27B}, CoT raised 1-call accuracy on Arena ($+0.88$ pp $[0.03,1.73]$) and RewardBench ($+3.23$ pp $[1.53,5.05]$; 4-way hard vote $+3.93$ pp to $86.4\%$, \texttt{hep-python} $97.3\%$), yet retained persistent Arena label-swap Elo drift ($21.7$ vs.\ $18.6$ bare, paired $\Delta=+3.1\ [-13.9,16.8]$; $9.1\times$ its $2.4$ repeat Elo baseline, paired label minus repeat $+19.3\ [+12.0,+36.7]$; conservative switch contrast $[-4.00,+2.10]$ pp) and $+6.71$ pp objective switches (conservative contrast $[-4.09,+5.40]$ pp; all 42 invalid parses were 512-token truncations). Across both complete frontier labs on $N{=}160$ Arena, pure label-name swaps sat at repeat noise ($+1.25\ [-1.56,+4.06]$ pp Astra; $0.00\ [-3.44,+3.13]$ pp Opus; paired label-minus-repeat Elo $-3.4\ [-18.2,+32.4]$ and $+2.1\ [-35.2,+29.6]$ inconclusive), yet an exploratory text-position swap diagnostic showed an identical, statistically significant $+6.25$ pp excess above repeat noise on both labs ($[+2.19,+10.62]$ Astra, $[+1.88,+10.62]$ Opus; $9.38\%$ and $11.88\%$ on $L_{AB}$). Both frontier labs reached $100.0\%$ ($0/100$ switched items, CP95 $\le 3.62\%$; $0/50$ inv., CP95 $\le 7.11\%$) on RewardBench. Independent L-BFGS-B crosscheck agreed within $1.49\times 10^{-5}$ across all six arms (Opus $3.90\times 10^{-7}$).
 
 \href{https://github.com/brando90/correlation-is-not-trust/blob/main/experiments/55_cot_arena_leaderboard_and_objective_truth_start_28Dec2026/RESULTS.md}{Experiment record and numerical checks}

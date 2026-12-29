@@ -533,8 +533,9 @@ def analyze():
     ax1.set_xticklabels([e[0] for e in entries_a], fontsize=8.5)
     ax1.set_ylabel("Mean |ΔElo| (L_AB vs. L_BA)", fontsize=10)
     ax1.set_title("A. Chatbot Arena 140k Elo Drift: Bare vs. CoT", fontsize=10.5, fontweight="bold")
+    ax1.set_ylim(0, 82)
     ax1.grid(True, axis="y", alpha=0.35)
-    ax1.legend(fontsize=8.0, loc="upper right")
+    ax1.legend(fontsize=7.8, loc="upper left", ncol=1, framealpha=0.92)
 
     entries_r = [
         ("Gemma-3-27B\nBare (n=611)", 100 * g54_r_full["excess_lo"],
@@ -551,13 +552,17 @@ def analyze():
     elo2 = [max(0.0, e[1] - e[2][0]) for e in entries_r]
     ehi2 = [max(0.0, e[2][1] - e[1]) for e in entries_r]
     ax2.bar(xs2, vals2, yerr=[elo2, ehi2], capsize=5, color=[e[3] for e in entries_r], width=0.55, alpha=0.9)
+    for i_r, e_r in enumerate(entries_r):
+        if e_r[1] == 0.0 and e_r[2][1] == 0.0:
+            ax2.text(i_r, 0.45, "0/100\n(CP95<=3.6%)", ha="center", va="bottom", fontsize=7.5, fontweight="bold", color="#111827")
     ax2.axhline(3.0, ls="--", color="#111827", lw=1.0, label="3 pp threshold")
     ax2.set_xticks(xs2)
     ax2.set_xticklabels([e[0] for e in entries_r], fontsize=8.5)
+    ax2.set_ylim(0, 15.5)
     ax2.set_ylabel("Excess Label-Swap Switches (pp)", fontsize=10)
     ax2.set_title("B. RewardBench Verifiable Truth: Bare vs. CoT", fontsize=10.5, fontweight="bold")
     ax2.grid(True, axis="y", alpha=0.35)
-    ax2.legend(fontsize=8.5, loc="upper right")
+    ax2.legend(fontsize=8.5, loc="upper right", framealpha=0.92)
 
     fig.tight_layout()
     fig.savefig(FIG / "fig_exp55_cot_vs_bare.pdf", bbox_inches="tight")
