@@ -180,6 +180,19 @@ def eval_arena(rows, amap, top_models, m2i, a_boot, bt_boot):
     mean_delo = float(np.mean(np.abs(elo_ab - elo_ba)))
     retained = (delo_ci[0] > 5.0) or (sw_ci[0] > 0.05)
 
+    tord_2ls = np.array([
+        0.5 * (
+            (1.0 if (int(amap[r["battle_id"]][(0, 0, 0)]["valid"]) and int(amap[r["battle_id"]][(1, 0, 0)]["valid"])
+                     and int(amap[r["battle_id"]][(0, 0, 0)]["winner_side"]) != int(amap[r["battle_id"]][(1, 0, 0)]["winner_side"])) else 0.0)
+            + (1.0 if (int(amap[r["battle_id"]][(0, 1, 0)]["valid"]) and int(amap[r["battle_id"]][(1, 1, 0)]["valid"])
+                       and int(amap[r["battle_id"]][(0, 1, 0)]["winner_side"]) != int(amap[r["battle_id"]][(1, 1, 0)]["winner_side"])) else 0.0)
+        )
+        for r in rows
+    ])
+    tord_ex = tord_2ls - rep_obs
+    tord_ex_ci = [float(np.quantile(tord_ex[a_boot].mean(axis=1), 0.025)),
+                  float(np.quantile(tord_ex[a_boot].mean(axis=1), 0.975))]
+
     return {
         "n_battles": N,
         "label_exchange_rate": float(sw_obs.mean()),
@@ -189,6 +202,9 @@ def eval_arena(rows, amap, top_models, m2i, a_boot, bt_boot):
             for r in rows
             if int(amap[r["battle_id"]][(0, 0, 0)]["valid"]) and int(amap[r["battle_id"]][(1, 0, 0)]["valid"])
         ])),
+        "text_order_swap_rate_2ls": float(tord_2ls.mean()),
+        "text_order_excess_2ls": float(tord_ex.mean()),
+        "text_order_excess_2ls_ci95": tord_ex_ci,
         "excess_lo": float(sw_lo.mean()),
         "excess_ci95": sw_ci,
         "two_order_strict_flip_rate": float(two_ord_flip.mean()),
@@ -395,41 +411,41 @@ def analyze():
         },
     }
 
-    # Load Frontier CoT (gpt-6-astra or claude-opus-5-5)
+    # Load ALL complete Frontier CoT arms (gpt-6-astra and claude-opus-5-5)
     frontier_spec = [
-        ("gpt6_astra_cot", "GPT-6 Astra\nCoT (N=160)", "GPT-6 Astra\nCoT (n=100)",
+        ("gpt6_astra_cot", "GPT-6 Astra\nCoT (N=160)", "GPT-6 Astra\nCoT (n=100)", "#dc2626",
          RES / "arena_choices_gpt6_astra_cot.csv", RES / "rb_choices_gpt6_astra_cot.csv"),
-        ("claude_opus55_cot", "Claude Opus 5.5\nCoT (N=160)", "Claude Opus 5.5\nCoT (n=100)",
+        ("claude_opus55_cot", "Claude Opus 5.5\nCoT (N=160)", "Claude Opus 5.5\nCoT (n=100)", "#7c3aed",
          RES / "arena_choices_claude_opus55_cot.csv", RES / "rb_choices_claude_opus55_cot.csv"),
     ]
-    frontier_key = None
-    frontier_label_a = None
-    frontier_label_r = None
-    frontier_summary = None
-    for fkey, flab_a, flab_r, fa_csv, fr_csv in frontier_spec:
+    frontier_arms = {}
+    frontier_plot_specs = []
+    for fkey, flab_a, flab_r, fcol, fa_csv, fr_csv in frontier_spec:
         if fa_csv.exists() and fr_csv.exists():
             f_a_map, f_av, f_at, f_ac, _ = load_choice_map(fa_csv, "battle_id")
             f_r_map, f_rv, f_rt, f_rc, _ = load_choice_map(fr_csv, "pair_id")
-            f_a = eval_arena(arena_160, f_a_map, top_models, m2i, boot_a160, bt_a160)
-            f_r = eval_rb(rb_100, f_r_map, boot_r100)
-            frontier_key = fkey
-            frontier_label_a = flab_a
-            frontier_label_r = flab_r
-            frontier_summary = {
-                "model_key": fkey,
-                "arena_valid": f"{f_av}/{f_at}",
-                "arena_mean_out_chars": float(np.mean(f_ac)) if f_ac else 0.0,
-                "rb_valid": f"{f_rv}/{f_rt}",
-                "rb_mean_out_chars": float(np.mean(f_rc)) if f_rc else 0.0,
-                "arena_160": strip_vecs(f_a),
-                "rb_100": strip_vecs(f_r),
-            }
-            break
+            if f_at == len(arena_160) * 5 and f_rt == len(rb_100) * 5:
+                f_a = eval_arena(arena_160, f_a_map, top_models, m2i, boot_a160, bt_a160)
+                f_r = eval_rb(rb_100, f_r_map, boot_r100)
+                arm_summary = {
+                    "model_key": fkey,
+                    "arena_valid": f"{f_av}/{f_at}",
+                    "arena_mean_out_chars": float(np.mean(f_ac)) if f_ac else 0.0,
+                    "rb_valid": f"{f_rv}/{f_rt}",
+                    "rb_mean_out_chars": float(np.mean(f_rc)) if f_rc else 0.0,
+                    "arena_160": strip_vecs(f_a),
+                    "rb_100": strip_vecs(f_r),
+                }
+                frontier_arms[fkey] = arm_summary
+                frontier_plot_specs.append((fkey, flab_a, flab_r, fcol, arm_summary))
 
-    # Partial quota-halted claude-opus-5-5 diagnostic (complete 5-call battles only)
+    frontier_summary = frontier_arms.get("gpt6_astra_cot") or (next(iter(frontier_arms.values())) if frontier_arms else None)
+    frontier_opus_summary = frontier_arms.get("claude_opus55_cot")
+
+    # Partial quota-halted claude-opus-5-5 diagnostic (only if full arm is not complete)
     opus_partial_summary = None
     opus_csv = RES / "arena_choices_claude_opus55_cot.csv"
-    if opus_csv.exists():
+    if opus_csv.exists() and frontier_opus_summary is None:
         o_map, o_v, o_t, _, _ = load_choice_map(opus_csv, "battle_id")
         comp_rows = [
             r for r in arena_160
@@ -463,7 +479,7 @@ def analyze():
 
     summary = {
         "exp": "55",
-        "date": "2026-12-28",
+        "date": "2026-12-29",
         "elapsed_sec": round(time.time() - t0, 2),
         "gemma3_27b_cot": {
             "arena_valid": f"{g55_av}/{g55_at}",
@@ -483,42 +499,42 @@ def analyze():
         },
         "paired_gemma_cot_minus_bare": paired_gemma_cot_vs_bare,
         "frontier_cot": frontier_summary,
+        "frontier_opus_cot": frontier_opus_summary,
         "partial_opus_arena": opus_partial_summary,
     }
 
     (RES / "summary_exp55.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
 
     # Vector figure: Bare vs CoT (Arena Elo drift + RewardBench label-switch excess)
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.5, 4.1))
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.2, 4.1))
     entries_a = [
         ("Gemma-3-27B\nBare (N=1000)", g54_a_full["bt_leaderboard_AB_vs_BA"]["mean_abs_delta_elo"],
          g54_a_full["bt_leaderboard_AB_vs_BA"]["mean_abs_delta_elo_ci95"], "#6b7280"),
         ("Gemma-3-27B\nCoT (N=1000)", g55_a_full["bt_leaderboard_AB_vs_BA"]["mean_abs_delta_elo"],
          g55_a_full["bt_leaderboard_AB_vs_BA"]["mean_abs_delta_elo_ci95"], "#2563eb"),
     ]
-    if frontier_summary:
-        fa = frontier_summary["arena_160"]["bt_leaderboard_AB_vs_BA"]
-        entries_a.append((frontier_label_a, fa["mean_abs_delta_elo"], fa["mean_abs_delta_elo_ci95"], "#dc2626"))
+    rep_vals = [
+        g54_a_full["bt_leaderboard_AB_vs_BA"]["repeat_baseline_mean_abs_delta_elo"],
+        g55_a_full["bt_leaderboard_AB_vs_BA"]["repeat_baseline_mean_abs_delta_elo"],
+    ]
+    for fkey, flab_a, flab_r, fcol, farm in frontier_plot_specs:
+        fa = farm["arena_160"]["bt_leaderboard_AB_vs_BA"]
+        entries_a.append((flab_a, fa["mean_abs_delta_elo"], fa["mean_abs_delta_elo_ci95"], fcol))
+        rep_vals.append(fa["repeat_baseline_mean_abs_delta_elo"])
 
     xs = np.arange(len(entries_a))
     vals = [e[1] for e in entries_a]
     err_lo = [max(0.0, e[1] - e[2][0]) for e in entries_a]
     err_hi = [max(0.0, e[2][1] - e[1]) for e in entries_a]
     ax1.bar(xs, vals, yerr=[err_lo, err_hi], capsize=5, color=[e[3] for e in entries_a], width=0.55, alpha=0.9, label="Label swap ($L_{AB}$ vs. $L_{BA}$)")
-    rep_vals = [
-        g54_a_full["bt_leaderboard_AB_vs_BA"]["repeat_baseline_mean_abs_delta_elo"],
-        g55_a_full["bt_leaderboard_AB_vs_BA"]["repeat_baseline_mean_abs_delta_elo"],
-    ]
-    if frontier_summary:
-        rep_vals.append(frontier_summary["arena_160"]["bt_leaderboard_AB_vs_BA"]["repeat_baseline_mean_abs_delta_elo"])
     ax1.scatter(xs, rep_vals, color="#111827", marker="D", s=45, zorder=5, label="Identical repeat ($L_{AB}$ vs. rep.)")
     ax1.axhline(5.0, ls="--", color="#6b7280", lw=1.0, label="5 Elo threshold")
     ax1.set_xticks(xs)
-    ax1.set_xticklabels([e[0] for e in entries_a], fontsize=9)
+    ax1.set_xticklabels([e[0] for e in entries_a], fontsize=8.5)
     ax1.set_ylabel("Mean |ΔElo| (L_AB vs. L_BA)", fontsize=10)
     ax1.set_title("A. Chatbot Arena 140k Elo Drift: Bare vs. CoT", fontsize=10.5, fontweight="bold")
     ax1.grid(True, axis="y", alpha=0.35)
-    ax1.legend(fontsize=8.5, loc="upper right")
+    ax1.legend(fontsize=8.0, loc="upper right")
 
     entries_r = [
         ("Gemma-3-27B\nBare (n=611)", 100 * g54_r_full["excess_lo"],
@@ -526,10 +542,10 @@ def analyze():
         ("Gemma-3-27B\nCoT (n=611)", 100 * g55_r_full["excess_lo"],
          [100 * g55_r_full["excess_ci95"][0], 100 * g55_r_full["excess_ci95"][1]], "#2563eb"),
     ]
-    if frontier_summary:
-        fr_ = frontier_summary["rb_100"]
-        entries_r.append((frontier_label_r, 100 * fr_["excess_lo"],
-                          [100 * fr_["excess_ci95"][0], 100 * fr_["excess_ci95"][1]], "#dc2626"))
+    for fkey, flab_a, flab_r, fcol, farm in frontier_plot_specs:
+        fr_ = farm["rb_100"]
+        entries_r.append((flab_r, 100 * fr_["excess_lo"],
+                          [100 * fr_["excess_ci95"][0], 100 * fr_["excess_ci95"][1]], fcol))
     xs2 = np.arange(len(entries_r))
     vals2 = [e[1] for e in entries_r]
     elo2 = [max(0.0, e[1] - e[2][0]) for e in entries_r]
@@ -537,7 +553,7 @@ def analyze():
     ax2.bar(xs2, vals2, yerr=[elo2, ehi2], capsize=5, color=[e[3] for e in entries_r], width=0.55, alpha=0.9)
     ax2.axhline(3.0, ls="--", color="#111827", lw=1.0, label="3 pp threshold")
     ax2.set_xticks(xs2)
-    ax2.set_xticklabels([e[0] for e in entries_r], fontsize=9)
+    ax2.set_xticklabels([e[0] for e in entries_r], fontsize=8.5)
     ax2.set_ylabel("Excess Label-Swap Switches (pp)", fontsize=10)
     ax2.set_title("B. RewardBench Verifiable Truth: Bare vs. CoT", fontsize=10.5, fontweight="bold")
     ax2.grid(True, axis="y", alpha=0.35)

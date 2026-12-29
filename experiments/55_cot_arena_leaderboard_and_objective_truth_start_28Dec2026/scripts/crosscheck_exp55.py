@@ -106,6 +106,16 @@ def main():
             rb_100, RES / f"rb_choices_{fkey}.csv",
             summary["frontier_cot"]["rb_100"],
         )
+    if summary.get("frontier_opus_cot"):
+        fkey = summary["frontier_opus_cot"]["model_key"]
+        checks[f"arena_{fkey}_160"] = check_arena_arm(
+            arena_160, RES / f"arena_choices_{fkey}.csv", top_models,
+            summary["frontier_opus_cot"]["arena_160"],
+        )
+        checks[f"rb_{fkey}_100"] = check_rb_arm(
+            rb_100, RES / f"rb_choices_{fkey}.csv",
+            summary["frontier_opus_cot"]["rb_100"],
+        )
     if summary.get("partial_opus_arena"):
         mp = defaultdict(dict)
         with (RES / "arena_choices_claude_opus55_cot.csv").open(newline="", encoding="utf-8") as f:

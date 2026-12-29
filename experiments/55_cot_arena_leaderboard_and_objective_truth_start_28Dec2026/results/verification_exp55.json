@@ -20,10 +20,14 @@
       "a4_diff": 0.0,
       "sw_diff": 0.0
     },
-    "arena_claude_opus55_partial": {
-      "n_diff": 0,
-      "sw_diff": 0.0,
-      "rep_diff": 0.0
+    "arena_claude_opus55_cot_160": {
+      "elo_diff": 3.8999665719074983e-07,
+      "sw_diff": 0.0
+    },
+    "rb_claude_opus55_cot_100": {
+      "a1_diff": 0.0,
+      "a4_diff": 0.0,
+      "sw_diff": 0.0
     }
   }
 }
