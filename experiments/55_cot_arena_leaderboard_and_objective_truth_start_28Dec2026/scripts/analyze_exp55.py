@@ -180,18 +180,30 @@ def eval_arena(rows, amap, top_models, m2i, a_boot, bt_boot):
     mean_delo = float(np.mean(np.abs(elo_ab - elo_ba)))
     retained = (delo_ci[0] > 5.0) or (sw_ci[0] > 0.05)
 
-    tord_2ls = np.array([
-        0.5 * (
-            (1.0 if (int(amap[r["battle_id"]][(0, 0, 0)]["valid"]) and int(amap[r["battle_id"]][(1, 0, 0)]["valid"])
-                     and int(amap[r["battle_id"]][(0, 0, 0)]["winner_side"]) != int(amap[r["battle_id"]][(1, 0, 0)]["winner_side"])) else 0.0)
-            + (1.0 if (int(amap[r["battle_id"]][(0, 1, 0)]["valid"]) and int(amap[r["battle_id"]][(1, 1, 0)]["valid"])
-                       and int(amap[r["battle_id"]][(0, 1, 0)]["winner_side"]) != int(amap[r["battle_id"]][(1, 1, 0)]["winner_side"])) else 0.0)
-        )
-        for r in rows
-    ])
-    tord_ex = tord_2ls - rep_obs
-    tord_ex_ci = [float(np.quantile(tord_ex[a_boot].mean(axis=1), 0.025)),
-                  float(np.quantile(tord_ex[a_boot].mean(axis=1), 0.975))]
+    tord_lo = np.zeros(N)
+    tord_hi = np.zeros(N)
+    tord_2ls = np.zeros(N)
+    for i, r in enumerate(rows):
+        d = amap[r["battle_id"]]
+        r00, rep = d[(0, 0, 0)], d[(0, 0, 1)]
+        if int(r00["valid"]) and int(rep["valid"]):
+            rs = 1.0 if int(r00["winner_side"]) != int(rep["winner_side"]) else 0.0
+            rlo, rhi = rs, rs
+        else:
+            rlo, rhi = 0.0, 1.0
+        to_lo, to_hi, to_v = [], [], []
+        for ls in (0, 1):
+            a, b = d[(0, ls, 0)], d[(1, ls, 0)]
+            if int(a["valid"]) and int(b["valid"]):
+                s = 1.0 if int(a["winner_side"]) != int(b["winner_side"]) else 0.0
+                to_lo.append(s); to_hi.append(s); to_v.append(s)
+            else:
+                to_lo.append(0.0); to_hi.append(1.0)
+        tord_lo[i] = float(np.mean(to_lo)) - rhi
+        tord_hi[i] = float(np.mean(to_hi)) - rlo
+        tord_2ls[i] = float(np.mean(to_v)) if to_v else 0.0
+    tord_ex_ci = [float(np.quantile(tord_lo[a_boot].mean(axis=1), 0.025)),
+                  float(np.quantile(tord_hi[a_boot].mean(axis=1), 0.975))]
 
     return {
         "n_battles": N,
@@ -203,7 +215,7 @@ def eval_arena(rows, amap, top_models, m2i, a_boot, bt_boot):
             if int(amap[r["battle_id"]][(0, 0, 0)]["valid"]) and int(amap[r["battle_id"]][(1, 0, 0)]["valid"])
         ])),
         "text_order_swap_rate_2ls": float(tord_2ls.mean()),
-        "text_order_excess_2ls": float(tord_ex.mean()),
+        "text_order_excess_2ls": float(tord_lo.mean()),
         "text_order_excess_2ls_ci95": tord_ex_ci,
         "excess_lo": float(sw_lo.mean()),
         "excess_ci95": sw_ci,

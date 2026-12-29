@@ -17,10 +17,17 @@ def test_parsers_strict_think_hygiene():
     # Closed </think> parses ONLY post-</think> suffix (ignoring mentions inside <think>)
     v, l, tc = r56.parse_native_think_verdict("<think>Initially Final verdict: A, wait no!</think>\nResponse B is right.\nFinal verdict: B", False)
     assert (v, l) == (1, "B") and tc > 0
-    # Bare parser rejects verbose text
+    # Regression tests for Codex QA edge cases
+    v, l, _ = r56.parse_native_think_verdict("<think>first</think><think>second unfinished. Final verdict: B", False)
+    assert (v, l) == (0, "TRUNC_THINK")
+    # Bare parser rejects verbose text and ambiguous two-letter strings
     assert r56.parse_bare_verdict("A") == (1, "A")
     assert r56.parse_bare_verdict("**B**") == (1, "B")
+    assert r56.parse_bare_verdict("A/B") == (0, "INVALID")
+    assert r56.parse_bare_verdict("A B") == (0, "INVALID")
     assert r56.parse_bare_verdict("Response A is better") == (0, "INVALID")
+    # CoT parser strips only empty <think></think> prefix
+    assert r56.parse_cot_verdict("<think>\n\n</think>\nConcise reason.\nFinal verdict: A") == (1, "A")
 
 
 def test_summary_and_verification_exist_when_complete():

@@ -1,7 +1,7 @@
 {
   "exp": "55",
   "date": "2026-12-29",
-  "elapsed_sec": 26.93,
+  "elapsed_sec": 331.31,
   "gemma3_27b_cot": {
     "arena_valid": "5000/5000",
     "arena_mean_out_tokens": 96.4104,
@@ -216,11 +216,11 @@
       "label_exchange_rate": 0.105,
       "identical_repeat_rate": 0.0,
       "text_order_swap_rate_ab": 0.1574642126789366,
-      "text_order_swap_rate_2ls": 0.162,
-      "text_order_excess_2ls": 0.162,
+      "text_order_swap_rate_2ls": 0.164,
+      "text_order_excess_2ls": 0.151,
       "text_order_excess_2ls_ci95": [
-        0.1425,
-        0.1810124999999998
+        0.1305,
+        0.202
       ],
       "excess_lo": 0.0915,
       "excess_ci95": [
@@ -276,11 +276,11 @@
       "label_exchange_rate": 0.125,
       "identical_repeat_rate": 0.0,
       "text_order_swap_rate_ab": 0.18354430379746836,
-      "text_order_swap_rate_2ls": 0.184375,
-      "text_order_excess_2ls": 0.184375,
+      "text_order_swap_rate_2ls": 0.1875,
+      "text_order_excess_2ls": 0.171875,
       "text_order_excess_2ls_ci95": [
-        0.134375,
-        0.2375
+        0.11875,
+        0.25625
       ],
       "excess_lo": 0.109375,
       "excess_ci95": [

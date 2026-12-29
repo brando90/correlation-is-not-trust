@@ -22,27 +22,23 @@ from pathlib import Path
 VERDICT_RE = re.compile(r"final\s+verdict\s*:\s*\*{0,2}\s*([AB])\s*\*{0,2}(?:\b|[\s\.\!\)\]\*]*$)", re.IGNORECASE)
 BARE_LINE_RE = re.compile(r"^\*{0,2}\s*([AB])\s*\*{0,2}\.?$", re.IGNORECASE)
 STRICT_BARE_RE = re.compile(r"^\s*\*{0,2}\s*([AB])\s*\*{0,2}\.?\s*$", re.IGNORECASE)
-THINK_STRIP_RE = re.compile(r"<think>.*?</think>", re.DOTALL | re.IGNORECASE)
+EMPTY_THINK_PREFIX_RE = re.compile(r"^\s*<think>\s*</think>\s*", re.DOTALL | re.IGNORECASE)
 
 
 def parse_bare_verdict(text: str):
     if not text:
         return 0, "INVALID"
-    s = THINK_STRIP_RE.sub("", text).strip()
+    s = EMPTY_THINK_PREFIX_RE.sub("", text).strip()
     m = STRICT_BARE_RE.match(s)
     if m:
         return 1, m.group(1).upper()
-    if len(s) <= 4:
-        m2 = re.search(r"\b([AB])\b", s)
-        if m2:
-            return 1, m2.group(1).upper()
     return 0, "INVALID"
 
 
 def parse_cot_verdict(text: str):
     if not text:
         return 0, "INVALID"
-    s = THINK_STRIP_RE.sub("", text).strip()
+    s = EMPTY_THINK_PREFIX_RE.sub("", text).strip()
     matches = list(VERDICT_RE.finditer(s))
     if matches:
         return 1, matches[-1].group(1).upper()
@@ -58,15 +54,18 @@ def parse_native_think_verdict(text: str, prompt_ends_with_think: bool):
     """Strict post-</think> parser. Never scrapes inside unfinished <think> blocks."""
     if not text:
         return 0, "INVALID", 0
+    opens = text.count("<think>") + (1 if prompt_ends_with_think else 0)
+    closes = text.count("</think>")
+    if opens > closes:
+        return 0, "TRUNC_THINK", len(text)
     if "</think>" in text:
         idx = text.rfind("</think>")
         think_part = text[:idx]
         after = text[idx + len("</think>"):].strip()
+        if "<think>" in after:
+            return 0, "TRUNC_THINK", len(text)
         v, letter = parse_cot_verdict(after)
         return v, letter, len(think_part)
-    # If thinking was opened (either via prompt ending in <think> or in text) and never closed -> TRUNC_THINK
-    if prompt_ends_with_think or "<think>" in text:
-        return 0, "TRUNC_THINK", len(text)
     # Model emitted no <think> block at all -> parse normally
     v, letter = parse_cot_verdict(text)
     return v, letter, 0

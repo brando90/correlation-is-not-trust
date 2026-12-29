@@ -1,7 +1,7 @@
 # Experiment 56: Controlled Same-Weights Reasoning-Mode Causal Ablation (`Bare` vs. `No-Think CoT` vs. `Native <think>`) & Matched Frontier Bare-Letter Baseline
 
 Date: 2026-12-29
-Status: Pre-registered (`PREREG.md`), running Part 56A (`Qwen3-14B` + `Qwen3.6-27B`, `18,000` stateless `vLLM T=0 bf16` calls on SNAP `skampere3`) and Part 56B (`gpt-6-astra` bare-letter, `800` calls on `N=160` Arena).
+Status: COMPLETE (`18,800/18,800` calls: `18,000` Part 56A `Qwen3-14B` + `Qwen3.6-27B` stateless `vLLM T=0 bf16` calls on SNAP `skampere3` + `800` Part 56B `gpt-6-astra` bare-letter Arena calls; `PREREG.md` committed at `4b6d2e5` prior to runs; `crosscheck_exp56.py` `max_diff = 1.96e-5`; `pytest` PASS).
 
 ## How this tests the project goal
 Closes Exp 55's causal confound between model scale/family and test-time reasoning by toggling `bare_nothink` (`enable_thinking=False, max_tokens=16`), `cot_nothink` (`enable_thinking=False, max_tokens=512`), and `native_think` (`enable_thinking=True, max_tokens=2048`) on the exact same weights and stateless `vLLM` `T=0` harness, plus a matched `gpt-6-astra` bare-letter vs. CoT Arena ablation.

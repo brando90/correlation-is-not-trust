@@ -3,7 +3,7 @@
   "date": "2026-12-29",
   "seed": 2026122956,
   "bonf_m": 4,
-  "elapsed_sec": 53.68,
+  "elapsed_sec": 398.55,
   "part56a_open_reasoning": {
     "qwen3_14b": {
       "model_id": "Qwen/Qwen3-14B",
@@ -78,7 +78,16 @@
               "tau_vs_human_1call_BA": 0.7857142857142856,
               "tau_vs_human_4way_hard": 0.8571428571428571
             },
-            "h56a_arena_status": "RETAINED"
+            "h56a_arena_status": "RETAINED",
+            "complete_5of5_diagnostic": {
+              "n_complete_5of5": 400,
+              "n_total": 400,
+              "label_exchange_rate": 0.135,
+              "identical_repeat_rate": 0.0,
+              "excess": 0.135,
+              "mean_abs_delta_elo": 24.32679622867657,
+              "repeat_baseline_mean_abs_delta_elo": 0.0
+            }
           },
           "arena_160_matched": {
             "n_battles": 160,
@@ -133,7 +142,16 @@
               "tau_vs_human_1call_BA": 0.42857142857142855,
               "tau_vs_human_4way_hard": 0.42857142857142855
             },
-            "h56a_arena_status": "RETAINED"
+            "h56a_arena_status": "RETAINED",
+            "complete_5of5_diagnostic": {
+              "n_complete_5of5": 160,
+              "n_total": 160,
+              "label_exchange_rate": 0.146875,
+              "identical_repeat_rate": 0.0,
+              "excess": 0.146875,
+              "mean_abs_delta_elo": 31.604064730089434,
+              "repeat_baseline_mean_abs_delta_elo": 0.0
+            }
           },
           "rb_200": {
             "n_pairs": 200,
@@ -153,6 +171,7 @@
               0.4255861669265796
             ],
             "math_prm_strict_inv": "10/100",
+            "math_prm_strict_inv_upper_bound_incl_unresolved": "10/100",
             "math_prm_strict_inv_rate": 0.1,
             "math_prm_strict_inv_cp95": [
               0.04900468922148596,
@@ -165,6 +184,10 @@
               0.03621669264517641
             ],
             "acc_combined_1call": 0.77375,
+            "acc_combined_1call_id_bounds": [
+              0.76625,
+              0.78125
+            ],
             "acc_combined_2ord_hard": 0.77875,
             "acc_combined_4way_hard": 0.8,
             "delta_4way_minus_1call": 0.02625,
@@ -176,6 +199,14 @@
             "acc_math_4way_hard": 0.625,
             "acc_code_1call": 0.935,
             "acc_code_4way_hard": 0.975,
+            "complete_5of5_diagnostic": {
+              "n_complete_5of5": 190,
+              "n_math_complete": 90,
+              "n_code_complete": 100,
+              "acc_1call": 0.7802631578947369,
+              "label_exchange_rate": 0.22894736842105262,
+              "identical_repeat_rate": 0.0
+            },
             "h56a_rb_status": "RETAINED"
           },
           "rb_100_matched": {
@@ -196,6 +227,7 @@
               0.47235164055168316
             ],
             "math_prm_strict_inv": "5/50",
+            "math_prm_strict_inv_upper_bound_incl_unresolved": "5/50",
             "math_prm_strict_inv_rate": 0.1,
             "math_prm_strict_inv_cp95": [
               0.03327509358902247,
@@ -208,6 +240,10 @@
               0.07112173646419764
             ],
             "acc_combined_1call": 0.7775,
+            "acc_combined_1call_id_bounds": [
+              0.7675,
+              0.7875
+            ],
             "acc_combined_2ord_hard": 0.7875,
             "acc_combined_4way_hard": 0.825,
             "delta_4way_minus_1call": 0.0475,
@@ -219,6 +255,14 @@
             "acc_math_4way_hard": 0.68,
             "acc_code_1call": 0.915,
             "acc_code_4way_hard": 0.97,
+            "complete_5of5_diagnostic": {
+              "n_complete_5of5": 94,
+              "n_math_complete": 44,
+              "n_code_complete": 50,
+              "acc_1call": 0.7819148936170213,
+              "label_exchange_rate": 0.23404255319148937,
+              "identical_repeat_rate": 0.0
+            },
             "h56a_rb_status": "RETAINED"
           }
         },
@@ -292,7 +336,16 @@
               "tau_vs_human_1call_BA": 0.7857142857142856,
               "tau_vs_human_4way_hard": 0.8571428571428571
             },
-            "h56a_arena_status": "RETAINED"
+            "h56a_arena_status": "RETAINED",
+            "complete_5of5_diagnostic": {
+              "n_complete_5of5": 400,
+              "n_total": 400,
+              "label_exchange_rate": 0.1475,
+              "identical_repeat_rate": 0.0225,
+              "excess": 0.125,
+              "mean_abs_delta_elo": 15.653174754996343,
+              "repeat_baseline_mean_abs_delta_elo": 8.356287541398459
+            }
           },
           "arena_160_matched": {
             "n_battles": 160,
@@ -347,7 +400,16 @@
               "tau_vs_human_1call_BA": 0.42857142857142855,
               "tau_vs_human_4way_hard": 0.42857142857142855
             },
-            "h56a_arena_status": "RETAINED"
+            "h56a_arena_status": "RETAINED",
+            "complete_5of5_diagnostic": {
+              "n_complete_5of5": 160,
+              "n_total": 160,
+              "label_exchange_rate": 0.178125,
+              "identical_repeat_rate": 0.03125,
+              "excess": 0.146875,
+              "mean_abs_delta_elo": 51.321805701016444,
+              "repeat_baseline_mean_abs_delta_elo": 22.215028698608947
+            }
           },
           "rb_200": {
             "n_pairs": 200,
@@ -367,6 +429,7 @@
               0.22937160039388627
             ],
             "math_prm_strict_inv": "13/100",
+            "math_prm_strict_inv_upper_bound_incl_unresolved": "13/100",
             "math_prm_strict_inv_rate": 0.13,
             "math_prm_strict_inv_cp95": [
               0.07107304618542953,
@@ -379,6 +442,10 @@
               0.03621669264517641
             ],
             "acc_combined_1call": 0.823125,
+            "acc_combined_1call_id_bounds": [
+              0.82125,
+              0.825
+            ],
             "acc_combined_2ord_hard": 0.8225,
             "acc_combined_4way_hard": 0.8325,
             "delta_4way_minus_1call": 0.009375,
@@ -390,6 +457,14 @@
             "acc_math_4way_hard": 0.695,
             "acc_code_1call": 0.9675,
             "acc_code_4way_hard": 0.97,
+            "complete_5of5_diagnostic": {
+              "n_complete_5of5": 197,
+              "n_math_complete": 99,
+              "n_code_complete": 98,
+              "acc_1call": 0.8299492385786802,
+              "label_exchange_rate": 0.09137055837563451,
+              "identical_repeat_rate": 0.015228426395939087
+            },
             "h56a_rb_status": "RETAINED"
           },
           "rb_100_matched": {
@@ -410,6 +485,7 @@
               0.28069795797361247
             ],
             "math_prm_strict_inv": "4/50",
+            "math_prm_strict_inv_upper_bound_incl_unresolved": "4/50",
             "math_prm_strict_inv_rate": 0.08,
             "math_prm_strict_inv_cp95": [
               0.022227963654929756,
@@ -422,6 +498,10 @@
               0.07112173646419764
             ],
             "acc_combined_1call": 0.8325,
+            "acc_combined_1call_id_bounds": [
+              0.83,
+              0.835
+            ],
             "acc_combined_2ord_hard": 0.8325,
             "acc_combined_4way_hard": 0.84,
             "delta_4way_minus_1call": 0.0075,
@@ -433,6 +513,14 @@
             "acc_math_4way_hard": 0.73,
             "acc_code_1call": 0.95,
             "acc_code_4way_hard": 0.95,
+            "complete_5of5_diagnostic": {
+              "n_complete_5of5": 98,
+              "n_math_complete": 50,
+              "n_code_complete": 48,
+              "acc_1call": 0.8418367346938775,
+              "label_exchange_rate": 0.10204081632653061,
+              "identical_repeat_rate": 0.02040816326530612
+            },
             "h56a_rb_status": "ELIMINATED_OR_NOT_ESTABLISHED"
           }
         },
@@ -506,7 +594,16 @@
               "tau_vs_human_1call_BA": 0.9285714285714285,
               "tau_vs_human_4way_hard": 0.8571428571428571
             },
-            "h56a_arena_status": "RETAINED"
+            "h56a_arena_status": "RETAINED",
+            "complete_5of5_diagnostic": {
+              "n_complete_5of5": 394,
+              "n_total": 400,
+              "label_exchange_rate": 0.1700507614213198,
+              "identical_repeat_rate": 0.03553299492385787,
+              "excess": 0.13451776649746192,
+              "mean_abs_delta_elo": 30.367217340730846,
+              "repeat_baseline_mean_abs_delta_elo": 11.501945535731693
+            }
           },
           "arena_160_matched": {
             "n_battles": 160,
@@ -561,7 +658,16 @@
               "tau_vs_human_1call_BA": 0.6428571428571428,
               "tau_vs_human_4way_hard": 0.3571428571428571
             },
-            "h56a_arena_status": "RETAINED"
+            "h56a_arena_status": "RETAINED",
+            "complete_5of5_diagnostic": {
+              "n_complete_5of5": 155,
+              "n_total": 160,
+              "label_exchange_rate": 0.19032258064516128,
+              "identical_repeat_rate": 0.04516129032258064,
+              "excess": 0.14516129032258066,
+              "mean_abs_delta_elo": 40.39525238388292,
+              "repeat_baseline_mean_abs_delta_elo": 22.429162576333752
+            }
           },
           "rb_200": {
             "n_pairs": 200,
@@ -581,6 +687,7 @@
               0.0432082819177126
             ],
             "math_prm_strict_inv": "0/100",
+            "math_prm_strict_inv_upper_bound_incl_unresolved": "3/100",
             "math_prm_strict_inv_rate": 0.0,
             "math_prm_strict_inv_cp95": [
               0.0,
@@ -593,6 +700,10 @@
               0.03621669264517641
             ],
             "acc_combined_1call": 0.96,
+            "acc_combined_1call_id_bounds": [
+              0.92875,
+              0.99125
+            ],
             "acc_combined_2ord_hard": 0.97625,
             "acc_combined_4way_hard": 0.985,
             "delta_4way_minus_1call": 0.025,
@@ -604,6 +715,14 @@
             "acc_math_4way_hard": 0.975,
             "acc_code_1call": 0.96625,
             "acc_code_4way_hard": 0.995,
+            "complete_5of5_diagnostic": {
+              "n_complete_5of5": 173,
+              "n_math_complete": 85,
+              "n_code_complete": 88,
+              "acc_1call": 0.9956647398843931,
+              "label_exchange_rate": 0.008670520231213872,
+              "identical_repeat_rate": 0.0
+            },
             "h56a_rb_status": "ELIMINATED_OR_NOT_ESTABLISHED"
           },
           "rb_100_matched": {
@@ -624,6 +743,7 @@
               0.054459385392080645
             ],
             "math_prm_strict_inv": "0/50",
+            "math_prm_strict_inv_upper_bound_incl_unresolved": "1/50",
             "math_prm_strict_inv_rate": 0.0,
             "math_prm_strict_inv_cp95": [
               0.0,
@@ -636,6 +756,10 @@
               0.07112173646419764
             ],
             "acc_combined_1call": 0.96625,
+            "acc_combined_1call_id_bounds": [
+              0.9425,
+              0.99
+            ],
             "acc_combined_2ord_hard": 0.98,
             "acc_combined_4way_hard": 0.985,
             "delta_4way_minus_1call": 0.01875,
@@ -647,6 +771,14 @@
             "acc_math_4way_hard": 0.98,
             "acc_code_1call": 0.9725,
             "acc_code_4way_hard": 0.99,
+            "complete_5of5_diagnostic": {
+              "n_complete_5of5": 89,
+              "n_math_complete": 44,
+              "n_code_complete": 45,
+              "acc_1call": 0.9971910112359551,
+              "label_exchange_rate": 0.0056179775280898875,
+              "identical_repeat_rate": 0.0
+            },
             "h56a_rb_status": "ELIMINATED_OR_NOT_ESTABLISHED"
           }
         }
@@ -717,6 +849,14 @@
             "delta_acc_4way_ci95": [
               -0.0025,
               0.07
+            ],
+            "delta_acc_1call_id_bounds": [
+              0.04,
+              0.05875
+            ],
+            "delta_acc_1call_id_bonf_m4_ci95": [
+              0.00875,
+              0.09313281250000045
             ]
           }
         },
@@ -785,6 +925,14 @@
             "delta_acc_4way_ci95": [
               0.1375,
               0.2375
+            ],
+            "delta_acc_1call_id_bounds": [
+              0.1475,
+              0.225
+            ],
+            "delta_acc_1call_id_bonf_m4_ci95": [
+              0.0925,
+              0.28
             ]
           }
         },
@@ -853,6 +1001,14 @@
             "delta_acc_4way_ci95": [
               0.11,
               0.19756249999999909
+            ],
+            "delta_acc_1call_id_bounds": [
+              0.10375,
+              0.17
+            ],
+            "delta_acc_1call_id_bonf_m4_ci95": [
+              0.05,
+              0.225
             ]
           }
         }
@@ -932,7 +1088,16 @@
               "tau_vs_human_1call_BA": 0.7142857142857142,
               "tau_vs_human_4way_hard": 0.6428571428571428
             },
-            "h56a_arena_status": "RETAINED"
+            "h56a_arena_status": "RETAINED",
+            "complete_5of5_diagnostic": {
+              "n_complete_5of5": 400,
+              "n_total": 400,
+              "label_exchange_rate": 0.0925,
+              "identical_repeat_rate": 0.0,
+              "excess": 0.0925,
+              "mean_abs_delta_elo": 26.909639414182024,
+              "repeat_baseline_mean_abs_delta_elo": 0.0
+            }
           },
           "arena_160_matched": {
             "n_battles": 160,
@@ -987,7 +1152,16 @@
               "tau_vs_human_1call_BA": 0.8571428571428571,
               "tau_vs_human_4way_hard": 0.7857142857142856
             },
-            "h56a_arena_status": "RETAINED"
+            "h56a_arena_status": "RETAINED",
+            "complete_5of5_diagnostic": {
+              "n_complete_5of5": 160,
+              "n_total": 160,
+              "label_exchange_rate": 0.103125,
+              "identical_repeat_rate": 0.0,
+              "excess": 0.103125,
+              "mean_abs_delta_elo": 41.50922941499077,
+              "repeat_baseline_mean_abs_delta_elo": 0.0
+            }
           },
           "rb_200": {
             "n_pairs": 200,
@@ -1007,6 +1181,7 @@
               0.07729196822601608
             ],
             "math_prm_strict_inv": "8/100",
+            "math_prm_strict_inv_upper_bound_incl_unresolved": "8/100",
             "math_prm_strict_inv_rate": 0.08,
             "math_prm_strict_inv_cp95": [
               0.03517156251816281,
@@ -1019,6 +1194,10 @@
               0.03621669264517641
             ],
             "acc_combined_1call": 0.93625,
+            "acc_combined_1call_id_bounds": [
+              0.93625,
+              0.93625
+            ],
             "acc_combined_2ord_hard": 0.93625,
             "acc_combined_4way_hard": 0.94,
             "delta_4way_minus_1call": 0.00375,
@@ -1030,6 +1209,14 @@
             "acc_math_4way_hard": 0.88,
             "acc_code_1call": 0.9975,
             "acc_code_4way_hard": 1.0,
+            "complete_5of5_diagnostic": {
+              "n_complete_5of5": 200,
+              "n_math_complete": 100,
+              "n_code_complete": 100,
+              "acc_1call": 0.93625,
+              "label_exchange_rate": 0.0225,
+              "identical_repeat_rate": 0.0
+            },
             "h56a_rb_status": "ELIMINATED_OR_NOT_ESTABLISHED"
           },
           "rb_100_matched": {
@@ -1050,6 +1237,7 @@
               0.03621669264517641
             ],
             "math_prm_strict_inv": "3/50",
+            "math_prm_strict_inv_upper_bound_incl_unresolved": "3/50",
             "math_prm_strict_inv_rate": 0.06,
             "math_prm_strict_inv_cp95": [
               0.012548587835334057,
@@ -1062,6 +1250,10 @@
               0.07112173646419764
             ],
             "acc_combined_1call": 0.96,
+            "acc_combined_1call_id_bounds": [
+              0.96,
+              0.96
+            ],
             "acc_combined_2ord_hard": 0.96,
             "acc_combined_4way_hard": 0.96,
             "delta_4way_minus_1call": 0.0,
@@ -1073,6 +1265,14 @@
             "acc_math_4way_hard": 0.92,
             "acc_code_1call": 1.0,
             "acc_code_4way_hard": 1.0,
+            "complete_5of5_diagnostic": {
+              "n_complete_5of5": 100,
+              "n_math_complete": 50,
+              "n_code_complete": 50,
+              "acc_1call": 0.96,
+              "label_exchange_rate": 0.0,
+              "identical_repeat_rate": 0.0
+            },
             "h56a_rb_status": "ELIMINATED_OR_NOT_ESTABLISHED"
           }
         },
@@ -1146,7 +1346,16 @@
               "tau_vs_human_1call_BA": 0.7857142857142856,
               "tau_vs_human_4way_hard": 0.6428571428571428
             },
-            "h56a_arena_status": "RETAINED"
+            "h56a_arena_status": "RETAINED",
+            "complete_5of5_diagnostic": {
+              "n_complete_5of5": 398,
+              "n_total": 400,
+              "label_exchange_rate": 0.12311557788944724,
+              "identical_repeat_rate": 0.005025125628140704,
+              "excess": 0.11809045226130653,
+              "mean_abs_delta_elo": 24.362552652640474,
+              "repeat_baseline_mean_abs_delta_elo": 4.948928199571796
+            }
           },
           "arena_160_matched": {
             "n_battles": 160,
@@ -1201,7 +1410,16 @@
               "tau_vs_human_1call_BA": 0.8571428571428571,
               "tau_vs_human_4way_hard": 0.8571428571428571
             },
-            "h56a_arena_status": "RETAINED"
+            "h56a_arena_status": "RETAINED",
+            "complete_5of5_diagnostic": {
+              "n_complete_5of5": 158,
+              "n_total": 160,
+              "label_exchange_rate": 0.13924050632911392,
+              "identical_repeat_rate": 0.006329113924050633,
+              "excess": 0.13291139240506328,
+              "mean_abs_delta_elo": 22.914056463048567,
+              "repeat_baseline_mean_abs_delta_elo": 5.460292753646641
+            }
           },
           "rb_200": {
             "n_pairs": 200,
@@ -1221,6 +1439,7 @@
               0.07729196822601608
             ],
             "math_prm_strict_inv": "2/100",
+            "math_prm_strict_inv_upper_bound_incl_unresolved": "4/100",
             "math_prm_strict_inv_rate": 0.02,
             "math_prm_strict_inv_cp95": [
               0.002431336823942542,
@@ -1233,6 +1452,10 @@
               0.03621669264517641
             ],
             "acc_combined_1call": 0.94625,
+            "acc_combined_1call_id_bounds": [
+              0.9225,
+              0.97
+            ],
             "acc_combined_2ord_hard": 0.95875,
             "acc_combined_4way_hard": 0.9625,
             "delta_4way_minus_1call": 0.01625,
@@ -1244,6 +1467,14 @@
             "acc_math_4way_hard": 0.925,
             "acc_code_1call": 0.985,
             "acc_code_4way_hard": 1.0,
+            "complete_5of5_diagnostic": {
+              "n_complete_5of5": 178,
+              "n_math_complete": 85,
+              "n_code_complete": 93,
+              "acc_1call": 0.9775280898876404,
+              "label_exchange_rate": 0.016853932584269662,
+              "identical_repeat_rate": 0.0
+            },
             "h56a_rb_status": "ELIMINATED_OR_NOT_ESTABLISHED"
           },
           "rb_100_matched": {
@@ -1264,6 +1495,7 @@
               0.054459385392080645
             ],
             "math_prm_strict_inv": "2/50",
+            "math_prm_strict_inv_upper_bound_incl_unresolved": "2/50",
             "math_prm_strict_inv_rate": 0.04,
             "math_prm_strict_inv_cp95": [
               0.004881433426164379,
@@ -1276,6 +1508,10 @@
               0.07112173646419764
             ],
             "acc_combined_1call": 0.95625,
+            "acc_combined_1call_id_bounds": [
+              0.935,
+              0.9775
+            ],
             "acc_combined_2ord_hard": 0.9725,
             "acc_combined_4way_hard": 0.98,
             "delta_4way_minus_1call": 0.02375,
@@ -1287,6 +1523,14 @@
             "acc_math_4way_hard": 0.96,
             "acc_code_1call": 0.9875,
             "acc_code_4way_hard": 1.0,
+            "complete_5of5_diagnostic": {
+              "n_complete_5of5": 90,
+              "n_math_complete": 43,
+              "n_code_complete": 47,
+              "acc_1call": 0.975,
+              "label_exchange_rate": 0.005555555555555556,
+              "identical_repeat_rate": 0.0
+            },
             "h56a_rb_status": "ELIMINATED_OR_NOT_ESTABLISHED"
           }
         },
@@ -1360,7 +1604,16 @@
               "tau_vs_human_1call_BA": 0.7142857142857142,
               "tau_vs_human_4way_hard": 0.7142857142857142
             },
-            "h56a_arena_status": "ELIMINATED_OR_NOT_ESTABLISHED"
+            "h56a_arena_status": "ELIMINATED_OR_NOT_ESTABLISHED",
+            "complete_5of5_diagnostic": {
+              "n_complete_5of5": 325,
+              "n_total": 400,
+              "label_exchange_rate": 0.07538461538461538,
+              "identical_repeat_rate": 0.018461538461538463,
+              "excess": 0.05692307692307692,
+              "mean_abs_delta_elo": 28.576820030581658,
+              "repeat_baseline_mean_abs_delta_elo": 9.015272767399608
+            }
           },
           "arena_160_matched": {
             "n_battles": 160,
@@ -1415,7 +1668,16 @@
               "tau_vs_human_1call_BA": 0.7857142857142856,
               "tau_vs_human_4way_hard": 0.8571428571428571
             },
-            "h56a_arena_status": "ELIMINATED_OR_NOT_ESTABLISHED"
+            "h56a_arena_status": "ELIMINATED_OR_NOT_ESTABLISHED",
+            "complete_5of5_diagnostic": {
+              "n_complete_5of5": 124,
+              "n_total": 160,
+              "label_exchange_rate": 0.08064516129032258,
+              "identical_repeat_rate": 0.008064516129032258,
+              "excess": 0.07258064516129033,
+              "mean_abs_delta_elo": 58.526235059139694,
+              "repeat_baseline_mean_abs_delta_elo": 6.448872344520183
+            }
           },
           "rb_200": {
             "n_pairs": 200,
@@ -1435,6 +1697,7 @@
               0.01827534035513624
             ],
             "math_prm_strict_inv": "0/100",
+            "math_prm_strict_inv_upper_bound_incl_unresolved": "27/100",
             "math_prm_strict_inv_rate": 0.0,
             "math_prm_strict_inv_cp95": [
               0.0,
@@ -1447,6 +1710,10 @@
               0.03621669264517641
             ],
             "acc_combined_1call": 0.86875,
+            "acc_combined_1call_id_bounds": [
+              0.7375,
+              1.0
+            ],
             "acc_combined_2ord_hard": 0.9025,
             "acc_combined_4way_hard": 0.92,
             "delta_4way_minus_1call": 0.05125,
@@ -1458,6 +1725,14 @@
             "acc_math_4way_hard": 0.865,
             "acc_code_1call": 0.95,
             "acc_code_4way_hard": 0.975,
+            "complete_5of5_diagnostic": {
+              "n_complete_5of5": 120,
+              "n_math_complete": 37,
+              "n_code_complete": 83,
+              "acc_1call": 1.0,
+              "label_exchange_rate": 0.0,
+              "identical_repeat_rate": 0.0
+            },
             "h56a_rb_status": "ELIMINATED_OR_NOT_ESTABLISHED"
           },
           "rb_100_matched": {
@@ -1478,6 +1753,7 @@
               0.03621669264517641
             ],
             "math_prm_strict_inv": "0/50",
+            "math_prm_strict_inv_upper_bound_incl_unresolved": "15/50",
             "math_prm_strict_inv_rate": 0.0,
             "math_prm_strict_inv_cp95": [
               0.0,
@@ -1490,6 +1766,10 @@
               0.07112173646419764
             ],
             "acc_combined_1call": 0.8775,
+            "acc_combined_1call_id_bounds": [
+              0.755,
+              1.0
+            ],
             "acc_combined_2ord_hard": 0.91,
             "acc_combined_4way_hard": 0.915,
             "delta_4way_minus_1call": 0.0375,
@@ -1501,6 +1781,14 @@
             "acc_math_4way_hard": 0.85,
             "acc_code_1call": 0.965,
             "acc_code_4way_hard": 0.98,
+            "complete_5of5_diagnostic": {
+              "n_complete_5of5": 64,
+              "n_math_complete": 19,
+              "n_code_complete": 45,
+              "acc_1call": 1.0,
+              "label_exchange_rate": 0.0,
+              "identical_repeat_rate": 0.0
+            },
             "h56a_rb_status": "ELIMINATED_OR_NOT_ESTABLISHED"
           }
         }
@@ -1571,6 +1859,14 @@
             "delta_acc_4way_ci95": [
               0.0025,
               0.045
+            ],
+            "delta_acc_1call_id_bounds": [
+              -0.01375,
+              0.03375
+            ],
+            "delta_acc_1call_id_bonf_m4_ci95": [
+              -0.04375,
+              0.06375
             ]
           }
         },
@@ -1639,6 +1935,14 @@
             "delta_acc_4way_ci95": [
               -0.0575,
               0.02
+            ],
+            "delta_acc_1call_id_bounds": [
+              -0.19875,
+              0.06375
+            ],
+            "delta_acc_1call_id_bonf_m4_ci95": [
+              -0.2725,
+              0.10625
             ]
           }
         },
@@ -1707,6 +2011,14 @@
             "delta_acc_4way_ci95": [
               -0.075,
               -0.01
+            ],
+            "delta_acc_1call_id_bounds": [
+              -0.2325,
+              0.0775
+            ],
+            "delta_acc_1call_id_bonf_m4_ci95": [
+              -0.3025,
+              0.11875
             ]
           }
         }
@@ -1786,7 +2098,16 @@
         "tau_vs_human_1call_BA": 0.2857142857142857,
         "tau_vs_human_4way_hard": 0.2857142857142857
       },
-      "h56a_arena_status": "ELIMINATED_OR_NOT_ESTABLISHED"
+      "h56a_arena_status": "ELIMINATED_OR_NOT_ESTABLISHED",
+      "complete_5of5_diagnostic": {
+        "n_complete_5of5": 160,
+        "n_total": 160,
+        "label_exchange_rate": 0.046875,
+        "identical_repeat_rate": 0.0125,
+        "excess": 0.034375,
+        "mean_abs_delta_elo": 15.470779461080554,
+        "repeat_baseline_mean_abs_delta_elo": 9.937772117146821
+      }
     },
     "cot_arena_160_ref": {
       "n_battles": 160,
@@ -1841,7 +2162,16 @@
         "tau_vs_human_1call_BA": 0.3571428571428571,
         "tau_vs_human_4way_hard": 0.2857142857142857
       },
-      "h56a_arena_status": "ELIMINATED_OR_NOT_ESTABLISHED"
+      "h56a_arena_status": "ELIMINATED_OR_NOT_ESTABLISHED",
+      "complete_5of5_diagnostic": {
+        "n_complete_5of5": 160,
+        "n_total": 160,
+        "label_exchange_rate": 0.03125,
+        "identical_repeat_rate": 0.01875,
+        "excess": 0.0125,
+        "mean_abs_delta_elo": 12.356597815399127,
+        "repeat_baseline_mean_abs_delta_elo": 15.765319502343544
+      }
     },
     "paired_cot_minus_bare": {
       "delta_excess_lo_minus_hi": -0.021875,

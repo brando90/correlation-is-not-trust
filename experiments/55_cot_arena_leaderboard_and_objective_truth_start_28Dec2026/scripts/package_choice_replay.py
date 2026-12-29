@@ -1,5 +1,7 @@
 """Repackage the anonymous deterministic numerical replay supplement (Exps 44-56) into choice_replay.zip."""
+import csv
 import hashlib
+import io
 import json
 import re
 from pathlib import Path
@@ -134,13 +136,27 @@ def build():
         for path in paths:
             rel = path.relative_to(ROOT).as_posix()
             data = path.read_bytes()
+            if path.suffix == ".csv":
+                text = data.decode("utf-8")
+                reader = csv.DictReader(io.StringIO(text))
+                if reader.fieldnames and "profile" in reader.fieldnames:
+                    keep = [c for c in reader.fieldnames if c != "profile"]
+                    buf = io.StringIO()
+                    writer = csv.DictWriter(buf, fieldnames=keep, lineterminator="\n")
+                    writer.writeheader()
+                    for row in reader:
+                        writer.writerow({k: row[k] for k in keep})
+                    data = buf.getvalue().encode("utf-8")
             files[rel] = data
             if path.name in EXPECTED_JSONS:
                 files["expected/" + rel] = files.pop(rel)
 
     with ZipFile(OUT, "w") as z:
         for name, data in sorted(files.items()):
-            assert not re.search(rb"brando|stanford|skampere|/Users/|/dfs/|@gmail|BEGIN PRIVATE", data, re.I), f"Leak in {name}"
+            assert not re.search(
+                rb"brando|\bmiranda\b|sanmi|koyejo|stanford|claude-su|codex-vals|claude-vals|vals\.ai|vals-ai|vals-codex|vals-claude|valkyrie|veribench|skampere|/Users/|/dfs/|@gmail|BEGIN PRIVATE",
+                data, re.I,
+            ), f"Leak in {name}"
             if name.endswith(".jsonl"):
                 for line in data.splitlines():
                     assert set(json.loads(line)) <= {

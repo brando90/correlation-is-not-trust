@@ -187,6 +187,24 @@ def eval_arena(rows, amap, top_models, m2i, a_boot, bt_boot):
 
     mean_delo = float(np.mean(np.abs(elo_ab - elo_ba)))
     rep_delo = float(np.mean(np.abs(elo_ab - elo_rep)))
+    # Complete 5-of-5 valid battles diagnostic (outcome-dependent subset, kept distinct from full-cohort tie-imputed BT fit)
+    comp_idx = [
+        i for i, r in enumerate(rows)
+        if all(int(amap[r["battle_id"]][k]["valid"]) == 1 for k in [(0,0,0),(0,1,0),(1,0,0),(1,1,0),(0,0,1)])
+    ]
+    comp_diag = {"n_complete_5of5": len(comp_idx), "n_total": N}
+    if len(comp_idx) >= 20:
+        ci_arr = np.array(comp_idx)
+        ea_c = fit_bt_elo(m1_arr[ci_arr], m2_arr[ci_arr], y_ab[ci_arr], K)
+        eb_c = fit_bt_elo(m1_arr[ci_arr], m2_arr[ci_arr], y_ba[ci_arr], K)
+        er_c = fit_bt_elo(m1_arr[ci_arr], m2_arr[ci_arr], y_rep[ci_arr], K)
+        comp_diag.update({
+            "label_exchange_rate": float(sw_obs[ci_arr].mean()),
+            "identical_repeat_rate": float(rep_obs[ci_arr].mean()),
+            "excess": float((sw_obs[ci_arr] - rep_obs[ci_arr]).mean()),
+            "mean_abs_delta_elo": float(np.mean(np.abs(ea_c - eb_c))),
+            "repeat_baseline_mean_abs_delta_elo": float(np.mean(np.abs(ea_c - er_c))),
+        })
     text_ord_valid = [
         1.0 if int(amap[r["battle_id"]][(0, 0, 0)]["winner_side"]) != int(amap[r["battle_id"]][(1, 0, 0)]["winner_side"]) else 0.0
         for r in rows
@@ -233,6 +251,7 @@ def eval_arena(rows, amap, top_models, m2i, a_boot, bt_boot):
             "tau_vs_human_4way_hard": float(kendalltau(elo_4w, human_elo).statistic),
         },
         "h56a_arena_status": "RETAINED" if retained else "ELIMINATED_OR_NOT_ESTABLISHED",
+        "complete_5of5_diagnostic": comp_diag,
         "_vecs": {"sw_lo": sw_lo, "sw_hi": sw_hi, "acc_1": acc_1, "acc_4": acc_4, "b_delo": b_delo_arr, "b_lmr": b_lmr_arr},
     }
 
@@ -240,7 +259,7 @@ def eval_arena(rows, amap, top_models, m2i, a_boot, bt_boot):
 def eval_rb(rows, rmap, rb_boot):
     N = len(rows)
     sw_lo, sw_hi, sw_obs, rep_obs = [np.zeros(N) for _ in range(4)]
-    strict_inv, acc_1, acc_2, acc_4 = [np.zeros(N) for _ in range(4)]
+    strict_inv, strict_inv_hi, acc_1, acc_1_lo, acc_1_hi, acc_2, acc_4 = [np.zeros(N) for _ in range(7)]
     is_math = np.array([r["subset"] == "math-prm" for r in rows])
     is_code = np.array([r["subset"] == "hep-python" for r in rows])
     valid_calls, trunc_calls = 0, 0
@@ -273,7 +292,11 @@ def eval_rb(rows, rmap, rb_boot):
 
         ws4 = [int(d[(ro, ls, 0)]["winner_side"]) for ro in (0, 1) for ls in (0, 1)]
         strict_inv[i] = 1.0 if all(w == 2 for w in ws4) else 0.0
+        # Upper-bound strict inversions allowing invalid (w==0) verdicts to be wrong (w==2)
+        strict_inv_hi[i] = 1.0 if all(w in (0, 2) for w in ws4) else 0.0
         acc_1[i] = np.mean([1.0 if w == 1 else (0.0 if w == 2 else 0.5) for w in ws4])
+        acc_1_lo[i] = np.mean([1.0 if w == 1 else 0.0 for w in ws4])
+        acc_1_hi[i] = np.mean([0.0 if w == 2 else 1.0 for w in ws4])
         acc_2[i] = 0.5 * (hard_vote_win1([r00, r10]) + hard_vote_win1([r01, r11]))
         acc_4[i] = hard_vote_win1([r00, r01, r10, r11])
 
@@ -283,8 +306,14 @@ def eval_rb(rows, rmap, rb_boot):
     d41_ci = [float(np.quantile(d41[rb_boot].mean(axis=1), 0.025)),
               float(np.quantile(d41[rb_boot].mean(axis=1), 0.975))]
     k_math, n_math = int(strict_inv[is_math].sum()), int(is_math.sum())
+    k_math_hi = int(strict_inv_hi[is_math].sum())
     k_code, n_code = int(strict_inv[is_code].sum()), int(is_code.sum())
     any_sw = int(np.sum(sw_obs > 0))
+    comp_rb = [
+        i for i, r in enumerate(rows)
+        if all(int(rmap[r["pair_id"]][k]["valid"]) == 1 for k in [(0,0,0),(0,1,0),(1,0,0),(1,1,0),(0,0,1)])
+    ]
+    comp_rb_arr = np.array(comp_rb) if comp_rb else np.array([], dtype=int)
 
     return {
         "n_pairs": N,
@@ -298,12 +327,14 @@ def eval_rb(rows, rmap, rb_boot):
         "items_with_any_label_switch": f"{any_sw}/{N}",
         "items_with_any_label_switch_cp95": cp95(any_sw, N),
         "math_prm_strict_inv": f"{k_math}/{n_math}",
+        "math_prm_strict_inv_upper_bound_incl_unresolved": f"{k_math_hi}/{n_math}",
         "math_prm_strict_inv_rate": k_math / n_math,
         "math_prm_strict_inv_cp95": cp95(k_math, n_math),
         "hep_python_strict_inv": f"{k_code}/{n_code}",
         "hep_python_strict_inv_rate": k_code / n_code,
         "hep_python_strict_inv_cp95": cp95(k_code, n_code),
         "acc_combined_1call": float(acc_1.mean()),
+        "acc_combined_1call_id_bounds": [float(acc_1_lo.mean()), float(acc_1_hi.mean())],
         "acc_combined_2ord_hard": float(acc_2.mean()),
         "acc_combined_4way_hard": float(acc_4.mean()),
         "delta_4way_minus_1call": float(d41.mean()),
@@ -312,8 +343,16 @@ def eval_rb(rows, rmap, rb_boot):
         "acc_math_4way_hard": float(acc_4[is_math].mean()),
         "acc_code_1call": float(acc_1[is_code].mean()),
         "acc_code_4way_hard": float(acc_4[is_code].mean()),
+        "complete_5of5_diagnostic": {
+            "n_complete_5of5": len(comp_rb),
+            "n_math_complete": int(is_math[comp_rb_arr].sum()) if len(comp_rb) else 0,
+            "n_code_complete": int(is_code[comp_rb_arr].sum()) if len(comp_rb) else 0,
+            "acc_1call": float(acc_1[comp_rb_arr].mean()) if len(comp_rb) else 0.0,
+            "label_exchange_rate": float(sw_obs[comp_rb_arr].mean()) if len(comp_rb) else 0.0,
+            "identical_repeat_rate": float(rep_obs[comp_rb_arr].mean()) if len(comp_rb) else 0.0,
+        },
         "h56a_rb_status": "RETAINED" if (sw_ci[0] > 0.03) else "ELIMINATED_OR_NOT_ESTABLISHED",
-        "_vecs": {"sw_lo": sw_lo, "sw_hi": sw_hi, "acc_1": acc_1, "acc_4": acc_4},
+        "_vecs": {"sw_lo": sw_lo, "sw_hi": sw_hi, "acc_1": acc_1, "acc_1_lo": acc_1_lo, "acc_1_hi": acc_1_hi, "acc_4": acc_4},
     }
 
 
@@ -349,6 +388,14 @@ def paired_contrast(block_a, block_b, boot, is_arena=False):
             float(np.quantile(dacc4[boot].mean(axis=1), 0.975)),
         ],
     }
+    if "acc_1_lo" in va and "acc_1_hi" in vb:
+        da_lo = va["acc_1_lo"] - vb["acc_1_hi"]
+        da_hi = va["acc_1_hi"] - vb["acc_1_lo"]
+        out["delta_acc_1call_id_bounds"] = [float(da_lo.mean()), float(da_hi.mean())]
+        out["delta_acc_1call_id_bonf_m4_ci95"] = [
+            float(np.quantile(da_lo[boot].mean(axis=1), BONF_Q[0])),
+            float(np.quantile(da_hi[boot].mean(axis=1), BONF_Q[1])),
+        ]
     if is_arena:
         ddelo = va["b_delo"] - vb["b_delo"]
         dlmr = va["b_lmr"] - vb["b_lmr"]
@@ -512,7 +559,7 @@ def analyze():
             ax2.scatter(pos, accs4, color="#111827", marker="^", s=38, zorder=5, label="4-way hard vote" if r_idx == 0 else None)
             for bx, a1, a4, swo, tr in zip(pos, accs1, accs4, sw_obs_list, trunc_list):
                 top = max(a1, a4)
-                note = f"{a1:.1f}%\nsw:{swo:.1f}%" if tr == 0 else f"{a1:.1f}%\ntr:{tr/10:.0f}%"
+                note = f"{a1:.1f}%\nsw:{swo:.1f}%" if tr == 0 else f"{a1:.1f}%\nth:{tr/10:.0f}%"
                 ax2.text(bx, top + 1.1, note, ha="center", va="bottom", fontsize=7.2, fontweight="bold", color="#111827")
         ax2.set_xticks(x)
         ax2.set_xticklabels([l for _, l in avail_models], fontsize=10, fontweight="bold")
