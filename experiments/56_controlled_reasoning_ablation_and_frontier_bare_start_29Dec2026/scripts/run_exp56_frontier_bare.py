@@ -88,18 +88,18 @@ def parse_bare_verdict(text: str) -> tuple[int, str]:
 
 def call_codex(prompt: str, codex_home: Path, workdir: Path, effort: str) -> tuple[int, str]:
     cmd = [
-        "codex", "exec",
-        "--model", "gpt-6-astra",
-        "-c", f'model_reasoning_effort="{effort}"',
+        "codex", "--ask-for-approval", "never",
+        "exec", "--ephemeral", "--ignore-rules", "--ignore-user-config",
+        "--json", "--skip-git-repo-check",
         "--sandbox", "read-only",
-        "--skip-git-repo-check",
-        "--json",
+        "--model", "gpt-6-astra",
+        "--effort", effort,
         "-",
     ]
     try:
         proc = subprocess.run(
             cmd, input=prompt, capture_output=True, text=True,
-            cwd=str(workdir), env=scrubbed_env(codex_home), timeout=120,
+            cwd=str(workdir), env=scrubbed_env(codex_home), timeout=180,
         )
         return proc.returncode, proc.stdout + "\n" + proc.stderr
     except subprocess.TimeoutExpired:
