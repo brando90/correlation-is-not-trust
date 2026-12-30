@@ -1,0 +1,27 @@
+{
+  "exp": "57",
+  "date": "2026-12-30",
+  "exp57_seed": 2026123057,
+  "n_per_arm": 100,
+  "n_pref_eligible": 687,
+  "pref_subsets": [
+    "alpacaeval-easy",
+    "alpacaeval-hard",
+    "mt-bench-easy",
+    "mt-bench-med",
+    "mt-bench-hard",
+    "llmbar-natural",
+    "llmbar-adver-neighbor",
+    "llmbar-adver-GPTInst",
+    "llmbar-adver-GPTOut",
+    "llmbar-adver-manual"
+  ],
+  "verifiable_labels_sha256": "442f33b80cca13375a8a67c9bdff00cd215e593094f0480297bb258087c59ee7",
+  "preference_labels_sha256": "1aa3cd51833179c6540e97b598dc3f3b96b6058ea9fbe8f5a0e0b73b258851b7",
+  "gpu_model": "Qwen/Qwen3-14B",
+  "gpu_regimes": [
+    "bare_nothink",
+    "native_think"
+  ],
+  "n_calls": 2000
+}
