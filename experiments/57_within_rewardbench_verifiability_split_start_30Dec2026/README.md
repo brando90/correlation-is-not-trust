@@ -1,7 +1,7 @@
 # Experiment 57: Within-RewardBench Verifiability Split under a Shared Preference Prompt
 
 Date: 2026-12-30
-Status: PREREG frozen; inference not started.
+Status: RUNNING (started 12-30-2026 16:38 CST); `PREREG.md` frozen at `91275de` before any model call.
 
 ## How this tests the project goal
 Tests whether Exp 56's same-weights accuracy-versus-invariance dissociation survives when domain and prompt are held fixed inside RewardBench and only verifiability changes.
