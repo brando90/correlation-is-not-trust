@@ -1,0 +1,23 @@
+%% title: Within-RewardBench verifiability split under a shared preference prompt (12-30-2026)
+%% result-date: 12-30-2026
+%% result-time: 17:22
+%% experiment: 57_within_rewardbench_verifiability_split_start_30Dec2026
+%% headline: On identical Qwen3-14B weights and one shared preference prompt, native think raised verifiable 1-call accuracy +14.75 pp (Bonferroni [+8.25,+21.96]) but preference-arm excess switches had Bonferroni lower bound +1.66 pp, below the pre-registered 3.0 pp bar (H57A not established; H57C and joint H57 not supported).
+
+Pre-registered before any call (\texttt{91275de}, \$0.00 extra spend), Exp.~57 holds RewardBench family, one shared ``which response is better overall'' prompt template, \texttt{Qwen/Qwen3-14B} weights, and stateless \texttt{vLLM 0.17.1} ($T{=}0$, \texttt{bf16}) fixed while splitting $n{=}100$ verifiable math/code pairs ($50$ \texttt{math-prm} + $50$ \texttt{hep-python}) from $n{=}100$ chat/preference pairs ($2{,}000$ calls, $1{,}982/2{,}000$ valid). The benchmark family and prompt template were held fixed; task domain and verifiability still varied together. Exp.~56 RewardBench CSVs were not reused because those calls used domain-specific strictly-correct prompts.
+
+\noindent\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrr}
+\hline
+Arm & Regime & Valid (Th.) & Cons.\ Ex.\ Sw.\ [Bonf.\ $m{=}3$] & 1-call acc [95\% CI] & 4-way & Strict inv. \\
+\hline
+Verifiable & \texttt{bare\_nothink} & 500/500 (0) & $+12.0\ [+6.5,+18.0]$ & $82.0\ [75.75,87.75]$ & 83.5\% & 7/100 \\
+Verifiable & \texttt{native\_think} & 483/500 (17) & $-4.0\ [-10.0,+11.5]$ & $96.75\ [94.0,98.875]$ & 99.0\% & 1/100 \\
+Preference & \texttt{bare\_nothink} & 500/500 (0) & $+16.0\ [+9.5,+23.0]$ & $72.5\ [65.25,79.5]$ & 72.5\% & 12/100 \\
+Preference & \texttt{native\_think} & 499/500 (1) & $+6.5\ [+1.66,+12.5]$ & $86.75\ [81.25,91.75]$ & 89.0\% & 5/100 \\
+\hline
+\end{tabular}}
+
+Native \texttt{<think>} raised verifiable 1-call accuracy $+14.75$ pp (nominal $[+9.375,+20.50]$; Bonferroni $m{=}3$ $[+8.25,+21.96]$; worst-case id bounds $[+13.0,+16.5]$; \texttt{H57B} supported). Preference-arm native-think conservative excess switches were $+6.5$ pp (nominal $[+2.5,+11.5]$, Bonferroni $[+1.66,+12.5]$), so the pre-registered $>3.0$ pp lower-bound rule failed (\texttt{H57A} eliminated or not established). Native think reduced preference excess switches versus bare ($+16.0\to +6.5$ pp; paired Bonferroni $[-18.0,-1.0]$). Preference-minus-verifiable native-think excess was inconclusive (nominal $[-5.50,+17.50]$, Bonferroni $[-6.5,+19.0]$ pp; \texttt{H57C} not supported; joint \texttt{H57} not supported). Exp.~57 did not establish the preregistered joint dissociation at $100$ pairs per arm. Truncation stayed below the $20\%$ falsifier. One-call accuracy averages four nonrepeat layouts per pair, with invalid choices assigned $0.5$; four-way accuracy is descriptive. Exact binomial 95\% strict-inversion intervals: $[2.86,13.89]\%$, $[0.03,5.45]\%$, $[6.36,20.02]\%$, $[1.64,11.28]\%$. Independent point-estimate crosscheck agreed within $0.0$. This does not re-measure Exp.~56 Arena Elo drift.
+
+\href{https://github.com/brando90/correlation-is-not-trust/blob/main/experiments/57_within_rewardbench_verifiability_split_start_30Dec2026/results.md}{Experiment record and numerical checks}

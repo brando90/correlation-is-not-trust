@@ -245,10 +245,14 @@ def main():
         or arms["verifiable"]["native_think"]["trunc_rate"] > 0.20
     )
     if trunc_fail:
-        if h57a == "RETAINED" and arms["preference"]["native_think"]["excess_bonf_m3_ci95"][0] <= 0.03:
+        # PREREG: failing primary claims after worst-case imputation are
+        # ELIMINATED_OR_NOT_ESTABLISHED rather than confirmed from complete-case diagnostics.
+        if h57a != "RETAINED":
             h57a = "ELIMINATED_OR_NOT_ESTABLISHED"
-        if h57b == "SUPPORTED" and contrasts["verifiable_native_minus_bare"]["delta_acc_1call_id_bounds"][0] <= 0:
-            h57b = "NOT_SUPPORTED"
+        if h57b != "SUPPORTED":
+            h57b = "ELIMINATED_OR_NOT_ESTABLISHED"
+        if h57c != "SUPPORTED":
+            h57c = "ELIMINATED_OR_NOT_ESTABLISHED"
     h57_joint = "SUPPORTED" if (h57a == "RETAINED" and h57b == "SUPPORTED" and h57c == "SUPPORTED") else "NOT_SUPPORTED"
 
     summary = {

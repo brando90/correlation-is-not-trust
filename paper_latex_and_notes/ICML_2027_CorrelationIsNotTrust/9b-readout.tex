@@ -324,3 +324,31 @@ Model & Regime & Valid (Th.) & Cons.\ Ex.\ Sw.\ [95\% CI] & $|\Delta\mathrm{Elo}
 \caption{\textbf{Same-weights cross-benchmark dissociation under native \texttt{<think>} reasoning (Exp.~56).} Left: \textsc{Chatbot Arena 140k} ($N{=}400$) mean $|\Delta\mathrm{Elo}|$ persists ($15.7\text{--}29.8$ Elo) across \texttt{bare\_nothink}, \texttt{cot\_nothink}, and \texttt{native\_think} on both \texttt{Qwen3-14B} and \texttt{Qwen3.6-27B}. Right: on objective verifiable \textsc{RewardBench} ($n{=}200$), \texttt{native\_think} lifts \texttt{Qwen3-14B} 1-call accuracy $+18.6$ pp ($77.4\to 96.0\%$, worst-case Bonferroni $[+9.25,+28.00]$ pp; 4-way $98.5\%$) while exposing $22.2\%$ unclosed-\texttt{<think>} truncation (\texttt{th:}, plus $4.4\%$ post-\texttt{</think>} cap truncations, $734/1{,}000$ valid) on verbose \texttt{Qwen3.6-27B} ($0.5$-tie full-cohort $86.9\%$; complete-case $120/200$ $100.0\%$).}
 \label{fig:exp56}
 \end{figure*}
+
+\paragraph{Within-RewardBench verifiability split under a shared preference prompt (Exp.~57).}
+Exp.~56 left a disclosed confound: Arena and \textsc{RewardBench} differ in both verifiability and domain, and Exp.~56 used domain-specific \textsc{RewardBench} prompts. Exp.~57 therefore held \textsc{RewardBench} family, one shared ``which response is better overall'' prompt template, \texttt{Qwen3-14B} weights, \texttt{vLLM} $T{=}0$ \texttt{bf16}, and five crossed layouts fixed, then split $n{=}100$ verifiable math/code pairs ($50$ \texttt{math-prm} + $50$ \texttt{hep-python}) from $n{=}100$ chat/preference pairs ($2{,}000$ calls; $1{,}982/2{,}000$ valid; Bonferroni $m{=}3$; Table~\ref{tab:exp57}, Figure~\ref{fig:exp57}). The benchmark family and prompt template were held fixed; task domain and verifiability still varied together. Native \texttt{<think>} raised verifiable 1-call accuracy $+14.75$ pp ($82.0\to 96.75\%$; nominal $[+9.375,+20.50]$; Bonferroni $[+8.25,+21.96]$; worst-case id bounds $[+13.0,+16.5]$; \texttt{H57B} supported). Exp.~57 did not establish the preregistered joint dissociation at $100$ pairs per arm: preference-arm native-think conservative excess switches were $+6.5$ pp (nominal $[+2.5,+11.5]$, Bonferroni $[+1.66,+12.5]$), so the pre-registered $>3.0$ pp lower-bound rule was not met (\texttt{H57A} eliminated or not established). Native think also reduced preference excess switches versus bare ($+16.0\to +6.5$ pp; paired Bonferroni $[-18.0,-1.0]$). Preference-minus-verifiable native-think excess was inconclusive (nominal $[-5.50,+17.50]$, Bonferroni $[-6.5,+19.0]$ pp; \texttt{H57C} not supported; joint \texttt{H57} not supported). Truncation stayed below the $20\%$ falsifier ($17/500$ verifiable native, $1/500$ preference native). This does not re-measure Exp.~56 Arena Elo drift; it does prevent treating Exp.~56 as a clean verifiability-only mechanism once the RewardBench family and prompt template are held fixed.
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Arm & Regime & Valid (Th.) & Cons.\ Ex.\ Sw.\ [Bonf.\ $m{=}3$] & 1-call acc [95\% CI] & 4-way & Strict inv. \\
+\midrule
+Verifiable & \texttt{bare\_nothink} & 500/500 (0) & $+12.0\ [+6.5,+18.0]$ & $82.0\ [75.75,87.75]$ & 83.5\% & 7/100 \\
+Verifiable & \texttt{native\_think} & 483/500 (17) & $-4.0\ [-10.0,+11.5]$ & $96.75\ [94.0,98.875]$ & 99.0\% & 1/100 \\
+Preference & \texttt{bare\_nothink} & 500/500 (0) & $+16.0\ [+9.5,+23.0]$ & $72.5\ [65.25,79.5]$ & 72.5\% & 12/100 \\
+Preference & \texttt{native\_think} & 499/500 (1) & $+6.5\ [+1.66,+12.5]$ & $86.75\ [81.25,91.75]$ & 89.0\% & 5/100 \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Within-RewardBench verifiability split under one shared preference prompt (Exp.~57).} Same \texttt{Qwen3-14B} weights and \texttt{vLLM} $T{=}0$ \texttt{bf16} harness. Excess switches are conservative lower-endpoint rates above identical repeats. One-call accuracy averages four nonrepeat layouts per pair, with invalid choices assigned $0.5$. Four-way accuracy is descriptive. Exact binomial 95\% strict-inversion intervals, in row order: $[2.86,13.89]\%$, $[0.03,5.45]\%$, $[6.36,20.02]\%$, $[1.64,11.28]\%$. Preference gold is \textsc{RewardBench} \texttt{chosen}, a preference label rather than a correctness certificate.}
+\label{tab:exp57}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.94\textwidth]{fig_exp57_verifiability_split.pdf}
+\caption{\textbf{Shared-prompt within-RewardBench split (Exp.~57).} Left: conservative excess label switches. Right: 1-call accuracy against \textsc{RewardBench} \texttt{chosen}. Native \texttt{<think>} raises accuracy on both arms and lowers preference-arm excess switches; the pre-registered joint dissociation claim is not supported.}
+\label{fig:exp57}
+\end{figure*}

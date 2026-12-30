@@ -99,11 +99,10 @@
 - exp07_h2_new: supported (new VeriBench rating-weighted `P(r == 5) = 0.729 [0.605, 0.850]`)
 
 ## cursor (record from 2026-11-27)
-- updated: 2026-11-27
+- updated: 2026-12-30T17:40:00-06:00
 - branch: main
-- exp08_h1_cal: untestable (task-held-out `CAL` `RPS` minus train-only constant: A `+0.0007 [-0.0046, +0.0060]`, A2 `+0.0020 [+0.0008, +0.0035]`, B `-0.0066 [-0.0229, +0.0136]`; exact `V_bug` unchanged for A and B; B `RN_d` `> 0.05` `0.375` to `0.000`, exact-change share stays `0.583`)
-- exp09_h_gap: mixed (`3/6` families disagree, fail gap `0.167`, both picks fail `V_weak` or `V_rep` in `6/6`)
-- exp09_h_gap_fitted: falsified (failure gap `0`)
-- exp09_h_pred: supported (rho-targeted ridge OOF Spearman `0.424 [0.195, 0.607]`, `p = 0.0018`; unfitted `ATI_equal` remains the experiment 07 value `0.788`)
-- doing: results committed on main
-- next: optional third-lab prospective completion (`grok-4.7` / `gemini`)
+- exp57: COMPLETE (`PREREG` `91275de` before any call; `2,000/2,000` calls, `1,982` valid; `H57B` SUPPORTED `+14.75` pp Bonferroni `[+8.25,+21.96]`; `H57A` ELIMINATED_OR_NOT_ESTABLISHED Bonferroni lower `+1.66` pp; `H57C` and joint `H57` NOT_SUPPORTED; `$0.00`; mercury2 GPUs freed)
+- paper: ICML 2027 dual PDFs `34p`, Impact on page 8; `choice_replay.zip` Exps 44–57 cold replay PASS; mega `63p` / `58` results
+- verdict: ICML 2027 `6.0–6.8/10`, Award NO; `#1` blocker = larger-`n` or Arena shared-prompt follow-up on remaining preference native excess `+6.5` pp
+- doing: Wave 3 Exp 57 scored results and Light QA wording fixes
+- next: human editorial pass and OpenReview upload; Google Doc `1mJ1CGWzhM8NUXrMib4TMtsSoX4aaaw8-EJ6TgoQuM3w` pending connector auth

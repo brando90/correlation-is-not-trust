@@ -1,10 +1,10 @@
 # Experiment 57: Within-RewardBench Verifiability Split under a Shared Preference Prompt
 
 Date: 2026-12-30
-Status: RUNNING (started 12-30-2026 16:38 CST); `PREREG.md` frozen at `91275de` before any model call.
+Status: COMPLETE (`2,000/2,000` calls; joint `H57` NOT_SUPPORTED). `PREREG.md` frozen at `91275de` before any model call.
 
 ## How this tests the project goal
-Tests whether Exp 56's same-weights accuracy-versus-invariance dissociation survives when domain and prompt are held fixed inside RewardBench and only verifiability changes.
+Tests whether Exp 56's same-weights accuracy-versus-invariance dissociation survives when the RewardBench family and prompt template are held fixed. Task domain and verifiability still varied together.
 
 ## Layout
 - `PREREG.md`: Frozen hypotheses, shared prompts, cohorts, decoding, parser, and Bonferroni `m=3` rules committed before any Exp 57 model call.
