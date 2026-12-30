@@ -1,8 +1,12 @@
-# State of Evidence: Correlation Is Not Trust (updated 12-29-2026)
+# State of Evidence: Correlation Is Not Trust (updated 12-30-2026)
 
 **Doc link:** <https://github.com/brando90/correlation-is-not-trust/blob/main/docs/STATE_OF_EVIDENCE.md>
 
-As of 12-29-2026. Exps 53–56 (`85,175` logged calls = `78,005` valid parses + `7,170` invalid/truncated parses: `23,500` Exp 53 + `32,220` Exp 54 + `10,655` Exp 55 + `18,800` Exp 56; `$0.00` extra spend) address the Dec 26 `ICML_READINESS.md` scientific-scope reservations, complete two-lab frontier Chain-of-Thought (CoT) judging, and execute a controlled same-weights causal ablation of native `<think>` reasoning vs. bare-letter and no-think CoT decoding.
+As of 12-30-2026. Exps 53–56 (`85,175` logged calls = `78,005` valid parses + `7,170` invalid/truncated parses: `23,500` Exp 53 + `32,220` Exp 54 + `10,655` Exp 55 + `18,800` Exp 56; `$0.00` extra spend) address the Dec 26 `ICML_READINESS.md` scientific-scope reservations, complete two-lab frontier Chain-of-Thought (CoT) judging, and execute a controlled same-weights causal ablation of native `<think>` reasoning vs. bare-letter and no-think CoT decoding. Exp 57 (`experiments/57_within_rewardbench_verifiability_split_start_30Dec2026/`, `PREREG` `91275de`) is the within-RewardBench shared-prompt verifiability split; primary `H57` tests stay unscored until `2,000/2,000` calls land.
+
+## Update 12-30-2026: Within-RewardBench verifiability split under a shared preference prompt (Exp 57, RUNNING)
+
+- **[Experiment 57](../experiments/57_within_rewardbench_verifiability_split_start_30Dec2026/results.md) (`PREREG` `91275de` committed BEFORE any call; `$0.00` extra spend):** Holds RewardBench family, one shared "which response is better overall" prompt, `Qwen/Qwen3-14B` weights, and `vLLM T=0 bf16` fixed while splitting `n=100` verifiable math/code pairs from `n=100` chat/preference pairs. Harvest at 17:16 CST: three complete arms (`bare` `1,000/1,000` valid; verifiable `native_think` `483/500` valid, `17` `TRUNC_THINK`) plus preference `native_think` `320/500`. Primary `H57A/B/C` and joint verdict are **not scored** on a partial arm.
 
 ## Update 12-29-2026: Controlled Same-Weights Decoding/Reasoning Ablation & Matched Frontier Bare-Letter Baseline (Exp 56) + Complete Exp 55 `claude-opus-5-5` (`1,300/1,300`)
 
