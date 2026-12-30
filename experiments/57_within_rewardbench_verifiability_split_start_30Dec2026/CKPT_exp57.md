@@ -1,7 +1,7 @@
 # CKPT Exp 57 within-RewardBench verifiability split
 
 Created: 12-30-2026 16:38 CST
-Last updated: 12-30-2026 16:38 CST
+Last updated: 12-30-2026 16:41 CST
 
 ## Goal
 Close Exp 56's Arena-vs-RewardBench domain/prompt confound with a same-weights, shared-prompt, within-RewardBench verifiability split on `Qwen/Qwen3-14B`.
@@ -15,7 +15,7 @@ Close Exp 56's Arena-vs-RewardBench domain/prompt confound with a same-weights, 
 none yet
 
 ## Stuck / blocked
-No empty `>=40` GB GPU at launch survey (`skampere1/2/3` occupied). Fallback frozen in PREREG: TP=4 on four empty mercury2 A4000s. vLLM install on mercury2 in progress.
+nothing. Fallback TP=4 launched on mercury2 GPUs 0–3 after no empty `>=40` GB GPU remained.
 
 ## Next steps
 1. Finish mercury2 vLLM install, copy runner/plan, launch TP=4 with teardown trap.
@@ -27,3 +27,4 @@ none
 
 ## Log
 - 12-30-2026 16:38 CST -- PREREG `91275de` pushed; plan built; large GPUs occupied; mercury2 vLLM install started.
+- 12-30-2026 16:41 CST -- vLLM 0.17.1 loaded; tmux `cint_exp57` running TP=4 on mercury2 GPUs 0-3.
