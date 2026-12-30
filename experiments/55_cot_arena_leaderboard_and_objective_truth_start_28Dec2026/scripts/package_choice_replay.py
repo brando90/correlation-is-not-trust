@@ -1,4 +1,4 @@
-"""Repackage the anonymous deterministic numerical replay supplement (Exps 44-56) into choice_replay.zip."""
+"""Repackage the anonymous deterministic numerical replay supplement (Exps 44-57) into choice_replay.zip."""
 import csv
 import hashlib
 import io
@@ -25,6 +25,7 @@ FILES = {
     54: ("analyze_exp54", "crosscheck_exp54"),
     55: ("analyze_exp55", "crosscheck_exp55"),
     56: ("analyze_exp56", "crosscheck_exp56"),
+    57: ("analyze_exp57", "crosscheck_exp57"),
 }
 
 EXPECTED_JSONS = {
@@ -34,14 +35,15 @@ EXPECTED_JSONS = {
     "batch50.json", "summary51.json", "analysis52.json", "verification52.json",
     "agreement52.json", "summary_exp53.json", "verification_exp53.json",
     "summary_exp54.json", "verification_exp54.json", "summary_exp55.json",
-    "verification_exp55.json", "summary_exp56.json", "verification_exp56.json",
+    "verification_exp55.json", "summary_exp56.json",
+    "verification_exp56.json", "summary_exp57.json", "verification_exp57.json",
 }
 
-README = """# Numerical reproduction for the choice, leaderboard, CoT, and reasoning-ablation experiments (12-29-2026)
+README = """# Numerical reproduction for the choice, leaderboard, CoT, and reasoning-ablation experiments (12-30-2026)
 
 Run `bash replay.sh` from this directory with Python 3.11+, NumPy, SciPy, and Matplotlib.
 No network, model inference, credentials, or raw prompt/response text downloads are needed.
-The scripts recompute all numerical estimates and independent crosschecks for Experiments 44--56
+The scripts recompute all numerical estimates and independent crosschecks for Experiments 44--57
 from stored candidate logits, parsed decisions, and numeric annotations.
 No private Lean probes, human response text, or author/institution identifiers are included.
 
@@ -54,6 +56,8 @@ Experiment 55 covers production Chain-of-Thought (CoT, max_tokens=512) judging o
 (Gemma-3-27B full + two complete frontier judges gpt-6-astra and claude-opus-5-5) with paired CoT vs. bare-letter contrasts.
 Experiment 56 covers the controlled same-weights 3-regime reasoning ablation (bare_nothink, cot_nothink, native_think)
 on Qwen3-14B and Qwen3.6-27B (Arena N=400, RewardBench n=200) and matched gpt-6-astra bare-letter vs. CoT (Arena N=160).
+Experiment 57 covers the within-RewardBench verifiability split under one shared preference-style prompt
+on Qwen3-14B (verifiable n=100, preference n=100, bare_nothink and native_think, 2,000 calls).
 """
 
 RUN = """set -eu
@@ -85,6 +89,8 @@ python3 -B experiments/55_*/scripts/analyze_exp55.py
 python3 -B experiments/55_*/scripts/crosscheck_exp55.py
 python3 -B experiments/56_*/scripts/analyze_exp56.py
 python3 -B experiments/56_*/scripts/crosscheck_exp56.py
+python3 -B experiments/57_*/scripts/analyze_exp57.py
+python3 -B experiments/57_*/scripts/crosscheck_exp57.py
 python3 -B verify.py
 python3 -B compare.py
 """
@@ -113,7 +119,7 @@ def check(a, b, path=""):
 for p in sorted(Path("expected").rglob("*.json")):
     target = p.relative_to("expected")
     check(json.loads(p.read_text()), json.loads(target.read_text()), str(target))
-print("Numerical reproduction complete (Exps 44-56).")
+print("Numerical reproduction complete (Exps 44-57).")
 """
 
 
@@ -162,7 +168,7 @@ def build():
                     assert set(json.loads(line)) <= {
                         "key", "n", "sha", "cell", "logits", "decision", "generated", "verdict", "old_n", "old_sha"
                     }
-            info = ZipInfo(name, (2026, 12, 29, 0, 0, 0))
+            info = ZipInfo(name, (2026, 12, 30, 0, 0, 0))
             info.external_attr = 0o644 << 16
             z.writestr(info, data, compress_type=ZIP_DEFLATED)
 
