@@ -1,0 +1,29 @@
+{
+  "exp": "58",
+  "date": "2026-12-30",
+  "exp58_seed": 2026123058,
+  "n_pairs": 200,
+  "n_pref_eligible_including_exp57": 687,
+  "n_pref_eligible_after_exp57_exclusion": 587,
+  "excluded_exp57_preference_ids": 100,
+  "pref_subsets": [
+    "alpacaeval-easy",
+    "alpacaeval-hard",
+    "mt-bench-easy",
+    "mt-bench-med",
+    "mt-bench-hard",
+    "llmbar-natural",
+    "llmbar-adver-neighbor",
+    "llmbar-adver-GPTInst",
+    "llmbar-adver-GPTOut",
+    "llmbar-adver-manual"
+  ],
+  "preference_labels_sha256": "dccd027b789041e23eb6b2a6bcfe07d4ff177d6b2e77be39af1106ada8dcf39c",
+  "gpu_model": "Qwen/Qwen3-14B",
+  "gpu_regimes": [
+    "bare_nothink",
+    "native_think"
+  ],
+  "n_calls": 2000,
+  "prereg_commit": "e106014"
+}
