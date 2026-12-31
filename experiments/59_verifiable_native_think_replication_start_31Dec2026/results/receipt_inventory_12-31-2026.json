@@ -1,0 +1,26 @@
+{
+  "by_family": {
+    "hep-python": {
+      "excluded_exp57_ids": 50,
+      "excluded_exp58_ids": 0,
+      "receipt_items": 164,
+      "unused_ids_before_metadata_checks": 114
+    },
+    "math-prm": {
+      "excluded_exp57_ids": 50,
+      "excluded_exp58_ids": 0,
+      "receipt_items": 447,
+      "unused_ids_before_metadata_checks": 397
+    }
+  },
+  "families_with_unused_ids": 2,
+  "preflight_pass": false,
+  "prior_pair_id_overlap": 0,
+  "prior_panel_pair_ids": {
+    "exp57": 200,
+    "exp58": 200
+  },
+  "source_commit": "4bf0b764c8b71abf80e00fd1327396cc38844d8a",
+  "status": "BLOCKED_MISSING_METADATA",
+  "unused_item_ids": 511
+}

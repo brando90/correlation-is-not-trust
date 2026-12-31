@@ -118,6 +118,8 @@ On 800 Helpful Base dialogues, Qwen2.5 7B changed its generated choice on 681/3,
 
 **Main question being de-risked:** Do judge LLMs and judge agents that match or outperform human raters on proper scores (`RPS`, `CE`), the distribution distance `TVD`, or rank correlation still fail foundational axiomatic trust properties—and are human rater pools themselves consistent enough to serve as the sole validation target?
 
+As of 12-31-2026, [Experiment 59](experiments/59_verifiable_native_think_replication_start_31Dec2026/PREREG.md) tests whether native thinking leaves less excess label switching on verifiable pairs than on preference pairs under the same judge conditions, probing whether correctness gains predict invariance.
+
 [Full experiment index](experiments/README.md) · [Open work](NEXT.md)
 
 **Quick Links:** [ICML-27 Anonymous Submission PDF (34p)](paper_latex_and_notes/ICML_2027_CorrelationIsNotTrust/00_main_icml_2027_submission.pdf) · [ICML Preprint PDF (34p, SDR/arXiv)](paper_latex_and_notes/ICML_2027_CorrelationIsNotTrust/00_main_icml_2027_preprint.pdf) · [Mega Tech Report (63p, 58 results)](paper_latex_and_notes/mega_tech_report/mega_tech_report.pdf) · [Live Google Slides (19p)](https://docs.google.com/presentation/d/1s5kxKWdi0_FUkuVxSDAvWBG2ewaepplvvLGjMSdCGCs/edit) · [Slides Drive PDF (19p)](https://drive.google.com/file/d/1UXyhE9uVv1SXj48340YlKGwAa1O89lQZ/view) · [Slides Repo Exports](slides/aaai27_phd_defense_style/) · [Evidence Ledger](docs/STATE_OF_EVIDENCE.md) · [Google Drive PDFs](https://drive.google.com/drive/folders/10IuFZUAcPmzNGjixCH0nomuxR6I9Hb2F)
