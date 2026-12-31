@@ -1,0 +1,14 @@
+{
+  "max_diff": 0.0,
+  "passed_1e-4": true,
+  "checks": {
+    "preference_bare_nothink": {
+      "acc_diff": 0.0,
+      "sw_diff": 0.0
+    },
+    "preference_native_think": {
+      "acc_diff": 0.0,
+      "sw_diff": 0.0
+    }
+  }
+}

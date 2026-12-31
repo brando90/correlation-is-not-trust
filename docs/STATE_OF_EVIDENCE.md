@@ -2,7 +2,11 @@
 
 **Doc link:** <https://github.com/brando90/correlation-is-not-trust/blob/main/docs/STATE_OF_EVIDENCE.md>
 
-As of 12-30-2026. Exps 53–57 (`87,175` logged calls = `79,987` valid parses + `7,188` invalid/truncated parses: `23,500` Exp 53 + `32,220` Exp 54 + `10,655` Exp 55 + `18,800` Exp 56 + `2,000` Exp 57; `$0.00` extra spend) address the Dec 26 `ICML_READINESS.md` scientific-scope reservations, complete two-lab frontier Chain-of-Thought (CoT) judging, execute a controlled same-weights causal ablation of native `<think>` reasoning vs. bare-letter and no-think CoT decoding, and test whether that dissociation survives a within-RewardBench shared-prompt verifiability split.
+As of 12-30-2026. Exps 53–58 (`89,175` logged calls = `81,983` valid parses + `7,192` invalid/truncated parses: `23,500` Exp 53 + `32,220` Exp 54 + `10,655` Exp 55 + `18,800` Exp 56 + `2,000` Exp 57 + `2,000` Exp 58; `$0.00` extra spend) address the Dec 26 `ICML_READINESS.md` scientific-scope reservations, complete two-lab frontier Chain-of-Thought (CoT) judging, execute a controlled same-weights causal ablation of native `<think>` reasoning vs. bare-letter and no-think CoT decoding, test whether that dissociation survives a within-RewardBench shared-prompt verifiability split, and remeasure the remaining preference-arm native-think excess at larger `n`.
+
+## Update 12-30-2026: Larger-n preference-arm native-think excess follow-up (Exp 58)
+
+- **[Experiment 58](../experiments/58_larger_n_preference_native_think_excess_start_30Dec2026/results.md) (`PREREG` `e106014` committed BEFORE any call, point-estimate `crosscheck max_diff = 0.0`, `pytest` `4/4` PASS, `$0.00` extra spend; mercury2 GPUs freed):** Draws a new `n=200` RewardBench preference cohort that is disjoint from Exp 57 by pair ID (`187` distinct prompts; `8` prompts also in Exp 57) and keeps the Exp 57 shared prompt, layouts, parser, `Qwen/Qwen3-14B` weights, and `vLLM 0.17.1 T=0 bf16` fixed (`2,000/2,000` calls, `1,996` valid). Native `<think>` conservative excess switches were **`+7.75` pp** (nominal `[+4.25, +13.25]`, Bonferroni `m=2` `[+3.75, +14.00]`; **`H58A` RETAINED**; **`H58B` SUPPORTED**; **joint `H58` SUPPORTED**). Native think raised 1-call accuracy `73.25% -> 84.4375%` (`+11.1875` pp, Bonferroni `[+6.499, +16.25]`). Truncation `4/1,000`. Secondary pooled `n=300` also passed. Exp 58 does not remeasure the Exp 57 verifiable arm, so `H57C` and joint `H57` remain unsupported.
 
 ## Update 12-30-2026: Within-RewardBench verifiability split under a shared preference prompt (Exp 57)
 

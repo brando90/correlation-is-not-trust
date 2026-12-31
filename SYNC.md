@@ -99,10 +99,10 @@
 - exp07_h2_new: supported (new VeriBench rating-weighted `P(r == 5) = 0.729 [0.605, 0.850]`)
 
 ## cursor (record from 2026-11-27)
-- updated: 2026-12-30T17:40:00-06:00
+- updated: 2026-12-30T23:42:00-06:00
 - branch: main
-- exp57: COMPLETE (`PREREG` `91275de` before any call; `2,000/2,000` calls, `1,982` valid; `H57B` SUPPORTED `+14.75` pp Bonferroni `[+8.25,+21.96]`; `H57A` ELIMINATED_OR_NOT_ESTABLISHED Bonferroni lower `+1.66` pp; `H57C` and joint `H57` NOT_SUPPORTED; `$0.00`; mercury2 GPUs freed)
-- paper: ICML 2027 dual PDFs `34p`, Impact on page 8; `choice_replay.zip` Exps 44–57 cold replay PASS; mega `63p` / `58` results
-- verdict: ICML 2027 `6.0–6.8/10`, Award NO; `#1` blocker = larger-`n` or Arena shared-prompt follow-up on remaining preference native excess `+6.5` pp
-- doing: Wave 3 Exp 57 scored results and Light QA wording fixes
-- next: human editorial pass and OpenReview upload; Google Doc `1mJ1CGWzhM8NUXrMib4TMtsSoX4aaaw8-EJ6TgoQuM3w` pending connector auth
+- exp58: COMPLETE (`PREREG` `e106014` before any call; `2,000/2,000` calls, `1,996` valid; `H58A` RETAINED, `H58B` SUPPORTED, joint `H58` SUPPORTED; native excess `+7.75` pp Bonferroni `[+3.75,+14.00]`; `$0.00`; mercury2 GPUs freed)
+- paper: ICML 2027 dual PDFs pending Wave 4 rebuild; `choice_replay.zip` to include Exps 44–58
+- verdict: ICML 2027 `6.4–7.1/10`, Award NO; `#1` blocker = larger-`n` verifiable-arm follow-up of Exp 57 `H57C`
+- doing: Wave 4 Exp 58 scored results, paper/ledger/mega updates, Light QA
+- next: human editorial pass and OpenReview upload; Google Doc pending connector auth

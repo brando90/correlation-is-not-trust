@@ -1,4 +1,4 @@
-"""Repackage the anonymous deterministic numerical replay supplement (Exps 44-57) into choice_replay.zip."""
+"""Repackage the anonymous deterministic numerical replay supplement (Exps 44-58) into choice_replay.zip."""
 import csv
 import hashlib
 import io
@@ -26,6 +26,7 @@ FILES = {
     55: ("analyze_exp55", "crosscheck_exp55"),
     56: ("analyze_exp56", "crosscheck_exp56"),
     57: ("analyze_exp57", "crosscheck_exp57"),
+    58: ("analyze_exp58", "crosscheck_exp58"),
 }
 
 EXPECTED_JSONS = {
@@ -37,13 +38,14 @@ EXPECTED_JSONS = {
     "summary_exp54.json", "verification_exp54.json", "summary_exp55.json",
     "verification_exp55.json", "summary_exp56.json",
     "verification_exp56.json", "summary_exp57.json", "verification_exp57.json",
+    "summary_exp58.json", "verification_exp58.json",
 }
 
 README = """# Numerical reproduction for the choice, leaderboard, CoT, and reasoning-ablation experiments (12-30-2026)
 
 Run `bash replay.sh` from this directory with Python 3.11+, NumPy, SciPy, and Matplotlib.
 No network, model inference, credentials, or raw prompt/response text downloads are needed.
-The scripts recompute all numerical estimates and independent crosschecks for Experiments 44--57
+The scripts recompute all numerical estimates and independent crosschecks for Experiments 44--58
 from stored candidate logits, parsed decisions, and numeric annotations.
 No private Lean probes, human response text, or author/institution identifiers are included.
 
@@ -58,6 +60,8 @@ Experiment 56 covers the controlled same-weights 3-regime reasoning ablation (ba
 on Qwen3-14B and Qwen3.6-27B (Arena N=400, RewardBench n=200) and matched gpt-6-astra bare-letter vs. CoT (Arena N=160).
 Experiment 57 covers the within-RewardBench verifiability split under one shared preference-style prompt
 on Qwen3-14B (verifiable n=100, preference n=100, bare_nothink and native_think, 2,000 calls).
+Experiment 58 covers the larger-n preference-arm native-think excess follow-up on a new Exp-57-disjoint
+n=200 RewardBench preference cohort (bare_nothink and native_think, 2,000 calls).
 """
 
 RUN = """set -eu
@@ -91,6 +95,8 @@ python3 -B experiments/56_*/scripts/analyze_exp56.py
 python3 -B experiments/56_*/scripts/crosscheck_exp56.py
 python3 -B experiments/57_*/scripts/analyze_exp57.py
 python3 -B experiments/57_*/scripts/crosscheck_exp57.py
+python3 -B experiments/58_*/scripts/analyze_exp58.py
+python3 -B experiments/58_*/scripts/crosscheck_exp58.py
 python3 -B verify.py
 python3 -B compare.py
 """
@@ -119,7 +125,7 @@ def check(a, b, path=""):
 for p in sorted(Path("expected").rglob("*.json")):
     target = p.relative_to("expected")
     check(json.loads(p.read_text()), json.loads(target.read_text()), str(target))
-print("Numerical reproduction complete (Exps 44-57).")
+print("Numerical reproduction complete (Exps 44-58).")
 """
 
 

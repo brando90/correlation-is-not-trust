@@ -352,3 +352,29 @@ Preference & \texttt{native\_think} & 499/500 (1) & $+6.5\ [+1.66,+12.5]$ & $86.
 \caption{\textbf{Shared-prompt within-RewardBench split (Exp.~57).} Left: conservative excess label switches. Right: 1-call accuracy against \textsc{RewardBench} \texttt{chosen}. Native \texttt{<think>} raises accuracy on both arms and lowers preference-arm excess switches; the pre-registered joint dissociation claim is not supported.}
 \label{fig:exp57}
 \end{figure*}
+
+\paragraph{Larger-n preference-arm native-think excess follow-up (Exp.~58).}
+Exp.~57 left preference-arm native-think conservative excess at $+6.5$ pp with Bonferroni lower bound $+1.66$ pp, below the pre-registered $3.0$ pp bar. Exp.~58 therefore drew a new $n{=}200$ RewardBench preference cohort that is disjoint from Exp.~57 by pair ID, as preregistered, and kept the Exp.~57 shared prompt, five crossed layouts, parser, \texttt{Qwen3-14B} weights, and \texttt{vLLM} $T{=}0$ \texttt{bf16} fixed ($2{,}000$ calls; $1{,}996/2{,}000$ valid; Bonferroni $m{=}2$; Table~\ref{tab:exp58}, Figure~\ref{fig:exp58}). The $200$ pairs contain $187$ distinct user prompts, of which $8$ also appear in the Exp.~57 preference cohort under different pair IDs. Native-think conservative excess switches were $+7.75$ pp (nominal $[+4.25,+13.25]$, Bonferroni $[+3.75,+14.0]$), so both the $>3.0$ pp bar and the $>0$ stability test passed (\texttt{H58A} retained; \texttt{H58B} supported; joint \texttt{H58} supported). Native think also raised 1-call accuracy versus bare ($73.25\to 84.4375\%$, $+11.1875$ pp, Bonferroni $[+6.499,+16.25]$). Truncation stayed below the $20\%$ falsifier ($4/1{,}000$). A secondary pooled $n{=}300$ analysis that includes already-observed Exp.~57 preference pairs also passed. Exp.~58 does not remeasure the Exp.~57 verifiable arm, so \texttt{H57C} and joint \texttt{H57} remain unsupported.
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Regime & Valid (Th.) & Cons.\ Ex.\ Sw.\ [Bonf.\ $m{=}2$] & 1-call acc [95\% CI] & 4-way & Strict inv. \\
+\midrule
+\texttt{bare\_nothink} & 1000/1000 (0) & $+12.0\ [+8.25,+16.25]$ & $73.25\ [67.875,78.375]$ & 73.75\% & 31/200 \\
+\texttt{native\_think} & 996/1000 (4) & $+7.75\ [+3.75,+14.0]$ & $84.4375\ [80.1875,88.4375]$ & 86.25\% & 15/200 \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Larger-n preference-arm follow-up under the Exp.~57 shared prompt (Exp.~58).} New Exp-57-disjoint $n{=}200$ RewardBench preference cohort, same \texttt{Qwen3-14B} weights and \texttt{vLLM} $T{=}0$ \texttt{bf16} harness. Excess switches are conservative lower-endpoint rates above identical repeats. One-call accuracy averages four nonrepeat layouts per pair, with invalid choices assigned $0.5$. Four-way accuracy is descriptive. Exact binomial 95\% strict-inversion intervals: $[10.78,21.27]\%$ and $[4.26,12.07]\%$. Preference gold is \textsc{RewardBench} \texttt{chosen}, a preference label rather than a correctness certificate.}
+\label{tab:exp58}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.94\textwidth]{fig_exp58_preference_excess.pdf}
+\caption{\textbf{Disjoint $n{=}200$ preference-arm follow-up (Exp.~58).} Left: conservative excess label switches, with the pre-registered $3.0$ pp bar. Right: 1-call accuracy against \textsc{RewardBench} \texttt{chosen}. Native \texttt{<think>} excess remains above the $3.0$ pp bar on the new cohort.}
+\label{fig:exp58}
+\end{figure*}

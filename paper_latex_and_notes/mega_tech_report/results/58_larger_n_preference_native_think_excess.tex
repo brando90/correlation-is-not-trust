@@ -1,0 +1,21 @@
+%% title: Larger-n preference-arm native-think excess follow-up (12-30-2026)
+%% result-date: 12-30-2026
+%% result-time: 23:42
+%% experiment: 58_larger_n_preference_native_think_excess_start_30Dec2026
+%% headline: On a new Exp-57-disjoint n=200 RewardBench preference cohort, Qwen3-14B native think conservative excess switches were +7.75 pp with Bonferroni m=2 [+3.75, +14.00] pp (H58A retained; H58B and joint H58 supported).
+
+Pre-registered before any call (\texttt{e106014}, \$0.00 extra spend), Exp.~58 draws a new $n{=}200$ RewardBench preference cohort that is disjoint from Exp.~57 by pair ID and keeps the Exp.~57 shared ``which response is better overall'' prompt, five crossed layouts, parser, \texttt{Qwen/Qwen3-14B} weights, and stateless \texttt{vLLM 0.17.1} ($T{=}0$, \texttt{bf16}) fixed ($2{,}000$ calls, $1{,}996/2{,}000$ valid). Exp.~57 preference IDs were excluded from the primary cohort. The $200$ pairs contain $187$ distinct user prompts, of which $8$ also appear in Exp.~57 under different pair IDs.
+
+\noindent\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrr}
+\hline
+Regime & Valid (Th.) & Cons.\ Ex.\ Sw.\ [Bonf.\ $m{=}2$] & 1-call acc [95\% CI] & 4-way & Strict inv. \\
+\hline
+\texttt{bare\_nothink} & 1000/1000 (0) & $+12.0\ [+8.25,+16.25]$ & $73.25\ [67.875,78.375]$ & 73.75\% & 31/200 \\
+\texttt{native\_think} & 996/1000 (4) & $+7.75\ [+3.75,+14.00]$ & $84.4375\ [80.1875,88.4375]$ & 86.25\% & 15/200 \\
+\hline
+\end{tabular}}
+
+Native \texttt{<think>} conservative excess switches were $+7.75$ pp (nominal $[+4.25,+13.25]$, Bonferroni $m{=}2$ $[+3.75,+14.00]$), so the pre-registered $>3.0$ pp lower-bound rule passed (\texttt{H58A} retained) and the $>0$ stability test passed (\texttt{H58B} supported; joint \texttt{H58} supported). Native think raised 1-call accuracy versus bare ($73.25\%\to 84.4375\%$, $+11.1875$ pp, Bonferroni $[+6.499,+16.25]$). The paired native-minus-bare excess contrast was inconclusive on the new cohort (Bonferroni $[-9.50,+2.50]$ pp). Truncation stayed below the $20\%$ falsifier ($4/1{,}000$). A secondary pooled $n{=}300$ analysis that includes already-observed Exp.~57 preference pairs also passed ($+7.333$ pp, Bonferroni $[+4.167,+12.167]$). Exp.~58 does not remeasure the Exp.~57 verifiable arm, so \texttt{H57C} and joint \texttt{H57} remain unsupported. Independent point-estimate crosscheck agreed within $0.0$.
+
+\href{https://github.com/brando90/correlation-is-not-trust/blob/main/experiments/58_larger_n_preference_native_think_excess_start_30Dec2026/results.md}{Experiment record and numerical checks}

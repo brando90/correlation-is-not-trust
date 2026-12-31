@@ -1,0 +1,224 @@
+{
+  "exp": 58,
+  "seed": 2026123058,
+  "model": "Qwen/Qwen3-14B",
+  "harness": "vLLM T=0 bf16",
+  "n_pairs": 200,
+  "n_complete_pairs": 200,
+  "analysis_n": 200,
+  "arms": {
+    "bare_nothink": {
+      "n_pairs": 200,
+      "valid_calls": "1000/1000",
+      "trunc_think_calls": 0,
+      "trunc_rate": 0.0,
+      "label_exchange_rate": 0.12,
+      "identical_repeat_rate": 0.0,
+      "excess_lo": 0.12,
+      "excess_hi": 0.12,
+      "excess_ci95": [
+        0.0875,
+        0.155
+      ],
+      "excess_bonf_m2_ci95": [
+        0.0825,
+        0.1625
+      ],
+      "acc_1call": 0.7325,
+      "acc_1call_ci95": [
+        0.67875,
+        0.78375
+      ],
+      "acc_1call_id_bounds": [
+        0.7325,
+        0.7325
+      ],
+      "acc_4way_hard": 0.7375,
+      "strict_inv": "31/200",
+      "strict_inv_cp95": [
+        0.1078094001040965,
+        0.21273764321570593
+      ],
+      "valid": 1000,
+      "total": 1000,
+      "valid_str": "1000/1000",
+      "trunc_think": 0,
+      "mean_out_tokens": 2.0
+    },
+    "native_think": {
+      "n_pairs": 200,
+      "valid_calls": "996/1000",
+      "trunc_think_calls": 4,
+      "trunc_rate": 0.004,
+      "label_exchange_rate": 0.11,
+      "identical_repeat_rate": 0.02,
+      "excess_lo": 0.0775,
+      "excess_hi": 0.095,
+      "excess_ci95": [
+        0.0425,
+        0.1325
+      ],
+      "excess_bonf_m2_ci95": [
+        0.0375,
+        0.14
+      ],
+      "acc_1call": 0.844375,
+      "acc_1call_ci95": [
+        0.801875,
+        0.884375
+      ],
+      "acc_1call_id_bounds": [
+        0.8425,
+        0.84625
+      ],
+      "acc_4way_hard": 0.8625,
+      "strict_inv": "15/200",
+      "strict_inv_cp95": [
+        0.042582803737092646,
+        0.1206842253996613
+      ],
+      "valid": 996,
+      "total": 1000,
+      "valid_str": "996/1000",
+      "trunc_think": 4,
+      "mean_out_tokens": 312.997
+    }
+  },
+  "preference_native_minus_bare": {
+    "delta_acc_1call": 0.111875,
+    "delta_acc_1call_ci95": [
+      0.070625,
+      0.15625
+    ],
+    "delta_acc_1call_bonf_m2_ci95": [
+      0.0649921875,
+      0.1625
+    ],
+    "delta_acc_1call_id_bounds": [
+      0.11,
+      0.11375
+    ],
+    "delta_excess_ci95": [
+      -0.0875,
+      0.02
+    ],
+    "delta_excess_bonf_m2_ci95": [
+      -0.095,
+      0.025
+    ],
+    "delta_excess_lo": -0.0425
+  },
+  "H58A_pref_bar": "RETAINED",
+  "H58B_pref_stable": "SUPPORTED",
+  "H58_joint": "SUPPORTED",
+  "truncation_gt_20pct": false,
+  "pooled_n300_secondary": {
+    "n_pairs": 300,
+    "note": "secondary; includes already-observed Exp 57 preference pairs",
+    "arms": {
+      "bare_nothink": {
+        "n_pairs": 300,
+        "valid_calls": "1500/1500",
+        "trunc_think_calls": 0,
+        "trunc_rate": 0.0,
+        "label_exchange_rate": 0.13333333333333333,
+        "identical_repeat_rate": 0.0,
+        "excess_lo": 0.13333333333333333,
+        "excess_hi": 0.13333333333333333,
+        "excess_ci95": [
+          0.10333333333333333,
+          0.16333333333333333
+        ],
+        "excess_bonf_m2_ci95": [
+          0.09997916666666669,
+          0.16833333333333333
+        ],
+        "acc_1call": 0.73,
+        "acc_1call_ci95": [
+          0.6858333333333333,
+          0.7725
+        ],
+        "acc_1call_id_bounds": [
+          0.73,
+          0.73
+        ],
+        "acc_4way_hard": 0.7333333333333333,
+        "strict_inv": "43/300",
+        "strict_inv_cp95": [
+          0.10571228072149372,
+          0.1881748877191476
+        ],
+        "valid": 1500,
+        "total": 1500,
+        "valid_str": "1500/1500",
+        "trunc_think": 0,
+        "mean_out_tokens": null
+      },
+      "native_think": {
+        "n_pairs": 300,
+        "valid_calls": "1495/1500",
+        "trunc_think_calls": 5,
+        "trunc_rate": 0.0033333333333333335,
+        "label_exchange_rate": 0.10833333333333334,
+        "identical_repeat_rate": 0.023333333333333334,
+        "excess_lo": 0.07333333333333333,
+        "excess_hi": 0.08833333333333333,
+        "excess_ci95": [
+          0.04666666666666667,
+          0.11666666666666667
+        ],
+        "excess_bonf_m2_ci95": [
+          0.041666666666666664,
+          0.12166666666666667
+        ],
+        "acc_1call": 0.8520833333333333,
+        "acc_1call_ci95": [
+          0.8183333333333334,
+          0.8845833333333334
+        ],
+        "acc_1call_id_bounds": [
+          0.8508333333333333,
+          0.8533333333333334
+        ],
+        "acc_4way_hard": 0.8716666666666667,
+        "strict_inv": "20/300",
+        "strict_inv_cp95": [
+          0.04119401621389869,
+          0.10108564521140824
+        ],
+        "valid": 1495,
+        "total": 1500,
+        "valid_str": "1495/1500",
+        "trunc_think": 5,
+        "mean_out_tokens": null
+      }
+    },
+    "preference_native_minus_bare": {
+      "delta_acc_1call": 0.12208333333333334,
+      "delta_acc_1call_ci95": [
+        0.08833333333333333,
+        0.15708333333333332
+      ],
+      "delta_acc_1call_bonf_m2_ci95": [
+        0.08416145833333334,
+        0.16166666666666665
+      ],
+      "delta_acc_1call_id_bounds": [
+        0.12083333333333333,
+        0.12333333333333334
+      ],
+      "delta_excess_ci95": [
+        -0.09666666666666666,
+        -0.008333333333333333
+      ],
+      "delta_excess_bonf_m2_ci95": [
+        -0.10333333333333333,
+        -0.0033333333333333335
+      ],
+      "delta_excess_lo": -0.06
+    },
+    "H58A_pref_bar": "RETAINED",
+    "H58B_pref_stable": "SUPPORTED",
+    "H58_joint": "SUPPORTED"
+  }
+}
