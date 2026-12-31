@@ -102,7 +102,7 @@
 - updated: 2026-12-30T23:42:00-06:00
 - branch: main
 - exp58: COMPLETE (`PREREG` `e106014` before any call; `2,000/2,000` calls, `1,996` valid; `H58A` RETAINED, `H58B` SUPPORTED, joint `H58` SUPPORTED; native excess `+7.75` pp Bonferroni `[+3.75,+14.00]`; `$0.00`; mercury2 GPUs freed)
-- paper: ICML 2027 dual PDFs pending Wave 4 rebuild; `choice_replay.zip` to include Exps 44–58
+- paper: ICML 2027 dual PDFs `35p`, Impact on page 8; `choice_replay.zip` Exps 44–58 cold replay PASS; mega `64p` / `59` results
 - verdict: ICML 2027 `6.4–7.1/10`, Award NO; `#1` blocker = larger-`n` verifiable-arm follow-up of Exp 57 `H57C`
-- doing: Wave 4 Exp 58 scored results, paper/ledger/mega updates, Light QA
+- doing: Wave 4 Exp 58 landed at `2614cd3`
 - next: human editorial pass and OpenReview upload; Google Doc pending connector auth
