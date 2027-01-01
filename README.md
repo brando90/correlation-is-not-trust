@@ -1,8 +1,8 @@
-# Correlation Is Not Trust: LLM Judges That Match Human Ratings Still Fail Axiomatic Properties (as of 12-30-2026)
+# Correlation Is Not Trust: LLM Judges That Match Human Ratings Still Fail Axiomatic Properties (as of 01-01-2027)
 
 **Status (12-30-2026):** [Anonymous ICML-27 draft](paper_latex_and_notes/ICML_2027_CorrelationIsNotTrust/00_main_icml_2027_submission.pdf) · [Preprint PDF](paper_latex_and_notes/ICML_2027_CorrelationIsNotTrust/00_main_icml_2027_preprint.pdf) · [Numerical replay (Exps 44–58)](paper_latex_and_notes/ICML_2027_CorrelationIsNotTrust/choice_replay.zip) · [Evidence ledger](docs/STATE_OF_EVIDENCE.md) · [Honest ICML 2027 & Award Assessment (12-30-2026)](docs/HONEST_ICML2027_READINESS_ASSESSMENT_12-30-2026.md) · [Mega Tech Report](paper_latex_and_notes/mega_tech_report/mega_tech_report.pdf)
 
-As of 01-01-2027, [Experiment 60](experiments/60_prompt_repetition_sensitivity_start_01Jan2027/README.md) tests how repeated user prompts affect the evidence that a preference judge can change its decision when response labels are exchanged.
+As of 01-01-2027, [Experiment 60](experiments/60_prompt_repetition_sensitivity_start_01Jan2027/RESULTS.md) checks how repeated prompts affect Experiment 58's excess label switching over identical repeats. Holding the 200 observed pair scores fixed, one pair per prompt gives **+3.21 to +9.89 percentage points**. Excluding the eight prompts shared with Experiment 57 gives **+1.12 to +10.34 points**. These ranges bound point estimates under unknown prompt membership. The original pair-bootstrap inference still applies to the original sample.
 
 ## Standardized Ranked Experiment Table (as of 12-30-2026)
 
@@ -166,15 +166,15 @@ Full numbers, 95% intervals, harnesses, models, and negative controls live in [`
 
 ---
 
-## Manuscript, slides, report and ledger (as of 12-30-2026)
+## Manuscript, slides, report and ledger (as of 01-01-2027)
 
 | Artifact | Purpose | Path / Link |
 |---|---|---|
-| **Evidence Ledger** | Canonical verified metrics, 95% CIs, `Gate_all`, fixed `ATI` weights, and verdicts (`Exps 01–58`) | [docs/STATE_OF_EVIDENCE.md](docs/STATE_OF_EVIDENCE.md) |
+| **Evidence Ledger** | Canonical verified metrics, 95% CIs, `Gate_all`, fixed `ATI` weights, and verdicts (Exps 01–58) plus prompt sensitivity bounds (Exp 60) | [docs/STATE_OF_EVIDENCE.md](docs/STATE_OF_EVIDENCE.md) |
 | **ICML-27 Paper (canonical since 12-20-2026)** | Anonymous ICML-27 submission (`35` pages including appendix; main body, AI disclosure & Impact Statement end strictly on page 8) [submission PDF](paper_latex_and_notes/ICML_2027_CorrelationIsNotTrust/00_main_icml_2027_submission.pdf); named ICML preprint (`35` pages) for SDR/arXiv [preprint PDF](paper_latex_and_notes/ICML_2027_CorrelationIsNotTrust/00_main_icml_2027_preprint.pdf). The older AAAI-27 builds below are kept for history. | [paper_latex_and_notes/ICML_2027_CorrelationIsNotTrust/](paper_latex_and_notes/ICML_2027_CorrelationIsNotTrust/) |
 | **AAAI-27 Paper (with appendix, archived)** | AAAI-format build including the appendix (`12` pages); the submission build without appendix is [00_main_aaai_2027_submission_no_appendix.pdf](paper_latex_and_notes/AAAI_2027_CorrelationIsNotTrust/00_main_aaai_2027_submission_no_appendix.pdf) (`8` pages: content ends on page 7, references on pages 7–8) | [paper_latex_and_notes/AAAI_2027_CorrelationIsNotTrust/00_main_aaai_2027.pdf](paper_latex_and_notes/AAAI_2027_CorrelationIsNotTrust/00_main_aaai_2027.pdf) |
 | **arXiv Preprint (Full PDF, archived AAAI build)** | Superseded by the ICML preprint above. Named authors + supplementary appendix (`13` pages) | [paper_latex_and_notes/AAAI_2027_CorrelationIsNotTrust/00_main_arxiv.pdf](paper_latex_and_notes/AAAI_2027_CorrelationIsNotTrust/00_main_arxiv.pdf) |
-| **Mega Tech Report (PDF)** | Chronological record through Experiment 58 (`64` pages, `59` results) | [paper_latex_and_notes/mega_tech_report/mega_tech_report.pdf](paper_latex_and_notes/mega_tech_report/mega_tech_report.pdf) |
+| **Mega Tech Report (PDF)** | Chronological record through Experiment 60 (`65` pages, `60` results). Experiment 59 awaits metadata. | [paper_latex_and_notes/mega_tech_report/mega_tech_report.pdf](paper_latex_and_notes/mega_tech_report/mega_tech_report.pdf) |
 | **PhD-Defense Slides (Live)** | Stanford crimson 19-slide deck (`14` main + `5` executive backup `BACKUP · 1/5`–`5/5`; Mid QA `2` stages + Mega QA `3` stages closed `11-29-2026`) | [Google Slides Deck](https://docs.google.com/presentation/d/1s5kxKWdi0_FUkuVxSDAvWBG2ewaepplvvLGjMSdCGCs/edit) |
 | **Slides Repo Mirror** | Deterministic exports (`.pptx`, `.pdf`, `.txt` with speaker notes, `.sha256.json`) | [slides/aaai27_phd_defense_style/](slides/aaai27_phd_defense_style/) |
 | **Google Drive PDF Mirror** | Updated `2026-11-29_correlation-is-not-trust_slides.pdf` & folder (`Agent Sync (human-readable)/correlation-is-not-trust`) | [Slides PDF](https://drive.google.com/file/d/1UXyhE9uVv1SXj48340YlKGwAa1O89lQZ/view) · [Drive Folder](https://drive.google.com/drive/folders/10IuFZUAcPmzNGjixCH0nomuxR6I9Hb2F) |

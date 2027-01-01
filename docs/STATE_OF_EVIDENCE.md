@@ -1,6 +1,12 @@
-# State of Evidence: Correlation Is Not Trust (updated 12-30-2026)
+# State of Evidence: Correlation Is Not Trust (updated 01-01-2027)
 
 **Doc link:** <https://github.com/brando90/correlation-is-not-trust/blob/main/docs/STATE_OF_EVIDENCE.md>
+
+## Prompt repetition sensitivity (Experiment 60, 01-01-2027)
+
+The [post-hoc replay](../experiments/60_prompt_repetition_sensitivity_start_01Jan2027/RESULTS.md) of all 1,000 native-thinking calls by `Qwen/Qwen3-14B` in stateless `vLLM 0.17.1` at temperature zero in `bfloat16` confirms +7.75 percentage points. With observed pair contributions fixed, 187 representatives give +3.208556 to +9.893048 points. Removing eight shared prompts leaves 179 representatives and +1.117318 to +10.335196 points. The registered switch, repeat, failure and prompt counts alone permit wider ranges of +1.336898 to +11.497326 and −3.072626 to +12.011173. These are attainable point estimates with unknown membership. The historical pair-bootstrap 95% intervals below, H58 and Experiment 59's 911-ID metadata gate remain unchanged.
+
+## Historical summary through 12-30-2026
 
 As of 12-30-2026. Exps 53–58 (`89,175` logged calls = `81,983` valid parses + `7,192` invalid/truncated parses: `23,500` Exp 53 + `32,220` Exp 54 + `10,655` Exp 55 + `18,800` Exp 56 + `2,000` Exp 57 + `2,000` Exp 58; `$0.00` extra spend) address the Dec 26 `ICML_READINESS.md` scientific-scope reservations, complete two-lab frontier Chain-of-Thought (CoT) judging, execute a controlled same-weights causal ablation of native `<think>` reasoning vs. bare-letter and no-think CoT decoding, test whether that dissociation survives a within-RewardBench shared-prompt verifiability split, and remeasure the remaining preference-arm native-think excess at larger `n`.
 

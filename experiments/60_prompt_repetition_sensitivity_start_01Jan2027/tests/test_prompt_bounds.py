@@ -1,13 +1,19 @@
+"""Check the aggregate envelope and the separate fixed-score replay for Experiment 60."""
+import io
 import json
 import sys
 import unittest
-from collections import defaultdict
+from collections import Counter, defaultdict
 from fractions import Fraction
 from itertools import combinations, product
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from prompt_bounds import RECEIPT, replay, retained_half_units
+from prompt_bounds import (
+    LAYOUTS, RECEIPT, RESULTS, fixed_bounds, layout_bounds, measure, native_blocks,
+    published, replay, retained_half_units,
+    supplement,
+)
 
 
 def partitions(size):
@@ -47,6 +53,92 @@ class PromptBoundsTests(unittest.TestCase):
         })
         self.assertEqual(result["original_contrast_lower"]["percentage_points"], 7.75)
         self.assertEqual(result["original_contrast_upper"]["percentage_points"], 9.5)
+
+    def test_archive_replay_and_nested_selections(self):
+        native = json.loads(published("summary_exp58.json"))["arms"]["native_think"]
+        calls = published("preference_qwen3_14b_native_think.csv")
+        report = supplement(self.receipt, io.StringIO(calls), native)
+        self.assertEqual(report, json.loads((RESULTS / "bounds_01-01-2027.json").read_text()))
+        self.assertEqual(replay(self.receipt),
+                         json.loads((RESULTS / "aggregate_bounds_01-01-2027.json").read_text()))
+        histogram = report["observed_half_unit_histogram"]
+        self.assertEqual(histogram, {"-2": 2, "-1": 2, "0": 165, "1": 25, "2": 6})
+        # Independently assign each nonzero pair to the 13 discarded, the
+        # eight later excluded or the remaining 179. Zero pairs fill any gaps.
+        states = {(0, 0, 0, 0)}
+        for key, count in histogram.items():
+            x = int(key)
+            if x:
+                for _ in range(count):
+                    states |= ({(d + 1, q, u + x, v) for d, q, u, v in states if d < 13}
+                               | {(d, q + 1, u, v + x) for d, q, u, v in states if q < 8})
+        joint = {(31 - u, 31 - u - v) for d, q, u, v in states}
+        self.assertEqual(len(joint), 504)
+        self.assertEqual((min(joint), max(joint)), ((12, 4), (37, 37)))
+        for stage, sums in zip(report["posthoc_fixed_scores"].values(), zip(*joint)):
+            self.assertEqual((stage["minimum"]["sum_half_units"], stage["maximum"]["sum_half_units"]),
+                             (min(sums), max(sums)))
+        with self.assertRaisesRegex(ValueError, "accuracy"):
+            supplement(self.receipt, io.StringIO(calls), dict(native, acc_4way_hard=1))
+
+    def test_layout_validation_without_identifiers(self):
+        header = "resp_order,label_swap,is_repeat,valid,winner_side\n"
+        for rows in ("0,0,0,1,1\n", "0,0,0,0,1\n", "0,0,0,1,0\n", "0,1,0,1,1\n"):
+            with self.subTest(rows=rows), self.assertRaises(ValueError):
+                list(native_blocks(io.StringIO(header + rows)))
+
+    def test_accuracy_constrained_witness(self):
+        # Synthetic choices matching the additional accuracy totals. 0 means invalid.
+        calls = (
+            [(1, 2, 1, 2, 1)] * 16 + [(1, 2, 1, 1, 1)] * 10
+            + [(1, 2, 0, 1, 1), (0, 2, 1, 1, 1), (1, 1, 0, 2, 1)]
+            + [(2, 2, 2, 2, 2)] * 15 + [(1, 1, 2, 2, 1)] * 9
+            + [(1, 1, 1, 1, 1)] * 142 + [(1, 1, 1, 1, 2)] * 4 + [(1, 1, 1, 1, 0)]
+        )
+        hist, failures, s, r, diag, wins, hard, inv = measure(calls)
+        self.assertEqual(failures, self.receipt["truncated_calls_by_layout"])
+        self.assertEqual((s, r, diag, wins, hard, inv), (43, 4, 22, 674, 345, 15))
+        self.assertEqual(hist, {-2: 6, 0: 167, 1: 11, 2: 16})
+        self.assertEqual(fixed_bounds(hist, 187), (5, 43))
+        self.assertEqual(fixed_bounds(hist, 179), (-6, 43))
+        # For complete nonrepeat blocks 4*hard_vote - wins is bounded by
+        # the single-switch indicator. A missing side raises its upper bound to 2.
+        for four in product((0, 1, 2), repeat=4):
+            if four.count(0) <= 1:
+                w, loss = four.count(1), four.count(2)
+                delta = 4 * (w > loss) + 2 * (w == loss) - w
+                single = (four[0] != four[1]) != (four[2] != four[3])
+                self.assertLessEqual(delta, 2 if 0 in four else int(single))
+
+    def test_layout_capacities_force_one_switch_in_each_pair(self):
+        receipt = dict(self.receipt, pairs=2, distinct_prompts=1, prompts_shared_with_exp57=0,
+                       native_calls=10, valid_native_calls=8, complete_valid_native_pairs=0,
+                       observed_label_switches=2, observed_repeat_switches=0)
+        receipt["truncated_calls_by_layout"].update(baseline=0, identical_repeat=0)
+        stage = replay(receipt)["point_estimate_sensitivity"]["one_pair_per_prompt"]
+        self.assertEqual(stage["minimum"], stage["maximum"])
+        self.assertEqual(stage["minimum"]["percentage_points"], 50)
+
+    def test_layout_bounds_against_three_pair_call_patterns(self):
+        # Collapse only calls with the same failure and observed endpoints.
+        types = set()
+        for calls in product((0, 1, 2), repeat=5):
+            if calls.count(0) <= 1:
+                a, b, c, d, rep = calls
+                missing = calls.index(0) if 0 in calls else -1
+                s = int({a, b} == {1, 2}) + int({c, d} == {1, 2})
+                r = int({a, rep} == {1, 2})
+                types.add((missing, s, r, s - 2 * (r or missing in (0, 4))))
+        cases = defaultdict(set)
+        for blocks in product(types, repeat=3):
+            failures, labels, repeats, units = zip(*blocks)
+            key = tuple(sorted(failures)), sum(labels), sum(repeats)
+            for m in (1, 2, 3):
+                cases[key, m].update(map(sum, combinations(units, m)))
+        for ((missing, switches, repeats), retained), sums in cases.items():
+            counts = {name: missing.count(i) for i, name in enumerate(LAYOUTS.values())}
+            self.assertEqual(layout_bounds(3, switches, repeats, counts, retained),
+                             (min(sums), max(sums)))
 
     def test_reported_extrema_use_exact_numerators(self):
         result = replay(self.receipt)["point_estimate_sensitivity"]
@@ -94,8 +186,21 @@ class PromptBoundsTests(unittest.TestCase):
                 # Group all 13 unchosen pairs with the first singleton representative.
                 groups = [(representatives[0], *ranked[-13:])] + [(x,) for x in representatives[1:]]
                 self.assertEqual(len(groups), 187)
-                retained = [group[0] for group in groups[:187 - shared]]
+                marked = set(range(179, 187))
+                self.assertEqual(len(marked), 8)
+                retained = [group[0] for i, group in enumerate(groups) if not shared or i not in marked]
                 self.assertEqual(sum(retained), target)
+
+    def test_fixed_scores_against_all_small_prompt_partitions(self):
+        for size in range(1, 5):
+            selections = tuple(representative_selections(size))
+            for scores in product(range(-2, 3), repeat=size):
+                observed = defaultdict(set)
+                for prompts, shared, retained in selections:
+                    observed[prompts, shared].add(sum(scores[i] for i in retained))
+                for (prompts, shared), sums in observed.items():
+                    self.assertEqual(fixed_bounds(Counter(scores), prompts - shared),
+                                     (min(sums), max(sums)))
 
     def test_exhaustive_small_cases(self):
         endpoint_types = tuple(product(range(3), range(2)))

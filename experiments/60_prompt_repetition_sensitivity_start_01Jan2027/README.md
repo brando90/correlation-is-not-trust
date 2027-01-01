@@ -1,16 +1,17 @@
 # Experiment 60 — Prompt repetition sensitivity (01-01-2027)
 
-As of 01-01-2027. Complete retrospective analysis. This experiment tests whether the evidence of a label-invariance failure in the Experiment 58 preference judge depends on how repeated user prompts are represented.
+As of 01-01-2027. Fixing Experiment 58's observed contributions, every one-pair-per-prompt estimate exceeds three points. Removing the eight shared prompts allows values below three points, all positive. These are point estimates without a new confidence interval.
 
-From the repository root, run with Python 3 and its standard library.
+Run from the repository root with Python 3 and the pinned local Git history.
 
 ```sh
 exp=experiments/60_prompt_repetition_sensitivity_start_01Jan2027
-python3 -B "$exp/scripts/prompt_bounds.py"
+python3 -B "$exp/scripts/prompt_bounds.py" | diff -u "$exp/results/bounds_01-01-2027.json" -
+python3 -B "$exp/scripts/prompt_bounds.py" --aggregate-only | diff -u "$exp/results/aggregate_bounds_01-01-2027.json" -
 python3 -B -m unittest discover -s "$exp/tests" -v
 ```
 
-The script reads a dated aggregate transcription of the Experiment 58 receipt, derives missing-comparison counts and prints deterministic JSON. [Input receipt](results/exp58_receipt_01-01-2027.json) · [Expected output](results/bounds_01-01-2027.json) · [Results and proof](RESULTS.md)
+The [registered analysis](PREREG.md) uses only the [aggregate receipt](results/exp58_receipt_01-01-2027.json). It reproduces the original [aggregate output](results/aggregate_bounds_01-01-2027.json). The default adds a [post-hoc replay](POSTHOC.md) of the public Experiment 58 layout, validity and winner-side columns. It checks the published accuracy and switch summaries and writes no identifying fields. [Combined output](results/bounds_01-01-2027.json) · [Results and proofs](RESULTS.md)
 
 ## Experiment 59 prerequisite
 
