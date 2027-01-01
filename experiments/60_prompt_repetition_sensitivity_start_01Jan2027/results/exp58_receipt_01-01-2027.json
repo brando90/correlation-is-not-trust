@@ -1,0 +1,18 @@
+{
+  "source_commit": "08ea7768cb71eb9e76bf50426abf0d0c64d2c2cb",
+  "pairs": 200,
+  "distinct_prompts": 187,
+  "prompts_shared_with_exp57": 8,
+  "native_calls": 1000,
+  "valid_native_calls": 996,
+  "complete_valid_native_pairs": 196,
+  "truncated_calls_by_layout": {
+    "baseline": 1,
+    "label_swap": 0,
+    "reverse_order": 2,
+    "reverse_order_label_swap": 0,
+    "identical_repeat": 1
+  },
+  "observed_label_switches": 43,
+  "observed_repeat_switches": 4
+}

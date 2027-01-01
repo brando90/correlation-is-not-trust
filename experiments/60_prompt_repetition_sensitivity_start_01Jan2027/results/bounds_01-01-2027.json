@@ -1,0 +1,55 @@
+{
+  "source_commit": "08ea7768cb71eb9e76bf50426abf0d0c64d2c2cb",
+  "native_calls": {
+    "scheduled": 1000,
+    "valid": 996,
+    "truncated": 4
+  },
+  "label_comparisons": {
+    "scheduled": 400,
+    "unavailable": 3,
+    "switches_lower": 43,
+    "switches_upper": 46
+  },
+  "repeat_comparisons": {
+    "scheduled": 200,
+    "unavailable": 2,
+    "switches_lower": 4,
+    "switches_upper": 6
+  },
+  "original_retained_pairs": 200,
+  "original_contrast_lower": {
+    "sum_half_units": 31,
+    "percentage_points": 7.75
+  },
+  "original_contrast_upper": {
+    "sum_half_units": 38,
+    "percentage_points": 9.5
+  },
+  "point_estimate_sensitivity": {
+    "one_pair_per_prompt": {
+      "retained_pairs": 187,
+      "removed_pairs": 13,
+      "minimum": {
+        "sum_half_units": 5,
+        "percentage_points": 1.336898
+      },
+      "maximum": {
+        "sum_half_units": 43,
+        "percentage_points": 11.497326
+      }
+    },
+    "one_pair_per_prompt_excluding_exp57_shared": {
+      "retained_pairs": 179,
+      "removed_pairs": 21,
+      "minimum": {
+        "sum_half_units": -11,
+        "percentage_points": -3.072626
+      },
+      "maximum": {
+        "sum_half_units": 43,
+        "percentage_points": 12.011173
+      }
+    }
+  }
+}
