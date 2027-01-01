@@ -2,6 +2,8 @@
 
 **Status (12-30-2026):** [Anonymous ICML-27 draft](paper_latex_and_notes/ICML_2027_CorrelationIsNotTrust/00_main_icml_2027_submission.pdf) · [Preprint PDF](paper_latex_and_notes/ICML_2027_CorrelationIsNotTrust/00_main_icml_2027_preprint.pdf) · [Numerical replay (Exps 44–58)](paper_latex_and_notes/ICML_2027_CorrelationIsNotTrust/choice_replay.zip) · [Evidence ledger](docs/STATE_OF_EVIDENCE.md) · [Honest ICML 2027 & Award Assessment (12-30-2026)](docs/HONEST_ICML2027_READINESS_ASSESSMENT_12-30-2026.md) · [Mega Tech Report](paper_latex_and_notes/mega_tech_report/mega_tech_report.pdf)
 
+As of 01-01-2027, [Experiment 60](experiments/60_prompt_repetition_sensitivity_start_01Jan2027/README.md) tests how repeated user prompts affect the evidence that a preference judge can change its decision when response labels are exchanged.
+
 ## Standardized Ranked Experiment Table (as of 12-30-2026)
 
 Sorted by reviewer-defense leverage.
